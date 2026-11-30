@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ballot-atlas-s1t1z.axstina.chatgpt.site/sitemap.xml

@@ -1,0 +1,80 @@
+.midterms-page {--map-blue:#168fea;--map-red:#f04d59;--map-open:#f3c74d}
+.midterms-page .explorer-header {padding-bottom:12px}
+.midterm-map-card,.midterm-dashboard {border:1px solid #343c62;border-radius:20px;background:#14182f}
+.midterm-map-card {overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#22294c,#13172e 77%)}
+.midterm-map-heading,.midterm-dashboard-head {display:flex;align-items:center;justify-content:space-between;gap:12px}
+.midterm-map-heading {padding:14px 18px 10px}
+.midterm-map-heading h2 {font-size:1.4rem}
+.snapshot-badge {color:#c8b5ff;background:#31254d;border:1px solid #594478;border-radius:99px;padding:5px 9px;font-size:10px;font-weight:800;letter-spacing:.08em;white-space:nowrap}
+.midterms-page .midterm-filters {max-width:none;padding:0 18px;gap:8px}
+.midterms-page .midterm-filters select {border-radius:99px;background:#222945;border-color:#444f75}
+.midterm-map-frame {padding:8px 7px 0}
+#midterm-map {display:block;width:100%;height:auto;aspect-ratio:1040/625;max-height:66vh;overflow:hidden}
+#midterm-map.map-has-state .map-context .midterm-shape:not(.map-state-selected) {opacity:.65}
+.midterm-shape {stroke:#edf3ffd1;stroke-width:.9;vector-effect:non-scaling-stroke;fill-rule:evenodd;transition:fill 180ms ease,opacity 180ms ease}
+.midterm-shape[data-fill=missing] {stroke:#9ca8cf80}
+.midterm-shape[role=button] {cursor:pointer}
+.midterm-shape:is(:hover,:focus-visible,[aria-pressed=true]) {stroke:white;stroke-width:2.5;outline:none}
+.midterm-shape.dimmed {opacity:.55}
+#midterm-map .map-context .statelabel {stroke:#10152a;stroke-width:3px}
+#midterm-map .map-context .state-leader {stroke:#b3bfde;vector-effect:non-scaling-stroke}
+.midterm-map-legend {display:flex;flex-wrap:wrap;gap:7px 15px;padding:11px 18px 15px;color:#d2daee;font-size:12px}
+.midterm-map-legend span {display:inline-flex;align-items:center;gap:6px}
+.swatch {width:14px;height:11px;border-radius:2px;background:#1d2440;border:1px solid #7e89ac}
+.swatch.dem,.tally-segment.dem {background:var(--map-blue)}
+.swatch.rep,.tally-segment.rep {background:var(--map-red)}
+.swatch.flip {background:repeating-linear-gradient(135deg,#77c6ff 0 3px,#168fea 3px 6px)}
+.swatch.close {background:radial-gradient(circle,#8a8ba4 31%,#f1edf1 36%) 0 0/5px 5px}
+.swatch.uncalled,.tally-segment.open {background:var(--map-open)}
+.swatch.mixed,.tally-segment.other {background:#a479ed}
+.midterm-dashboard {margin-top:12px;padding:18px}
+#midterm-reset {background:#222945;border:1px solid #49567e;color:#eff3ff;border-radius:99px;padding:8px 12px;min-height:44px;white-space:nowrap}
+#midterm-count {margin:6px 0 12px}
+#midterm-tally {display:grid;gap:8px}
+.tally-bar {display:flex;overflow:hidden;border-radius:8px;min-height:12px}
+.tally-labels {display:flex;gap:7px 14px;flex-wrap:wrap;font-size:12px;color:#dbe4ff}
+.tally-labels strong {font-size:16px;color:#fff}
+.midterm-dashboard .overview-detail {background:#1b213a;border-color:#384368}
+.midterm-dashboard .midterm-status {margin-bottom:0}
+@media(max-width:680px) {
+  .midterm-map-heading,.midterm-dashboard {padding:12px}
+  .midterms-page .midterm-filters {padding:0 10px}
+  .midterm-map-frame {padding:7px 3px 0}
+  .midterm-map-legend {padding:8px 10px 11px;font-size:11px;gap:4px 10px}
+  #midterm-map .map-context .statelabel {stroke-width:2.4px}
+}
+@media(prefers-reduced-motion:reduce) {.midterm-shape {transition:none}}
+.midterms-page .midterm-filters {grid-template-columns:minmax(0,1fr) minmax(150px,240px);align-items:end}
+.midterms-page .midterm-filters .control:last-child {grid-column:auto}
+#midterm-counties {margin-top:16px;padding:14px;border-radius:14px;border:1px solid #39466e;background:#1a223c}
+#midterm-counties h3,.midterm-county-detail h4 {margin:0 0 4px}
+#midterm-counties p {margin:4px 0;color:#c8d2ec}
+.midterm-county-side select {width:100%;max-width:none;min-height:44px;font-size:16px}
+.midterm-county-detail {margin-top:10px}
+.midterm-estimate {display:block;margin:8px 0;color:#cbe2ff}
+.midterm-vote-list {padding-left:20px;margin:8px 0}
+@media(max-width:600px) {
+  .midterms-page .midterm-filters {grid-template-columns:minmax(0,1fr)}
+}
+
+.midterm-map-caption:not([hidden]) {display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 16px;color:#dbe5ff;font-size:13px}
+#midterm-map-back {min-height:44px;flex:0 0 auto;border-radius:99px;border:1px solid #49567e;background:#222945;color:#eff3ff;padding:6px 12px}
+.midterm-map-card:has(.map-has-state) .midterm-map-legend {display:none}
+@media(max-width:680px) {
+  #midterm-map {aspect-ratio:548/428}
+  .midterm-map-caption:not([hidden]) {padding-inline:10px}
+}
+.midterm-coverage {margin:0 12px 8px;padding:7px 10px;background:#1b2543;border:1px solid #394870;border-radius:8px;color:#d2dfff;font-size:12px}
+
+.midterms-page .midterm-mobile-office{display:none}
+.midterms-page .snapshot-badge{white-space:normal;text-align:right;text-transform:none;letter-spacing:0;font-size:11px}
+@media(max-width:600px){
+  .midterms-page .midterm-filters{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}
+  .midterms-page .midterm-mobile-office{display:grid}
+  .midterms-page .midterm-office-toggle{display:none}
+  .midterms-page .midterm-filters select{min-height:44px;width:100%;max-width:none;font-size:16px}
+}
+
+#midterm-map[hidden],#midterm-house-map[hidden]{display:none}.house-mode .map-volume-controls{display:none!important}#midterm-house-map{display:block;width:100%;height:100%;min-height:300px;max-height:65vh}#midterm-house-map path{stroke:#d9e6ff;stroke-width:.55;vector-effect:non-scaling-stroke;cursor:pointer;transition:fill .25s}#midterm-house-map path:hover,#midterm-house-map path:focus,#midterm-house-map path.active{stroke:white;stroke-width:2;outline:none;filter:brightness(1.15)}#midterm-district{max-width:100%;margin:8px 0 12px;min-height:44px}
+
+.race-flip-banner{display:flex;align-items:center;gap:12px;margin:0 0 16px;padding:13px 16px;background:linear-gradient(110deg,#f6cc52,#ffe7a0);border:1px solid #ffe5a0;border-radius:12px;color:#30220b;box-shadow:0 3px 20px #f3c74d15;animation:flip-banner-in .45s ease both}.race-flip-banner strong{display:block;font-size:1rem;line-height:1.4}.race-flip-banner small{display:block;font-size:.875rem;color:#584016}.race-flip-icon{font-size:1.8rem;line-height:1}.incumbent-key{font-size:.875rem;color:#b5c0d6;margin:10px 16px 14px}.midterm-status.uncalled{color:#f3c74d}@keyframes flip-banner-in{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}@media(prefers-reduced-motion:reduce){.race-flip-banner{animation:none}}

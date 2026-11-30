@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" type="image/svg+xml" href="./brand-mark.svg?v=3">
+<meta property="og:site_name" content="The Election Standard">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10131e">
+<meta name="description" content="Explore state election results, presidential trends, and legislative makeup.">
+<title>State Explorer · The Election Standard</title>
+<link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./theme.css?v=standard3">
+<link rel="stylesheet" href="./state-overview.css?v=20261122">
+<script type="module" src="./state-overview.js?v=20261122"></script>
+<script type="module" src="./site-search.js"></script>
+<link rel="stylesheet" href="./trust.css?v=20261123"><script type="module" src="./site-info.js?v=20261123"></script><link rel="canonical" href="https://ballot-atlas-s1t1z.axstina.chatgpt.site/states.html"><meta property="og:title" content="State Explorer · The Election Standard"><meta property="og:description" content="Explore state election results, presidential trends, and legislative makeup."><meta property="og:url" content="https://ballot-atlas-s1t1z.axstina.chatgpt.site/states.html"><meta property="og:type" content="website"><meta property="og:image" content="https://ballot-atlas-s1t1z.axstina.chatgpt.site/share-card.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://ballot-atlas-s1t1z.axstina.chatgpt.site/share-card.png"></head>
+<body class="overview-page"><a class="skip-link" href="#main-content">Skip to content</a>
+<header class="top"><div class="wrap mast"><a class="brand" href="./" aria-label="The Election Standard home"><img class="brand-symbol" src="./brand-mark.svg?v=3" alt="" width="58" height="58"><span class="brand-wordmark"><span class="brand-kicker">THE ELECTION</span><span class="brand-name">STANDARD</span></span></a><button type="button" class="site-search-open" aria-label="Search" aria-haspopup="dialog"><span class="site-search-icon" aria-hidden="true"></span><span class="site-search-label">Search</span></button><a class="method" href="#sources">Data &amp; methodology <span>↗</span></a></div></header>
+<nav class="group-nav wrap" aria-label="Main navigation"><a href="./midterms.html">2026 Results</a><a href="./president.html" data-explorer="president">Federal</a><a href="./states.html" data-explorer="overview" aria-current="page">State</a><a href="./news.html">News</a><details class="atlas-more"><summary>More<span aria-hidden="true"> ▾</span></summary><div><a href="./builder.html">Election Builder</a><a data-trust-nav href="./about.html">About The Standard</a><a data-trust-nav href="./methodology.html">Data &amp; coverage</a></div></details></nav>
+<nav class="view-nav wrap" aria-label="Election offices"><a href="./states.html" data-explorer="overview" aria-current="page">State Explorer</a><a href="./governor.html" data-explorer="governor">Governor</a><a href="./legislature.html" data-explorer="legislature">State Legislature</a><a href="./compare.html?section=state" data-explorer="compare" data-compare-section="state">Compare</a></nav>
+<main class="wrap" id="main-content" tabindex="-1">
+<section class="explorer-header">
+<div class="explorer-title"><h1>State Explorer</h1><p>Explore election results, presidential voting history, and legislative makeup.</p></div>
+</section>
+<div class="state-explorer-layout">
+<section class="card state-map-card" aria-labelledby="state-map-title">
+<div class="cardhead"><div><h2 id="state-map-title">Election map</h2><p id="state-count"></p></div></div>
+<div class="state-map-frame">
+<svg id="state-map" viewBox="-68 0 1040 625" role="group" aria-label="Choose a state on the election map">
+<g id="state-map-shapes"></g><g id="state-map-labels" aria-hidden="true"></g>
+</svg>
+<button id="state-map-back" class="map-back-button" type="button" hidden>U.S. view</button>
+</div>
+<div id="state-map-key" class="state-map-key" aria-label="Map legend"></div>
+</section>
+<section class="card state-explorer-detail" aria-labelledby="state-heading">
+<header class="state-explorer-intro state-identity" id="state-identity">
+<svg id="state-identity-shape" class="state-identity-shape" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false" hidden><path id="state-identity-path" fill-rule="evenodd"></path></svg>
+<div class="state-identity-content"><div class="state-identity-kicker"><span class="identity-star" aria-hidden="true">★</span><span id="state-abbr"></span><span id="state-identity-label">YOUR STATE AT A GLANCE</span></div><h2 id="state-heading" tabindex="-1">Choose a state</h2></div>
+</header>
+<section id="state-government" aria-label="State government control" aria-live="polite" hidden></section>
+<div class="state-profile-context"><p id="state-highlight">Select a state on the map or browse the state directory.</p><div id="state-actions" class="profile-links"></div></div>
+<div id="state-sections" hidden>
+<div class="office-switcher state-section-switcher" role="group" aria-label="State details">
+<button type="button" data-section="results" aria-pressed="true">Results</button><button type="button" data-section="history" aria-pressed="false">Voting history</button><button type="button" data-section="legislature" aria-pressed="false">Legislature</button>
+</div>
+<section id="state-detail" aria-label="Selected year results" aria-live="polite"></section>
+<section id="state-profile" aria-label="State history and legislature" aria-live="polite" hidden></section>
+</div>
+</section>
+</div>
+<details class="card state-directory"><summary>Browse states with results</summary><div class="overview-search"><input id="state-search" type="search" placeholder="Find a state" aria-label="Find a state"></div><div id="state-list"></div></details>
+<footer id="sources"><div class="eyebrow">DATA &amp; METHODOLOGY</div><h2>About the State Explorer</h2><p>This view summarizes the races recorded in The Election Standard for each year. Open any result to see the detailed returns and source notes. The map shows presidential margins in presidential years and marks states with recorded races in other years. You can open any state to view its voting history and legislative makeup.</p><p>The government-control summary uses the latest archived legislative snapshot and the latest recorded governor election through that year. It summarizes election outcomes, not a current officeholder roster. A trifecta means one party holds the governorship and majorities in both legislative chambers; it does not describe courts or independently elected statewide offices. Nebraska’s officially nonpartisan unicameral legislature and D.C.’s district government are shown separately.</p></footer>
+</main><footer class="site-footer" aria-label="Site information"><div class="wrap"><div class="site-footer-intro"><strong>The Election Standard</strong><p>Explore the results. Understand your government.</p></div><nav aria-label="About and policies"><a href="./about.html">About</a><a href="./methodology.html">Methodology &amp; Coverage</a><a href="./editorial-standards.html">Editorial Standards</a><a href="./contact.html">Contact &amp; Corrections</a><a href="./privacy.html">Privacy</a></nav><div class="site-footer-bottom"><span>Independent project · Sources and snapshot dates matter.</span><a data-report-issue href="./contact.html?type=data">Report an issue with this page</a></div></div></footer></body></html>

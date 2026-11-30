@@ -1,0 +1,55 @@
+media:
+  input: public/uploads
+  output: /uploads
+content:
+  - name: articles
+    label: Articles
+    type: collection
+    path: content/articles
+    filename: '{fields.slug}.md'
+    view:
+      fields: [title, status, date, category]
+      default: {sort: date, order: desc}
+    fields:
+      - {name: title, label: Article title, type: string, required: true}
+      - name: slug
+        label: URL name
+        type: string
+        required: true
+        description: 'Use lowercase words and hyphens, such as washington-election-guide. Keep this unchanged after publishing.'
+      - name: status
+        label: Publication status
+        type: select
+        default: draft
+        required: true
+        options:
+          values: [draft, published]
+      - {name: date, label: Publication date, type: date, required: true}
+      - {name: updated, label: Last substantive update (optional), type: date}
+      - name: category
+        type: select
+        required: true
+        options:
+          values: [Election News, State & Local, Analysis, Government Explained]
+      - name: type
+        label: Article type
+        type: select
+        required: true
+        default: Explainer
+        options:
+          values: [Explainer, Map guide, Analysis, News]
+      - {name: summary, label: Short summary, type: text, required: true}
+      - {name: cover, label: Cover image, type: image, required: true}
+      - {name: imageAlt, label: Image description for accessibility, type: string, required: true}
+      - {name: caption, label: Image caption and credit, type: string}
+      - {name: takeaway, label: Key takeaway (optional), type: text}
+      - {name: body, label: Article text, type: rich-text}
+      - name: sources
+        label: Sources and further reading
+        type: object
+        list: true
+        fields:
+          - {name: label, label: Source title, type: string, required: true}
+          - {name: url, label: Source link, type: string, required: true}
+      - {name: relatedLabel, label: Related map button text (optional), type: string}
+      - {name: relatedUrl, label: Related map link (optional), type: string}

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" type="image/svg+xml" href="./brand-mark.svg?v=3">
+<meta property="og:site_name" content="The Election Standard">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10131e">
+<meta name="description" content="Build a mock Electoral College map with your own state ratings.">
+<title>Interactive Election Builder · The Election Standard</title>
+<link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./theme.css?v=standard3">
+<link rel="stylesheet" href="./state-overview.css">
+<link rel="stylesheet" href="./builder.css">
+<script type="module" src="./builder.js"></script>
+<script type="module" src="./site-search.js"></script>
+<link rel="stylesheet" href="./trust.css?v=20261123"><script type="module" src="./site-info.js?v=20261123"></script><link rel="canonical" href="https://ballot-atlas-s1t1z.axstina.chatgpt.site/builder.html"><meta property="og:title" content="Interactive Election Builder · The Election Standard"><meta property="og:description" content="Build a mock Electoral College map with your own state ratings."><meta property="og:url" content="https://ballot-atlas-s1t1z.axstina.chatgpt.site/builder.html"><meta property="og:type" content="website"><meta property="og:image" content="https://ballot-atlas-s1t1z.axstina.chatgpt.site/share-card.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://ballot-atlas-s1t1z.axstina.chatgpt.site/share-card.png"></head>
+<body class="map-explorer builder-page"><a class="skip-link" href="#main-content">Skip to content</a>
+<header class="top"><div class="wrap mast"><a class="brand" href="./" aria-label="The Election Standard home"><img class="brand-symbol" src="./brand-mark.svg?v=3" alt="" width="58" height="58"><span class="brand-wordmark"><span class="brand-kicker">THE ELECTION</span><span class="brand-name">STANDARD</span></span></a><button type="button" class="site-search-open" aria-label="Search" aria-haspopup="dialog"><span class="site-search-icon" aria-hidden="true"></span><span class="site-search-label">Search</span></button><a class="method" href="#sources">Data &amp; methodology <span>↗</span></a></div></header>
+<nav class="group-nav wrap" aria-label="Main navigation"><a href="./midterms.html">2026 Results</a><a href="./president.html" data-explorer="president">Federal</a><a href="./states.html" data-explorer="overview">State</a><a href="./news.html">News</a><details class="atlas-more"><summary>Builder<span aria-hidden="true"> ▾</span></summary><div><a href="./builder.html" aria-current="page">Election Builder</a></div></details></nav>
+<main class="wrap" id="main-content" tabindex="-1">
+<section class="explorer-header"><div class="explorer-title"><h1>Interactive Election Builder</h1><p>Choose a rating, then tap a state to build your own Electoral College scenario.</p></div></section>
+<section class="card builder-score" aria-label="Electoral vote totals">
+<div class="builder-score-grid">
+<div><span>Democratic</span><strong id="builder-d">0</strong></div>
+<div><span>Toss-up</span><strong id="builder-toss">538</strong></div>
+<div><span>Republican</span><strong id="builder-r">0</strong></div>
+</div>
+<div class="builder-score-track" aria-hidden="true"><span id="builder-d-bar"></span><span id="builder-toss-bar"></span><span id="builder-r-bar"></span><i></i></div>
+<p id="builder-outcome" role="status">270 electoral votes to win</p>
+</section>
+<section class="card mapcard" aria-label="Mock presidential election map">
+<div class="builder-map-controls">
+<div id="builder-palette" class="builder-palette" role="group" aria-label="Rating to apply"></div>
+<p class="builder-hint">Select a rating, then tap or press Enter on a state. Use the shortcuts for small states and D.C., or the picker for split districts.</p>
+</div>
+<div class="builder-map-layout"><div class="mapframe"><svg id="builder-map" viewBox="-68 0 1040 625" role="group" aria-label="Rate states on the mock presidential map"><g id="builder-shapes"></g><g id="builder-labels"></g></svg></div>
+<div class="builder-small-states"><div class="eyebrow">SMALL STATE SHORTCUTS</div><div id="builder-shortcuts" role="group" aria-label="Small states and D.C."></div></div></div>
+<div class="builder-tools">
+<button type="button" id="builder-undo" disabled>Undo</button><button type="button" id="builder-reset" disabled>Reset map</button><button type="button" id="builder-share" disabled>Copy scenario link</button>
+<span id="builder-feedback" role="status"></span>
+</div>
+</section>
+<section class="card builder-editor" aria-labelledby="builder-editor-title">
+<h2 id="builder-editor-title">Edit by state</h2>
+<div class="builder-picker-grid"><div class="control"><label for="builder-state">State or district</label><select id="builder-state"></select></div><div class="control"><label for="builder-rating">Rating</label><select id="builder-rating"></select></div></div>
+<p id="builder-state-note"></p>
+</section>
+<footer id="sources"><h2>Electoral vote rules</h2><p>This is a mock election using the 2024 and 2028 electoral vote allocation. Maine and Nebraska each award two votes statewide and one per congressional district. On the map, clicking either state sets its statewide rating. Use the picker to rate each district separately.</p><a href="https://www.archives.gov/electoral-college/allocation">National Archives electoral vote allocation ↗</a></footer>
+</main><footer class="site-footer" aria-label="Site information"><div class="wrap"><div class="site-footer-intro"><strong>The Election Standard</strong><p>Explore the results. Understand your government.</p></div><nav aria-label="About and policies"><a href="./about.html">About</a><a href="./methodology.html">Methodology &amp; Coverage</a><a href="./editorial-standards.html">Editorial Standards</a><a href="./contact.html">Contact &amp; Corrections</a><a href="./privacy.html">Privacy</a></nav><div class="site-footer-bottom"><span>Independent project · Sources and snapshot dates matter.</span><a data-report-issue href="./contact.html?type=data">Report an issue with this page</a></div></div></footer></body></html>

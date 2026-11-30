@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" type="image/svg+xml" href="./brand-mark.svg?v=3">
+<meta property="og:site_name" content="The Election Standard">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10131e">
+<meta name="description" content="Explore statewide races, special elections, and available county results.">
+<title>U.S. Senate Elections · The Election Standard</title>
+<link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./theme.css?v=standard3">
+<link rel="stylesheet" href="./congress.css">
+<link rel="stylesheet" href="./election-results.css">
+<script type="module" src="./federal-explorer.js?v=compact220261129"></script>
+<script type="module" src="./site-search.js"></script>
+<link rel="stylesheet" href="./trust.css?v=20261123"><script type="module" src="./site-info.js?v=20261123"></script><link rel="canonical" href="https://ballot-atlas-s1t1z.axstina.chatgpt.site/senate.html"><meta property="og:title" content="U.S. Senate Elections · The Election Standard"><meta property="og:description" content="Explore statewide races, special elections, and available county results."><meta property="og:url" content="https://ballot-atlas-s1t1z.axstina.chatgpt.site/senate.html"><meta property="og:type" content="website"><meta property="og:image" content="https://ballot-atlas-s1t1z.axstina.chatgpt.site/share-card.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://ballot-atlas-s1t1z.axstina.chatgpt.site/share-card.png"><link rel="stylesheet" href="./equal-seats.css?v=compact220261129"></head>
+<body class="map-explorer" data-office="senate"><a class="skip-link" href="#main-content">Skip to content</a>
+<header class="top"><div class="wrap mast"><a class="brand" href="./" aria-label="The Election Standard home"><img class="brand-symbol" src="./brand-mark.svg?v=3" alt="" width="58" height="58"><span class="brand-wordmark"><span class="brand-kicker">THE ELECTION</span><span class="brand-name">STANDARD</span></span></a><button type="button" class="site-search-open" aria-label="Search" aria-haspopup="dialog"><span class="site-search-icon" aria-hidden="true"></span><span class="site-search-label">Search</span></button><a class="method" href="#sources">Data &amp; methodology <span>↗</span></a></div></header>
+<nav class="group-nav wrap" aria-label="Main navigation"><a href="./midterms.html">2026 Results</a><a href="./president.html" data-explorer="president" aria-current="page">Federal</a><a href="./states.html" data-explorer="overview">State</a><a href="./news.html">News</a><details class="atlas-more"><summary>More<span aria-hidden="true"> ▾</span></summary><div><a href="./builder.html">Election Builder</a><a data-trust-nav href="./about.html">About The Standard</a><a data-trust-nav href="./methodology.html">Data &amp; coverage</a></div></details></nav>
+
+<main class="wrap" id="main-content" tabindex="-1">
+<section class="explorer-header">
+<div class="explorer-title"><div class="eyebrow">U.S. ELECTION RESULTS · 2004–2024</div><h1>U.S. Senate elections</h1><p>Explore statewide races, special elections, and available county results.</p></div>
+
+</section>
+
+<div class="grid">
+<section class="card mapcard" aria-labelledby="map-title">
+<div class="cardhead"><div><div class="eyebrow" id="map-kicker">NATIONAL MAP</div><h2 id="map-title" tabindex="-1">Congressional election results</h2></div><span class="tag" id="map-tag">GENERAL ELECTION</span></div>
+
+<div class="map-controls federal-filters"><div class="filter-row"><nav class="office-switcher federal-office-switcher" aria-label="Election offices"><a href="./president.html" data-explorer="president">President</a><a href="./house.html" data-explorer="house">House</a><a href="./senate.html" data-explorer="senate" aria-current="page">Senate</a></nav><label class="mobile-office control"><span class="eyebrow">Office</span><select data-federal-office aria-label="Election office" disabled>
+<option value="president">President</option><option value="house">House</option><option value="senate" selected>Senate</option></select></label><div class="explorer-controls" role="group" aria-label="Election filters"><div class="control"><label class="eyebrow" for="election-year">Year</label><select id="election-year"></select></div><div class="control"><label class="eyebrow" for="state">State</label><select id="state"><option value="">United States</option></select></div></div></div><div class="toolbar"><div class="trail"><nav id="crumb" aria-label="Location">United States</nav></div><a class="filter-compare" href="./compare.html" data-explorer="compare" data-compare-section="federal">Compare</a></div></div>
+<div class="mapframe" id="map-frame"><div id="loading" role="status"></div><svg id="map" role="group" aria-label="Interactive U.S. Senate election map"></svg><button id="back" class="map-back-button" type="button" hidden><span aria-hidden="true">⤢</span><span id="back-label">Back</span></button></div>
+<div id="county-coverage" class="county-coverage" role="status" hidden></div>
+<div id="district-tiles" class="district-tiles" hidden></div>
+<div class="mapfoot"><div class="map-legend" id="party-legend"><span class="map-legend-key"><i class="margin-swatches dem-swatch" aria-hidden="true"></i> Democratic</span> <span class="map-legend-key"><i class="margin-swatches rep-swatch" aria-hidden="true"></i> Republican</span> <span class="map-legend-key"><i class="legend gov-other"></i> Other</span> <span class="map-legend-key"><i class="legend map-neutral"></i> Tie / no data</span></div><div id="candidate-legend" class="candidate-legend" aria-label="Candidate map colors" hidden></div><span id="map-scale">Lighter = closer · Darker = wider margin</span></div>
+</section>
+<div class="result-slot"><aside class="card result congress-result" id="result-panel" aria-label="U.S. Senate results"><div class="returns-sheet-content" id="result" aria-live="polite"></div></aside></div>
+</div>
+<section class="card listing explorer-list" aria-labelledby="list-title">
+<div class="listhead"><div><div class="eyebrow">BROWSE RESULTS</div><h2 id="list-title">State races</h2><p id="list-note"></p></div><label class="search"><input id="query" type="search" placeholder="Search states" aria-label="Search results"></label></div>
+<div class="tablewrap"><table><thead id="thead"></thead><tbody id="tbody"></tbody></table></div><div id="count" class="tablefoot" aria-live="polite"></div>
+</section>
+<footer id="sources"><div class="eyebrow">DATA &amp; METHODOLOGY</div><h2>About the results</h2>
+<p>Election returns come from the MIT Election Data and Science Lab’s <a href="https://doi.org/10.7910/DVN/IG0UN2">U.S. House archive</a> (via <a href="https://electiondata.dev/datasets/house-results/">Election Data</a>) and <a href="https://doi.org/10.7910/DVN/PEJ5QU">U.S. Senate archive</a>. The explorer lists recorded election results. Seats won refer to races shown for the selected year. Independent and write-in winners with no party listed are grouped under Other. The 2006 Texas and 2022 Maine House exceptions use the <a href="https://www.fec.gov/resources/cms-content/documents/2006house.pdf">FEC’s certified House returns</a> and the <a href="https://www.maine.gov/sos/elections-voting/election-results-data/general-election-ranked-choice-office-congressional-district-2">Maine Secretary of State’s final ranked-choice tally</a>.</p>
+<p>District maps use <a href="https://www.census.gov/programs-surveys/decennial-census/about/rdo/congressional-districts.html">Census Bureau boundaries</a> for the supported years. The district tile view shows one tile per regular district in other years. Supplemental county data and geography use <a href="https://politylab.org/usa-elections.html">Polity Lab</a> (CC BY 4.0) where county returns can be matched to a statewide race. County results show individual candidates where the source itemizes them; otherwise unitemized totals are explicitly labeled. Expanded county returns are from <a href="https://doi.org/10.5281/zenodo.22976553">Paul Heideman (2026), U.S. county-level election results v1.0.0</a> (CC BY 4.0), compiled from election offices, MEDSL, OpenElections, and Algara &amp; Amlani. House county view combines regular district contests; selecting a district shows only its portion of each county. Some special elections, unopposed seats, and source gaps have no county totals. Alaska 2022 Senate and 2022/2024 House use official first-choice precinct returns, with final ranked-choice totals shown separately; overseas ballots and unallocated write-ins appear as table-only reporting areas. County sums may differ from statewide or district tallies; the coverage note shows the difference. Missing data is never estimated.</p><p>City markers show approximate city centers for geographic reference.</p></footer>
+</main><footer class="site-footer" aria-label="Site information"><div class="wrap"><div class="site-footer-intro"><strong>The Election Standard</strong><p>Explore the results. Understand your government.</p></div><nav aria-label="About and policies"><a href="./about.html">About</a><a href="./methodology.html">Methodology &amp; Coverage</a><a href="./editorial-standards.html">Editorial Standards</a><a href="./contact.html">Contact &amp; Corrections</a><a href="./privacy.html">Privacy</a></nav><div class="site-footer-bottom"><span>Independent project · Sources and snapshot dates matter.</span><a data-report-issue href="./contact.html?type=data">Report an issue with this page</a></div></div></footer></body></html>

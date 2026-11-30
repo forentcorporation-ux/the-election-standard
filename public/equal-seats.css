@@ -1,0 +1,17 @@
+.seat-view-switch{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:10px 18px;padding:4px;border:1px solid #3b4964;border-radius:12px;width:fit-content;background:#111a2d}.seat-view-switch button{border:0;border-radius:8px;background:transparent;padding:9px 14px;min-height:44px;color:#b9c6dc;font:inherit;font-size:.875rem;cursor:pointer}.seat-view-switch button[aria-pressed=true]{background:#334e78;color:#fff}.seat-view-switch button:focus-visible{outline:2px solid #8dd6ff;outline-offset:2px}.seat-view-note{font-size:.875rem;color:#b9c6dc;margin:6px 18px 10px;line-height:1.5}.equal-seat-map{width:100%;display:block;min-height:300px;max-height:65vh;aspect-ratio:960/625}.equal-seat-map[hidden]{display:none}.equal-state-frame{fill:#17223a;stroke:#384963;stroke-width:.7;vector-effect:non-scaling-stroke}.selected-state .equal-state-frame{stroke:#9cbcf0;stroke-width:1.5}.equal-state-label{fill:#c8d6eb;font-size:12px;font-weight:700;pointer-events:none}.equal-seat{cursor:pointer}.equal-seat rect{stroke:#ffffff40;stroke-width:.7;vector-effect:non-scaling-stroke;pointer-events:all}.equal-seat:hover rect,.equal-seat:focus rect,.equal-seat.active rect{stroke:white;stroke-width:2;filter:brightness(1.2)}.equal-seat:focus{outline:none}.equal-seat-label{fill:white;font:700 10px system-ui;paint-order:stroke;stroke:#0b1736;stroke-width:2.2px;pointer-events:none}.equal-seat-content{animation:seat-reveal .3s ease both}@keyframes seat-reveal{from{opacity:.35}to{opacity:1}}@media(prefers-reduced-motion:reduce){.equal-seat-content{animation:none}}
+
+.seat-view-switch[hidden],.seat-view-note[hidden]{display:none}
+
+#map[hidden]{display:none}
+
+.equal-state-frame{fill:none;stroke:#c3d7f0;stroke-opacity:.65;stroke-width:1;pointer-events:none;stroke-linejoin:round;stroke-linecap:round}.selected-state .equal-state-frame{stroke:#e2efff;stroke-opacity:1;stroke-width:2}.equal-state-label{font-size:25px;fill:#d5e4f5;paint-order:stroke;stroke:#142039;stroke-width:5px;stroke-linejoin:round}.equal-national .equal-seat-label{display:none}.equal-national .equal-seat rect{stroke-width:.4}.equal-seat-content{isolation:isolate}
+
+/* Closely spaced, rounded tiles with restrained state-level emphasis. */
+.equal-seat rect{stroke:#ffffff30;stroke-width:.55;transition:filter .18s ease,stroke .18s ease;filter:drop-shadow(0 1px 1px #07102040)}
+.equal-state-frame{stroke:#b6cee9;stroke-opacity:.5;stroke-width:.85;filter:drop-shadow(0 1px 3px #09132480);transition:stroke .2s ease,stroke-opacity .2s ease}
+.equal-seat-content>[data-seat-state]:hover .equal-state-frame,.selected-state .equal-state-frame{stroke:#c5e6ff;stroke-opacity:1;stroke-width:1.7}
+.equal-state-label{font-size:26px;font-weight:750;letter-spacing:1.5px;fill:#c6d6e9;stroke:#142039;stroke-width:7px}
+.equal-seat-content>[data-seat-state]:hover .equal-state-label,.selected-state .equal-state-label{fill:#f0f8ff}
+.equal-seat:hover rect,.equal-seat:focus rect,.equal-seat.active rect{stroke:#f1f9ff;stroke-width:2;filter:brightness(1.16) drop-shadow(0 0 4px #8fd3ff50)}
+.equal-seat-map{background:radial-gradient(ellipse at 50% 48%,#263f601c,transparent 74%);border-radius:14px}
+@media(prefers-reduced-motion:reduce){.equal-seat rect,.equal-state-frame{transition:none}}

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" type="image/svg+xml" href="./brand-mark.svg?v=3">
+<meta property="og:site_name" content="The Election Standard">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10131e">
+<meta name="description" content="Explore 2026 Senate, House district and governor results with candidate votes and reporting percentages.">
+<title>2026 Results · The Election Standard</title>
+<link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./theme.css?v=standard3">
+<link rel="stylesheet" href="./state-overview.css">
+<link rel="stylesheet" href="./midterms.css?v=badges20261124">
+<link rel="stylesheet" href="./election-results.css">
+<script type="module" src="./midterms.js?v=compact220261129"></script>
+<script type="module" src="./site-search.js"></script>
+<link rel="stylesheet" href="./trust.css?v=20261123"><script type="module" src="./site-info.js?v=20261123"></script><link rel="canonical" href="https://ballot-atlas-s1t1z.axstina.chatgpt.site/midterms.html"><meta property="og:title" content="2026 Results · The Election Standard"><meta property="og:description" content="Explore 2026 Senate, House district and governor results with candidate votes and reporting percentages."><meta property="og:url" content="https://ballot-atlas-s1t1z.axstina.chatgpt.site/midterms.html"><meta property="og:type" content="website"><meta property="og:image" content="https://ballot-atlas-s1t1z.axstina.chatgpt.site/share-card.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://ballot-atlas-s1t1z.axstina.chatgpt.site/share-card.png"><link rel="stylesheet" href="./equal-seats.css?v=compact220261129"></head>
+<body class="midterms-page"><a class="skip-link" href="#main-content">Skip to content</a>
+<header class="top"><div class="wrap mast"><a class="brand" href="./" aria-label="The Election Standard home"><img class="brand-symbol" src="./brand-mark.svg?v=3" alt="" width="58" height="58"><span class="brand-wordmark"><span class="brand-kicker">THE ELECTION</span><span class="brand-name">STANDARD</span></span></a><button type="button" class="site-search-open" aria-label="Search" aria-haspopup="dialog"><span class="site-search-icon" aria-hidden="true"></span><span class="site-search-label">Search</span></button><a class="method" href="#sources">Data &amp; methodology <span>↗</span></a></div></header>
+<nav class="group-nav wrap" aria-label="Main navigation"><a href="./midterms.html" aria-current="page">2026 Results</a><a href="./president.html" data-explorer="president">Federal</a><a href="./states.html" data-explorer="overview">State</a><a href="./news.html">News</a><details class="atlas-more"><summary>More<span aria-hidden="true"> ▾</span></summary><div><a href="./builder.html">Election Builder</a><a data-trust-nav href="./about.html">About The Standard</a><a data-trust-nav href="./methodology.html">Data &amp; coverage</a></div></details></nav>
+
+<main class="wrap" id="main-content" tabindex="-1">
+<section class="explorer-header"><div class="explorer-title"><div class="eyebrow">NOVEMBER 3, 2026 · GENERAL ELECTION</div><h1>2026 midterm results</h1><p>Explore Senate, governor and House district results, with candidate votes and reporting percentages.</p></div></section>
+<div class="midterm-explorer">
+<section class="midterm-map-card" aria-labelledby="midterm-map-title">
+<div class="midterm-map-heading"><div><div class="eyebrow">ELECTION MAP</div><h2 id="midterm-map-title">United States</h2></div><span class="snapshot-badge" id="midterm-snapshot">Saved results</span></div>
+<section class="midterm-filters" aria-label="Choose an office and state">
+<div class="office-switcher midterm-office-toggle" role="group" aria-label="Election office">
+<button type="button" data-office="U.S. House">House</button>
+<button type="button" data-office="U.S. Senate">Senate</button>
+<button type="button" data-office="Governor">Governor</button>
+</div>
+<label class="control midterm-mobile-office"><span class="eyebrow">Office</span><select id="midterm-office" aria-label="Election office"><option value="U.S. House">House</option><option value="U.S. Senate">Senate</option><option value="Governor">Governor</option></select></label>
+<div class="control"><label class="eyebrow" for="midterm-state">State</label><select id="midterm-state"><option value="">United States</option></select></div>
+</section>
+<div class="control" hidden><label for="midterm-district">House district</label><select id="midterm-district"></select></div>
+<div class="seat-view-switch" id="house-seat-view" role="group" aria-label="House map layout"><button type="button" data-seat-view="geographic" aria-pressed="true">Geographic</button><button type="button" data-seat-view="equal" aria-pressed="false">Equal seats</button></div><p class="seat-view-note" id="house-seat-note" hidden>One tile = one district · Approximate U.S. layout; tiles do not show district locations.</p><div class="midterm-map-frame"><svg id="midterm-equal-seats" class="equal-seat-map" role="group" aria-label="Equal-sized House district tiles" hidden></svg>
+<svg id="midterm-house-map" hidden viewBox="0 0 992 623" role="group" aria-label="2026 House congressional district results"></svg>
+<svg id="midterm-map" viewBox="0 -8 960 625" role="group" aria-label="Interactive map of reported 2026 results">
+<defs>
+<pattern id="race-dem-flip" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" fill="#168fea"/><rect width="4" height="10" fill="#7cceff"/></pattern>
+<pattern id="race-rep-flip" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" fill="#f04d59"/><rect width="4" height="10" fill="#ff9ea5"/></pattern>
+<pattern id="race-close" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#f1edf1"/><circle cx="3" cy="3" r="2" fill="#8589a3"/><circle cx="8" cy="8" r="2" fill="#8589a3"/></pattern>
+<pattern id="race-mixed" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="12" height="12" fill="#865cdb"/><rect width="6" height="12" fill="#c29afa"/></pattern>
+</defs>
+
+</svg>
+<button type="button" id="midterm-map-back" class="map-back-button" hidden>⤢ U.S. view</button>
+</div>
+<div id="midterm-map-caption" class="midterm-map-caption" hidden><div id="midterm-map-detail" role="status"></div></div>
+<div id="midterm-coverage" class="midterm-coverage" role="status"></div>
+<div class="midterm-map-legend" aria-label="Map legend">
+<span><i class="swatch dem"></i> Democratic</span><span><i class="swatch rep"></i> Republican</span>
+<span><i class="swatch flip"></i> Party flip</span><span><i class="swatch close"></i> Too close to call</span>
+<span><i class="swatch uncalled"></i> Not yet called</span><span><i class="swatch mixed"></i> Multiple outcomes</span><span><i class="swatch missing"></i> No election in this view</span>
+</div>
+</section>
+<div class="midterm-sheet-slot result-slot" hidden><aside class="card result" id="midterm-sheet" aria-label="Selected election results">
+<div class="returns-sheet-content" id="midterm-sheet-content" aria-live="polite"></div></aside></div>
+</div>
+<section class="midterm-dashboard" aria-labelledby="midterm-results-title">
+<div class="midterm-dashboard-head"><div><div id="midterm-scope" class="eyebrow">RACE RESULTS</div><h2 id="midterm-results-title">United States</h2></div><button type="button" id="midterm-reset" hidden>← U.S. view</button></div>
+<p id="midterm-count" role="status"></p><div id="midterm-tally" aria-label="Breakdown of displayed results"></div>
+<section id="midterm-counties" aria-label="County results" hidden></section>
+<section id="midterm-races" class="profile-grid" aria-label="Race results">Loading results…</section>
+</section>
+<footer id="sources"><div class="eyebrow">DATA &amp; METHODOLOGY</div><h2>About these results</h2><p>Candidate totals and reporting percentages come from the saved Fox News election results feed. The House map displays 2026 congressional districts. Reporting is the source’s percentage and is not certification. Uncontested races may have no supplied tally. County reporting areas and statewide totals can differ in update time or tabulation round, especially in ranked-choice elections.</p><p>Projected winner means the source has called the race. Uncalled and runoff races remain unresolved in this snapshot. Retrieved time records when this site downloaded the data, rather than when the provider last updated it.</p><a href="./methodology.html#2026">Data coverage and methodology</a></footer>
+<aside id="snapshot-notice" class="snapshot-notice" aria-label="2026 update status"><strong>Saved snapshot · Not a live feed</strong><span id="snapshot-source-date">Retrieval date shown on the map.</span><span>County coverage varies.</span><a href="./methodology.html#2026">Data details</a></aside></main><footer class="site-footer" aria-label="Site information"><div class="wrap"><div class="site-footer-intro"><strong>The Election Standard</strong><p>Explore the results. Understand your government.</p></div><nav aria-label="About and policies"><a href="./about.html">About</a><a href="./methodology.html">Methodology &amp; Coverage</a><a href="./editorial-standards.html">Editorial Standards</a><a href="./contact.html">Contact &amp; Corrections</a><a href="./privacy.html">Privacy</a></nav><div class="site-footer-bottom"><span>Independent project · Sources and snapshot dates matter.</span><a data-report-issue href="./contact.html?type=data">Report an issue with this page</a></div></div></footer></body></html>

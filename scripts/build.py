@@ -1,0 +1,21 @@
+"""Build from tracked assets + editor content. Run from repository root."""
+import os, shutil, subprocess, sys, json
+from pathlib import Path
+from urllib.parse import urlsplit
+root=Path(__file__).resolve().parent.parent
+os.chdir(root)
+config=json.loads(Path('content/site.json').read_text())
+origin=os.environ.get('SITE_URL',config['origin']).rstrip('/')
+u=urlsplit(origin)
+if u.scheme!='https' or not u.netloc or u.path or u.query or u.fragment:
+    raise SystemExit('SITE_URL must be an HTTPS origin, such as https://theelectionstandard.com')
+Path('dist').mkdir(exist_ok=True)
+shutil.rmtree('dist');shutil.copytree('public','dist')
+# This is a generated cache; Markdown is the source of truth.
+from article_content import load_articles
+articles=load_articles()
+Path('content/news.json').write_text(json.dumps(articles,ensure_ascii=False,indent=2)+'\n')
+env={**os.environ,'SITE_URL':origin}
+for command in ['prepare-editorial.py','prepare-launch.py','prepare-search.py','finalize-editorial.py','check-launch.py']:
+    subprocess.run([sys.executable,str(root/'scripts'/command)],env=env,check=True)
+print(f'Built {len(articles)} published articles for {origin}; drafts are excluded.')

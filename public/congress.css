@@ -1,0 +1,36 @@
+.congress-result .result-headline {overflow-wrap:anywhere}
+.congress-result p {color:var(--muted);font-size:13px}
+.congress-result .sub {margin-top:7px}
+.congress-other {background:#bca0e6}
+.congress-other-text {color:#dec9ff}
+.race-picker {display:grid;gap:5px;margin:12px 0}
+.race-picker select {width:100%;font-size:13px}
+.district-tiles {
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:8px;
+  padding:14px;margin:0 12px;border:1px solid var(--line);border-radius:10px;background:#131a2a;
+}
+.district-tiles button {color:#fff;text-shadow:0 1px 3px #090d17;font-weight:800;border:1px solid #66728c;border-radius:7px;min-height:44px}
+.district-tiles button[aria-pressed=true] {outline:2px solid var(--accent);outline-offset:1px}
+.congress-counts {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:12px 0}
+.congress-counts .stat b {font-size:21px}
+.congress-years {display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.congress-years button {border:1px solid #46516e;border-radius:7px;background:var(--surface);color:var(--ink);padding:5px 9px;font-size:12px;font-weight:700}
+.congress-years button:hover {background:#303b56}
+.congress-candidate-list {max-height:360px;overflow:auto;overscroll-behavior:contain}
+.tile-map svg {display:none}
+.tile-map #loading {position:static;margin:0}
+.house-map-tools {display:flex;align-items:center;flex-wrap:wrap;gap:12px;padding:0 12px 10px}
+.house-map-tools:has(.house-map-view[hidden]) {display:none}
+.house-map-view {display:inline-flex;padding:3px;gap:3px;border:1px solid var(--line);border-radius:10px;background:#111a2c}
+.house-map-view button {min-height:40px;padding:7px 18px;border:0;border-radius:7px;background:transparent;color:var(--muted);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.house-map-view button[aria-pressed=true] {background:#344b78;color:#fff;box-shadow:0 2px 9px #0003}
+.house-county-scope {flex:1;max-width:280px;min-width:180px}
+.house-county-scope select {width:100%}
+.county-coverage {display:grid;gap:4px;margin:10px 12px;padding:10px 12px;border:1px solid #435577;border-radius:10px;background:#18263c;color:#becce5;font-size:14px;line-height:1.45}
+.county-coverage strong {color:#edf3ff;font-weight:650}
+.county-coverage[hidden],.house-map-view[hidden],.house-county-scope[hidden] {display:none}
+.candidate-legend {display:flex;flex-wrap:wrap;gap:7px 16px;align-items:center;font-size:12px;color:#d6e2f4}
+.candidate-legend span {display:inline-flex;gap:6px;align-items:center}
+.candidate-legend i {width:11px;height:11px;flex:none;border-radius:3px;border:1px solid #ffffff50}
+.ranked-final {margin-top:14px;border-top:1px solid #42516c;padding-top:10px}
+.ranked-final summary {font-size:14px;font-weight:750;cursor:pointer;color:#d8e7ff}

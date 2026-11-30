@@ -1,0 +1,4 @@
+PyYAML==6.0.2
+Markdown==3.7
+bleach==6.2.0
+webencodings==0.6.1

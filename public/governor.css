@@ -1,0 +1,16 @@
+.gov-result .result-headline {overflow-wrap:anywhere}
+.gov-result p {color:var(--muted);font-size:13px}
+.gov-other {background:#bca0e6}
+.gov-other-text {color:#dec9ff}
+.gov-years {display:flex;flex-wrap:wrap;gap:6px;margin:11px 0}
+.gov-years button {border:1px solid #46516e;border-radius:7px;background:var(--surface);color:var(--ink);padding:5px 9px;font-size:12px;font-weight:700}
+.gov-years button[aria-current=true] {border-color:var(--accent);color:var(--accent)}
+.gov-years button:hover {background:#303b56}
+.gov-source {display:inline-block;margin-top:12px;color:#a5beff;font-size:12px}
+.gov-note {font-size:12px;color:var(--muted);margin-top:11px}
+.gov-grid-count {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:13px}
+.gov-grid-count .stat b {font-size:21px}
+@media(max-width:550px) {
+  .view-nav {gap:14px}
+  .view-nav a {font-size:12px}
+}

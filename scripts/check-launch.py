@@ -1,0 +1,46 @@
+"""Focused checks for launch pages, public metadata, reports, and asset links."""
+import json,re,xml.etree.ElementTree as ET
+from pathlib import Path
+from html.parser import HTMLParser
+from urllib.parse import urlsplit,unquote
+root=Path('dist');errors=[];pages=list(root.glob('*.html'));checked=0
+class Page(HTMLParser):
+ def __init__(self):super().__init__();self.ids=[];self.links=[];self.elements=[]
+ def handle_starttag(self,tag,attrs):
+  a=dict(attrs);self.elements.append((tag,a))
+  if 'id' in a:self.ids.append(a['id'])
+  for k in ['src','href']:
+   if k in a:self.links.append(a[k])
+parsed={}
+for f in pages:
+ p=Page();p.feed(f.read_text());parsed[f.name]=p
+for f in pages:
+ p=parsed[f.name];s=f.read_text()
+ if len(set(p.ids))!=len(p.ids):errors.append((f.name,'duplicate IDs'))
+ for link in p.links:
+  u=urlsplit(link)
+  if u.scheme or u.netloc:continue
+  name=unquote(u.path).removeprefix('./') or f.name
+  if name=='/':name='index.html'
+  if name.startswith('/'):name=name[1:]
+  target=root/name
+  if not target.exists():errors.append((f.name,'missing asset',link));continue
+  if u.fragment and name.endswith('.html') and name in parsed and u.fragment not in parsed[name].ids:errors.append((f.name,'missing anchor',link))
+  checked+=1
+ if '<main' in s:
+  assert 'class="skip-link"' in s,f.name
+  assert 'class="site-footer"' in s,f.name
+  for name in ['about.html','methodology.html','contact.html','privacy.html','editorial-standards.html']:assert './'+name in s,(f.name,name)
+ if f.name not in ['profiles.html']:
+  for kind in ['rel="canonical"','property="og:image"','name="twitter:card"']:assert kind in s,(f.name,kind)
+for f in ['contact.js','site-info.js']:
+ s=(root/f).read_text();assert 'fetch(' not in s,'Reports must not be posted to an undisclosed backend'
+assert 'mailto:forentcorporation@gmail.com' in (root/'contact.js').read_text()
+assert 'Not a live feed' in (root/'midterms.html').read_text()
+assert 'setInterval' not in (root/'midterms.js').read_text()
+assert 'Austin' not in ''.join((root/x).read_text() for x in ['about.html','privacy.html','contact.html'])
+tree=ET.parse(root/'sitemap.xml');locations=tree.findall('.//{*}loc');assert len(locations)>=20
+assert (root/'share-card.png').exists()
+for e in errors:print('FAIL',*e)
+assert not errors,f'{len(errors)} invalid local links'
+print(f'Validated {len(pages)} HTML pages, {checked} local references, metadata, policy links, skip navigation, snapshot notice, sitemap and email-only report handling.')

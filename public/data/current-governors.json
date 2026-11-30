@@ -1,0 +1,452 @@
+{
+  "AL": {
+    "name": "Kay Ivey",
+    "party": "R",
+    "image": "./portraits/al.webp",
+    "biography": "https://www.nga.org/governors/alabama/",
+    "photoSource": "https://governor.alabama.gov/governor/",
+    "photoOriginal": "https://governor.alabama.gov/wp-content/uploads/2019/09/Governor-Ivey-2019-Headshot-320x400.jpg",
+    "verifiedDate": "2026-11-21"
+  },
+  "AK": {
+    "name": "Mike Dunleavy",
+    "party": "R",
+    "image": "./portraits/ak.webp",
+    "biography": "https://www.nga.org/governors/alaska/",
+    "photoSource": "https://www.aspenideas.org/speakers/mike-dunleavy",
+    "photoOriginal": "https://aspenideasfestival.imgix.net/932f92c4-8b9d-457f-8b0e-5e76a4802eb6/AIC25_Dunleavy_Mike.jpg?auto=compress%2Cformat&fit=min&fm=jpg&q=80&rect=0%2C346%2C7006%2C7006",
+    "verifiedDate": "2026-11-21"
+  },
+  "AZ": {
+    "name": "Katie Hobbs",
+    "party": "D",
+    "image": "./portraits/az.webp",
+    "biography": "https://www.nga.org/governors/arizona/",
+    "photoSource": "https://abcnews.com/Politics/kari-lake-election-lawsuit-trial-after-judge-dismisses/story?id=95605721",
+    "photoOriginal": "https://i.abcnewsfe.com/a/37b96fd2-1a03-4d1f-9dd1-89beb0302ee1/katie-hobbs-gty-mz-19-221220_1671558051943_hpEmbed_16x11.jpg",
+    "verifiedDate": "2026-11-21"
+  },
+  "AR": {
+    "name": "Sarah Huckabee Sanders",
+    "party": "R",
+    "image": "./portraits/ar.webp",
+    "biography": "https://www.nga.org/governors/arkansas/",
+    "photoSource": "https://www.foxnews.com/politics/arkansas-governor-republican-sarah-huckabee-sanders-defeats-chris-jones",
+    "photoOriginal": "https://a57.foxnews.com/static.foxnews.com/foxnews.com/content/uploads/2018/09/1200/675/red-hen-sanders-2.jpg?tl=1&ve=1",
+    "verifiedDate": "2026-11-21"
+  },
+  "CA": {
+    "name": "Gavin Newsom",
+    "party": "D",
+    "image": "./portraits/ca.webp",
+    "biography": "https://www.nga.org/governors/california/",
+    "photoSource": "https://blueskydirectory.com/profiles/governor.ca.gov",
+    "photoOriginal": "https://cdn.bsky.app/img/avatar/plain/did%3Aplc%3Amojhr33bx3rw4dxxpehd32qz/bafkreihu2bnsfiawyyywgcne3fzji6vsgn7psum4fvaqpzks4wei4vfbye",
+    "verifiedDate": "2026-11-21"
+  },
+  "CO": {
+    "name": "Jared Polis",
+    "party": "D",
+    "image": "./portraits/co.webp",
+    "biography": "https://www.nga.org/governors/colorado/",
+    "photoSource": "https://www.cpr.org/2014/05/09/rep-polis-approves-of-plan-to-lower-health-insurance-rates-for-resort-towns/",
+    "photoOriginal": "https://wp-cpr.s3.amazonaws.com/uploads/2019/06/polis_official_photo.jpg",
+    "verifiedDate": "2026-11-21"
+  },
+  "CT": {
+    "name": "Ned Lamont",
+    "party": "D",
+    "image": "./portraits/ct.webp",
+    "biography": "https://www.nga.org/governors/connecticut/",
+    "photoSource": "https://portal.ct.gov/governor/about-governor-ned-lamont/official-portrait-of-the-governor",
+    "photoOriginal": "https://portal.ct.gov/governor/-/media/otg/02-site-images/official-portrait-of-the-governor/governor-ned-lamont.jpeg?rev=66acabdf61e14141a42c7031fdd07d21",
+    "verifiedDate": "2026-11-21"
+  },
+  "DE": {
+    "name": "Matt Meyer",
+    "party": "D",
+    "image": "./portraits/de.webp",
+    "biography": "https://www.nga.org/governors/delaware/",
+    "photoSource": "https://governor.delaware.gov/governor-bio/",
+    "photoOriginal": "https://governor.delaware.gov/wp-content/uploads/sites/219/2025/01/matt-meyer_800x600.jpg",
+    "verifiedDate": "2026-11-21"
+  },
+  "FL": {
+    "name": "Ron DeSantis",
+    "party": "R",
+    "image": "./portraits/fl.webp",
+    "biography": "https://www.nga.org/governors/florida/",
+    "photoSource": "https://mediarelations.gwu.edu/media-tip-sheet-ron-desantis-presidential-campaign-launch",
+    "photoOriginal": "https://mediarelations.gwu.edu/sites/g/files/zaxdzs5306/files/2023-05/gov_ron_desantis_portrait.jpg",
+    "verifiedDate": "2026-11-21"
+  },
+  "GA": {
+    "name": "Brian Kemp",
+    "party": "R",
+    "image": "./portraits/ga.webp",
+    "biography": "https://www.nga.org/governors/georgia/",
+    "photoSource": "https://www.aspenideas.org/speakers/brian-kemp",
+    "photoOriginal": "https://aspenideasfestival.imgix.net/18cb3e67-6aab-47c8-b4f5-336334c8b5af/AIF25_Kemp_Brian.jpg?auto=compress%2Cformat&fit=min&fm=jpg&q=80&rect=526%2C0%2C2138%2C2135",
+    "verifiedDate": "2026-11-21"
+  },
+  "HI": {
+    "name": "Josh Green",
+    "party": "D",
+    "image": "./portraits/hi.webp",
+    "biography": "https://www.nga.org/governors/hawaii/",
+    "photoSource": "https://governor.hawaii.gov/about/",
+    "photoOriginal": "https://governor.hawaii.gov/wp-content/uploads/2023/02/governor_green_-046-scaled.jpg",
+    "verifiedDate": "2026-11-21"
+  },
+  "ID": {
+    "name": "Brad Little",
+    "party": "R",
+    "image": "./portraits/id.webp",
+    "biography": "https://www.nga.org/governors/idaho/",
+    "photoSource": "https://idahonews.com/news/local/idaho-governor-tells-state-agencies-to-coordinate-responses-on-legislators-journalists",
+    "photoOriginal": "https://idahonews.com/resources/media2/1x1/431/1440/167x147/90/3c71d3cc-eb9a-4e06-b965-165b2ba37b4e-governorbradlittle.jpg",
+    "verifiedDate": "2026-11-21"
+  },
+  "IL": {
+    "name": "JB Pritzker",
+    "party": "D",
+    "image": "./portraits/il.webp",
+    "biography": "https://www.nga.org/governors/illinois/",
+    "photoSource": "https://www.aspenideas.org/speakers/jb-pritzker",
+    "photoOriginal": "https://aspenideasfestival.imgix.net/d092a478-e405-45b1-a413-6e7355f4aa1d/Pritzker.jpg?auto=compress%2Cformat&fit=min&fm=jpg&q=80&rect=414%2C159%2C3084%2C3088",
+    "verifiedDate": "2026-11-21"
+  },
+  "IN": {
+    "name": "Mike Braun",
+    "party": "R",
+    "image": "./portraits/in.webp",
+    "biography": "https://www.nga.org/governors/indiana/",
+    "photoSource": "https://secure.in.gov/gov/about-the-governor/about-governor-mike-braun/",
+    "photoOriginal": "https://secure.in.gov/gov/images/GMB-FInal-Headshot.jpeg",
+    "verifiedDate": "2026-11-21"
+  },
+  "IA": {
+    "name": "Kim Reynolds",
+    "party": "R",
+    "image": "./portraits/ia.webp",
+    "biography": "https://www.nga.org/governors/iowa/",
+    "photoSource": "https://www.bleedingheartland.com/2023/12/21/ten-possible-reasons-kim-reynolds-is-the-most-unpopular-governor/",
+    "photoOriginal": "https://www.bleedingheartland.com/static/media/2022/11/2022-GovKimReynolds_Seated_Desk_432s-min.jpg",
+    "verifiedDate": "2026-11-21"
+  },
+  "KS": {
+    "name": "Laura Kelly",
+    "party": "D",
+    "image": "./portraits/ks.webp",
+    "biography": "https://www.nga.org/governors/kansas/",
+    "photoSource": "https://www.kansashistory.gov/kansapedia/laura-kelly/20157",
+    "photoOriginal": "https://www.kansashistory.gov/kansapedia/graphics/kelly_laura.jpg",
+    "verifiedDate": "2026-11-21"
+  },
+  "KY": {
+    "name": "Andy Beshear",
+    "party": "D",
+    "image": "./portraits/ky.webp",
+    "biography": "https://www.nga.org/governors/kentucky/",
+    "photoSource": "https://time.com/author/philip-elliott/",
+    "photoOriginal": "https://gcp-na-images.contentstack.com/v3/assets/bltea6093859af6183b/blt4beef0c0a6b59864/698a5b93b21a9c292650a8b6/time100-next-2024-andy-beshear.jpg?auto=webp&branch=production&crop=1%3A1&quality=75&width=3840",
+    "verifiedDate": "2026-11-21"
+  },
+  "LA": {
+    "name": "Jeff Landry",
+    "party": "R",
+    "image": "./portraits/la.webp",
+    "biography": "https://www.nga.org/governors/louisiana/",
+    "photoSource": "https://paulickreport.com/news/ray-s-paddock/louisiana-attorney-general-jeff-landry-asks-horsemen-to-wake-up-and-fight-with-us-against-hisa",
+    "photoOriginal": "https://paulickreport.com/.image/w_1200%2Ch_675%2Cg_auto%2Cc_fill/MjAyMjU2OTY2MjE5NzM2MDc2/jeff-landry-courtesy-louisiana-attorney-generals-office.jpg",
+    "verifiedDate": "2026-11-21"
+  },
+  "ME": {
+    "name": "Janet Mills",
+    "party": "D",
+    "image": "./portraits/me.webp",
+    "biography": "https://www.nga.org/governors/maine/",
+    "photoSource": "https://www.octagonai.co/markets/elections/us-elections/will-janet-mills-drop-out-of-the-maine-senate-democratic-primary-in-apr-2026/",
+    "photoOriginal": "https://kalshi-public-docs.s3.amazonaws.com/series-images-webp/KXMILLSDROPOUT.webp",
+    "verifiedDate": "2026-11-21"
+  },
+  "MD": {
+    "name": "Wes Moore",
+    "party": "D",
+    "image": "./portraits/md.webp",
+    "biography": "https://www.nga.org/governors/maryland/",
+    "photoSource": "https://baltimoretimes-online.com/detail/governor-moore-announces-52-million-in-earn-maryland-grants-to-help-more-than-2000-marylanders-train-for-in-demand-careers_1777209072",
+    "photoOriginal": "https://mmcxchange.s3.us-east-2.amazonaws.com/uploads/cover_photo/1777209072_Wes_Moore_Official_Governor_Portrait.jpg",
+    "verifiedDate": "2026-11-21"
+  },
+  "MA": {
+    "name": "Maura Healey",
+    "party": "D",
+    "image": "./portraits/ma.webp",
+    "biography": "https://www.nga.org/governors/massachusetts/",
+    "photoSource": "https://www.mass.gov/person/maura-healey-governor",
+    "photoOriginal": "https://www.mass.gov/files/styles/570x/public/2023-01/PRINTFINAL-Shopper-Maura_Healey_201R_0.jpg?itok=SjMD6nD2",
+    "verifiedDate": "2026-11-21"
+  },
+  "MI": {
+    "name": "Gretchen Whitmer",
+    "party": "D",
+    "image": "./portraits/mi.webp",
+    "biography": "https://www.nga.org/governors/michigan/",
+    "photoSource": "https://www.traverseticker.com/news/gov-whitmer-to-speak-at-cherry-public-house-in-glen-arbor/",
+    "photoOriginal": "https://eyesonly.nyc3.cdn.digitaloceanspaces.com/images/Governor_Gretchen_Whitmer.jpg",
+    "verifiedDate": "2026-11-21"
+  },
+  "MN": {
+    "name": "Tim Walz",
+    "party": "D",
+    "image": "./portraits/mn.webp",
+    "biography": "https://www.nga.org/governors/minnesota/",
+    "photoSource": "https://mn.gov/deaf-commission/news/index.jsp?id=1063-680315",
+    "photoOriginal": "https://mn.gov/deaf-commission/assets/Governor%20Walz-2024_lg_tcm1055-624988_tcm1063-680314.jpg",
+    "verifiedDate": "2026-11-21"
+  },
+  "MS": {
+    "name": "Tate Reeves",
+    "party": "R",
+    "image": "./portraits/ms.webp",
+    "biography": "https://www.nga.org/governors/mississippi/",
+    "photoSource": "https://x.com/tatereeves",
+    "photoOriginal": "https://pbs.twimg.com/profile_images/1117866454475509766/wEAqsHKZ_400x400.jpg",
+    "verifiedDate": "2026-11-21"
+  },
+  "MO": {
+    "name": "Mike Kehoe",
+    "party": "R",
+    "image": "./portraits/mo.webp",
+    "biography": "https://www.nga.org/governors/missouri/",
+    "photoSource": "https://www.kbsi23.com/tag/gov-mike-kehoe/",
+    "photoOriginal": "https://wpcdn.us-east-1.vip.tn-cloud.net/www.kbsi23.com/content/uploads/2025/01/d/c/governor-mike-kehoe-0-scaled-e1757088121958-1024x749.jpg",
+    "verifiedDate": "2026-11-21"
+  },
+  "MT": {
+    "name": "Greg Gianforte",
+    "party": "R",
+    "image": "./portraits/mt.webp",
+    "biography": "https://www.nga.org/governors/montana/",
+    "photoSource": "https://www.mtpr.org/montana-news/2024-01-17/gov-gianforte-and-lt-gov-juras-announce-re-election-campaign",
+    "photoOriginal": "https://npr.brightspotcdn.com/dims4/default/5837365/2147483647/strip/true/crop/1106x825%2B0%2B0/resize/880x656%21/quality/90/?url=http%3A%2F%2Fnpr-brightspot.s3.amazonaws.com%2Flegacy%2Fsites%2Fkufm%2Ffiles%2F201705%2FGreg-Gianforte_courtesy.jpg",
+    "verifiedDate": "2026-11-21"
+  },
+  "NE": {
+    "name": "Jim Pillen",
+    "party": "R",
+    "image": "./portraits/ne.webp",
+    "biography": "https://www.nga.org/governors/nebraska/",
+    "photoSource": "https://ruralradio.com/maxcountry/news/pillen-announced-as-2023-nebraska-pork-expo-keynote/",
+    "photoOriginal": "https://media.ruralradio.co/nrr/uploads/sites/2/2023/02/GOV-JIM-PILLEN.jpg",
+    "verifiedDate": "2026-11-21"
+  },
+  "NV": {
+    "name": "Joe Lombardo",
+    "party": "R",
+    "image": "./portraits/nv.webp",
+    "biography": "https://www.nga.org/governors/nevada/",
+    "photoSource": "https://www.joelombardofornv.com/about",
+    "photoOriginal": "https://images.squarespace-cdn.com/content/v1/60ad0ae7891ab27dda14edd4/7fa2cc4e-c520-4cbc-a0ba-1ea185ef4d99/Get%2BTo%2BKnow%2BJoe%2B%281%29.png",
+    "verifiedDate": "2026-11-21"
+  },
+  "NH": {
+    "name": "Kelly Ayotte",
+    "party": "R",
+    "image": "./portraits/nh.webp",
+    "biography": "https://www.nga.org/governors/new-hampshire/",
+    "photoSource": "https://sengov.com/new-hampshire/",
+    "photoOriginal": "https://sengov.com/bio/kelly-ayotte.jpg",
+    "verifiedDate": "2026-11-21"
+  },
+  "NJ": {
+    "name": "Mikie Sherrill",
+    "party": "D",
+    "image": "./portraits/nj.webp",
+    "biography": "https://www.nga.org/governors/new-jersey/",
+    "photoSource": "https://nj.gov/governor/",
+    "photoOriginal": "https://www.nj.gov/governor/library/home/gov-ms-home.png",
+    "verifiedDate": "2026-11-21"
+  },
+  "NM": {
+    "name": "Michelle Lujan Grisham",
+    "party": "D",
+    "image": "./portraits/nm.webp",
+    "biography": "https://www.nga.org/governors/new-mexico/",
+    "photoSource": "https://www.governor.state.nm.us/",
+    "photoOriginal": "https://www.governor.state.nm.us/wp-content/uploads/2018/12/Michelle-Lujan-Grisham.png",
+    "verifiedDate": "2026-11-21"
+  },
+  "NY": {
+    "name": "Kathy Hochul",
+    "party": "D",
+    "image": "./portraits/ny.webp",
+    "biography": "https://www.nga.org/governors/new-york/",
+    "photoSource": "https://berkeleycollege.edu/newsroom/2020/09/we2020-khochulbio.html",
+    "photoOriginal": "https://berkeleycollege.edu/newsroom/images/WE_KHochul_090920.jpg",
+    "verifiedDate": "2026-11-21"
+  },
+  "NC": {
+    "name": "Josh Stein",
+    "party": "D",
+    "image": "./portraits/nc.webp",
+    "biography": "https://www.nga.org/governors/north-carolina/",
+    "photoSource": "https://www.milvets.nc.gov/about/leadership",
+    "photoOriginal": "https://files.nc.gov/dmva/styles/article_square_portrait/public/images/2026-01/Governor%20Stein%20Photo%20%282%29.jpeg?VersionId=i9VuBD.UbBMzlEmSQ6Tlgxkh2pwZ6ssf&h=5ec74b90&itok=jMSzA24r",
+    "verifiedDate": "2026-11-21"
+  },
+  "ND": {
+    "name": "Kelly Armstrong",
+    "party": "R",
+    "image": "./portraits/nd.webp",
+    "biography": "https://www.nga.org/governors/north-dakota/",
+    "photoSource": "https://www.governor.nd.gov/governor-kelly-armstrong",
+    "photoOriginal": "https://www.governor.nd.gov/sites/www/files/documents/portraits/GovernorArmstrongOfficial%201.jpg",
+    "verifiedDate": "2026-11-21"
+  },
+  "OH": {
+    "name": "Mike DeWine",
+    "party": "R",
+    "image": "./portraits/oh.webp",
+    "biography": "https://www.nga.org/governors/ohio/",
+    "photoSource": "https://www.wosu.org/politics-government/2025-02-04/gov-dewine-orders-state-employees-back-to-in-office-work-5-days-a-week-starting-in-march",
+    "photoOriginal": "https://media.npr.org/assets/img/2022/05/02/ap22056040862237_custom-a4762b1e9b3ba8b276248bd0cb5f09a5d363ab4b.jpg",
+    "verifiedDate": "2026-11-21"
+  },
+  "OK": {
+    "name": "Kevin Stitt",
+    "party": "R",
+    "image": "./portraits/ok.webp",
+    "biography": "https://www.nga.org/governors/oklahoma/",
+    "photoSource": "https://www.mcaad.org/event/advancing-american-dream-conversation-oklahoma-governor-kevin-stitt-and-north-carolina",
+    "photoOriginal": "https://www.mcaad.org/sites/default/files/2026-02/2.png",
+    "verifiedDate": "2026-11-21"
+  },
+  "OR": {
+    "name": "Tina Kotek",
+    "party": "D",
+    "image": "./portraits/or.webp",
+    "biography": "https://www.nga.org/governors/oregon/",
+    "photoSource": "https://www.oregon.gov/gov/pages/meet-the-governor.aspx",
+    "photoOriginal": "https://www.oregon.gov/gov/headshots/meet-tina-image-2000px.jpg",
+    "verifiedDate": "2026-11-21"
+  },
+  "PA": {
+    "name": "Josh Shapiro",
+    "party": "D",
+    "image": "./portraits/pa.webp",
+    "biography": "https://www.nga.org/governors/pennsylvania/",
+    "photoSource": "https://www.pa.gov/governor/about/governor-josh-shapiro",
+    "photoOriginal": "https://www.pa.gov/content/dam/copapwp-pagov/en/governor/images/headshot.jpeg",
+    "verifiedDate": "2026-11-21"
+  },
+  "RI": {
+    "name": "Dan McKee",
+    "party": "D",
+    "image": "./portraits/ri.webp",
+    "biography": "https://www.nga.org/governors/rhode-island/",
+    "photoSource": "https://whatsupnewp.com/2022/07/investigation-governor-mckees-chief-of-staff-did-not-break-law%EF%BF%BC/",
+    "photoOriginal": "https://i0.wp.com/whatsupnewp.com/wp-content/uploads/2021/03/139538297_1649984928517714_6086307108590280118_n.jpg?fit=960%2C960&ssl=1",
+    "verifiedDate": "2026-11-21"
+  },
+  "SC": {
+    "name": "Henry McMaster",
+    "party": "R",
+    "image": "./portraits/sc.webp",
+    "biography": "https://www.nga.org/governors/south-carolina/",
+    "photoSource": "https://www.wwaytv3.com/as-south-carolina-population-booms-governor-wants-to-fix-aging-bridges-with-extra-budget-money/",
+    "photoOriginal": "https://wpcdn.us-east-1.vip.tn-cloud.net/www.wwaytv3.com/content/uploads/2018/06/k/h/gov-henry-mcmaster-768x576.jpg",
+    "verifiedDate": "2026-11-21"
+  },
+  "SD": {
+    "name": "Larry Rhoden",
+    "party": "R",
+    "image": "./portraits/sd.webp",
+    "biography": "https://www.nga.org/governors/south-dakota/",
+    "photoSource": "https://www.yahoo.com/news/kristi-noem-resigns-larry-rhoden-192851832.html",
+    "photoOriginal": "https://s.yimg.com/ny/api/res/1.2/rmm0klKVzXuvZWqq._nckA--/YXBwaWQ9aGlnaGxhbmRlcjt3PTEyNDI7aD0xNTUyO2NmPXdlYnA-/https%3A/media.zenfs.com/en/argus-leader/2dacca86fd70b74a1a1ff4aebfd0e995",
+    "verifiedDate": "2026-11-21"
+  },
+  "TN": {
+    "name": "Bill Lee",
+    "party": "R",
+    "image": "./portraits/tn.webp",
+    "biography": "https://www.nga.org/governors/tennessee/",
+    "photoSource": "https://www.nbcnews.com/feature/nbc-out/tennessee-governor-signs-first-its-kind-bill-restricting-drag-shows-n1303262",
+    "photoOriginal": "https://media-cldnry.s-nbcnews.com/image/upload/t_fit-1500w%2Cf_auto%2Cq_auto%3Abest/newscms/2023_09/3596867/230302-bill-lee-ew-511p.jpg",
+    "verifiedDate": "2026-11-21"
+  },
+  "TX": {
+    "name": "Greg Abbott",
+    "party": "R",
+    "image": "./portraits/tx.webp",
+    "biography": "https://www.nga.org/governors/texas/",
+    "photoSource": "https://gov.texas.gov/governor-abbott",
+    "photoOriginal": "https://gov.texas.gov/uploads/images/general/2024-GovernorAbbott-Portrait.jpg",
+    "verifiedDate": "2026-11-21"
+  },
+  "UT": {
+    "name": "Spencer Cox",
+    "party": "R",
+    "image": "./portraits/ut.webp",
+    "biography": "https://www.nga.org/governors/utah/",
+    "photoSource": "https://www.smu.edu/provost/ethics/events/past-events/spencer-cox",
+    "photoOriginal": "https://www.smu.edu/-/media/site/provost/ethics/channels4_profile.jpg?h=400&hash=3F131F75916534AA712CB2C328DFD969&w=400",
+    "verifiedDate": "2026-11-21"
+  },
+  "VT": {
+    "name": "Phil Scott",
+    "party": "R",
+    "image": "./portraits/vt.webp",
+    "biography": "https://www.nga.org/governors/vermont/",
+    "photoSource": "https://www.vcwa.org/agenda-september21/opening-remarks",
+    "photoOriginal": "https://images.squarespace-cdn.com/content/v1/5ea86230c3845e1c1cf513e6/1629920578958-7OEOGLD7EMEOCE1FZGUU/Vermont-Phil-Scott-November-2018.jpeg",
+    "verifiedDate": "2026-11-21"
+  },
+  "VA": {
+    "name": "Abigail Spanberger",
+    "party": "D",
+    "image": "./portraits/va.webp",
+    "biography": "https://www.nga.org/governors/virginia/",
+    "photoSource": "https://cardinalnews.org/wps-members/abigail-spanberger/",
+    "photoOriginal": "https://i0.wp.com/cardinalnews.org/wp-content/uploads/2023/08/spanberger2.jpg?fit=512%2C512&quality=89&ssl=1",
+    "verifiedDate": "2026-11-21"
+  },
+  "WA": {
+    "name": "Bob Ferguson",
+    "party": "D",
+    "image": "./portraits/wa.webp",
+    "biography": "https://www.nga.org/governors/washington/",
+    "photoSource": "https://x.com/BobFergusonGov",
+    "photoOriginal": "https://pbs.twimg.com/profile_images/1653377464016719873/reTfRmof.jpg",
+    "verifiedDate": "2026-11-21"
+  },
+  "WV": {
+    "name": "Patrick Morrisey",
+    "party": "R",
+    "image": "./portraits/wv.webp",
+    "biography": "https://www.nga.org/governors/west-virginia/",
+    "photoSource": "https://www.wvnews.com/news/wvnews/12-candidates-vie-to-fill-west-virginia-supreme-court-seat-vacated-by-justice-tim-armstead/article_54d04f0b-5554-46f4-b497-1093180d2900.html",
+    "photoOriginal": "https://bloximages.chicago2.vip.townnews.com/wvnews.com/content/tncms/assets/v3/editorial/1/6f/16f3df42-6341-49c2-b221-8653fc8b1924/6899eb43d1eba.image.jpg",
+    "verifiedDate": "2026-11-21"
+  },
+  "WI": {
+    "name": "Tony Evers",
+    "party": "D",
+    "image": "./portraits/wi.webp",
+    "biography": "https://www.nga.org/governors/wisconsin/",
+    "photoSource": "https://evers.wi.gov/Pages/Newsroom/Press-Kit.aspx",
+    "photoOriginal": "https://evers.wi.gov/PublishingImages/Pages/Newsroom/Press%20Kit/Official-Portraits/Evers-official-portrait.JPG",
+    "verifiedDate": "2026-11-21"
+  },
+  "WY": {
+    "name": "Mark Gordon",
+    "party": "R",
+    "image": "./portraits/wy.webp",
+    "biography": "https://www.nga.org/governors/wyoming/",
+    "photoSource": "https://www.uwyo.edu/soc/news-events/events/full-page-events/wyoming-computing-symposium-2024.html",
+    "photoOriginal": "https://www.uwyo.edu/soc/_files/images/news-and-events/2024/mark-gordon-event.jpg",
+    "verifiedDate": "2026-11-21"
+  }
+}

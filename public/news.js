@@ -1,0 +1,35 @@
+const items=[...document.querySelectorAll('[data-news-category]')];
+const filters=[...document.querySelectorAll('[data-news-filter]')];
+const query=document.querySelector('#news-query');
+const status=document.querySelector('#news-status');
+const more=document.querySelector('#news-more');
+const featured=document.querySelector('#news-featured');
+const empty=document.querySelector('#news-empty');
+const params=new URLSearchParams(location.search);
+const spotlight=new Set(items.slice(0,3));
+const normalize=value=>value.toLowerCase().replace(/[‐‑–—-]/g,' ').replace(/\s+/g,' ').trim();
+let category=filters.some(b=>b.dataset.newsFilter===params.get('topic'))?params.get('topic'):'All';
+let limit=6;
+query.value=params.get('q')||'';
+function render(){
+ const term=normalize(query.value);
+ const showFeatured=category==='All'&&!term;
+ const matches=items.filter(item=>(category==='All'||item.dataset.newsCategory===category)&&normalize(item.textContent).includes(term));
+ const gridMatches=matches.filter(item=>!showFeatured||!spotlight.has(item));
+ const visible=new Set(gridMatches.slice(0,limit));
+ for(const item of items)item.hidden=!visible.has(item);
+ featured.hidden=!showFeatured||!items.length;
+ empty.hidden=matches.length>0;
+ more.hidden=gridMatches.length<=limit;
+ status.textContent=matches.length?`${matches.length} ${matches.length===1?'story':'stories'}${showFeatured?` · Includes ${spotlight.size} featured ${spotlight.size===1?'story':'stories'}`:''}`:'No stories match your selection.';
+ for(const button of filters)button.setAttribute('aria-pressed',String(button.dataset.newsFilter===category));
+ const url=new URL(location.href);
+ if(category==='All')url.searchParams.delete('topic');else url.searchParams.set('topic',category);
+ if(term)url.searchParams.set('q',query.value.trim());else url.searchParams.delete('q');
+ history.replaceState(null,'',url);
+}
+for(const button of filters)button.addEventListener('click',()=>{category=button.dataset.newsFilter;limit=6;render();});
+query.addEventListener('input',()=>{limit=6;render();});
+more.addEventListener('click',()=>{limit+=6;render();});
+document.querySelector('#news-reset').addEventListener('click',()=>{category='All';query.value='';limit=6;render();});
+render();

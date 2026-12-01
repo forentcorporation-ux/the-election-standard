@@ -1,3 +1,4 @@
+import {syncElectionUrl} from './election-routing.js?v=routes1';
 import {createEqualSeats} from './equal-seats.js?v=compact220261129';
 import {candidateKey,candidateColor,shadeCandidate,countyCandidates} from './candidate-colors.js?v=20261122blue';
 import {resultHeading,attachMapResults,voteRows,voteShare} from './election-results.js';
@@ -102,7 +103,7 @@ export async function mountCongress(root,office,{url,signal}) {
     if (county) url.searchParams.set('area',county);
     if (house && countyView()) url.searchParams.set('view','counties');
     if(house && seatView==='equal')url.searchParams.set('layout','equal');
-    history.replaceState(null,'',url);
+    syncElectionUrl(office,url);
     syncExplorerLink('compare',state,year);
     syncExplorerLink('overview',state,year);
     syncExplorerLink('president',state,year);

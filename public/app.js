@@ -1,3 +1,4 @@
+import {syncElectionUrl} from './election-routing.js?v=routes1';
 import {presidentialCandidates,presidentialOutcome,presidentialRows} from './presidential-history.js';
 import {resultHeading,attachMapResults,voteRows,voteShare} from './election-results.js';
 import {createElectionMap,loadCities,marginFill} from './map-view.js?v=20261122';
@@ -72,7 +73,7 @@ export async function mountPresidential(root,{url,signal}) {
     }
     if (state) p.set('state', state);
     if (county) p.set('area', county);
-    history.replaceState(null,'',location.pathname + (p.size ? '?' + p : '') + location.hash);
+    syncElectionUrl('president',new URL('/president.html?'+p+location.hash,location.origin));
     const code = states[state]?.[0];
     syncExplorerLink('legislature', code === 'DC' ? '' : code, year);
     syncExplorerLink('compare',state,year);

@@ -1,6 +1,6 @@
 const paths = {
-  president:'./president.html',legislature:'./legislature.html',governor:'./governor.html',
-  house:'./house.html',senate:'./senate.html',overview:'./states.html',compare:'./compare.html',
+  president:'/president.html',legislature:'/legislature.html',governor:'/governor.html',
+  house:'/house.html',senate:'/senate.html',overview:'/states.html',compare:'/compare.html',
 };
 
 export function explorerUrl(target,state,year) {

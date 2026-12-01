@@ -1,15 +1,17 @@
-import {mountPresidential} from './app.js';
-import {mountCongress} from './congress.js?v=compact220261129';
+import {electionOffice,decodeElectionUrl} from './election-routing.js?v=routes1';
+import {mountPresidential} from './app.js?v=routes1';
+import {mountCongress} from './congress.js?v=routes1';
 
 const offices = new Set(['president','house','senate']);
-const getOffice = url => url.pathname.split('/').at(-1).replace('.html','');
+const getOffice = electionOffice;
 let main = document.querySelector('main');
 let activeOffice;
 let controller;
 let navigation = 0;
 const templates = new Map();
 
-function mount(root,url,signal) {
+async function mount(root,url,signal) {
+  url=await decodeElectionUrl(url);
   const office = getOffice(url);
   const options = {url,signal};
   return office === 'president' ? mountPresidential(root,options) : mountCongress(root,office,options);

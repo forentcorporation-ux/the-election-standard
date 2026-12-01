@@ -1,3 +1,4 @@
+import {syncElectionUrl,decodeElectionUrl} from './election-routing.js?v=routes1';
 import {candidateColor,countyCandidates} from './candidate-colors.js?v=20261122blue';
 import {resultHeading,attachMapResults,voteRows,voteShare} from './election-results.js';
 import {createElectionMap,loadCities,marginFill} from './map-view.js?v=20261122';
@@ -18,7 +19,7 @@ const percent = (votes,total) => total ? votes/total*100 : 0;
 const partyClass = party => party === 'D' ? 'dem' : party === 'R' ? 'rep' : party ? 'other' : '';
 const inkClass = party => partyClass(party) === 'other' ? 'gov-other-text' : partyClass(party)+'-text';
 const partyName = {D:'Democratic',R:'Republican',O:'Other parties / write-ins'};
-const params = new URLSearchParams(location.search);
+const params = (await decodeElectionUrl(new URL(location.href))).searchParams;
 const cache = new Map();
 let year, state, area, states, labels, archive, races, counties;
 let request = 0;
@@ -56,7 +57,7 @@ function updateUrl() {
   if (year !== 2024) url.searchParams.set('year',year);
   if (state) url.searchParams.set('state',state);
   if (area) url.searchParams.set('area',area);
-  history.replaceState(null,'',url);
+  syncElectionUrl('governor',url);
   syncExplorerLink('compare',state,year);
   syncExplorerLink('overview',state,year);
   syncExplorerLink('president',state,year);

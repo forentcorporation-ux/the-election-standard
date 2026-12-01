@@ -1,0 +1,6 @@
+{
+  "name": "the-election-standard",
+  "private": true,
+  "type": "module",
+  "scripts": {"dev": "node scripts/preview.mjs", "test": "node --test scripts/routes.test.mjs"}
+}

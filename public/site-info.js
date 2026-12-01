@@ -9,7 +9,7 @@ function contextPlace(url){
 }
 for(const link of document.querySelectorAll('[data-report-issue]')){
   function update(){
-    const now=new URL(location.href),url=new URL('./contact.html',location.href);
+    const now=new URL(location.href),url=new URL('/contact.html',location.href);
     if(now.pathname.endsWith('/contact.html'))now.search='';
     url.searchParams.set('type','data');url.searchParams.set('page',now.href);
     url.searchParams.set('office',document.title.replace(/\s*[·|].*$/,''));

@@ -14,7 +14,7 @@ shutil.rmtree('dist');shutil.copytree('public','dist')
 # This is a generated cache; Markdown is the source of truth.
 from article_content import load_articles
 articles=load_articles()
-Path('content/news.json').write_text(json.dumps(articles,ensure_ascii=False,indent=2)+'\n')
+Path('content/news.json').write_text(json.dumps(articles,ensure_ascii=False,indent=2,default=str)+'\n')
 env={**os.environ,'SITE_URL':origin}
 for command in ['prepare-editorial.py','prepare-launch.py','prepare-search.py','finalize-editorial.py','check-launch.py']:
     subprocess.run([sys.executable,str(root/'scripts'/command)],env=env,check=True)

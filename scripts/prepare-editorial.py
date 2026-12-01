@@ -35,7 +35,7 @@ def page(filename, title, description, active, body, scripts=''):
 <meta name="description" content="{escape(description)}">
 <link rel="stylesheet" href="./style.css">
 <link rel="stylesheet" href="./theme.css?v=standard3">
-<link rel="stylesheet" href="./editorial.css?v=standard3">
+<link rel="stylesheet" href="./editorial.css?v=home-seo-20261201">
 <script type="module" src="./site-search.js"></script>
 {scripts}
 </head>
@@ -126,10 +126,10 @@ tools = ''.join([
     tool_card('Compare Elections','Put two presidential elections side by side and see where the vote shifted.','./compare.html','compare','Two elections. A new perspective.'),
 ])
 latest = ''.join(article_card(article) for article in articles[:3])
-page('index.html','The Election Standard · U.S. Elections and Political News',
-     'Explore U.S. election maps, county results, voting shifts, and political news.', './', f'''
+page('index.html','U.S. Election Results and County Maps | The Election Standard',
+     'Explore presidential results since 1928, county election maps, 2026 House, Senate and governor races, plus vote-volume, swing and comparison tools.', './', f'''
 <section class="home-hero">
-<div class="home-intro"><h1>See how America voted.</h1><p>Explore election results down to the county, compare how the vote shifted, and follow the races shaping the country.</p>
+<div class="home-intro"><span class="news-eyebrow home-tagline">See how America voted.</span><h1>U.S. election results.<br>County by county.</h1><p>Explore presidential election results since 1928, county maps, and 2026 House, Senate, and governor races. Compare elections and see where the vote shifted.</p>
 <div class="editorial-actions"><a class="editorial-primary" href="./midterms.html">Explore 2026 results</a><a class="editorial-secondary" href="./news.html">Browse News ↗</a></div></div>
 <a class="home-map-preview" href="./president.html" aria-label="Open the 2024 presidential election map">
 <div class="home-map-heading"><strong>2024 presidential vote</strong><span aria-hidden="true">↗</span></div>
@@ -138,6 +138,15 @@ page('index.html','The Election Standard · U.S. Elections and Political News',
 </a>
 </section>
 <section class="home-section" aria-labelledby="explore-heading"><div class="editorial-section-heading"><h2 id="explore-heading">Explore The Standard</h2><a href="./builder.html">Build a mock map ↗</a></div><div class="home-tools">{tools}</div></section>
+<section class="home-section home-guide" aria-labelledby="election-results-heading">
+<div class="home-guide-intro"><span class="news-eyebrow">THE RESULTS, WITH CONTEXT</span><h2 id="election-results-heading">Election maps that put the numbers in perspective.</h2><p>The Election Standard brings U.S. election results, county vote totals, and state government information into one place. Start with an election map, select a state, and explore available county returns to see candidate names, vote shares, and winning margins.</p></div>
+<div class="home-guide-grid">
+<section aria-labelledby="presidential-archive-heading"><h3 id="presidential-archive-heading">Presidential results since 1928</h3><p>Explore the <a href="./president.html">presidential election archive</a> from 1928 through 2024. County election maps show where candidates won and how close each contest was. Historical county coverage varies, so check the source notes before comparing results across years.</p></section>
+<section aria-labelledby="election-map-tools-heading"><h3 id="election-map-tools-heading">Compare elections, swing, and vote volume</h3><p><a href="./compare.html">Compare two presidential elections</a> to follow changes in vote share and margin. On a state map, switch to vote-volume bubbles to see how many votes counties contributed, or use swing arrows to see the direction and size of a shift.</p></section>
+<section aria-labelledby="federal-state-results-heading"><h3 id="federal-state-results-heading">Federal races and state government</h3><p>Browse the saved <a href="./midterms.html">2026 House, Senate, and governor results</a> with candidate totals, race calls, and source reporting percentages where available. Visit the <a href="./states.html">State Explorer</a> for government control snapshots, or read our <a href="./news.html">election guides and political analysis</a> for more context.</p></section>
+</div>
+<p class="home-guide-coverage">Know what you’re viewing: historical and county coverage varies; the 2026 results are a saved snapshot, not a live feed. Read <a href="./methodology.html">Methodology &amp; Coverage</a> for sources and limitations.</p>
+</section>
 <section class="home-section" aria-labelledby="latest-heading"><div class="editorial-section-heading"><h2 id="latest-heading">From the newsroom</h2><a href="./news.html">All articles ↗</a></div>
 <div class="editorial-grid">{latest}</div></section>
 <footer id="sources" class="editorial-footer"><a href="./president.html#sources">Data &amp; methodology</a><a href="./news.html">News</a></footer>

@@ -183,3 +183,19 @@
 .article-content blockquote{border-left:3px solid #62aaff;padding-left:1.25rem}
 .article-content a{color:#8bcaff;text-underline-offset:3px}
 .article-content pre{overflow-x:auto;padding:1rem;border-radius:10px;background:#101827}
+
+/* Homepage: visible election context, available without JavaScript. */
+.home-intro .home-tagline{font-size:.875rem;letter-spacing:.12em;margin-bottom:18px;color:#a9c6eb}
+.home-intro h1{font-size:clamp(2.5rem,5vw,4.6rem);line-height:1.04}
+.home-guide{margin:42px 0;padding:32px 0;border-top:1px solid #3a4b6970;border-bottom:1px solid #3a4b6970}
+.home-guide-intro{max-width:78ch;margin-bottom:24px}
+.home-guide-intro .news-eyebrow{font-size:.875rem;margin-bottom:12px}
+.home-guide-intro h2{max-width:30ch;line-height:1.15;letter-spacing:-.025em}
+.home-guide-intro p,.home-guide-grid p{font-size:1rem;line-height:1.75;color:#bac9df;margin:0}
+.home-guide-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.home-guide-grid h3{font-size:1.125rem;line-height:1.35;margin:0 0 12px;color:#edf4ff}
+.home-guide a{color:#b3d5ff;text-decoration:underline;text-underline-offset:3px}
+.home-guide a:hover{color:#fff}
+.home-guide a:focus-visible{outline:2px solid #b3d5ff;outline-offset:4px;border-radius:2px}
+.home-guide .home-guide-coverage{font-size:.875rem;line-height:1.65;color:#a8b8d0;margin:24px 0 0;padding-top:18px;border-top:1px solid #3a4b694f;max-width:100ch}
+@media(max-width:850px){.home-guide-grid{grid-template-columns:1fr;gap:24px}.home-guide{margin:30px 0;padding:24px 0}}

@@ -1,6 +1,6 @@
 ---
 title: Why Chris Van Hollen has a shot at unseating Chuck Schumer
-slug: "  van-hollen-schumer-senate-majority-leader"
+slug: "van-hollen-schumer-senate-majority-leader"
 status: published
 date: 2026-11-29
 updated: 2026-11-29

@@ -1,4 +1,4 @@
-import {syncElectionUrl} from './election-routing.js?v=routes1';
+import {syncElectionUrl} from './election-routing.js?v=insights1';
 import {createEqualSeats} from './equal-seats.js?v=compact220261129';
 import {candidateKey,candidateColor,shadeCandidate,countyCandidates} from './candidate-colors.js?v=20261122blue';
 import {resultHeading,attachMapResults,voteRows,voteShare} from './election-results.js';

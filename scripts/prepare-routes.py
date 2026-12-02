@@ -17,7 +17,7 @@ localnames={}
 for code in states:
  p=data/f'2024-{code}.json'
  if p.exists():localnames.update({r[0]:r[1] for r in json.loads(p.read_text())['rows']})
-index={'version':1,'offices':{},'states':{code:{'name':v[1],'slug':slug(v[1])} for code,v in states.items()}}
+index={'version':1,'offices':{},'states':{code:{'name':v[1],'slug':slug(v[1]),'abbreviation':v[0]} for code,v in states.items()}}
 allroutes=[]
 for office in ['presidential','senate','house','governor']:
  if office=='presidential':years=list(range(1928,2025,4))
@@ -78,9 +78,9 @@ for path in root.glob('*.html'):
  current='/' if path.name=='index.html' else '/'+path.name
  text=re.sub(r'href="#([^"]+)"',lambda m:'href="'+current+'#'+m[1]+'"',text)
  if '<main' in text:
-  text=text.replace('</head>','<link rel="stylesheet" href="/election-pages.css?v=routes1"></head>')
+  text=text.replace('</head>','<link rel="stylesheet" href="/election-pages.css?v=insights1"></head>')
   text=text.replace('</main>','<section class="route-directory" aria-labelledby="route-directory-heading"><h2 id="route-directory-heading">Browse election results by year and place</h2><p>Open a presidential, U.S. Senate, U.S. House, or governor election, then browse states and available local returns.</p><a href="/elections">Browse the election archive</a></section></main>') if path.name=='index.html' else text
- text=text.replace('federal-explorer.js?v=compact220261129','federal-explorer.js?v=routes1').replace('src="./governor.js"','src="./governor.js?v=routes1"')
+ text=text.replace('federal-explorer.js?v=compact220261129','federal-explorer.js?v=insights1').replace('src="./governor.js"','src="./governor.js?v=insights1"')
  path.write_text(text)
 # Search links become readable paths. Existing unsupported areas retain their working links.
 search=read('site-search')

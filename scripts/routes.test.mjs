@@ -1,3 +1,4 @@
+import {historyShard} from '../worker/election-insights.js';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
@@ -30,4 +31,51 @@ test('Every sitemap shard has unique, valid catalog routes and the production or
  const index=await readFile('dist/sitemap.xml','utf8');assert.match(index,/<sitemapindex/);assert.doesNotMatch(index,/ballot-atlas/);
  const routes=JSON.parse(await readFile('dist/data/routes/presidential-2024.json'));
  const slugs=Object.values(routes.states).flatMap(s=>Object.values(s.areas).map(a=>s.slug+'/'+a.slug));assert.equal(slugs.length,new Set(slugs).size);
+});
+test('County H1, metadata, summary, and history are specific and not duplicated',async()=>{
+ const html=await (await request('/presidential/2024/wyoming/washakie-county')).text();
+ assert.match(html,/<h1>2024 Washakie County, Wyoming Presidential Election Results<\/h1>/);
+ const description=html.match(/<meta name="description" content="([^"]+)"/)[1];
+ assert.match(description,/Trump.*81\.4%.*Harris.*17\.1%.*3,841/);
+ const summary=html.match(/<p class="county-result-summary">([^<]+)<\/p>/)[1];
+ assert.match(summary,/Donald Trump won Washakie County with 81\.4%/);
+ assert.match(summary,/64\.3 percentage points over Kamala Harris/);
+ assert.match(summary,/Compared with 2020.*0\.4 percentage points toward Democrats/);
+ const raw=JSON.parse(await readFile('dist/data/2024-56.json'));
+ const margins=raw.rows.map(r=>Math.abs(r[2]-r[3])/r[4]*100).sort((a,b)=>b-a);
+ const rank=margins.findIndex(m=>Math.abs(m-(3125-656)/3841*100)<1e-9)+1;
+ assert.match(summary,new RegExp(`ranked ${rank} of 23 counties in Wyoming`));
+ assert.equal(html.split(summary).length-1,1);
+ for(const year of [2020,2016,2004,1928]){
+  const catalog=JSON.parse(await readFile(`dist/data/routes/presidential-${year}.json`));
+  const slug=catalog.states['56'].areas['56043'].slug;
+  assert.ok(html.includes(`href="/presidential/${year}/wyoming/${slug}"`));
+ }
+ assert.match(html,/Washakie County presidential election history/);
+ assert.doesNotMatch(html,/archived vote totals, vote shares, and an interactive results map/);
+});
+test('County histories only link to years with actual local coverage',async()=>{
+ const history=JSON.parse(await readFile(`dist/data/routes/history/senate-23-${historyShard('23019')}.json`))['23019'];
+ const html=await (await request('/senate/2020/maine/penobscot-county')).text();
+ assert.match(html,/<h1>2020 Penobscot County, Maine U.S. Senate Election Results<\/h1>/);
+ for(const record of history){
+  const catalog=JSON.parse(await readFile(`dist/data/routes/senate-${record.year}.json`));
+  assert.equal(catalog.states['23'].areas['23019'].slug,record.slug);
+ }
+ assert.match(html,/href="\/senate\/2018\/maine\/penobscot-county"/);
+ assert.doesNotMatch(html,/href="\/senate\/2016\/maine\/penobscot-county"/);
+});
+test('Grouped House totals are described as party totals, not a candidate winning a seat',async()=>{
+ const catalog=JSON.parse(await readFile('dist/data/routes/house-2024.json'));
+ const area=Object.entries(catalog.states['06'].areas)[0];
+ const html=await (await request('/house/2024/california/'+area[1].slug)).text();
+ assert.match(html,/These are grouped returns, not an individual candidate contest/);
+ assert.doesNotMatch(html,/total \(not itemized\) won/);
+});
+test('Tied and unopposed returns do not invent a winning margin or opponent',async()=>{
+ const {describeResult}=await import('../worker/election-insights.js');
+ const tie=describeResult({rows:[{name:'Candidate A',votes:10},{name:'Candidate B',votes:10}],total:20},'Example County','WA',2024,'senate');
+ assert.match(tie.summary,/tied/);assert.doesNotMatch(tie.summary,/won/);
+ const unopposed=describeResult({rows:[{name:'Candidate A',votes:20}],total:20},'Example County','WA',2024,'senate');
+ assert.match(unopposed.summary,/No opposing candidate votes are itemized/);assert.doesNotMatch(unopposed.summary,/margin of|undefined|NaN/);
 });

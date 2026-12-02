@@ -53,7 +53,15 @@ export async function syncElectionUrl(office,input){
    const source=doc.querySelector(selector),target=document.querySelector(selector);if(source&&target)target.replaceWith(source.cloneNode(true));
   }
   const heading=doc.querySelector('.explorer-title');const current=document.querySelector('main:not(.federal-staging) .explorer-title');
-  if(heading&&current)current.replaceWith(heading.cloneNode(true));
+  if(heading&&current){
+   const map=document.querySelector('main:not(.federal-staging) #map-frame');
+   const before=map?.getBoundingClientRect();
+   current.replaceWith(heading.cloneNode(true));
+   if(before&&before.top<innerHeight&&before.bottom>0){
+    const shift=map.getBoundingClientRect().top-before.top;
+    if(shift)window.scrollBy({top:shift,behavior:'instant'});
+   }
+  }
   const summary=doc.querySelector('#election-route-content');const previous=document.querySelector('#election-route-content');
   if(summary){if(previous)previous.replaceWith(summary);else document.querySelector('main:not(.federal-staging)')?.append(summary);}
  }catch(error){console.warn('Readable election URL could not be updated',error);}

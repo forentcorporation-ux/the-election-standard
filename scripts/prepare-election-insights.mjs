@@ -1,0 +1,51 @@
+import {historyShard} from '../worker/election-insights.js';
+// Compact, build-time county histories use the same candidate helpers as the maps.
+// Group by office/state to avoid one asset per county or archive reads per request.
+import {readFile,writeFile,mkdir} from 'node:fs/promises';
+import {presidentialRows} from '../public/presidential-history.js';
+import {countyCandidates} from '../public/candidate-colors.js';
+const read=async key=>JSON.parse(await readFile('dist/data/'+key+'.json','utf8'));
+const index=await read('routes/index');
+const primary=rows=>rows.find(r=>!r.special&&r.round!=='First round')||rows.find(r=>!r.special)||rows[0];
+const sum=values=>values.reduce((a,b)=>a+b,0);
+await mkdir('dist/data/routes/history',{recursive:true});
+let count=0;
+for(const [office,meta] of Object.entries(index.offices)){
+ const histories={};
+ for(const year of meta.years){
+  const catalog=await read(`routes/${office}-${year}`);
+  const archive=office==='presidential'?null:await read(office==='governor'?`governor/${year}`:`congress/${office}-${year}`);
+  const combined=office==='house'?await read(`congress/house-counties-${year}`):null;
+  for(const [code,state] of Object.entries(catalog.states)){
+   histories[code]??={};
+   const local=office==='presidential'?await read(`${year}-${code}`):null;
+   const races=office==='governor'?[archive[code]]:archive?.[code];
+   const race=office==='presidential'?null:office==='governor'?races[0]:office==='senate'?primary(races):races.filter(r=>!r.special).length===1?races.find(r=>!r.special):null;
+   const records=[];
+   for(const [id,area] of Object.entries(state.areas)){
+    let rows,votes,total;
+    if(local){const row=local.rows.find(r=>r[0]===id);votes=row.slice(2,5);total=row[4];rows=presidentialRows(year,votes,local.candidates?.[id]||[],code);}
+    else{votes=(race?.counties||combined?.[code])?.[id];if(!votes)continue;total=sum(votes);rows=countyCandidates(race||{counties:{[id]:votes},candidates:[]},id);}
+    rows=[...rows].sort((a,b)=>b.votes-a.votes);const first=rows[0],second=rows[1];if(!first||!total)continue;
+    const grouped=Boolean(first.grouped||second?.grouped||first.name==='Other candidates');
+    const record={year,slug:area.slug,winner:first.name,party:first.party,winnerVotes:first.votes,runner:second?.name||null,runnerVotes:second?.votes||0,total,margin:(first.votes-(second?.votes||0))/total*100,drMargin:(votes[1]-votes[0])/total*100,grouped,tied:Boolean(second&&first.votes===second.votes),raceId:race?.id??null};
+    records.push([id,record]);
+    (histories[code]??={})[id]??=[];histories[code][id].push(record);count++;
+   }
+   const comparable=records.filter(([,r])=>r.runner);
+   comparable.sort((a,b)=>b[1].margin-a[1].margin);
+   const allCounties=Object.values(state.areas).every(a=>/ County$/.test(a.name));
+   let rank=0,previous=null;
+   for(const [position,[,r]] of comparable.entries()){
+    if(previous===null||Math.abs(previous-r.margin)>1e-9)rank=position+1;
+    r.rank=rank;r.count=comparable.length;r.areaLabel=allCounties?'counties':'reporting areas';previous=r.margin;
+   }
+  }
+ }
+ for(const [code,areas] of Object.entries(histories)){
+  const shards=Array.from({length:8},()=>({}));
+  for(const [id,records] of Object.entries(areas))shards[historyShard(id)][id]=records;
+  for(const [shard,records] of shards.entries())await writeFile(`dist/data/routes/history/${office}-${code}-${shard}.json`,JSON.stringify(records));
+ }
+}
+console.log(`Prepared data-driven summaries and county histories for ${count.toLocaleString('en-US')} archived results.`);

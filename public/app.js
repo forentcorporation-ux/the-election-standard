@@ -1,4 +1,4 @@
-import {syncElectionUrl} from './election-routing.js?v=routes1';
+import {syncElectionUrl} from './election-routing.js?v=insights1';
 import {presidentialCandidates,presidentialOutcome,presidentialRows} from './presidential-history.js';
 import {resultHeading,attachMapResults,voteRows,voteShare} from './election-results.js';
 import {createElectionMap,loadCities,marginFill} from './map-view.js?v=20261122';

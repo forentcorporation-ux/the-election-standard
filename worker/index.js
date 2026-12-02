@@ -1,3 +1,4 @@
+import {describeResult,historyShard} from './election-insights.js';
 import {presidentialRows} from '../public/presidential-history.js';
 import {countyCandidates} from '../public/candidate-colors.js';
 const ORIGIN='https://theelectionstandard.com';
@@ -8,13 +9,13 @@ const number=n=>Number(n||0).toLocaleString('en-US');
 const primary=rows=>rows.find(r=>!r.special&&r.round!=='First round')||rows.find(r=>!r.special)||rows[0];
 async function asset(env,path){return env.ASSETS.fetch(new Request('https://assets.internal'+path));}
 async function json(env,path){const r=await asset(env,'/data/'+path+'.json');if(!r.ok)throw Error('Missing archive asset: '+path);return r.json();}
-function page(template,title,description,path,heading,content){
+function page(template,title,description,path,heading,content,intro=description){
  let html=template.replace(/<title>[\s\S]*?<\/title>/,`<title>${esc(title)}</title>`);
  for(const [key,value] of [['name="description"',description],['property="og:title"',title],['property="og:description"',description],['property="og:url"',ORIGIN+path]]){
   html=html.replace(new RegExp('<meta\\s+'+key+'[^>]*>','i'),`<meta ${key} content="${esc(value)}">`);
  }
  html=html.replace(/<link\s+rel="canonical"[^>]*>/i,`<link rel="canonical" href="${ORIGIN+path}">`);
- html=html.replace(/<div class="explorer-title">[\s\S]*?<\/p><\/div>/,`<div class="explorer-title"><div class="eyebrow">ELECTION RESULTS ARCHIVE</div><h1>${esc(heading)}</h1><p>${esc(description)}</p></div>`);
+ html=html.replace(/<div class="explorer-title">[\s\S]*?<\/p><\/div>/,`<div class="explorer-title"><div class="eyebrow">ELECTION RESULTS ARCHIVE</div><h1>${esc(heading)}</h1><p>${esc(intro)}</p></div>`);
  html=html.replace(/href="(?:\/(?:president|senate|house|governor)(?:\.html)?)?#([^"]+)"/g,(_,fragment)=>`href="${path}#${esc(fragment)}"`);
  html=html.replace('</main>',content+'</main>');
  return new Response(html,{headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'public, max-age=0, must-revalidate'}});
@@ -69,24 +70,46 @@ export default {async fetch(request,env){
  if(legacy||url.pathname!==path){const destination=new URL(path,url);destination.search=url.search;for(const k of ['year','state','area'])destination.searchParams.delete(k);if(office==='house'&&area)destination.searchParams.delete('view');return Response.redirect(destination.href,301);}
  const place=area?`${state.areas[area].name}, ${state.name}`:state?.name||'United States';
  const title=`${year} ${place} ${titles[office]} Election Results | The Election Standard`;
- const description=`Explore ${year} ${titles[office].toLowerCase()} election results for ${place}: archived vote totals, vote shares, and an interactive results map.`;
+ let description=`Explore ${year} ${titles[office].toLowerCase()} election results for ${place}: archived vote totals, vote shares, and an interactive results map.`;
  const template=await (await asset(env,'/'+(office==='presidential'?'president':office))).text();
  const info=await results(env,office,year,code,area,url.searchParams.get('race'));
  if(area&&!info)return notFound();
+ let history=[],record,insight;
+ if(area){
+  const histories=await json(env,`routes/history/${office}-${code}-${historyShard(area)}`);
+  const available=histories[area]||[];
+  record=available.find(r=>r.year===year);
+  const race=url.searchParams.get('race');
+  if(record&&race&&race!==record.raceId)record=null;
+  history=record?[...available].sort((a,b)=>b.year-a.year):[];
+  const previous=history.find(r=>r.year<year);
+  insight=describeResult(info,state.areas[area].name,index.states[code].abbreviation,year,titles[office].toLowerCase(),record,previous,state.name);
+  if(insight)description=insight.description;
+ }
  const crumbs=[['/elections','Election archive'],[`/${office}/${year}`,`${year} ${titles[office]}`]];
  if(state)crumbs.push([`/${office}/${year}/${state.slug}`,state.name]);
- let content=`<section id="election-route-content" class="route-results" aria-labelledby="route-results-heading"><nav class="route-breadcrumbs" aria-label="Breadcrumb">${crumbs.map(([u,n])=>`<a href="${u}">${esc(n)}</a>`).join(' <span aria-hidden="true">›</span> ')}${area?' <span aria-hidden="true">›</span> '+esc(state.areas[area].name):''}</nav><h2 id="route-results-heading">${esc(year+' '+place+' '+titles[office]+' election results')}</h2><p>${esc(description)}</p>`;
+ let content=`<section id="election-route-content" class="route-results" aria-labelledby="route-results-heading"><nav class="route-breadcrumbs" aria-label="Breadcrumb">${crumbs.map(([u,n])=>`<a href="${u}">${esc(n)}</a>`).join(' <span aria-hidden="true">›</span> ')}${area?' <span aria-hidden="true">›</span> '+esc(state.areas[area].name):''}</nav><h2 id="route-results-heading">${esc(year+' '+place+' '+titles[office]+' election results')}</h2><p class="county-result-summary">${esc(insight?.summary||description)}</p>`;
  if(info)content+=table(info.rows,info.total)+`<p>Total votes: <strong>${number(info.total)}</strong>. ${esc(info.note||'')}</p>`;
  content+='<p>Historical archived returns, not a live feed. Local coverage and candidate detail vary by source. The map and result panel provide available race details and source notes.</p>';
  if(state)content+='<details'+(!area?' open':'')+'><summary>Browse local results in '+esc(state.name)+'</summary>'+links(Object.values(state.areas).map(a=>[`/${office}/${year}/${state.slug}/${a.slug}`,a.name]))+'</details>';
  else content+='<h3>Results by state</h3>'+links(Object.values(catalog.states).map(s=>[`/${office}/${year}/${s.slug}`,s.name]));
  const years=meta.years.filter(y=>!code||meta.states[y]?.includes(code));
- content+='<details><summary>Other election years</summary>'+links(years.map(y=>[`/${office}/${y}`+(state?'/'+state.slug:''),`${y} ${state?.name||'United States'}`]))+'</details></section>';
+ if(area&&history.length){
+  const county=state.areas[area].name;
+  content+=`<section class="county-history" aria-labelledby="county-history-heading"><h3 id="county-history-heading">${esc(county)} ${esc(titles[office].toLowerCase())} election history</h3><p>Available archived returns for the same reporting-area identifier. Boundaries, reporting units, candidates, and tabulation rounds can change between elections. Swing compares Democratic minus Republican vote share.</p><div class="route-table"><table><caption>${esc(county)} results by election year</caption><thead><tr><th scope="col">Election</th><th scope="col">${office==='house'?'Leading candidate / party':'Leading candidate'}</th><th scope="col">Share</th><th scope="col">Margin</th><th scope="col">Total votes</th></tr></thead><tbody>`;
+  const selected=history.findIndex(r=>r.year===year),start=Math.max(0,Math.min(selected-2,history.length-6));
+  const displayed=history.slice(start,start+6);
+  content+=displayed.map(r=>`<tr${r.year===year?' class="current-election"':''}><th scope="row"><a href="/${office}/${r.year}/${state.slug}/${r.slug}"${r.year===year?' aria-current="page"':''}>${r.year}</a></th><td>${esc(r.tied?'Tie':r.winner)}</td><td>${(r.winnerVotes/r.total*100).toFixed(1)}%</td><td>${r.runner?r.margin.toFixed(1)+' pp':'Not itemized'}</td><td>${number(r.total)}</td></tr>`).join('');
+  content+='</tbody></table></div>';
+  if(history.length>displayed.length)content+=`<p>Showing ${displayed.length} of ${history.length} available elections.</p>`;
+  content+=`<details><summary>Other election years for ${esc(county)}</summary>`+links(history.filter(r=>r.year!==year).map(r=>[`/${office}/${r.year}/${state.slug}/${r.slug}`,`${r.year} ${county}`]))+'</details></section>';
+ }else if(!area)content+='<details><summary>Other election years</summary>'+links(years.map(y=>[`/${office}/${y}`+(state?'/'+state.slug:''),`${y} ${state?.name||'United States'}`]))+'</details>';
+ content+='</section>';
  const breadcrumbData={
   '@context':'https://schema.org','@type':'BreadcrumbList',
   itemListElement:[...crumbs,...(area?[[path,state.areas[area].name]]:[])].map(([u,n],i)=>({'@type':'ListItem',position:i+1,name:n,item:ORIGIN+u}))
  };
  const enrichedTemplate=template.replace('</head>','<script id="route-breadcrumb-data" type="application/ld+json">'+JSON.stringify(breadcrumbData).replace(/</g,'\\u003c')+'</script></head>');
- const response=page(enrichedTemplate,title,description,path,`${year} ${titles[office]} election results`,content);
+ const response=page(enrichedTemplate,title,description,path,`${year} ${place} ${titles[office]} Election Results`,content,area?`${number(info.total)} votes recorded · ${state.name} · ${year}`:description);
  return request.method==='HEAD'?new Response(null,response):response;
 }};

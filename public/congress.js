@@ -1,9 +1,9 @@
-import {syncElectionUrl} from './election-routing.js?v=insights1';
+import {syncElectionUrl,getYearPicker} from './election-routing.js?v=cleanup1';
 import {createEqualSeats} from './equal-seats.js?v=compact220261129';
 import {candidateKey,candidateColor,shadeCandidate,countyCandidates} from './candidate-colors.js?v=20261122blue';
 import {resultHeading,attachMapResults,voteRows,voteShare} from './election-results.js';
 import {createElectionMap,loadCities,marginFill} from './map-view.js?v=20261122';
-import {syncExplorerLink} from './explorer-nav.js';
+import {syncExplorerLink} from './explorer-nav.js?v=cleanup1';
 
 export async function mountCongress(root,office,{url,signal}) {
   const el = id => root.querySelector('#'+id);
@@ -13,7 +13,7 @@ export async function mountCongress(root,office,{url,signal}) {
   const map = el('map');
   const tiles = el('district-tiles');
   const electionMap = createElectionMap(map,{signal,zoomLocal:true,voteVolume:!house});
-  const yearPicker = el('election-year');
+  const yearPicker = getYearPicker(root);
   const statePicker = el('state');
   const query = el('query');
   const formatter = new Intl.NumberFormat('en-US');

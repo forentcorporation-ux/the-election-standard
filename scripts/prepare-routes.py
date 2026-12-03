@@ -2,8 +2,9 @@
 No extra county HTML assets: the Worker renders each valid route on request.
 """
 import json,re,unicodedata,os,xml.etree.ElementTree as ET
+from html import unescape,escape
 from pathlib import Path
-from urllib.parse import urlsplit,parse_qs
+from urllib.parse import urlsplit,parse_qs,urlencode
 root=Path('dist');data=root/'data';out=data/'routes';out.mkdir(exist_ok=True)
 origin=os.environ.get('SITE_URL',json.loads(Path('content/site.json').read_text())['origin']).rstrip('/')
 def read(path):return json.loads((data/(path+'.json')).read_text())
@@ -18,6 +19,14 @@ for code in states:
  p=data/f'2024-{code}.json'
  if p.exists():localnames.update({r[0]:r[1] for r in json.loads(p.read_text())['rows']})
 index={'version':1,'offices':{},'states':{code:{'name':v[1],'slug':slug(v[1]),'abbreviation':v[0]} for code,v in states.items()}}
+def canonical_area(code,id,name):
+ # Counties use a suffix in every year; retain the names of other reporting units.
+ if re.search(r' (County|Parish|Borough|Census Area|city)$',name,re.I):return name
+ if re.search(r'Planning Region|District|Ward|Unallocated|Unknown|Statewide',name,re.I):return name
+ if re.fullmatch(r'\d{5}',id) and id.startswith(code) and 0<int(id[2:])<900:
+  if code=='22':return name+' Parish'
+  if code not in ['02','11'] and not(code=='51' and int(id[2:])>=500):return name+' County'
+ return name
 allroutes=[]
 for office in ['presidential','senate','house','governor']:
  if office=='presidential':years=list(range(1928,2025,4))
@@ -40,9 +49,14 @@ for office in ['presidential','senate','house','governor']:
     areas={k:(localnames.get(k) or geo.get(code,{}).get(k,[None])[0] or names.get(k) or ('House district '+k[3:] if k.startswith('AKD') else k)) for k,a in votes.items() if sum(a)>0}
    used={};entries={}
    for id,name in areas.items():
+    original=slug(name);name=canonical_area(code,id,name)
     key=slug(name) or slug(id)
     if key in used:key+='-'+slug(id)
     used[key]=id;entries[id]={'name':name,'slug':key}
+    aliases={original}
+    if key.endswith('-county'):aliases.add(key[:-7])
+    aliases.discard(key)
+    if aliases:entries[id]['aliases']=sorted(aliases)
    catalog['states'][code]={**index['states'][code],'areas':entries}
   index['offices'][office]['states'][str(year)]=list(catalog['states'])
   (out/f'{office}-{year}.json').write_text(json.dumps(catalog,separators=(',',':'),ensure_ascii=False))
@@ -55,12 +69,54 @@ for office in ['presidential','senate','house','governor']:
   # Save sitemap shards below after the sitemap namespace is prepared.
   index['offices'][office].setdefault('sitemaps',{})[str(year)]=routes
 (out/'index.json').write_text(json.dumps({**index,'offices':{k:{a:b for a,b in v.items() if a!='sitemaps'} for k,v in index['offices'].items()}},separators=(',',':')))
+(root/'election-route-index.js').write_text('export default '+json.dumps({**index,'offices':{k:{a:b for a,b in v.items() if a!='sitemaps'} for k,v in index['offices'].items()}},separators=(',',':'))+';\n')
+def clean_link(value):
+ value=unescape(value);u=urlsplit(value)
+ if u.netloc==urlsplit(origin).netloc:return origin+clean_link(u.path+('?' + u.query if u.query else '')+('#'+u.fragment if u.fragment else ''))
+ if u.scheme or u.netloc or not u.path:return value
+ name=u.path.rsplit('/',1)[-1]
+ office={'president.html':'presidential','president':'presidential','senate.html':'senate','house.html':'house','governor.html':'governor'}.get(name)
+ q=parse_qs(u.query,keep_blank_values=True)
+ if office:
+  year=int(q.get('year',['2024'])[0]) if q.get('year',['2024'])[0].isdigit() else 2024
+  code=q.get('state',[''])[0];area=q.get('area',[''])[0];meta=index['offices'][office]
+  available=[y for y in meta['years'] if not code or code in meta['states'][str(y)]]
+  if available:
+   year=min(available,key=lambda y:(abs(y-year),-y));cat=json.loads((out/f'{office}-{year}.json').read_text());path=f'/{office}/{year}'
+   if code and code in cat['states']:
+    st=cat['states'][code];path+='/'+st['slug']
+    if area in st['areas']:path+='/'+st['areas'][area]['slug']
+   for key in ['year','state','area']:q.pop(key,None)
+   query=urlencode(q,doseq=True)
+   return path+('?' + query if query else '')+('#'+u.fragment if u.fragment else '')
+ if u.path.endswith('.html'):
+  path=u.path.removeprefix('./').lstrip('/')[:-5]
+  if path=='index':path=''
+  return '/'+path+('?' + u.query if u.query else '')+('#'+u.fragment if u.fragment else '')
+ return value
+# All detailed explorer source notes live together on the methodology page.
+methodology=root/'methodology.html';method=methodology.read_text()
+for file,label,anchor in [('president.html','Presidential','presidential'),('senate.html','U.S. Senate','senate'),('house.html','U.S. House','house'),('governor.html','Governor','governor')]:
+ path=root/file;text=path.read_text();match=re.search(r'<footer id="sources">([\s\S]*?)</footer>',text)
+ if not match:continue
+ body=re.sub(r'<div class="eyebrow">.*?</div>|<h2>.*?</h2>','',match[1])
+ method=method.replace('</main>',f'<section id="{anchor}" class="trust-section"><h2>{label} data sources and methodology</h2>{body}</section></main>')
+ note=f'<footer id="sources" class="compact-source-note"><p>Sources: archived {label.lower()} returns; coverage varies. <a href="/methodology#{anchor}">Sources &amp; methodology</a>.</p></footer>'
+ text=text[:match.start()]+note+text[match.end():]
+ text=re.sub(r'(<a class="method"[^>]*href=")[^"]*',r'\g<1>/methodology#'+anchor,text)
+ path.write_text(text)
+for file,anchor in [('president','presidential'),('senate','senate'),('house','house'),('governor','governor')]:method=method.replace('./'+file+'.html#sources','#'+anchor)
+methodology.write_text(method)
+
 ns='{http://www.sitemaps.org/schemas/sitemap/0.9}';ET.register_namespace('',ns[1:-1]);sitemaps=root/'sitemaps';sitemaps.mkdir(exist_ok=True)
 old=ET.parse(root/'sitemap.xml')
 for node in list(old.getroot()):
  location=node.find(ns+'loc')
  if location is not None and location.text.rsplit('/',1)[-1] in ['president.html','senate.html','house.html','governor.html']:old.getroot().remove(node)
 ET.SubElement(ET.SubElement(old.getroot(),ns+'url'),ns+'loc').text=origin+'/elections'
+for node in old.getroot():
+ location=node.find(ns+'loc')
+ if location is not None:location.text=origin+clean_link(location.text.removeprefix(origin))
 old.write(sitemaps/'pages.xml',encoding='utf-8',xml_declaration=True)
 files=['pages.xml']
 for office,meta in index['offices'].items():
@@ -75,12 +131,14 @@ ET.ElementTree(summary).write(root/'sitemap.xml',encoding='utf-8',xml_declaratio
 for path in root.glob('*.html'):
  text=path.read_text();text=re.sub(r'<base\b[^>]*>','',text)
  text=text.replace('<head>','<head><base href="/">',1)
- current='/' if path.name=='index.html' else '/'+path.name
+ text=re.sub(r'href="([^"]+)"',lambda m:'href="'+escape(clean_link(m[1]),quote=True)+'"',text)
+ text=re.sub(r'(<meta property="og:url" content=")([^"]+)',lambda m:m[1]+escape(clean_link(m[2]),quote=True),text)
+ current='/' if path.name=='index.html' else clean_link('/'+path.name)
  text=re.sub(r'href="#([^"]+)"',lambda m:'href="'+current+'#'+m[1]+'"',text)
  if '<main' in text:
-  text=text.replace('</head>','<link rel="stylesheet" href="/election-pages.css?v=insights1"></head>')
+  text=text.replace('</head>','<link rel="stylesheet" href="/election-pages.css?v=cleanup1"></head>')
   text=text.replace('</main>','<section class="route-directory" aria-labelledby="route-directory-heading"><h2 id="route-directory-heading">Browse election results by year and place</h2><p>Open a presidential, U.S. Senate, U.S. House, or governor election, then browse states and available local returns.</p><a href="/elections">Browse the election archive</a></section></main>') if path.name=='index.html' else text
- text=text.replace('federal-explorer.js?v=compact220261129','federal-explorer.js?v=insights1').replace('src="./governor.js"','src="./governor.js?v=insights1"')
+ text=text.replace('federal-explorer.js?v=compact220261129','federal-explorer.js?v=cleanup1').replace('src="./governor.js"','src="./governor.js?v=cleanup1"').replace('site-info.js?v=20261123','site-info.js?v=cleanup1')
  path.write_text(text)
 # Search links become readable paths. Existing unsupported areas retain their working links.
 search=read('site-search')
@@ -99,6 +157,7 @@ for row in search:
    if area not in s['areas']:continue
    path+='/'+s['areas'][area]['slug']
  row[2]=path
+for row in search:row[2]=clean_link(row[2])
 (data/'site-search.json').write_text(json.dumps(search,ensure_ascii=False,separators=(',',':'))+'\n')
 (root/'route-build-summary.json').write_text(json.dumps({'routeCount':len(allroutes),'sitemaps':len(files)}))
 print(f'Prepared {len(allroutes):,} readable election routes in {len(files)} sitemap files.')

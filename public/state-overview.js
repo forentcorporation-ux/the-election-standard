@@ -1,5 +1,5 @@
 import {renderGovernment} from './state-government.js?v=20261122';
-import {explorerUrl,syncExplorerLink} from './explorer-nav.js';
+import {explorerUrl,syncExplorerLink} from './explorer-nav.js?v=cleanup1';
 import {loadProfileData,renderStateProfile} from './profiles.js';
 import {drawStateLabels,marginFill,reducedMotion,createMapMotion,fitBox,nationView} from './map-view.js?v=20261122';
 
@@ -200,7 +200,7 @@ function renderSelection() {
   renderGovernment(el('state-government'),profiles[state],abbr,{governor:explorerUrl('governor',state,profiles[state].government?.governor?.electionYear || snapshotYear),legislature:explorerUrl('legislature',abbr,snapshotYear)},currentGovernors[abbr]);
   if (midterms.some(race=>race.state===abbr && !race.chamber)) {
     const link = document.createElement('a');
-    link.href = './midterms.html?state='+abbr;
+    link.href = '/midterms?state='+abbr;
     link.textContent = '2026 midterms ↗';
     actions.append(link);
   }

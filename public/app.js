@@ -1,8 +1,8 @@
-import {syncElectionUrl} from './election-routing.js?v=insights1';
+import {syncElectionUrl,getYearPicker} from './election-routing.js?v=cleanup1';
 import {presidentialCandidates,presidentialOutcome,presidentialRows} from './presidential-history.js';
 import {resultHeading,attachMapResults,voteRows,voteShare} from './election-results.js';
 import {createElectionMap,loadCities,marginFill} from './map-view.js?v=20261122';
-import {syncExplorerLink} from './explorer-nav.js';
+import {syncExplorerLink} from './explorer-nav.js?v=cleanup1';
 import {democraticMargin,matchReportingAreas,swingLabel} from './election-swing.js';
 
 export async function mountPresidential(root,{url,signal}) {
@@ -13,7 +13,7 @@ export async function mountPresidential(root,{url,signal}) {
   const statePicker = el('state');
   const candidates = presidentialCandidates;
   const years = Object.keys(candidates).map(Number);
-  const yearPicker = el('election-year');
+  const yearPicker = getYearPicker(root,years);
   const surname = index => candidates[year][index].split(' ').at(-1);
   const num = new Intl.NumberFormat('en-US');
   const fmt = n => num.format(n);

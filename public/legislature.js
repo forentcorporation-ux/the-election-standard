@@ -1,4 +1,4 @@
-import {syncExplorerLink} from './explorer-nav.js';
+import {syncExplorerLink} from './explorer-nav.js?v=cleanup1';
 import {createWashingtonMap} from './wa-legislative-map.js';
 
 const el = id => document.getElementById(id);

@@ -9,8 +9,8 @@ function contextPlace(url){
 }
 for(const link of document.querySelectorAll('[data-report-issue]')){
   function update(){
-    const now=new URL(location.href),url=new URL('/contact.html',location.href);
-    if(now.pathname.endsWith('/contact.html'))now.search='';
+    const now=new URL(location.href),url=new URL('/contact',location.href);
+    if(['/contact','/contact.html'].includes(now.pathname))now.search='';
     url.searchParams.set('type','data');url.searchParams.set('page',now.href);
     url.searchParams.set('office',document.title.replace(/\s*[·|].*$/,''));
     if(now.searchParams.has('year'))url.searchParams.set('year',now.searchParams.get('year'));

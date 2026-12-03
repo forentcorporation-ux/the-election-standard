@@ -1,14 +1,14 @@
-import {syncElectionUrl,decodeElectionUrl} from './election-routing.js?v=insights1';
+import {syncElectionUrl,decodeElectionUrl,getYearPicker} from './election-routing.js?v=cleanup1';
 import {candidateColor,countyCandidates} from './candidate-colors.js?v=20261122blue';
 import {resultHeading,attachMapResults,voteRows,voteShare} from './election-results.js';
 import {createElectionMap,loadCities,marginFill} from './map-view.js?v=20261122';
-import {syncExplorerLink} from './explorer-nav.js';
+import {syncExplorerLink} from './explorer-nav.js?v=cleanup1';
 
 const el = id => document.getElementById(id);
 attachMapResults(el('result-panel'));
 const map = el('map');
 const electionMap = createElectionMap(map,{voteVolume:true});
-const yearPicker = el('election-year');
+const yearPicker = getYearPicker(document);
 const statePicker = el('state');
 const query = el('query');
 const num = new Intl.NumberFormat('en-US');

@@ -1,4 +1,4 @@
-import {explorerUrl} from './explorer-nav.js';
+import {explorerUrl} from './explorer-nav.js?v=cleanup1';
 
 let profileData;
 export function loadProfileData() {

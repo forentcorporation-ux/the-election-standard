@@ -79,3 +79,31 @@ test('Tied and unopposed returns do not invent a winning margin or opponent',asy
  const unopposed=describeResult({rows:[{name:'Candidate A',votes:20}],total:20},'Example County','WA',2024,'senate');
  assert.match(unopposed.summary,/No opposing candidate votes are itemized/);assert.doesNotMatch(unopposed.summary,/margin of|undefined|NaN/);
 });
+test('County suffixes are canonical across years and short paths permanently redirect',async()=>{
+ for(const year of [2024,2020,2016,2004]){
+  const canonical=`/presidential/${year}/kansas/greeley-county`;
+  assert.equal((await request(canonical)).status,200);
+  const old=await request(`/presidential/${year}/kansas/greeley?mode=volume`);
+  assert.equal(old.status,301);assert.equal(old.headers.get('location'),`https://theelectionstandard.com${canonical}?mode=volume`);
+ }
+ const historical=await (await request('/presidential/2016/wyoming/washakie-county')).text();
+ assert.match(historical,/href="\/presidential\/1928\/wyoming\/washakie-county"/);
+});
+test('County pages omit year controls and long methodology while state pages retain filters',async()=>{
+ for(const path of ['/presidential/2024/wyoming/washakie-county','/senate/2020/maine/penobscot-county']){
+  const html=await (await request(path)).text();assert.doesNotMatch(html,/id="election-year"/);assert.doesNotMatch(html,/About the results/);
+  assert.match(html,/class="compact-source-note"/);assert.match(html,/href="\/methodology#/);
+ }
+ const state=await (await request('/presidential/2024/wyoming')).text();assert.match(state,/id="election-year"/);
+ const methodology=await readFile('dist/methodology.html','utf8');assert.match(methodology,/Presidential data sources and methodology/);assert.match(methodology,/U.S. Senate data sources and methodology/);
+});
+test('Built navigation and search use clean URLs',async()=>{
+ for(const file of ['index.html','president.html','midterms.html','news.html','methodology.html']){
+  const html=await readFile('dist/'+file,'utf8');
+  assert.doesNotMatch(html,/theelectionstandard\.com\/\//);
+  assert.doesNotMatch(html,/href="(?:\.\/|\/)(?:president|senate|house|governor|midterms|news|states|builder|methodology)\.html/);
+ }
+ const links=JSON.parse(await readFile('dist/data/site-search.json'));
+ assert.ok(links.some(row=>row[2]==='/presidential/2024'));
+ assert.ok(links.some(row=>row[2]==='/midterms'));
+});

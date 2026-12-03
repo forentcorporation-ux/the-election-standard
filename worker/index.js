@@ -16,7 +16,7 @@ function page(template,title,description,path,heading,content,intro=description)
  }
  html=html.replace(/<link\s+rel="canonical"[^>]*>/i,`<link rel="canonical" href="${ORIGIN+path}">`);
  html=html.replace(/<div class="explorer-title">[\s\S]*?<\/p><\/div>/,`<div class="explorer-title"><div class="eyebrow">ELECTION RESULTS ARCHIVE</div><h1>${esc(heading)}</h1><p>${esc(intro)}</p></div>`);
- html=html.replace(/href="(?:\/(?:president|senate|house|governor)(?:\.html)?)?#([^"]+)"/g,(_,fragment)=>`href="${path}#${esc(fragment)}"`);
+ html=html.replace(/href="[^"]*#(sources|main-content)"/g,(_,fragment)=>`href="${path}#${esc(fragment)}"`);
  html=html.replace('</main>',content+'</main>');
  return new Response(html,{headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'public, max-age=0, must-revalidate'}});
 }
@@ -64,14 +64,16 @@ export default {async fetch(request,env){
  let state=legacy?catalog.states[code]:Object.values(catalog.states).find(s=>s.slug===parts[2]);
  if(!legacy&&state)code=Object.keys(catalog.states).find(k=>catalog.states[k]===state);
  if((legacy&&code&&!state)||(!legacy&&parts[2]&&!state))return notFound();
- if(!legacy&&parts[3]){const entry=Object.entries(state.areas).find(([,a])=>a.slug===parts[3]);if(!entry)return notFound();area=entry[0];}
+ if(!legacy&&parts[3]){const entry=Object.entries(state.areas).find(([,a])=>a.slug===parts[3])||Object.entries(state.areas).find(([,a])=>a.aliases?.includes(parts[3]));if(!entry)return notFound();area=entry[0];}
+ if(!legacy&&!parts[3]&&state&&url.searchParams.has('area'))area=url.searchParams.get('area');
  if(area&&!state?.areas[area])return notFound();
  const path=`/${office}/${year}`+(state?'/'+state.slug:'')+(area?'/'+state.areas[area].slug:'');
  if(legacy||url.pathname!==path){const destination=new URL(path,url);destination.search=url.search;for(const k of ['year','state','area'])destination.searchParams.delete(k);if(office==='house'&&area)destination.searchParams.delete('view');return Response.redirect(destination.href,301);}
  const place=area?`${state.areas[area].name}, ${state.name}`:state?.name||'United States';
  const title=`${year} ${place} ${titles[office]} Election Results | The Election Standard`;
  let description=`Explore ${year} ${titles[office].toLowerCase()} election results for ${place}: archived vote totals, vote shares, and an interactive results map.`;
- const template=await (await asset(env,'/'+(office==='presidential'?'president':office))).text();
+ let template=await (await asset(env,'/'+(office==='presidential'?'president':office))).text();
+ if(area)template=template.replace(/<div class="control"><label\b[^>]*for="election-year"[^>]*>[\s\S]*?<\/select><\/div>/,'');
  const info=await results(env,office,year,code,area,url.searchParams.get('race'));
  if(area&&!info)return notFound();
  let history=[],record,insight;
@@ -90,7 +92,7 @@ export default {async fetch(request,env){
  if(state)crumbs.push([`/${office}/${year}/${state.slug}`,state.name]);
  let content=`<section id="election-route-content" class="route-results" aria-labelledby="route-results-heading"><nav class="route-breadcrumbs" aria-label="Breadcrumb">${crumbs.map(([u,n])=>`<a href="${u}">${esc(n)}</a>`).join(' <span aria-hidden="true">›</span> ')}${area?' <span aria-hidden="true">›</span> '+esc(state.areas[area].name):''}</nav><h2 id="route-results-heading">${esc(year+' '+place+' '+titles[office]+' election results')}</h2><p class="county-result-summary">${esc(insight?.summary||description)}</p>`;
  if(info)content+=table(info.rows,info.total)+`<p>Total votes: <strong>${number(info.total)}</strong>. ${esc(info.note||'')}</p>`;
- content+='<p>Historical archived returns, not a live feed. Local coverage and candidate detail vary by source. The map and result panel provide available race details and source notes.</p>';
+
  if(state)content+='<details'+(!area?' open':'')+'><summary>Browse local results in '+esc(state.name)+'</summary>'+links(Object.values(state.areas).map(a=>[`/${office}/${year}/${state.slug}/${a.slug}`,a.name]))+'</details>';
  else content+='<h3>Results by state</h3>'+links(Object.values(catalog.states).map(s=>[`/${office}/${year}/${s.slug}`,s.name]));
  const years=meta.years.filter(y=>!code||meta.states[y]?.includes(code));

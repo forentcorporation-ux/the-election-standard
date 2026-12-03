@@ -102,7 +102,7 @@ function raceCard(race, names, countyReturns, showDate, includeVotes=true) {
   if (race.note) card.append(element('p',race.note));
   const links = element('div','','profile-links');
   links.append(element('span',(race.provider || 'Archived source')+' · Retrieved '+(race.retrievedAt ? retrievedDate(race.retrievedAt) : formatDate(race.date)),'midterm-source'));
-  links.append(sourceLink('./states.html?state='+race.state,'State profile ↗'));
+  links.append(sourceLink('/states?state='+race.state,'State profile ↗'));
   card.append(links);
   return card;
 }

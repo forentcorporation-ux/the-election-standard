@@ -9,7 +9,7 @@ export async function mountPresidential(root,{url,signal}) {
   const el = id => root.querySelector('#'+id);
   const map = el('map');
   const query = el('query');
-  attachMapResults(el('result-panel'),{signal});
+  attachMapResults(el('result-panel'),{signal,legend:el('presidential-map-legend')});
   const statePicker = el('state');
   const candidates = presidentialCandidates;
   const years = Object.keys(candidates).map(Number);

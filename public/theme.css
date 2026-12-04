@@ -332,8 +332,17 @@ body {
 .map-controls #crumb{display:flex;min-width:0;align-items:center;gap:6px;white-space:nowrap;overflow:hidden}
 .map-controls #crumb span:last-child{overflow:hidden;text-overflow:ellipsis}
 .map-controls #crumb button{flex:none;min-height:35px}
+.presidential-map-card .map-controls{
+  gap:2px;margin-block:3px 0;padding-block:0
+}
+.presidential-map-card .map-controls .toolbar{align-items:center}
+.presidential-map-card .archive-coverage{
+  padding:2px 16px 7px;border:0;background:none;line-height:1.35
+}
 .explorer-list td{cursor:pointer}
 @media(max-width:760px){
+  .presidential-map-card .map-controls{margin-inline:9px;padding-inline:0}
+  .presidential-map-card .archive-coverage{padding-inline:9px}
   .group-nav .atlas-more{margin-left:0}
   .atlas-more summary{min-height:44px;font-size:11px}
   .atlas-more>div a{justify-items:start;padding-inline:10px}
@@ -344,6 +353,8 @@ body {
   .explorer-list table:has(.table-extra) .rowbtn{min-height:44px;text-align:left;white-space:normal}
 }
 @media(max-width:600px){
+  .presidential-map-card .filter-row .eyebrow{font-size:10px;letter-spacing:.1em}
+  .presidential-map-card .filter-row select{padding-inline:6px;font-size:16px}
   .filter-row{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.75fr) minmax(0,1.3fr);gap:4px 7px}
   .filter-row .federal-office-switcher{display:none}
   .filter-row .mobile-office{display:grid}

@@ -173,3 +173,66 @@
 
 .map-explorer .map-controls .explorer-controls:not(:has(#election-year)){grid-template-columns:minmax(240px,1fr)}
 .map-explorer .map-volume-controls>div[aria-label="Map display"]{background:#15243b4d;border-color:var(--connected-line);border-radius:8px}
+
+
+/* Keep the controls quiet and let the geography take more of the viewport. */
+.map-explorer main > .grid .cardhead { padding: 10px 12px 3px; gap: 8px; }
+.map-explorer main > .grid .cardhead .eyebrow { font-size: .625rem; letter-spacing: .12em; }
+.map-explorer main > .grid .cardhead h2 { font-size: clamp(1.05rem, 1.8vw, 1.4rem); margin-top: 2px; }
+.map-explorer main > .grid .map-controls { padding: 4px 12px 5px; gap: 3px; }
+.map-explorer .map-controls .control,
+.map-explorer .map-controls .mobile-office { gap: 2px; }
+.map-explorer .map-controls .control label,
+.map-explorer .map-controls .mobile-office > .eyebrow { font-size: .75rem; letter-spacing: .015em; }
+.map-explorer .map-controls .toolbar { min-height: 30px; }
+.map-explorer .mapcard .archive-coverage {
+  margin: 2px 0 4px;
+  padding: 0 12px;
+  font-size: .75rem;
+  line-height: 1.4;
+}
+.map-explorer .map-volume-controls {
+  margin: 4px 12px 6px;
+  gap: 4px 8px;
+}
+.map-explorer .map-volume-controls > div[aria-label="Map display"] { padding: 1px; gap: 1px; }
+.map-explorer .map-volume-controls button { padding: 3px 9px; border-radius: 6px; }
+.map-explorer main > .grid .mapfoot {
+  padding: 5px 12px;
+  gap: 3px 8px;
+  font-size: .6875rem;
+  line-height: 1.35;
+}
+.map-explorer #presidential-map-legend { margin: 0; border: 0; background: transparent; }
+.map-explorer .mapfoot .map-legend { gap: 3px 8px; }
+.map-explorer .mapfoot .margin-swatches { width: 24px; height: 7px; }
+.map-explorer .mapfoot .legend { width: 7px; height: 7px; margin-inline: 0 3px; }
+@media (min-width: 761px) {
+  .map-explorer main > .grid:has(> .result-slot),
+  .midterms-page .midterm-explorer {
+    grid-template-columns: minmax(0, 1fr) minmax(280px, 30%);
+  }
+  .map-explorer main > .grid .mapframe svg,
+  .midterms-page .midterm-explorer #midterm-map {
+    height: clamp(320px, 60vh, 560px);
+    max-height: none;
+    aspect-ratio: auto;
+  }
+}
+@media (max-width: 760px) {
+  .map-explorer main > .grid .cardhead { padding: 9px 10px 2px; }
+  .map-explorer main > .grid .cardhead h2 { font-size: 1.05rem; }
+  .map-explorer main > .grid .map-controls { padding: 3px 10px 3px; }
+  .map-explorer .map-controls .filter-row { gap: 5px 8px; }
+  .map-explorer .map-controls .control select { padding-block: 4px; }
+  .map-explorer .mapcard .archive-coverage { padding-inline: 10px; }
+  .map-explorer .map-volume-controls { margin: 3px 10px 5px; font-size: .75rem; }
+  .map-explorer .map-volume-controls button { min-height: 44px; padding-inline: 6px; }
+  .map-explorer main > .grid .mapframe svg,
+  .midterms-page .midterm-map-frame #midterm-map {
+    height: clamp(210px, 42svh, 350px);
+    max-height: none;
+    aspect-ratio: auto;
+  }
+  .map-explorer main > .grid .mapfoot { padding: 5px 10px; }
+}

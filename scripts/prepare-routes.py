@@ -136,7 +136,7 @@ for path in root.glob('*.html'):
  current='/' if path.name=='index.html' else clean_link('/'+path.name)
  text=re.sub(r'href="#([^"]+)"',lambda m:'href="'+current+'#'+m[1]+'"',text)
  if '<main' in text:
-  text=text.replace('</head>','<link rel="stylesheet" href="/election-pages.css?v=archive-layout1"><link rel="stylesheet" href="/connected-map.css?v=connected1"></head>')
+  text=text.replace('</head>','<link rel="stylesheet" href="/election-pages.css?v=archive-layout1"><link rel="stylesheet" href="/connected-map.css?v=compact2"></head>')
   text=text.replace('</main>','<section class="route-directory" aria-labelledby="route-directory-heading"><h2 id="route-directory-heading">Browse election results by year and place</h2><p>Open a presidential, U.S. Senate, U.S. House, or governor election, then browse states and available local returns.</p><a href="/elections">Browse the election archive</a></section></main>') if path.name=='index.html' else text
  text=text.replace('federal-explorer.js?v=compact220261129','federal-explorer.js?v=cleanup1').replace('src="./governor.js"','src="./governor.js?v=cleanup1"').replace('site-info.js?v=20261123','site-info.js?v=cleanup1')
  path.write_text(text)

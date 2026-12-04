@@ -90,20 +90,22 @@ export default {async fetch(request,env){
  }
  const crumbs=[['/elections','Election archive'],[`/${office}/${year}`,`${year} ${titles[office]}`]];
  if(state)crumbs.push([`/${office}/${year}/${state.slug}`,state.name]);
- let content=`<section id="election-route-content" class="route-results" aria-labelledby="route-results-heading"><nav class="route-breadcrumbs" aria-label="Breadcrumb">${crumbs.map(([u,n])=>`<a href="${u}">${esc(n)}</a>`).join(' <span aria-hidden="true">›</span> ')}${area?' <span aria-hidden="true">›</span> '+esc(state.areas[area].name):''}</nav><h2 id="route-results-heading">${esc(year+' '+place+' '+titles[office]+' election results')}</h2><p class="county-result-summary">${esc(insight?.summary||description)}</p>`;
- if(info)content+=table(info.rows,info.total)+`<p>Total votes: <strong>${number(info.total)}</strong>. ${esc(info.note||'')}</p>`;
+ const crumbsMarkup=crumbs.map(([u,n])=>`<a href="${u}"${u===path?' aria-current="page"':''}>${esc(n)}</a>`);
+ if(area)crumbsMarkup.push(`<span aria-current="page">${esc(state.areas[area].name)}</span>`);
+ let content=`<section id="election-route-content" class="route-results" aria-labelledby="route-results-heading"><nav class="route-breadcrumbs" aria-label="Breadcrumb">${crumbsMarkup.join(' <span aria-hidden="true">›</span> ')}</nav><h2 id="route-results-heading">${esc(year+' '+place+' '+titles[office]+' election results')}</h2><p class="county-result-summary">${esc(insight?.summary||description)}</p>`;
+ if(info)content+=table(info.rows,info.total)+`<p class="route-total">Total votes: <strong>${number(info.total)}</strong>.${info.note?' <span class="route-note">'+esc(info.note)+'</span>':''}</p>`;
 
  if(state)content+='<details'+(!area?' open':'')+'><summary>Browse local results in '+esc(state.name)+'</summary>'+links(Object.values(state.areas).map(a=>[`/${office}/${year}/${state.slug}/${a.slug}`,a.name]))+'</details>';
  else content+='<h3>Results by state</h3>'+links(Object.values(catalog.states).map(s=>[`/${office}/${year}/${s.slug}`,s.name]));
  const years=meta.years.filter(y=>!code||meta.states[y]?.includes(code));
  if(area&&history.length){
   const county=state.areas[area].name;
-  content+=`<section class="county-history" aria-labelledby="county-history-heading"><h3 id="county-history-heading">${esc(county)} ${esc(titles[office].toLowerCase())} election history</h3><p>Available archived returns for the same reporting-area identifier. Boundaries, reporting units, candidates, and tabulation rounds can change between elections. Swing compares Democratic minus Republican vote share.</p><div class="route-table"><table><caption>${esc(county)} results by election year</caption><thead><tr><th scope="col">Election</th><th scope="col">${office==='house'?'Leading candidate / party':'Leading candidate'}</th><th scope="col">Share</th><th scope="col">Margin</th><th scope="col">Total votes</th></tr></thead><tbody>`;
+  content+=`<section class="county-history" aria-labelledby="county-history-heading"><h3 id="county-history-heading">${esc(county)} ${esc(titles[office].toLowerCase())} election history</h3><p class="route-note">Available archived returns for the same reporting-area identifier. Boundaries, reporting units, candidates, and tabulation rounds can change between elections. Swing compares Democratic minus Republican vote share.</p><div class="route-table"><table><caption>${esc(county)} results by election year</caption><thead><tr><th scope="col">Election</th><th scope="col">${office==='house'?'Leading candidate / party':'Leading candidate'}</th><th scope="col">Share</th><th scope="col">Margin</th><th scope="col">Total votes</th></tr></thead><tbody>`;
   const selected=history.findIndex(r=>r.year===year),start=Math.max(0,Math.min(selected-2,history.length-6));
   const displayed=history.slice(start,start+6);
   content+=displayed.map(r=>`<tr${r.year===year?' class="current-election"':''}><th scope="row"><a href="/${office}/${r.year}/${state.slug}/${r.slug}"${r.year===year?' aria-current="page"':''}>${r.year}</a></th><td>${esc(r.tied?'Tie':r.winner)}</td><td>${(r.winnerVotes/r.total*100).toFixed(1)}%</td><td>${r.runner?r.margin.toFixed(1)+' pp':'Not itemized'}</td><td>${number(r.total)}</td></tr>`).join('');
   content+='</tbody></table></div>';
-  if(history.length>displayed.length)content+=`<p>Showing ${displayed.length} of ${history.length} available elections.</p>`;
+  if(history.length>displayed.length)content+=`<p class="route-note">Showing ${displayed.length} of ${history.length} available elections.</p>`;
   content+=`<details><summary>Other election years for ${esc(county)}</summary>`+links(history.filter(r=>r.year!==year).map(r=>[`/${office}/${r.year}/${state.slug}/${r.slug}`,`${r.year} ${county}`]))+'</details></section>';
  }else if(!area)content+='<details><summary>Other election years</summary>'+links(years.map(y=>[`/${office}/${y}`+(state?'/'+state.slug:''),`${y} ${state?.name||'United States'}`]))+'</details>';
  content+='</section>';

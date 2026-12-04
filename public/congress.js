@@ -179,7 +179,6 @@ export async function mountCongress(root,office,{url,signal}) {
       const equal=seatView==='equal';
       map.toggleAttribute('hidden',equal);equalMap.toggleAttribute('hidden',!equal);
       el('house-seat-note').hidden=!equal;
-      el('house-seat-view').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.seatView===seatView)));
       if(equal){
         tiles.hidden=true;el('loading').textContent='';el('map-tag').textContent='ONE TILE · ONE SEAT';el('map-title').textContent=state ? stateName(state)+' House seats' : 'Every House seat, equal size';el('map-scale').textContent='Equal area · Grouped by state';el('candidate-legend').hidden=true;el('party-legend').hidden=false;drawEqualSeats();return;
       }
@@ -276,8 +275,12 @@ export async function mountCongress(root,office,{url,signal}) {
   }
   function renderViewControls() {
     if (!house) return;
-    el('house-map-view').hidden = !state || seatView==='equal';
-    for (const button of el('house-map-view').querySelectorAll('button')) button.setAttribute('aria-pressed',button.dataset.houseView===view);
+    const activeMode = seatView==='equal' ? 'equal' : view;
+    for (const button of el('house-map-view').querySelectorAll('button')) {
+      button.setAttribute('aria-pressed',String(button.dataset.houseMode===activeMode));
+      button.disabled = button.dataset.houseMode==='counties' && !state;
+      button.title = button.disabled ? 'Select a state to view counties' : '';
+    }
     const scope = el('house-county-scope');
     scope.parentElement.hidden = !state || !countyView() || seatView==='equal';
     scope.replaceChildren(new Option('All regular districts',''),...currentRaces().map(r=>new Option(raceName(r),r.id)));
@@ -302,6 +305,7 @@ export async function mountCongress(root,office,{url,signal}) {
     if (candidateRace()?.countyRound) note.innerHTML += `<span>${esc(candidateRace().countyRound)}. Final ranked-choice totals are shown separately.</span>`;
   }
   async function render() {
+    if (house && !state) view = 'districts';
     const token = ++version;
     const years = Object.keys(index.years).filter(y=>state ? index.years[y].includes(state) : index.years[y].length).map(Number).sort((a,b)=>b-a);
     if (!years.includes(year)) year=years.reduce((closest,y)=>Math.abs(y-year)<Math.abs(closest-year) ? y : closest,years[0]);
@@ -398,19 +402,16 @@ export async function mountCongress(root,office,{url,signal}) {
 
       Object.entries(states).filter(([id])=>id!=='11').sort((a,b)=>a[1][1].localeCompare(b[1][1])).forEach(([id,[,name]])=>statePicker.add(new Option(name,id)));
       if (house) {
-        el('house-seat-view').addEventListener('click',e=>{
-          const next=e.target.closest('[data-seat-view]')?.dataset.seatView;
-          if(!next||busy||next===seatView)return;
-          seatView=next;if(next==='equal'){view='districts';county='';}
-          render();
-        },{signal});
         el('house-map-view').addEventListener('click',event => {
-          const next = event.target.closest('[data-house-view]')?.dataset.houseView;
-          if (!next || busy || view === next) return;
-          view = next;
+          const button = event.target.closest('[data-house-mode]');
+          const next = button?.dataset.houseMode;
+          const current = seatView==='equal' ? 'equal' : view;
+          if (!next || button.disabled || busy || current===next) return;
+          seatView = next==='equal' ? 'equal' : 'geographic';
+          view = next==='counties' ? 'counties' : 'districts';
           county = '';
           render();
-        });
+        },{signal});
         el('house-county-scope').addEventListener('change',event => selectRace(event.target.value));
       }
       yearPicker.addEventListener('change',()=>selectYear(yearPicker.value));

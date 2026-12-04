@@ -1,0 +1,175 @@
+/* One neutral surface for the map, its controls, and the selected returns. */
+.map-explorer main > .grid,
+.midterms-page .midterm-explorer {
+  --connected-top: #1b2c43;
+  --connected-base: #121e32;
+  --connected-line: #acc8ec26;
+  position: relative;
+  isolation: isolate;
+  gap: 0;
+  border: 1px solid #58729575;
+  border-radius: 16px;
+  background: linear-gradient(155deg, var(--connected-top), #17263e 48%, var(--connected-base));
+  box-shadow: 0 14px 36px #080e1926;
+  overflow: hidden;
+}
+.map-explorer main > .grid > .mapcard,
+.midterms-page .midterm-explorer > .midterm-map-card {
+  min-width: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.map-explorer main > .grid .mapcard::after,
+.midterms-page .midterm-explorer .midterm-map-card::after { display: none; }
+.map-explorer main > .grid .mapframe {
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.map-explorer main > .grid .cardhead { padding: 14px 16px 5px; }
+.map-explorer .mapcard .tag {
+  padding-inline: 0;
+  border: 0;
+  background: transparent;
+  color: #b9cbe2;
+  letter-spacing: .04em;
+}
+.map-explorer main > .grid .map-controls {
+  margin: 0;
+  padding: 8px 16px 10px;
+  border: 0;
+  background: transparent;
+}
+.map-explorer .map-controls .filter-row { gap: 10px; }
+.map-explorer .map-controls .explorer-controls {
+  min-width: 0;
+  flex: 1;
+  grid-template-columns: minmax(84px, .45fr) minmax(240px, 1fr);
+}
+.map-explorer .map-controls .control { min-width: 0; }
+.map-explorer .map-controls .control:has(#state) { min-width: 0; }
+.map-explorer .map-controls .control select,
+.midterms-page .midterm-filters .control select {
+  min-height: 44px;
+  width: 100%;
+  max-width: none;
+  padding: 7px 34px 7px 12px;
+  border: 1px solid #a7c3e537;
+  border-radius: 8px;
+  background-color: #15243b99;
+  color: #f3f7ff;
+  text-overflow: clip;
+  transition: background-color 180ms ease, border-color 180ms ease;
+}
+.map-explorer .map-controls .control select:hover,
+.midterms-page .midterm-filters .control select:hover {
+  background-color: #263d57b3;
+  border-color: #a7c3e575;
+}
+.map-explorer .map-controls .control label,
+.map-explorer .map-controls .mobile-office > .eyebrow {
+  font-size: .875rem;
+  font-weight: 600;
+  letter-spacing: .025em;
+  color: #bccde2;
+}
+.map-explorer .map-controls #state,
+.midterms-page .midterm-filters #midterm-state {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  font-size: 1rem;
+}
+.map-explorer .map-controls #crumb {
+  flex-wrap: wrap;
+  white-space: normal;
+  overflow: visible;
+}
+.map-explorer .map-controls #crumb span:last-child {
+  overflow: visible;
+  text-overflow: clip;
+  white-space: normal;
+}
+.map-explorer main > .grid .mapfoot {
+  margin: 0;
+  padding: 10px 16px;
+  border: 0;
+  background: transparent;
+}
+.map-explorer main > .grid .result-slot,
+.midterms-page .midterm-explorer .midterm-sheet-slot { min-width: 0; margin: 0; }
+.map-explorer main > .grid .result-slot .card.result.returns-sheet,
+.midterms-page .midterm-explorer #midterm-sheet {
+  --returns-pad: clamp(14px, 2vw, 22px);
+  margin: 0;
+  padding: var(--returns-pad);
+  border: 0;
+  border-radius: 0;
+  background: linear-gradient(180deg, #1b2c4300, #15223999 45%, #111c30e6);
+  box-shadow: none;
+}
+.map-explorer main > .grid .returns-heading h2,
+.midterms-page .midterm-explorer .returns-heading h2 {
+  overflow-wrap: normal;
+  word-break: normal;
+  text-wrap: pretty;
+}
+.map-explorer main > .grid .returns-row,
+.midterms-page .midterm-explorer .returns-row { border-color: var(--connected-line); }
+.map-explorer main > .grid .map-detail .geo.active {
+  stroke: #f0f7ff;
+  stroke-width: 1.4;
+  filter: drop-shadow(0 0 1.5px #c1ddff55);
+}
+@media (min-width: 761px) {
+  .map-explorer main > .grid > .result-slot,
+  .midterms-page .midterm-explorer > .midterm-sheet-slot { align-self: stretch; }
+  .map-explorer main > .grid > .result-slot .card.result.returns-sheet,
+  .midterms-page .midterm-explorer > .midterm-sheet-slot #midterm-sheet {
+    min-height: 100%;
+    background: linear-gradient(100deg, #17263e00, #14213780 45%, #111c30cc);
+  }
+  .map-explorer .filter-row .explorer-controls { flex: 1 1 350px; }
+  .map-explorer .filter-row .federal-office-switcher { flex: 0 1 290px; }
+}
+@media (max-width: 760px) {
+  .map-explorer main > .grid,
+  .midterms-page .midterm-explorer { border-radius: 12px; }
+  .map-explorer main > .grid .cardhead { padding: 12px 12px 4px; }
+  .map-explorer main > .grid .map-controls { padding: 6px 12px 10px; }
+  .map-explorer main > .grid .result-slot .card.result.returns-sheet,
+  .midterms-page .midterm-explorer #midterm-sheet {
+    --returns-pad: 14px;
+    padding-top: 20px;
+    background: linear-gradient(180deg, #1b2c4300, #15223966 90px, #111c30dd);
+  }
+  .map-explorer main > .grid .returns-heading h2 { font-size: 1.4rem; }
+  .map-explorer main > .grid .mapfoot { padding: 9px 12px; }
+  .map-explorer .map-controls .toolbar { gap: 12px; }
+  .map-explorer .map-controls .trail { flex: 1; }
+}
+@media (max-width: 600px) {
+  .map-explorer .filter-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(88px, .75fr);
+    gap: 8px 10px;
+  }
+  .map-explorer .filter-row .mobile-office { display: grid; }
+  .map-explorer .filter-row .explorer-controls { display: contents; }
+  .map-explorer .filter-row .control:has(#state) { grid-column: 1 / -1; }
+  .map-explorer .filter-row:not(:has(#election-year)) .mobile-office { grid-column: 1 / -1; }
+  .map-explorer .map-controls .control select { font-size: 1rem; padding-inline: 12px 34px; }
+  .map-explorer .map-controls > .explorer-controls { grid-template-columns: minmax(0, 1fr); }
+  .midterms-page .midterm-filters { grid-template-columns: minmax(0, 1fr); }
+  .midterms-page .midterm-filters .control { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .map-explorer .map-controls .control select,
+  .midterms-page .midterm-filters .control select { transition: none; }
+}
+
+.map-explorer .map-controls .explorer-controls:not(:has(#election-year)){grid-template-columns:minmax(240px,1fr)}
+.map-explorer .map-volume-controls>div[aria-label="Map display"]{background:#15243b4d;border-color:var(--connected-line);border-radius:8px}

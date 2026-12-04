@@ -86,15 +86,16 @@ export function countedVotes(estimate,date) {
     ${date ? `<small>AP snapshot · ${escape(date)}</small>` : ''}</div>`;
 }
 
-export function attachMapResults(panel,{signal} = {}) {
+export function attachMapResults(panel,{signal,legend} = {}) {
   const mobile = matchMedia('(max-width: 760px)');
   const slot = panel.parentElement;
   const originalParent = slot.parentElement;
   const originalNext = slot.nextElementSibling;
   const frame = slot.previousElementSibling.querySelector(':scope > .mapframe, :scope > .midterm-map-frame');
+  const mobileAnchor = legend || frame;
   panel.classList.add('returns-sheet');
   function placeResults() {
-    if (mobile.matches) frame.after(slot);
+    if (mobile.matches) mobileAnchor.after(slot);
     else originalParent.insertBefore(slot,originalNext);
   }
   mobile.addEventListener('change',placeResults,{signal});

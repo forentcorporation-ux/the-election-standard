@@ -44,6 +44,33 @@
 .returns-inline .returns-table{--returns-pad:12px}
 .returns-inline .returns-row{min-height:52px}
 .midterm-sheet-slot:not([hidden]){display:block}
+.presidential-result .result-shift{
+  grid-template-columns:16px minmax(0,1fr) auto;
+  gap:7px;
+  margin:0;
+  padding:7px 0;
+  border:0;
+  border-radius:0;
+  background:none
+}
+.presidential-result .shift-icon{background:none}
+.presidential-result .stats{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:0;
+  margin:0;
+  border-top:1px solid var(--line)
+}
+.presidential-result .stat{
+  padding:7px 8px 2px 0;
+  border:0;
+  border-radius:0;
+  background:none
+}
+.presidential-result .stat + .stat{
+  padding-inline:8px 0;
+  border-inline-start:1px solid var(--line)
+}
+.presidential-result .stat b{font-variant-numeric:tabular-nums}
 @keyframes returns-count-start{from,to{opacity:1}}
 @keyframes returns-fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @keyframes returns-enter{from{opacity:.55;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
@@ -80,6 +107,18 @@
   .result .returns-row small{font-size:10px}
   .result .returns-reporting{margin:5px 0}
   .result .result-shift{margin-top:5px;padding:5px}
+  .map-explorer .presidential-map-card:has(> .result-slot) .mapframe{
+    border-radius:8px 8px 0 0
+  }
+  .map-explorer .presidential-map-card:has(> .result-slot) .mapfoot{
+    margin-inline:3px;
+    padding:6px 10px;
+    border-inline:1px solid #374160;
+    border-bottom:1px solid #374160;
+    background:#12152a
+  }
+  .map-explorer .presidential-map-card .map-legend{gap:4px 8px}
+  .result.presidential-result .result-shift{margin:0;padding:6px 0}
 }
 @media(prefers-reduced-motion:reduce){
   .returns-fill,.returns-enter,.returns-meter i{animation:none}

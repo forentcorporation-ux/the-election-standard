@@ -24,13 +24,17 @@ for f in pages:
   if name=='/':name='index.html'
   if name.startswith('/'):name=name[1:]
   target=root/name
+  if not target.exists() and not Path(name).suffix:
+   name += '.html'
+   target=root/name
   if not target.exists():errors.append((f.name,'missing asset',link));continue
   if u.fragment and name.endswith('.html') and name in parsed and u.fragment not in parsed[name].ids:errors.append((f.name,'missing anchor',link))
   checked+=1
  if '<main' in s:
   assert 'class="skip-link"' in s,f.name
   assert 'class="site-footer"' in s,f.name
-  for name in ['about.html','methodology.html','contact.html','privacy.html','editorial-standards.html']:assert './'+name in s,(f.name,name)
+  for name in ['about','methodology','contact','privacy','editorial-standards']:
+   assert f'href="/{name}"' in s,(f.name,name)
  if f.name not in ['profiles.html']:
   for kind in ['rel="canonical"','property="og:image"','name="twitter:card"']:assert kind in s,(f.name,kind)
 for f in ['contact.js','site-info.js']:

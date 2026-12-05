@@ -54,10 +54,15 @@ page('privacy.html','Privacy Notice','How this website works with browsing infor
  section('external','External links',p('Election-office, source, and representative links take you to other websites with their own practices. Governor portraits and article images are hosted with this website. Copy-link buttons write a page address to your clipboard only when activated. The current site does not contain a mailing-list subscription or payment form.'))+
  section('changes','Changes to this notice',p('The notice should be updated before adding features that change data collection, such as analytics, advertising, accounts, subscriptions, or on-site report storage. Contact '+email_link+' with questions about the website’s current implementation.')))
 page('404.html','That page isn’t on the map.','The address may have changed. Choose a starting point below.', '<div class="trust-cards"><a href="./"><strong>Return home</strong><span>Explore The Election Standard.</span></a><a href="./president.html"><strong>Federal elections</strong><span>Find a state or county result.</span></a><a href="./news.html"><strong>Read the newsroom</strong><span>Browse guides and explainers.</span></a><a href="./contact.html?type=bug"><strong>Report a broken link</strong><span>Tell us where you found it.</span></a></div>')
-footer='''<footer class="site-footer" aria-label="Site information"><div class="wrap"><div class="site-footer-intro"><strong>The Election Standard</strong><p>Explore the results. Understand your government.</p></div><nav aria-label="About and policies"><a href="./about.html">About</a><a href="./methodology.html">Methodology &amp; Coverage</a><a href="./editorial-standards.html">Editorial Standards</a><a href="./contact.html">Contact &amp; Corrections</a><a href="./privacy.html">Privacy</a></nav><div class="site-footer-bottom"><span>Independent project · Sources and snapshot dates matter.</span><a data-report-issue href="./contact.html?type=data">Report an issue with this page</a></div></div></footer>'''
+footer='''<footer class="site-footer" aria-label="Site information"><div class="wrap"><div class="site-footer-intro"><strong>The Election Standard</strong><p>Explore the results. Understand your government.</p></div><nav aria-label="About and policies"><a href="/about">About</a><a href="/methodology">Methodology &amp; Coverage</a><a href="/editorial-standards">Editorial Standards</a><a href="/contact">Contact &amp; Corrections</a><a href="/privacy">Privacy</a></nav><div class="site-footer-bottom"><span>Independent project · Sources and snapshot dates matter.</span><a data-report-issue href="/contact?type=data">Report an issue with this page</a></div></div></footer>'''
 for file in root.glob('*.html'):
  text=file.read_text()
  if '<body' not in text:continue
+ text=text.replace('</head>',
+  '<link rel="icon" href="/favicon.ico" type="image/x-icon" sizes="16x16 32x32 48x48">'
+  '<link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">'
+  '<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">'
+  '</head>')
  text=re.sub(r'<footer class="site-footer".*?</footer>','',text,flags=re.S)
  text=re.sub(r'<a class="skip-link".*?</a>','',text)
  text=re.sub(r'<a data-trust-nav[^>]*>.*?</a>','',text)

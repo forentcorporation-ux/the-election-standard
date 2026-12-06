@@ -204,6 +204,8 @@ function renderSelection({delay=0}={}) {
   year=closestYear(year);
   const key=year+'-'+state;
   picker.value=state;
+  const stateName=picker.selectedOptions[0].textContent;
+  el('legislature-heading').textContent=stateName+"’s Legislature";
   if (state==='NE' && filter==='house') filter='all';
   syncTimeline();
   const compact=timelineArchive?.states[state]?.[year];

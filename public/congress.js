@@ -1,6 +1,6 @@
 import {syncElectionUrl,getYearPicker} from './election-routing.js?v=cleanup1';
 import {createEqualSeats} from './equal-seats.js?v=compact220261129';
-import {candidateKey,candidateColor,shadeCandidate,countyCandidates} from './candidate-colors.js?v=20261122blue';
+import {candidateKey,candidateColor,shadeCandidate,countyCandidates} from './candidate-colors.js?v=party-fix-20261205';
 import {resultHeading,attachMapResults,voteRows,voteShare} from './election-results.js';
 import {createElectionMap,loadCities,marginFill} from './map-view.js?v=20261122';
 import {syncExplorerLink} from './explorer-nav.js?v=cleanup1';

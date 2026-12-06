@@ -1,4 +1,4 @@
-const tones={D:['#369eea','#40bfea','#2460c4','#72bde6'],R:['#ed5969','#eea244','#ce78b7','#d07c4d'],O:['#ad86e8','#dfb74c','#55c7ad','#e582b4','#7ba2e5']};
+const tones={D:['#369eea','#40bfea','#2460c4','#72bde6'],R:['#ed5969','#f78387','#c92f44','#ffb0b5'],O:['#ad86e8','#dfb74c','#55c7ad','#e582b4','#7ba2e5']};
 export const candidateKey=name=>String(name).toLowerCase().replace(/[^a-z0-9]/g,'');
 export function candidateColor(race,name,party='O') {
   const names=(race?.candidates || []).filter(c=>c[1]===party).map(c=>candidateKey(c[0]));

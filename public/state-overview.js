@@ -132,7 +132,7 @@ function renderMap() {
   el('state-map-back').hidden = !state;
   el('state-map-title').textContent = state ? name(state)+' election map' : 'Election map';
   el('state-map').setAttribute('aria-label',state ? name(state)+' and neighboring states, election map' : 'Choose a state on the election map');
-  for (const label of el('state-map-labels').querySelectorAll('[data-label-state]')) label.style.display=label.dataset.labelState===state ? 'none' : '';
+  for (const label of el('state-map-labels').querySelectorAll('[data-label-state]')) label.style.display='';
   if (cameraState!==state) {
     const view = state ? fitBox(mapPaths.get(state).getBBox(),nationView,{minimum:72,padding:['06','48'].includes(state) ? 1.3 : 1.46}) : nationView;
     stateCamera(view,cameraState!==undefined,600);

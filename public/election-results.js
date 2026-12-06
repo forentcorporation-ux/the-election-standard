@@ -1,4 +1,4 @@
-import {candidateColor} from './candidate-colors.js?v=20261122blue';
+import {candidateColor} from './candidate-colors.js?v=party-fix-20261205';
 const number = new Intl.NumberFormat('en-US');
 const escape = value => String(value).replace(/[&<>"']/g, char =>
   ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));

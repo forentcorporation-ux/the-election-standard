@@ -1,5 +1,5 @@
 import {createEqualSeats} from './equal-seats.js?v=compact220261129';
-import {candidateColor,shadeCandidate} from './candidate-colors.js?v=20261122blue';
+import {candidateColor,shadeCandidate} from './candidate-colors.js?v=party-fix-20261205';
 import {countedVotes as originalCountedVotes,resultHeading,attachMapResults,voteRows,voteShare} from './election-results.js';
 import {createElectionMap,loadCities,marginFill,createMapMotion,fitBox} from './map-view.js?v=20261122';
 

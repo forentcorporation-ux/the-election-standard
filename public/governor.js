@@ -1,5 +1,5 @@
 import {syncElectionUrl,decodeElectionUrl,getYearPicker} from './election-routing.js?v=cleanup1';
-import {candidateColor,countyCandidates} from './candidate-colors.js?v=20261122blue';
+import {candidateColor,countyCandidates} from './candidate-colors.js?v=party-fix-20261205';
 import {resultHeading,attachMapResults,voteRows,voteShare} from './election-results.js';
 import {createElectionMap,loadCities,marginFill} from './map-view.js?v=20261122';
 import {syncExplorerLink} from './explorer-nav.js?v=cleanup1';

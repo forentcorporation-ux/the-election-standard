@@ -65,3 +65,13 @@ body{font-size:16px}
 /* Compact disclosure at the end of the 2026 results page. */
 .midterms-page .snapshot-notice{margin:24px 0 8px;padding:12px 0;border:0;border-top:1px solid #34405a;border-radius:0;background:transparent;gap:4px 12px;font-size:.8125rem;line-height:1.5}
 .midterms-page .snapshot-notice strong{flex-basis:auto;font-size:inherit;font-weight:600;color:#bfcbe0}
+
+/* Crawlable source citations, grouped for readability. */
+.source-register-group{margin:10px 0;border:1px solid #344963;border-radius:10px;padding:0 16px;background:#142136}
+.source-register-group summary{padding:14px 0;cursor:pointer;color:#e1edff;font-size:1rem;font-weight:650;line-height:1.5}
+.source-register-group summary span{color:#a9bdd8;font-weight:400}
+.source-register-group ul{padding-left:20px}
+.source-register-group li{margin:0 0 16px;color:#c3d4eb;line-height:1.6}
+.source-register-group small{display:block;font-size:.875rem;color:#9bb0ce;overflow-wrap:anywhere}
+.source-register-group a{color:#b5d9ff;overflow-wrap:anywhere}
+.source-register-group .source-register-group{background:transparent}

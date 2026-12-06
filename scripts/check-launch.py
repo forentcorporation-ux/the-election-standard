@@ -2,6 +2,7 @@
 import json,re,xml.etree.ElementTree as ET
 from pathlib import Path
 from html.parser import HTMLParser
+from source_catalog import collect_sources
 from urllib.parse import urlsplit,unquote
 root=Path('dist');errors=[];pages=list(root.glob('*.html'));checked=0
 class Page(HTMLParser):
@@ -33,7 +34,7 @@ for f in pages:
  if '<main' in s:
   assert 'class="skip-link"' in s,f.name
   assert 'class="site-footer"' in s,f.name
-  for name in ['about','methodology','contact','privacy','editorial-standards']:
+  for name in ['about','methodology','contact','privacy','terms','corrections','editorial-standards']:
    assert f'href="/{name}"' in s,(f.name,name)
  if f.name not in ['profiles.html']:
   for kind in ['rel="canonical"','property="og:image"','name="twitter:card"']:assert kind in s,(f.name,kind)
@@ -43,6 +44,18 @@ assert 'mailto:forentcorporation@gmail.com' in (root/'contact.js').read_text()
 assert 'Not a live feed' in (root/'midterms.html').read_text()
 assert 'setInterval' not in (root/'midterms.js').read_text()
 assert 'Austin' not in ''.join((root/x).read_text() for x in ['about.html','privacy.html','contact.html'])
+# Required policy pages must survive generation, navigation, and source-register assembly.
+for name in ['terms.html','corrections.html']:
+ assert name in parsed, name
+ assert len((root/name).read_text())>1500,name
+method_links=set(parsed['methodology.html'].links)
+for records in collect_sources(root):
+ for url in records:assert url in method_links,('missing methodology citation',url)
+privacy=(root/'privacy.html').read_text()
+for term in ['Google','cookies','third-party','web beacons','IP address','https://adssettings.google.com/']:
+ assert term in privacy,('missing privacy disclosure',term)
+assert 'mailto:forentcorporation@gmail.com' in (root/'contact.html').read_text()
+assert 'action=' not in (root/'contact.html').read_text(),'The report builder must not imply on-site delivery'
 tree=ET.parse(root/'sitemap.xml');locations=tree.findall('.//{*}loc');assert len(locations)>=20
 assert (root/'share-card.png').exists()
 for e in errors:print('FAIL',*e)

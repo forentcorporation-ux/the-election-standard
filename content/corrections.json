@@ -1,1 +1,7 @@
-[]
+[
+  {
+    "date": "2026-12-05",
+    "title": "Major-party coding in congressional results",
+    "description": "Corrected Tammy Duckworth and Chris Van Hollen from Other to Democratic in the 2022 Senate archive, along with related county party totals. The archive audit also corrected Democratic-NPL House labels in North Dakota and affected 2020 Senate county party totals. These were party classification and aggregation corrections, not changes to the underlying candidate vote counts."
+  }
+]

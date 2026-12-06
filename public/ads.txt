@@ -1,3 +1,1 @@
-# TODO: Replace pub-XXXXXXXXXXXXXXXX with your actual AdSense publisher ID.
-# Then remove the "# " from the following line.
-# google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0
+google.com, pub-2684729630091649, DIRECT, f08c47fec0942fa0

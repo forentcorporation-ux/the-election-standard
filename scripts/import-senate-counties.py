@@ -25,6 +25,8 @@ def main():
     for r in rows:
         groups[int(r['year']), r['state_fips']].append(r)
     audit = {'source': SOURCE, 'accepted': [], 'excluded': []}
+    names_path = OUT / 'county-names.json'
+    names = json.loads(names_path.read_text())
     total_counties = 0
     for year in range(1990, 2004, 2):
         path = OUT / f'senate-{year}.json'
@@ -70,6 +72,10 @@ def main():
                 if not sum(parts.values()):
                     continue
                 votes_by_county[fips] = list(parts.values())
+                if fips not in names:
+                    labels = {r['county_name'] for r in records}
+                    assert len(labels) == 1
+                    names[fips] = labels.pop()
             race.update(counties=votes_by_county, countyOtherGrouped=True,
                         countySource=SOURCE, countyNote=NOTE,
                         coverage='Statewide returns with historical county returns where available; other contests may be statewide-only.')
@@ -82,6 +88,7 @@ def main():
     index['sources'] = [r for r in index.get('sources', []) if r[1] != SOURCE] + [['Paul Heideman, historical Senate county returns (CC BY 4.0)', SOURCE]]
     index['coverage'] = '1928–2002 statewide returns; selected 1990–2002 regular contests also have county returns. Earlier years and excluded contests remain statewide-only. Odd-year specials are incomplete.'
     index_path.write_text(json.dumps(index, ensure_ascii=False, separators=(',', ':')) + '\n')
+    names_path.write_text(json.dumps(names, ensure_ascii=False, separators=(',', ':')) + '\n')
     (BASE / 'county-import-audit.json').write_text(json.dumps(audit, indent=2) + '\n')
     print(f'Added {total_counties:,} county-contest records across {len(audit["accepted"])} state-years; excluded {len(audit["excluded"])} for review.')
 

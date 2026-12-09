@@ -62,4 +62,7 @@ test('New county routes include real candidate numbers, attribution, history and
  assert.equal(missing.status,404);
  const special=(await read('public/data/congress/senate-1994.json'))['47'].find(r=>r.special);
  assert.equal(special.counties,undefined);
+ const virginia=await read('dist/data/routes/senate-1990.json');
+ assert.equal(virginia.states['51'].areas['51560'].name,'Clifton Forge City');
+ assert.equal(virginia.states['51'].areas['51780'].name,'South Boston City');
 });

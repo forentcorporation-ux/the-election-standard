@@ -39,6 +39,9 @@ for title, href, aliases in [
 for article in json.loads(Path('content/news.json').read_text()):
     add(article['title'],article['category'],'./news-'+article['slug']+'.html',article['summary'])
 
+for year in sorted(read('congress/senate-index')['years'],key=int):
+    add(year+' U.S. Senate elections','Historical statewide results','/senate/'+year,'senate federal election archive history')
+
 states = read('states')
 offices = {'governor':('Governor','governor.html'),'senate':('U.S. Senate','senate.html'),'house':('U.S. House','house.html')}
 archives = {year:read('overview/'+str(year)) for year in range(2004,2026)}

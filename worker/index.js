@@ -22,7 +22,7 @@ function page(template,title,description,path,heading,content,intro=description)
 }
 function notFound(){return new Response('<!doctype html><html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex"><title>Election result not found | The Election Standard</title><h1>Election result not found</h1><p>This election or reporting area is not in the archive.</p><a href="/elections">Browse available election results</a></html>',{status:404,headers:{'Content-Type':'text/html; charset=utf-8'}});}
 const links=(entries)=>'<ul class="route-links">'+entries.map(([url,name])=>`<li><a href="${esc(url)}">${esc(name)}</a></li>`).join('')+'</ul>';
-function table(rows,total){return `<div class="route-table"><table><caption>Archived vote totals</caption><thead><tr><th scope="col">Candidate / party</th><th scope="col">Votes</th><th scope="col">Share</th></tr></thead><tbody>${rows.map(r=>`<tr><th scope="row">${esc(r.name)}<small>${esc(r.label)}</small></th><td>${number(r.votes)}</td><td>${total?(r.votes/total*100).toFixed(1):'0.0'}%</td></tr>`).join('')}</tbody></table></div>`;}
+function table(rows,total){return `<div class="route-table"><table><caption>Archived vote totals</caption><thead><tr><th scope="col">Candidate / party</th><th scope="col">Votes</th><th scope="col">Share</th></tr></thead><tbody>${rows.map(r=>`<tr><th scope="row">${esc(r.name)}<small>${esc(r.label)}</small></th><td>${Number.isFinite(r.votes)?number(r.votes):'Unavailable'}</td><td>${total>0&&Number.isFinite(r.votes)?(r.votes/total*100).toFixed(1)+'%':'—'}</td></tr>`).join('')}</tbody></table></div>`;}
 async function results(env,office,year,code,area,raceId){
  if(office==='presidential'){
   if(area){const local=await json(env,`${year}-${code}`),r=local.rows.find(r=>r[0]===area);return {rows:presidentialRows(year,r.slice(2,5),local.candidates?.[area]||[],code),total:r[4]};}
@@ -42,7 +42,7 @@ async function results(env,office,year,code,area,raceId){
  }
  const selected=race?[race]:races.filter(r=>!r.special);
  const rows=selected.flatMap(r=>r.candidates.map(c=>({name:c[0],label:c[2],votes:c[3]}))).sort((a,b)=>b.votes-a.votes);
- return {rows,total:selected.reduce((a,r)=>a+r.total,0),note:!race?'Combined regular House district returns.':race.special?'Special election':race.round||''};
+ return {rows,total:selected.reduce((a,r)=>a+r.total,0),source:race?.source,note:!race?'Combined regular House district returns.':[race.special?'Special election':race.round||'',race.coverage,...(race.notes||[])].filter(Boolean).join(' ')};
 }
 export default {async fetch(request,env){
  const url=new URL(request.url),parts=url.pathname.split('/').filter(Boolean),key=parts[0]?.replace(/\.html$/,'');
@@ -93,9 +93,10 @@ export default {async fetch(request,env){
  const crumbsMarkup=crumbs.map(([u,n])=>`<a href="${u}"${u===path?' aria-current="page"':''}>${esc(n)}</a>`);
  if(area)crumbsMarkup.push(`<span aria-current="page">${esc(state.areas[area].name)}</span>`);
  let content=`<section id="election-route-content" class="route-results" aria-labelledby="route-results-heading"><nav class="route-breadcrumbs" aria-label="Breadcrumb">${crumbsMarkup.join(' <span aria-hidden="true">›</span> ')}</nav><h2 id="route-results-heading">${esc(year+' '+place+' '+titles[office]+' election results')}</h2><p class="county-result-summary">${esc(insight?.summary||description)}</p>`;
- if(info)content+=table(info.rows,info.total)+`<p class="route-total">Total votes: <strong>${number(info.total)}</strong>.${info.note?' <span class="route-note">'+esc(info.note)+'</span>':''}</p>`;
+ if(info)content+=table(info.rows,info.total)+`<p class="route-total">Total votes: <strong>${info.total>0?number(info.total):'Unavailable'}</strong>.${info.source?' <a href="'+esc(info.source)+'">Statewide data source</a>.':''}${info.note?' <span class="route-note">'+esc(info.note)+'</span>':''}</p>`;
 
- if(state)content+='<details'+(!area?' open':'')+'><summary>Browse local results in '+esc(state.name)+'</summary>'+links(Object.values(state.areas).map(a=>[`/${office}/${year}/${state.slug}/${a.slug}`,a.name]))+'</details>';
+ if(state&&!Object.keys(state.areas).length)content+='<p class="route-note">County-level returns are unavailable for this contest. The statewide candidate totals are shown above; no county votes are estimated.</p>';
+ else if(state)content+='<details'+(!area?' open':'')+'><summary>Browse local results in '+esc(state.name)+'</summary>'+links(Object.values(state.areas).map(a=>[`/${office}/${year}/${state.slug}/${a.slug}`,a.name]))+'</details>';
  else content+='<h3>Results by state</h3>'+links(Object.values(catalog.states).map(s=>[`/${office}/${year}/${s.slug}`,s.name]));
  const years=meta.years.filter(y=>!code||meta.states[y]?.includes(code));
  if(area&&history.length){

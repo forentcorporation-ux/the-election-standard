@@ -1,3 +1,4 @@
+import {isDecidedSenateRace,senateRaceName,congressionalMargin} from './senate-history.js';
 import {syncElectionUrl,getYearPicker} from './election-routing.js?v=cleanup1';
 import {createEqualSeats} from './equal-seats.js?v=compact220261129';
 import {candidateKey,candidateColor,shadeCandidate,countyCandidates} from './candidate-colors.js?v=party-fix-20261205';
@@ -53,12 +54,13 @@ export async function mountCongress(root,office,{url,signal}) {
   const stateName = code => states[code][1];
   const countyName = id => id==='AKD99' ? 'Federal overseas ballots (unassigned)' : id==='AK-UNASSIGNED' ? 'Write-ins not allocated to districts' : geo?.[id]?.[0] || countyNames?.[id] || id;
   const candidateRace = () => selectedRace() || (house && currentRaces().filter(r=>!r.special).length===1 ? currentRaces().find(r=>!r.special) : null);
+  const statewideOnly = () => !house && Boolean(state) && !Object.keys(localVotes()).length;
   const localVotes = () => selectedRace()?.counties || (house && !raceId ? stateCounties?.[state] : null) || {};
   const primaryRace = items => items.find(r => !r.special && r.round !== 'First round') || items.find(r => !r.special) || items[0];
   const firstRound = race => race.round === 'First round';
-  function margin(race) {
-    const [first,second] = race.candidates.filter(c => !c[4]);
-    return first?.[3] != null && second?.[3] != null && race.total ? pct(first[3]-second[3],race.total) : null;
+  const margin = congressionalMargin;
+  function raceContext(race){
+    return (race.notes||[]).map(note=>`<p class="archive-note">${esc(note)}</p>`).join('')+(race.source?`<p class="archive-source">${esc(race.coverage||'')} <a href="${esc(race.source)}">Statewide data source</a>${race.statusSource?` · <a href="${esc(race.statusSource)}">Historical context</a>`:''}</p>`:'');
   }
   function partyTotals(items) {
     const totals = {D:0,R:0,O:0};
@@ -66,7 +68,7 @@ export async function mountCongress(root,office,{url,signal}) {
     return totals;
   }
   function countedRaces(items) {
-    return items.filter(r => house ? !r.special : !firstRound(r));
+    return items.filter(r => house ? !r.special : isDecidedSenateRace(r));
   }
   function delegation(items) {
     const totals = partyTotals(countedRaces(items));
@@ -89,6 +91,7 @@ export async function mountCongress(root,office,{url,signal}) {
     return {items,total,tied,leader:first?.name || 'No returns',party:tied ? '' : first?.party,margin:gap,color:first && candidateColor(race,first.name,first.party)};
   }
   function raceName(race) {
+    if (!house) return senateRaceName(race);
     const type = house ? race.district === '0' ? 'At-large district' : 'District '+race.district : race.special ? 'Special election' : 'Regular election';
     return [type,house && race.special ? 'Special election' : '',race.round].filter(Boolean).join(' · ');
   }
@@ -151,7 +154,7 @@ export async function mountCongress(root,office,{url,signal}) {
     if (!state || (house && !race)) {
       const all = countedRaces(state ? items : Object.values(races).flat());
       const label = state ? stateName(state) : 'United States';
-      result.innerHTML = `<div class="eyebrow">${esc(label)} · ${year}</div><h2 class="result-headline">${all.length} ${house ? 'district seats' : 'decided Senate contests'}</h2>${counts(partyTotals(all))}<p>${state ? (countyView() ? 'Select a county to see votes across regular House districts, or choose a district above to narrow the results.' : 'Select a district to see its candidates and votes.') : house ? (seatView==='equal' ? 'Each tile represents one district seat. Select a tile for candidates and votes, or choose a state to zoom in.' : 'Select a state to explore its districts. State colors show the party that won the most seats.') : 'Select a state to see its Senate candidates. Gray states have no decided contest in this view.'}</p>`;
+      result.innerHTML = `<div class="eyebrow">${esc(label)} · ${year}</div><h2 class="result-headline">${all.length} ${house ? 'district seats' : 'decided Senate contests'}</h2>${counts(partyTotals(all))}${!house&&Object.values(races).flat().some(r=>r.outcome==='disputed')?'<p>Disputed elections are excluded from decided-win totals. Select their state for the stored tally and historical context.</p>':''}<p>${state ? (countyView() ? 'Select a county to see votes across regular House districts, or choose a district above to narrow the results.' : 'Select a district to see its candidates and votes.') : house ? (seatView==='equal' ? 'Each tile represents one district seat. Select a tile for candidates and votes, or choose a state to zoom in.' : 'Select a state to explore its districts. State colors show the party that won the most seats.') : 'Select a state to see its Senate candidates. Gray states have no decided contest in this view.'}</p>`;
       return;
     }
     if (!race) {
@@ -161,11 +164,11 @@ export async function mountCongress(root,office,{url,signal}) {
     }
     const [name,party] = winner(race);
     const gap = margin(race);
-    const headline = race.countyRound ? name+' led the first-choice count' : firstRound(race) ? name+' led' : race.total || race.candidates.length===1 ? name+' won' : 'Winner unavailable';
+    const headline = race.outcome==='disputed' ? 'Disputed election; no final winner recorded' : race.countyRound ? name+' led the first-choice count' : firstRound(race) ? name+' led' : race.total || race.candidates.length===1 ? name+' won' : 'Winner unavailable';
     const candidates = race.candidates.map(([name,party,label,votes,isWriteIn]) => ({name:isWriteIn && /^writein/i.test(name) ? 'Write-ins' : name,party,label:label || (isWriteIn ? 'Write-in' : parties[party][0]),votes}));
     result.innerHTML = `<div class="returns-enter">${resultHeading(location,year+' · '+raceName(race),
       headline+' · '+(gap == null ? '' : points(gap)+' margin · ')+(race.total ? fmt(race.total)+' reported votes' : 'Vote totals unavailable'))}
-      ${selector}${resultRows(candidates,race.total)}${race.rankedChoice ? `<details class="ranked-final" open><summary>Final ranked-choice result</summary>${resultRows(race.rankedChoice.candidates.map(([name,party,label,votes])=>({name,party,label,votes})),race.rankedChoice.total)}<p>Final continuing ballots: ${fmt(race.rankedChoice.total)}. Eliminated candidates and inactive ballots are excluded. Local maps above show first-choice votes.</p><a href="${esc(race.rankedChoice.source)}">Official ranked-choice tabulation</a></details>` : ''}<p>${race.counties ? (house && !countyView() ? 'Switch to Counties to explore this district’s local vote.' : 'Select a reporting area to see candidate totals.') : 'County returns are unavailable for this contest.'}</p></div>`;
+      ${selector}${resultRows(candidates,race.total)}${race.rankedChoice ? `<details class="ranked-final" open><summary>Final ranked-choice result</summary>${resultRows(race.rankedChoice.candidates.map(([name,party,label,votes])=>({name,party,label,votes})),race.rankedChoice.total)}<p>Final continuing ballots: ${fmt(race.rankedChoice.total)}. Eliminated candidates and inactive ballots are excluded. Local maps above show first-choice votes.</p><a href="${esc(race.rankedChoice.source)}">Official ranked-choice tabulation</a></details>` : ''}<p>${race.counties ? (house && !countyView() ? 'Switch to Counties to explore this district’s local vote.' : 'Select a reporting area to see candidate totals.') : 'County returns are unavailable for this contest.'}</p>${raceContext(race)}</div>`;
   }
 
   function svgPath(id,name,d,party,gap,hint,interactive,total,fill) {
@@ -186,7 +189,7 @@ export async function mountCongress(root,office,{url,signal}) {
     const tileMode = house && !countyView() && state && !geo;
     el('map-kicker').textContent = state ? 'LOCAL VIEW' : 'NATIONAL MAP';
     el('map-title').textContent = state ? stateName(state)+' '+title+' results' : house ? 'Who won the House seats' : 'Where Senate races were held';
-    el('map-tag').textContent = !state ? (house ? 'SEATS WON' : 'STATEWIDE RESULTS') : tileMode ? 'DISTRICT TILES' : countyView() ? 'COUNTY MAP' : 'DISTRICT MAP';
+    el('map-tag').textContent = !house && state && !Object.keys(localVotes()).length ? 'STATEWIDE RESULTS' : !state ? (house ? 'SEATS WON' : 'STATEWIDE RESULTS') : tileMode ? 'DISTRICT TILES' : countyView() ? 'COUNTY MAP' : 'DISTRICT MAP';
     el('map-scale').textContent = house && !state ? 'Darker = larger lead in seats won' : 'Lighter = closer · Darker = wider margin';
     tiles.hidden = !tileMode;
     if (tileMode) {
@@ -199,8 +202,8 @@ export async function mountCongress(root,office,{url,signal}) {
         return svgPath(id,name,path,party,margin,items.length ? `${totals.D} D · ${totals.R} R${totals.O ? ' · '+totals.O+' other' : ''}` : 'No race listed',id!=='11');
       }
       const selected = primaryRace(items);
-      const decided = selected && !firstRound(selected);
-      return svgPath(id,name,path,decided ? winner(selected)[1] : '',decided ? margin(selected)||0 : 0,selected ? winner(selected)[0]+(decided ? '' : ' led first round') : 'No race listed',id!=='11');
+      const decided = selected && isDecidedSenateRace(selected);
+      return svgPath(id,name,path,decided ? winner(selected)[1] : '',decided ? margin(selected)||0 : 0,selected ? selected.outcome==='disputed' ? 'Disputed election; no final winner recorded' : winner(selected)[0]+(decided ? '' : ' led first round') : 'No race listed',id!=='11');
     }).join('');
     const districtRaces = Object.fromEntries(items.filter(r => !r.special).map(r => [r.district,r]));
     const votes = localVotes();
@@ -222,7 +225,7 @@ export async function mountCongress(root,office,{url,signal}) {
       local:shapes.join(''),national,selected:countyView() ? county : raceId});
   }
   function focusLocal() {
-    const selected = countyView() ? county : raceId;
+    const selected = statewideOnly() ? raceId : countyView() ? county : raceId;
     for (const tile of tiles.querySelectorAll('button')) tile.setAttribute('aria-pressed',tile.dataset.tile===selected);
     if(house && seatView==='equal')drawEqualSeats();else electionMap.focus(selected);
     for (const button of el('tbody').querySelectorAll('[aria-pressed]')) {
@@ -235,12 +238,12 @@ export async function mountCongress(root,office,{url,signal}) {
   function renderTable() {
     const term = query.value.trim().toLowerCase();
     const items = currentRaces();
-    const mode = !state ? 'states' : countyView() ? 'counties' : 'districts';
+    const mode = !state ? 'states' : statewideOnly() ? 'statewide' : countyView() ? 'counties' : 'districts';
     const countyRace = mode==='counties' && candidateRace();
     const candidateColumns = countyRace ? countyRace.candidates.map(c=>c[0]) : [];
     const candidateKeys = candidateColumns.map(candidateKey);
-    const headers = {states:house ? ['State','Democratic','Republican','Other','Seats'] : ['State','Contest','Leader / winner','Party','Margin'],districts:['District','Leader / winner','Party','Votes cast','Margin'],counties:countyRace ? ['County / area','Candidate lead',...candidateColumns,'Unitemized / other','Margin'] : ['County / area','Party lead','Republican','Democratic','Other','Margin']}[mode];
-    const selected = countyView() ? county : raceId;
+    const headers = {statewide:['Contest','Leader / winner','Party','Votes cast','Margin'],states:house ? ['State','Democratic','Republican','Other','Seats'] : ['State','Contest','Leader / winner','Party','Margin'],districts:['District','Leader / winner','Party','Votes cast','Margin'],counties:countyRace ? ['County / area','Candidate lead',...candidateColumns,'Unitemized / other','Margin'] : ['County / area','Party lead','Republican','Democratic','Other','Margin']}[mode];
+    const selected = statewideOnly() ? raceId : countyView() ? county : raceId;
     const button = (id,name) => `<button class="rowbtn" data-row="${id}"${state ? ` aria-pressed="${id===selected}"` : ''}>${esc(name)}</button>`;
     const extra = i => state && i > 1 && i < headers.length-1 ? ' class="table-extra"' : '';
     const row = cells => '<tr>'+cells.map((cell,i) => `<td${extra(i)}>${cell}</td>`).join('')+'</tr>';
@@ -253,11 +256,11 @@ export async function mountCongress(root,office,{url,signal}) {
           return match(stateName(id),states[id][0]) ? [row([button(id,stateName(id)),totals.D,totals.R,totals.O,sum(Object.values(totals))])] : [];
         }
         return rs.filter(r => match(stateName(id),states[id][0],winner(r)[0])).map(r =>
-          row([button(id+':'+r.id,stateName(id)),esc(raceName(r)),esc(winner(r)[0]),esc(winner(r)[2] || parties[winner(r)[1]][0]),margin(r)==null ? '—' : points(margin(r))]));
+          row([button(id+':'+r.id,stateName(id)),esc(raceName(r)),esc(winner(r)[0]+(r.outcome==='disputed'?' (disputed tally)':'')),esc(winner(r)[2] || parties[winner(r)[1]][0]),margin(r)==null ? '—' : points(margin(r))]));
       });
-    } else if (!countyView()) {
+    } else if (!countyView() || statewideOnly()) {
       rows = items.filter(r => match(raceName(r),...r.candidates.map(c=>c[0]))).map(r =>
-        row([button(r.id,raceName(r)),esc(winner(r)[0]),esc(winner(r)[2] || parties[winner(r)[1]][0]),r.total ? fmt(r.total) : '—',margin(r)==null ? '—' : points(margin(r))]));
+        row([button(r.id,raceName(r)),esc(winner(r)[0]+(r.outcome==='disputed'?' (disputed tally)':'')),esc(winner(r)[2] || parties[winner(r)[1]][0]),r.total ? fmt(r.total) : '—',margin(r)==null ? '—' : points(margin(r))]));
     } else {
       rows = Object.entries(localVotes()).filter(([id]) => match(countyName(id))).sort((a,b) => countyName(a[0]).localeCompare(countyName(b[0]))).map(([id,v]) => {
         const local = countySummary(id);
@@ -265,9 +268,9 @@ export async function mountCongress(root,office,{url,signal}) {
         return row([button(id,countyName(id)),local.tied ? 'Tie' : esc(local.leader),...columns.map(fmt),points(local.margin)]);
       });
     }
-    el('list-title').textContent = {states:'State results',districts:'District contests',counties:'County & local results'}[mode];
-    el('list-note').textContent = {states:'Select a state to explore its results.',districts:'Select a district or special contest to see candidates.',counties:'Select a reporting area to see candidate totals.'}[mode];
-    query.placeholder = {states:'Search states',districts:'Search districts or candidates',counties:'Search counties'}[mode];
+    el('list-title').textContent = {statewide:'Statewide Senate contests',states:'State results',districts:'District contests',counties:'County & local results'}[mode];
+    el('list-note').textContent = {statewide:'Statewide totals only. Select a contest to see its candidates; county returns are unavailable.',states:'Select a state to explore its results.',districts:'Select a district or special contest to see candidates.',counties:'Select a reporting area to see candidate totals.'}[mode];
+    query.placeholder = {statewide:'Search contests or candidates',states:'Search states',districts:'Search districts or candidates',counties:'Search counties'}[mode];
     el('thead').innerHTML = '<tr>'+headers.map((label,i)=>`<th scope="col"${extra(i)}>${label}</th>`).join('')+'</tr>';
     el('tbody').innerHTML = rows.length ? rows.join('') : `<tr><td colspan="${headers.length}">${mode==='counties' && !Object.keys(localVotes()).length ? 'No county returns are available for this contest.' : 'No results match this view.'}</td></tr>`;
     for (const button of el('tbody').querySelectorAll('[aria-pressed=true]')) button.closest('tr').classList.add('selected');
@@ -434,7 +437,7 @@ export async function mountCongress(root,office,{url,signal}) {
         const key = e.target.closest('tr')?.querySelector('[data-row]')?.dataset.row;
         if (!key || busy || getSelection()?.toString()) return;
         if (!state) selectState(...key.split(':'));
-        else if (!countyView()) selectRace(key);
+        else if (!countyView() || statewideOnly()) selectRace(key);
         else selectCounty(key);
       });
       tiles.addEventListener('click',e=>{if (!busy && e.target.dataset.tile) selectRace(e.target.dataset.tile);});

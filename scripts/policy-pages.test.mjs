@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
+import vm from 'node:vm';
 import worker from '../worker/index.js';
 import {env} from './preview.mjs';
 const read=name=>readFile('dist/'+name,'utf8');
@@ -30,4 +31,46 @@ test('Contact describes an email draft and privacy discloses Google choices with
  assert.match(privacy,/https:\/\/adssettings\.google\.com\//);
  assert.match(privacy,/does not currently include Google AdSense advertising scripts/);
  assert.match(privacy,/no on-site advertising preference panel/);
+});
+test('About identifies the founder and both community pages expose the Contact Us sub-tab',async()=>{
+ const about=await read('about.html');
+ assert.match(about,/Austin Arthur/);
+ assert.match(about,/started The Election Standard in 2026/);
+ assert.match(about,/class="founder-portrait" src="\/images\/austin-arthur.webp"/);
+ for(const page of ['about.html','contact.html']){
+  const html=await read(page);
+  assert.match(html,/class="community-tabs"/);
+  assert.match(html,/<a href="\/contact"(?: aria-current="page")?>Contact Us<\/a>/);
+ }
+});
+test('Suggestions prepare safely encoded email to the existing inbox and correction links preserve context',async()=>{
+ async function contact(search=''){
+  const handlers={},nodes={};
+  const fields=Object.fromEntries(['type','name','office','year','area','page','message','source'].map(name=>[name,{value:name==='type'?'suggestion':'',maxLength:5000,addEventListener(){}}]));
+  const form={elements:{...fields,namedItem:name=>fields[name]},reportValidity:()=>true,addEventListener:(name,fn)=>handlers[name]=fn};
+  const location={search,href:''};
+  vm.runInNewContext(await read('contact.js'),{
+   document:{querySelector:selector=>selector==='#contact-form'?form:(nodes[selector]??={textContent:'',open:false,addEventListener(){}})},
+   location,URLSearchParams,
+  });
+  return {fields,location,handlers,nodes};
+ }
+ const suggestion=await contact();
+ suggestion.fields.name.value='Pat & Lee';
+ suggestion.fields.message.value='Could we compare 2008 & 2012? #Maps\nThank you!';
+ suggestion.handlers.submit({preventDefault(){}});
+ const draft=new URL(suggestion.location.href);
+ assert.equal(draft.protocol,'mailto:');
+ assert.equal(draft.pathname,'forentcorporation@gmail.com');
+ assert.equal(draft.searchParams.get('subject'),'The Election Standard: Suggestion or feature idea');
+ assert.ok(draft.searchParams.get('body').includes('Pat & Lee'));
+ assert.ok(draft.searchParams.get('body').includes('2008 & 2012? #Maps\nThank you!'));
+ assert.match(suggestion.nodes['#report-status'].textContent,/has not sent your message/);
+ const correction=await contact('?type=data&office=Senate&year=2022&area=Illinois&page=https%3A%2F%2Ftheelectionstandard.com%2Fsenate%2F2022%2Fillinois');
+ correction.fields.message.value='Please check this result.';
+ correction.handlers.submit({preventDefault(){}});
+ assert.equal(correction.nodes['#report-details'].open,true);
+ const body=new URL(correction.location.href).searchParams.get('body');
+ assert.ok(body.includes('Election year: 2022'));
+ assert.ok(body.includes('https://theelectionstandard.com/senate/2022/illinois'));
 });

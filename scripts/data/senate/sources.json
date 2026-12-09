@@ -1,0 +1,20 @@
+[
+  {
+    "repository": "SaiChrisZHANG/us-congress-1920-1974",
+    "commit": "060570e394b84bc5c1651610a3cf83744afdedd8",
+    "url": "https://raw.githubusercontent.com/SaiChrisZHANG/us-congress-1920-1974/060570e394b84bc5c1651610a3cf83744afdedd8/1920-1974-senate.csv",
+    "citation": "https://doi.org/10.7910/DVN/WBEYJN",
+    "sha256": "230c12c6073d6ff8c3af2ab48a2c092b66da7eb889d763a83f5f6ae112b7af53",
+    "license": "CC0-1.0",
+    "retrievedDate": "2026-12-08"
+  },
+  {
+    "repository": "MEDSL/constituency-returns",
+    "commit": "fe67c056502fc09ddb1ace2ff8f87c53233a744e",
+    "url": "https://raw.githubusercontent.com/MEDSL/constituency-returns/fe67c056502fc09ddb1ace2ff8f87c53233a744e/1976-2018-senate.csv",
+    "citation": "https://doi.org/10.7910/DVN/PEJ5QU",
+    "sha256": "8ab824d9acca70ad54dc69f9b191c5cea604cd5bbda2f8777e968cf25bada50e",
+    "license": "CC0-1.0",
+    "retrievedDate": "2026-12-08"
+  }
+]

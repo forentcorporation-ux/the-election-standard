@@ -6,7 +6,7 @@ from pathlib import Path
 from urllib.parse import unquote, urlsplit
 import json, re
 
-CITATION_KEYS = {'source', 'sources', 'countySource', 'localSource', 'nationalSource', 'flipSource'}
+CITATION_KEYS = {'source', 'sources', 'countySource', 'localSource', 'nationalSource', 'flipSource', 'statusSource'}
 PUBLISHERS = {
     'ballotpedia.org': 'Ballotpedia', 'doi.org': 'Research datasets (DOI records)',
     'en.wikipedia.org': 'Wikipedia (secondary compilations)',

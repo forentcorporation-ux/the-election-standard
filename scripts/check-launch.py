@@ -43,7 +43,8 @@ for f in ['contact.js','site-info.js']:
 assert 'mailto:forentcorporation@gmail.com' in (root/'contact.js').read_text()
 assert 'Not a live feed' in (root/'midterms.html').read_text()
 assert 'setInterval' not in (root/'midterms.js').read_text()
-assert 'Austin' not in ''.join((root/x).read_text() for x in ['about.html','privacy.html','contact.html'])
+assert 'Austin Arthur' in (root/'about.html').read_text()
+assert (root/'images/austin-arthur.webp').exists()
 # Required policy pages must survive generation, navigation, and source-register assembly.
 for name in ['terms.html','corrections.html']:
  assert name in parsed, name

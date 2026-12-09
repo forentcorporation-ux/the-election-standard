@@ -75,3 +75,22 @@ body{font-size:16px}
 .source-register-group small{display:block;font-size:.875rem;color:#9bb0ce;overflow-wrap:anywhere}
 .source-register-group a{color:#b5d9ff;overflow-wrap:anywhere}
 .source-register-group .source-register-group{background:transparent}
+
+/* A welcoming home for the people behind the publication. */
+.community-tabs{display:flex;gap:6px;padding:22px 0 0;border-bottom:1px solid #394f6e;max-width:1050px}
+.community-tabs a{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;margin-bottom:-1px;border-bottom:2px solid transparent;text-decoration:none;color:#aebfd8;font-weight:650}
+.community-tabs a[aria-current="page"]{border-bottom-color:#a9cffb;color:#f1f6ff}
+.community-tabs a:hover{color:#fff;background:#a9cffb0a}
+.founder-feature{display:grid;grid-template-columns:200px minmax(0,1fr);align-items:center;gap:36px;max-width:1050px;margin:0 0 42px;padding:32px;border:1px solid #394f6e;border-radius:20px;background:linear-gradient(125deg,#20334c,#142238 75%)}
+.founder-portrait{display:block;width:200px;height:200px;max-width:100%;border-radius:50%;object-fit:cover;object-position:50% 32%;border:4px solid #b5d9ff33;box-shadow:0 10px 30px #090e1c40}
+.founder-feature h2{font-size:clamp(1.65rem,3vw,2.5rem);line-height:1.15;letter-spacing:-.035em;margin:12px 0;color:#f1f6ff}
+.founder-feature p{font-size:1.1rem;line-height:1.75;color:#c7d7eb;max-width:48ch;margin:0 0 16px}
+.founder-signoff{font-size:.875rem;line-height:1.65;color:#a8bedc}
+.report-details{border-top:1px solid #394f6e;margin:4px 0 20px}
+.report-details summary{padding:16px 0;color:#b9d6fb;font-size:.9rem;line-height:1.6;cursor:pointer}
+.report-details summary span{color:#97afcc}
+.report-details[open] summary{margin-bottom:12px}
+.contact-sidebar p{margin:0;font-size:.9rem;line-height:1.7}
+.contact-sidebar a[href^="mailto:"]{overflow-wrap:anywhere}
+.report-form :is(input,select,textarea,button):focus-visible,.community-tabs a:focus-visible,.report-details summary:focus-visible{outline:2px solid #b5d9ff;outline-offset:4px}
+@media(max-width:600px){.founder-feature{grid-template-columns:minmax(0,1fr);gap:22px;padding:24px}.founder-portrait{width:160px;height:160px}.founder-feature p{font-size:1rem}.community-tabs{padding-top:12px}.community-tabs a{padding-inline:14px}}

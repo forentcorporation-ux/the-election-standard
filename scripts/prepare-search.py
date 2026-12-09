@@ -16,9 +16,9 @@ def add(title, detail, href, aliases=''):
 
 for title, href, aliases in [
     ('Home','./','the election standard landing'),
-    ('About The Election Standard','./about.html','mission civic education project'),
+    ('About The Election Standard','./about.html','Austin Arthur founder 2026 mission independent civic education project'),
     ('Methodology & Data Sources','./methodology.html','sources data margins swing county coverage snapshot'),
-    ('Contact & Corrections','./contact.html','report error bug email privacy request'),
+    ('Contact Us','./contact.html','suggestion feature idea feedback question report correction error bug email privacy request'),
     ('Editorial Standards','./editorial-standards.html','correction log sourcing authorship AI'),
     ('Privacy Policy','./privacy.html','data collection Google advertising contact privacy cookies'),
     ('Terms of Use','./terms.html','terms conditions reuse rights permissions'),

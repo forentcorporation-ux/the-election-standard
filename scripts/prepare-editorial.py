@@ -169,6 +169,8 @@ page('news.html','News & Analysis · The Election Standard',
 
 for article in articles:
     title=escape(article['title']);summary=escape(article['summary'])
+    author_name = str(article.get('author') or '').strip()
+    author = {'@type': 'Person', 'name': author_name} if author_name else {'@type': 'Organization', 'name': 'The Election Standard'}
     published=date.fromisoformat(article['published']).strftime('%B %d, %Y').replace(' 0',' ')
     headings=[]
     def heading(match):
@@ -185,9 +187,9 @@ for article in articles:
     related=[a for a in articles if a['slug']!=article['slug'] and a['category']==article['category']][:2]
     if len(related)<2:related += [a for a in articles if a['slug']!=article['slug'] and a not in related][:2-len(related)]
     label,href=article['link']
-    structured=json.dumps({'@context':'https://schema.org','@type':'Article','headline':article['title'],'description':article['summary'],'datePublished':article['published'],'author':{'@type':'Organization','name':'The Election Standard'},'publisher':{'@type':'Organization','name':'The Election Standard'},'articleSection':article['category']},ensure_ascii=False).replace('<','\u003c')
+    structured=json.dumps({'@context':'https://schema.org','@type':'Article','headline':article['title'],'description':article['summary'],'datePublished':article['published'],'author':author,'publisher':{'@type':'Organization','name':'The Election Standard'},'articleSection':article['category']},ensure_ascii=False).replace('<','\u003c')
     page('news-'+article['slug']+'.html',article['title']+' · The Election Standard',article['summary'],'./news.html',f'''
-<article class="news-article"><a class="news-back" href="./news.html">All stories</a><header class="article-header"><div class="editorial-meta"><span>{escape(article['type'])}</span><span>{escape(article['category'])}</span></div><h1>{title}</h1><p class="article-deck">{summary}</p><div class="article-byline"><span>By <strong>The Election Standard</strong></span><time datetime="{article['published']}">{published}</time>{updated}<span>{reading_time(article)} min read</span><button type="button" class="article-copy" id="article-copy">Copy link</button><span id="copy-status" role="status"></span></div></header>
+<article class="news-article"><a class="news-back" href="./news.html">All stories</a><header class="article-header"><div class="editorial-meta"><span>{escape(article['type'])}</span><span>{escape(article['category'])}</span></div><h1>{title}</h1><p class="article-deck">{summary}</p><div class="article-byline"><span>By <strong>{escape(author_name or "The Election Standard")}</strong></span><time datetime="{article['published']}">{published}</time>{updated}<span>{reading_time(article)} min read</span><button type="button" class="article-copy" id="article-copy">Copy link</button><span id="copy-status" role="status"></span></div></header>
 <figure class="article-figure"><img src="{escape(article['cover'])}" alt="{escape(article['imageAlt'])}" width="1200" height="720" fetchpriority="high"><figcaption>{escape(article['caption'])}</figcaption></figure>
 <div class="article-layout"><div class="article-content">{takeaway}{sections}{related_tool}{sources_html}</div><aside class="article-contents"><nav aria-label="In this article"><span class="news-eyebrow">IN THIS ARTICLE</span>{toc}</nav></aside></div></article>
 <section class="article-related" aria-labelledby="related-heading"><div class="editorial-section-heading"><h2 id="related-heading">Keep exploring</h2><a href="./news.html">All stories</a></div><div class="editorial-grid">{''.join(article_card(a) for a in related)}</div></section><footer class="editorial-footer"><a href="./news.html">News &amp; analysis</a><a href="./president.html#sources">Election data &amp; methodology</a></footer>

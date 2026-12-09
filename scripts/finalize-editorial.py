@@ -14,6 +14,9 @@ for path in Path('dist').glob('*.html'):
     if path.name.startswith('news-'):
         a=next(a for a in articles if path.name=='news-'+a['slug']+'.html')
         schema={'@context':'https://schema.org','@type':'Article','headline':a['title'],'description':a['summary'],'datePublished':a['published'],'author':{'@type':'Organization','name':cfg['name']},'publisher':{'@type':'Organization','name':cfg['name']},'image':origin+a['cover'],'mainEntityOfPage':origin+'/'+path.name,'articleSection':a['category']}
+        author_name = str(a.get('author') or '').strip()
+        if author_name:
+            schema['author'] = {'@type': 'Person', 'name': author_name}
         if a['updated']:schema['dateModified']=a['updated']
         structured=json.dumps(schema,ensure_ascii=False).replace('<','\\u003c')
         text=re.sub(r'(<script type="application/ld\+json">).*?(</script>)',lambda m:m[1]+structured+m[2],text,flags=re.S)

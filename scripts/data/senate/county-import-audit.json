@@ -1,0 +1,1507 @@
+{
+  "source": "https://doi.org/10.5281/zenodo.22976553",
+  "accepted": [
+    {
+      "year": 1990,
+      "state": "05",
+      "counties": 68,
+      "countyTotal": 494735,
+      "statewideTotal": 494735
+    },
+    {
+      "year": 1990,
+      "state": "08",
+      "counties": 63,
+      "countyTotal": 1022027,
+      "statewideTotal": 1022027
+    },
+    {
+      "year": 1990,
+      "state": "10",
+      "counties": 3,
+      "countyTotal": 180152,
+      "statewideTotal": 180157
+    },
+    {
+      "year": 1990,
+      "state": "13",
+      "counties": 159,
+      "countyTotal": 1033439,
+      "statewideTotal": 1033439
+    },
+    {
+      "year": 1990,
+      "state": "16",
+      "counties": 44,
+      "countyTotal": 315936,
+      "statewideTotal": 315936
+    },
+    {
+      "year": 1990,
+      "state": "17",
+      "counties": 102,
+      "countyTotal": 3251005,
+      "statewideTotal": 3251005
+    },
+    {
+      "year": 1990,
+      "state": "19",
+      "counties": 99,
+      "countyTotal": 983933,
+      "statewideTotal": 983933
+    },
+    {
+      "year": 1990,
+      "state": "21",
+      "counties": 120,
+      "countyTotal": 916010,
+      "statewideTotal": 916010
+    },
+    {
+      "year": 1990,
+      "state": "23",
+      "counties": 16,
+      "countyTotal": 520320,
+      "statewideTotal": 520320
+    },
+    {
+      "year": 1990,
+      "state": "26",
+      "counties": 83,
+      "countyTotal": 2560494,
+      "statewideTotal": 2560494
+    },
+    {
+      "year": 1990,
+      "state": "27",
+      "counties": 87,
+      "countyTotal": 1808045,
+      "statewideTotal": 1808045
+    },
+    {
+      "year": 1990,
+      "state": "28",
+      "counties": 81,
+      "countyTotal": 274244,
+      "statewideTotal": 274244
+    },
+    {
+      "year": 1990,
+      "state": "30",
+      "counties": 56,
+      "countyTotal": 319336,
+      "statewideTotal": 319336
+    },
+    {
+      "year": 1990,
+      "state": "31",
+      "counties": 93,
+      "countyTotal": 593828,
+      "statewideTotal": 593828
+    },
+    {
+      "year": 1990,
+      "state": "33",
+      "counties": 10,
+      "countyTotal": 291393,
+      "statewideTotal": 291393
+    },
+    {
+      "year": 1990,
+      "state": "34",
+      "counties": 21,
+      "countyTotal": 1938454,
+      "statewideTotal": 1938454
+    },
+    {
+      "year": 1990,
+      "state": "35",
+      "counties": 33,
+      "countyTotal": 406938,
+      "statewideTotal": 406938
+    },
+    {
+      "year": 1990,
+      "state": "37",
+      "counties": 100,
+      "countyTotal": 2069585,
+      "statewideTotal": 2069585
+    },
+    {
+      "year": 1990,
+      "state": "40",
+      "counties": 77,
+      "countyTotal": 884498,
+      "statewideTotal": 884498
+    },
+    {
+      "year": 1990,
+      "state": "41",
+      "counties": 36,
+      "countyTotal": 1099255,
+      "statewideTotal": 1099255
+    },
+    {
+      "year": 1990,
+      "state": "44",
+      "counties": 5,
+      "countyTotal": 364052,
+      "statewideTotal": 364062
+    },
+    {
+      "year": 1990,
+      "state": "45",
+      "counties": 46,
+      "countyTotal": 750716,
+      "statewideTotal": 750716
+    },
+    {
+      "year": 1990,
+      "state": "46",
+      "counties": 66,
+      "countyTotal": 258976,
+      "statewideTotal": 258976
+    },
+    {
+      "year": 1990,
+      "state": "47",
+      "counties": 95,
+      "countyTotal": 783922,
+      "statewideTotal": 783922
+    },
+    {
+      "year": 1990,
+      "state": "48",
+      "counties": 254,
+      "countyTotal": 3822157,
+      "statewideTotal": 3822157
+    },
+    {
+      "year": 1990,
+      "state": "51",
+      "counties": 136,
+      "countyTotal": 1083690,
+      "statewideTotal": 1083690
+    },
+    {
+      "year": 1990,
+      "state": "54",
+      "counties": 55,
+      "countyTotal": 404305,
+      "statewideTotal": 404305
+    },
+    {
+      "year": 1990,
+      "state": "56",
+      "counties": 23,
+      "countyTotal": 157632,
+      "statewideTotal": 157632
+    },
+    {
+      "year": 1992,
+      "state": "04",
+      "counties": 15,
+      "countyTotal": 1382051,
+      "statewideTotal": 1382051
+    },
+    {
+      "year": 1992,
+      "state": "05",
+      "counties": 75,
+      "countyTotal": 920008,
+      "statewideTotal": 920008
+    },
+    {
+      "year": 1992,
+      "state": "06",
+      "counties": 58,
+      "countyTotal": 10799703,
+      "statewideTotal": 10799703
+    },
+    {
+      "year": 1992,
+      "state": "08",
+      "counties": 63,
+      "countyTotal": 1552289,
+      "statewideTotal": 1552289
+    },
+    {
+      "year": 1992,
+      "state": "09",
+      "counties": 8,
+      "countyTotal": 1500661,
+      "statewideTotal": 1500661
+    },
+    {
+      "year": 1992,
+      "state": "12",
+      "counties": 67,
+      "countyTotal": 4962290,
+      "statewideTotal": 4962290
+    },
+    {
+      "year": 1992,
+      "state": "13",
+      "counties": 159,
+      "countyTotal": 1253991,
+      "statewideTotal": 1253991
+    },
+    {
+      "year": 1992,
+      "state": "16",
+      "counties": 44,
+      "countyTotal": 478504,
+      "statewideTotal": 478504
+    },
+    {
+      "year": 1992,
+      "state": "17",
+      "counties": 102,
+      "countyTotal": 4939558,
+      "statewideTotal": 4939558
+    },
+    {
+      "year": 1992,
+      "state": "18",
+      "counties": 92,
+      "countyTotal": 2211426,
+      "statewideTotal": 2211426
+    },
+    {
+      "year": 1992,
+      "state": "19",
+      "counties": 99,
+      "countyTotal": 1292494,
+      "statewideTotal": 1292494
+    },
+    {
+      "year": 1992,
+      "state": "20",
+      "counties": 105,
+      "countyTotal": 1126447,
+      "statewideTotal": 1126447
+    },
+    {
+      "year": 1992,
+      "state": "21",
+      "counties": 120,
+      "countyTotal": 1330858,
+      "statewideTotal": 1330858
+    },
+    {
+      "year": 1992,
+      "state": "29",
+      "counties": 115,
+      "countyTotal": 2354916,
+      "statewideTotal": 2354916
+    },
+    {
+      "year": 1992,
+      "state": "32",
+      "counties": 17,
+      "countyTotal": 495887,
+      "statewideTotal": 495887
+    },
+    {
+      "year": 1992,
+      "state": "37",
+      "counties": 100,
+      "countyTotal": 2577891,
+      "statewideTotal": 2577891
+    },
+    {
+      "year": 1992,
+      "state": "38",
+      "counties": 53,
+      "countyTotal": 303957,
+      "statewideTotal": 303957
+    },
+    {
+      "year": 1992,
+      "state": "39",
+      "counties": 88,
+      "countyTotal": 4793953,
+      "statewideTotal": 4793953
+    },
+    {
+      "year": 1992,
+      "state": "40",
+      "counties": 77,
+      "countyTotal": 1294423,
+      "statewideTotal": 1294423
+    },
+    {
+      "year": 1992,
+      "state": "41",
+      "counties": 36,
+      "countyTotal": 1376033,
+      "statewideTotal": 1376033
+    },
+    {
+      "year": 1992,
+      "state": "42",
+      "counties": 67,
+      "countyTotal": 4802410,
+      "statewideTotal": 4802410
+    },
+    {
+      "year": 1992,
+      "state": "45",
+      "counties": 46,
+      "countyTotal": 1180438,
+      "statewideTotal": 1180438
+    },
+    {
+      "year": 1992,
+      "state": "46",
+      "counties": 66,
+      "countyTotal": 334495,
+      "statewideTotal": 334495
+    },
+    {
+      "year": 1992,
+      "state": "49",
+      "counties": 29,
+      "countyTotal": 758479,
+      "statewideTotal": 758479
+    },
+    {
+      "year": 1992,
+      "state": "50",
+      "counties": 14,
+      "countyTotal": 285739,
+      "statewideTotal": 285739
+    },
+    {
+      "year": 1992,
+      "state": "53",
+      "counties": 39,
+      "countyTotal": 2218802,
+      "statewideTotal": 2218802
+    },
+    {
+      "year": 1992,
+      "state": "55",
+      "counties": 72,
+      "countyTotal": 2455124,
+      "statewideTotal": 2455124
+    },
+    {
+      "year": 1994,
+      "state": "04",
+      "counties": 15,
+      "countyTotal": 1119060,
+      "statewideTotal": 1119060
+    },
+    {
+      "year": 1994,
+      "state": "06",
+      "counties": 58,
+      "countyTotal": 8514089,
+      "statewideTotal": 8514089
+    },
+    {
+      "year": 1994,
+      "state": "09",
+      "counties": 8,
+      "countyTotal": 1079664,
+      "statewideTotal": 1079664
+    },
+    {
+      "year": 1994,
+      "state": "10",
+      "counties": 3,
+      "countyTotal": 199029,
+      "statewideTotal": 199000
+    },
+    {
+      "year": 1994,
+      "state": "12",
+      "counties": 67,
+      "countyTotal": 4106176,
+      "statewideTotal": 4106816
+    },
+    {
+      "year": 1994,
+      "state": "18",
+      "counties": 92,
+      "countyTotal": 1543568,
+      "statewideTotal": 1543568
+    },
+    {
+      "year": 1994,
+      "state": "23",
+      "counties": 16,
+      "countyTotal": 511733,
+      "statewideTotal": 511733
+    },
+    {
+      "year": 1994,
+      "state": "24",
+      "counties": 24,
+      "countyTotal": 1369104,
+      "statewideTotal": 1369101
+    },
+    {
+      "year": 1994,
+      "state": "25",
+      "counties": 14,
+      "countyTotal": 2179964,
+      "statewideTotal": 2179945
+    },
+    {
+      "year": 1994,
+      "state": "26",
+      "counties": 83,
+      "countyTotal": 3043385,
+      "statewideTotal": 3043385
+    },
+    {
+      "year": 1994,
+      "state": "27",
+      "counties": 87,
+      "countyTotal": 1772929,
+      "statewideTotal": 1772929
+    },
+    {
+      "year": 1994,
+      "state": "28",
+      "counties": 82,
+      "countyTotal": 608085,
+      "statewideTotal": 608085
+    },
+    {
+      "year": 1994,
+      "state": "29",
+      "counties": 115,
+      "countyTotal": 1775116,
+      "statewideTotal": 1775116
+    },
+    {
+      "year": 1994,
+      "state": "31",
+      "counties": 93,
+      "countyTotal": 579205,
+      "statewideTotal": 579205
+    },
+    {
+      "year": 1994,
+      "state": "32",
+      "counties": 17,
+      "countyTotal": 380530,
+      "statewideTotal": 380530
+    },
+    {
+      "year": 1994,
+      "state": "34",
+      "counties": 21,
+      "countyTotal": 2054887,
+      "statewideTotal": 2054887
+    },
+    {
+      "year": 1994,
+      "state": "35",
+      "counties": 33,
+      "countyTotal": 463196,
+      "statewideTotal": 463196
+    },
+    {
+      "year": 1994,
+      "state": "38",
+      "counties": 53,
+      "countyTotal": 236547,
+      "statewideTotal": 236547
+    },
+    {
+      "year": 1994,
+      "state": "39",
+      "counties": 88,
+      "countyTotal": 3436884,
+      "statewideTotal": 3436884
+    },
+    {
+      "year": 1994,
+      "state": "42",
+      "counties": 67,
+      "countyTotal": 3513361,
+      "statewideTotal": 3513361
+    },
+    {
+      "year": 1994,
+      "state": "44",
+      "counties": 5,
+      "countyTotal": 345388,
+      "statewideTotal": 345388
+    },
+    {
+      "year": 1994,
+      "state": "47",
+      "counties": 95,
+      "countyTotal": 1480391,
+      "statewideTotal": 1480391
+    },
+    {
+      "year": 1994,
+      "state": "48",
+      "counties": 254,
+      "countyTotal": 4279940,
+      "statewideTotal": 4279940
+    },
+    {
+      "year": 1994,
+      "state": "49",
+      "counties": 29,
+      "countyTotal": 519323,
+      "statewideTotal": 519304
+    },
+    {
+      "year": 1994,
+      "state": "50",
+      "counties": 14,
+      "countyTotal": 211672,
+      "statewideTotal": 211672
+    },
+    {
+      "year": 1994,
+      "state": "51",
+      "counties": 136,
+      "countyTotal": 2057463,
+      "statewideTotal": 2057463
+    },
+    {
+      "year": 1994,
+      "state": "53",
+      "counties": 39,
+      "countyTotal": 1700173,
+      "statewideTotal": 1700173
+    },
+    {
+      "year": 1994,
+      "state": "54",
+      "counties": 55,
+      "countyTotal": 420936,
+      "statewideTotal": 420936
+    },
+    {
+      "year": 1994,
+      "state": "55",
+      "counties": 72,
+      "countyTotal": 1565628,
+      "statewideTotal": 1565628
+    },
+    {
+      "year": 1994,
+      "state": "56",
+      "counties": 23,
+      "countyTotal": 201710,
+      "statewideTotal": 201710
+    },
+    {
+      "year": 1996,
+      "state": "01",
+      "counties": 67,
+      "countyTotal": 1499393,
+      "statewideTotal": 1499393
+    },
+    {
+      "year": 1996,
+      "state": "05",
+      "counties": 75,
+      "countyTotal": 846183,
+      "statewideTotal": 846183
+    },
+    {
+      "year": 1996,
+      "state": "10",
+      "counties": 3,
+      "countyTotal": 275591,
+      "statewideTotal": 275591
+    },
+    {
+      "year": 1996,
+      "state": "13",
+      "counties": 159,
+      "countyTotal": 2259232,
+      "statewideTotal": 2259224
+    },
+    {
+      "year": 1996,
+      "state": "16",
+      "counties": 44,
+      "countyTotal": 497233,
+      "statewideTotal": 497233
+    },
+    {
+      "year": 1996,
+      "state": "17",
+      "counties": 102,
+      "countyTotal": 4250722,
+      "statewideTotal": 4250722
+    },
+    {
+      "year": 1996,
+      "state": "19",
+      "counties": 99,
+      "countyTotal": 1224054,
+      "statewideTotal": 1224054
+    },
+    {
+      "year": 1996,
+      "state": "20",
+      "counties": 105,
+      "countyTotal": 1052300,
+      "statewideTotal": 1052300
+    },
+    {
+      "year": 1996,
+      "state": "21",
+      "counties": 120,
+      "countyTotal": 1307046,
+      "statewideTotal": 1307046
+    },
+    {
+      "year": 1996,
+      "state": "22",
+      "counties": 64,
+      "countyTotal": 1700102,
+      "statewideTotal": 1700102
+    },
+    {
+      "year": 1996,
+      "state": "23",
+      "counties": 16,
+      "countyTotal": 606777,
+      "statewideTotal": 606777
+    },
+    {
+      "year": 1996,
+      "state": "25",
+      "counties": 14,
+      "countyTotal": 2555886,
+      "statewideTotal": 2555942
+    },
+    {
+      "year": 1996,
+      "state": "26",
+      "counties": 83,
+      "countyTotal": 3762575,
+      "statewideTotal": 3762575
+    },
+    {
+      "year": 1996,
+      "state": "27",
+      "counties": 87,
+      "countyTotal": 2183062,
+      "statewideTotal": 2182905
+    },
+    {
+      "year": 1996,
+      "state": "28",
+      "counties": 82,
+      "countyTotal": 878662,
+      "statewideTotal": 878662
+    },
+    {
+      "year": 1996,
+      "state": "30",
+      "counties": 56,
+      "countyTotal": 407490,
+      "statewideTotal": 407490
+    },
+    {
+      "year": 1996,
+      "state": "33",
+      "counties": 10,
+      "countyTotal": 491966,
+      "statewideTotal": 491873
+    },
+    {
+      "year": 1996,
+      "state": "34",
+      "counties": 21,
+      "countyTotal": 2884106,
+      "statewideTotal": 2883466
+    },
+    {
+      "year": 1996,
+      "state": "35",
+      "counties": 33,
+      "countyTotal": 551821,
+      "statewideTotal": 551821
+    },
+    {
+      "year": 1996,
+      "state": "37",
+      "counties": 100,
+      "countyTotal": 2556456,
+      "statewideTotal": 2556456
+    },
+    {
+      "year": 1996,
+      "state": "40",
+      "counties": 77,
+      "countyTotal": 1183150,
+      "statewideTotal": 1183150
+    },
+    {
+      "year": 1996,
+      "state": "41",
+      "counties": 36,
+      "countyTotal": 1360230,
+      "statewideTotal": 1360230
+    },
+    {
+      "year": 1996,
+      "state": "46",
+      "counties": 66,
+      "countyTotal": 324487,
+      "statewideTotal": 324487
+    },
+    {
+      "year": 1996,
+      "state": "47",
+      "counties": 95,
+      "countyTotal": 1778664,
+      "statewideTotal": 1778664
+    },
+    {
+      "year": 1996,
+      "state": "48",
+      "counties": 254,
+      "countyTotal": 5527441,
+      "statewideTotal": 5527441
+    },
+    {
+      "year": 1996,
+      "state": "51",
+      "counties": 135,
+      "countyTotal": 2354715,
+      "statewideTotal": 2354715
+    },
+    {
+      "year": 1996,
+      "state": "54",
+      "counties": 55,
+      "countyTotal": 595614,
+      "statewideTotal": 595614
+    },
+    {
+      "year": 1996,
+      "state": "56",
+      "counties": 23,
+      "countyTotal": 211077,
+      "statewideTotal": 211077
+    },
+    {
+      "year": 1998,
+      "state": "01",
+      "counties": 67,
+      "countyTotal": 1293405,
+      "statewideTotal": 1293405
+    },
+    {
+      "year": 1998,
+      "state": "04",
+      "counties": 15,
+      "countyTotal": 1013280,
+      "statewideTotal": 1013280
+    },
+    {
+      "year": 1998,
+      "state": "06",
+      "counties": 58,
+      "countyTotal": 8314953,
+      "statewideTotal": 8311905
+    },
+    {
+      "year": 1998,
+      "state": "08",
+      "counties": 63,
+      "countyTotal": 1327235,
+      "statewideTotal": 1327235
+    },
+    {
+      "year": 1998,
+      "state": "09",
+      "counties": 8,
+      "countyTotal": 964457,
+      "statewideTotal": 964457
+    },
+    {
+      "year": 1998,
+      "state": "12",
+      "counties": 67,
+      "countyTotal": 3899261,
+      "statewideTotal": 3900162
+    },
+    {
+      "year": 1998,
+      "state": "13",
+      "counties": 159,
+      "countyTotal": 1753911,
+      "statewideTotal": 1753953
+    },
+    {
+      "year": 1998,
+      "state": "16",
+      "counties": 44,
+      "countyTotal": 378174,
+      "statewideTotal": 378174
+    },
+    {
+      "year": 1998,
+      "state": "17",
+      "counties": 102,
+      "countyTotal": 3394521,
+      "statewideTotal": 3394521
+    },
+    {
+      "year": 1998,
+      "state": "18",
+      "counties": 92,
+      "countyTotal": 1588617,
+      "statewideTotal": 1588617
+    },
+    {
+      "year": 1998,
+      "state": "19",
+      "counties": 99,
+      "countyTotal": 947907,
+      "statewideTotal": 947907
+    },
+    {
+      "year": 1998,
+      "state": "20",
+      "counties": 105,
+      "countyTotal": 727236,
+      "statewideTotal": 727236
+    },
+    {
+      "year": 1998,
+      "state": "21",
+      "counties": 120,
+      "countyTotal": 1145414,
+      "statewideTotal": 1145414
+    },
+    {
+      "year": 1998,
+      "state": "24",
+      "counties": 24,
+      "countyTotal": 1507447,
+      "statewideTotal": 1507447
+    },
+    {
+      "year": 1998,
+      "state": "29",
+      "counties": 115,
+      "countyTotal": 1576857,
+      "statewideTotal": 1576857
+    },
+    {
+      "year": 1998,
+      "state": "37",
+      "counties": 100,
+      "countyTotal": 2012143,
+      "statewideTotal": 2012143
+    },
+    {
+      "year": 1998,
+      "state": "38",
+      "counties": 53,
+      "countyTotal": 213358,
+      "statewideTotal": 213358
+    },
+    {
+      "year": 1998,
+      "state": "39",
+      "counties": 88,
+      "countyTotal": 3404351,
+      "statewideTotal": 3404351
+    },
+    {
+      "year": 1998,
+      "state": "40",
+      "counties": 77,
+      "countyTotal": 859713,
+      "statewideTotal": 859713
+    },
+    {
+      "year": 1998,
+      "state": "41",
+      "counties": 36,
+      "countyTotal": 1117747,
+      "statewideTotal": 1117747
+    },
+    {
+      "year": 1998,
+      "state": "42",
+      "counties": 67,
+      "countyTotal": 2957499,
+      "statewideTotal": 2957499
+    },
+    {
+      "year": 1998,
+      "state": "46",
+      "counties": 66,
+      "countyTotal": 262111,
+      "statewideTotal": 262111
+    },
+    {
+      "year": 1998,
+      "state": "49",
+      "counties": 29,
+      "countyTotal": 494909,
+      "statewideTotal": 494909
+    },
+    {
+      "year": 1998,
+      "state": "50",
+      "counties": 14,
+      "countyTotal": 214036,
+      "statewideTotal": 214036
+    },
+    {
+      "year": 1998,
+      "state": "53",
+      "counties": 39,
+      "countyTotal": 1888561,
+      "statewideTotal": 1888561
+    },
+    {
+      "year": 1998,
+      "state": "55",
+      "counties": 72,
+      "countyTotal": 1760836,
+      "statewideTotal": 1760836
+    },
+    {
+      "year": 2000,
+      "state": "04",
+      "counties": 15,
+      "countyTotal": 1397076,
+      "statewideTotal": 1397076
+    },
+    {
+      "year": 2000,
+      "state": "06",
+      "counties": 58,
+      "countyTotal": 10623614,
+      "statewideTotal": 10623608
+    },
+    {
+      "year": 2000,
+      "state": "09",
+      "counties": 8,
+      "countyTotal": 1311261,
+      "statewideTotal": 1311261
+    },
+    {
+      "year": 2000,
+      "state": "12",
+      "counties": 67,
+      "countyTotal": 5854763,
+      "statewideTotal": 5856731
+    },
+    {
+      "year": 2000,
+      "state": "18",
+      "counties": 92,
+      "countyTotal": 2145209,
+      "statewideTotal": 2145209
+    },
+    {
+      "year": 2000,
+      "state": "23",
+      "counties": 16,
+      "countyTotal": 634872,
+      "statewideTotal": 634872
+    },
+    {
+      "year": 2000,
+      "state": "24",
+      "counties": 24,
+      "countyTotal": 1946898,
+      "statewideTotal": 1946898
+    },
+    {
+      "year": 2000,
+      "state": "26",
+      "counties": 83,
+      "countyTotal": 4167685,
+      "statewideTotal": 4167685
+    },
+    {
+      "year": 2000,
+      "state": "27",
+      "counties": 87,
+      "countyTotal": 2419520,
+      "statewideTotal": 2419520
+    },
+    {
+      "year": 2000,
+      "state": "28",
+      "counties": 82,
+      "countyTotal": 994144,
+      "statewideTotal": 994144
+    },
+    {
+      "year": 2000,
+      "state": "29",
+      "counties": 115,
+      "countyTotal": 2361586,
+      "statewideTotal": 2361586
+    },
+    {
+      "year": 2000,
+      "state": "30",
+      "counties": 56,
+      "countyTotal": 411601,
+      "statewideTotal": 411601
+    },
+    {
+      "year": 2000,
+      "state": "31",
+      "counties": 93,
+      "countyTotal": 692344,
+      "statewideTotal": 692350
+    },
+    {
+      "year": 2000,
+      "state": "34",
+      "counties": 21,
+      "countyTotal": 3015662,
+      "statewideTotal": 3015662
+    },
+    {
+      "year": 2000,
+      "state": "35",
+      "counties": 33,
+      "countyTotal": 589526,
+      "statewideTotal": 589526
+    },
+    {
+      "year": 2000,
+      "state": "38",
+      "counties": 53,
+      "countyTotal": 287539,
+      "statewideTotal": 287539
+    },
+    {
+      "year": 2000,
+      "state": "39",
+      "counties": 88,
+      "countyTotal": 4448801,
+      "statewideTotal": 4448801
+    },
+    {
+      "year": 2000,
+      "state": "42",
+      "counties": 67,
+      "countyTotal": 4735116,
+      "statewideTotal": 4735116
+    },
+    {
+      "year": 2000,
+      "state": "44",
+      "counties": 5,
+      "countyTotal": 391353,
+      "statewideTotal": 391353
+    },
+    {
+      "year": 2000,
+      "state": "47",
+      "counties": 95,
+      "countyTotal": 1928613,
+      "statewideTotal": 1928613
+    },
+    {
+      "year": 2000,
+      "state": "49",
+      "counties": 29,
+      "countyTotal": 769704,
+      "statewideTotal": 769704
+    },
+    {
+      "year": 2000,
+      "state": "50",
+      "counties": 14,
+      "countyTotal": 288500,
+      "statewideTotal": 288500
+    },
+    {
+      "year": 2000,
+      "state": "51",
+      "counties": 135,
+      "countyTotal": 2718301,
+      "statewideTotal": 2718301
+    },
+    {
+      "year": 2000,
+      "state": "53",
+      "counties": 39,
+      "countyTotal": 2461379,
+      "statewideTotal": 2461379
+    },
+    {
+      "year": 2000,
+      "state": "54",
+      "counties": 55,
+      "countyTotal": 603477,
+      "statewideTotal": 603477
+    },
+    {
+      "year": 2000,
+      "state": "55",
+      "counties": 72,
+      "countyTotal": 2540083,
+      "statewideTotal": 2540083
+    },
+    {
+      "year": 2000,
+      "state": "56",
+      "counties": 23,
+      "countyTotal": 213659,
+      "statewideTotal": 213659
+    },
+    {
+      "year": 2002,
+      "state": "01",
+      "counties": 67,
+      "countyTotal": 1353023,
+      "statewideTotal": 1353023
+    },
+    {
+      "year": 2002,
+      "state": "05",
+      "counties": 75,
+      "countyTotal": 803959,
+      "statewideTotal": 804121
+    },
+    {
+      "year": 2002,
+      "state": "08",
+      "counties": 64,
+      "countyTotal": 1416082,
+      "statewideTotal": 1416082
+    },
+    {
+      "year": 2002,
+      "state": "10",
+      "counties": 3,
+      "countyTotal": 232314,
+      "statewideTotal": 232314
+    },
+    {
+      "year": 2002,
+      "state": "16",
+      "counties": 44,
+      "countyTotal": 408544,
+      "statewideTotal": 408544
+    },
+    {
+      "year": 2002,
+      "state": "17",
+      "counties": 102,
+      "countyTotal": 3486851,
+      "statewideTotal": 3486851
+    },
+    {
+      "year": 2002,
+      "state": "19",
+      "counties": 99,
+      "countyTotal": 1023075,
+      "statewideTotal": 1023075
+    },
+    {
+      "year": 2002,
+      "state": "20",
+      "counties": 105,
+      "countyTotal": 776850,
+      "statewideTotal": 776850
+    },
+    {
+      "year": 2002,
+      "state": "23",
+      "counties": 16,
+      "countyTotal": 504899,
+      "statewideTotal": 504899
+    },
+    {
+      "year": 2002,
+      "state": "26",
+      "counties": 83,
+      "countyTotal": 3129287,
+      "statewideTotal": 3129287
+    },
+    {
+      "year": 2002,
+      "state": "28",
+      "counties": 82,
+      "countyTotal": 630495,
+      "statewideTotal": 630495
+    },
+    {
+      "year": 2002,
+      "state": "30",
+      "counties": 56,
+      "countyTotal": 326537,
+      "statewideTotal": 326537
+    },
+    {
+      "year": 2002,
+      "state": "31",
+      "counties": 93,
+      "countyTotal": 480217,
+      "statewideTotal": 480217
+    },
+    {
+      "year": 2002,
+      "state": "33",
+      "counties": 10,
+      "countyTotal": 447135,
+      "statewideTotal": 447135
+    },
+    {
+      "year": 2002,
+      "state": "34",
+      "counties": 21,
+      "countyTotal": 2112604,
+      "statewideTotal": 2112604
+    },
+    {
+      "year": 2002,
+      "state": "37",
+      "counties": 100,
+      "countyTotal": 2331181,
+      "statewideTotal": 2331181
+    },
+    {
+      "year": 2002,
+      "state": "40",
+      "counties": 77,
+      "countyTotal": 1018424,
+      "statewideTotal": 1018424
+    },
+    {
+      "year": 2002,
+      "state": "41",
+      "counties": 36,
+      "countyTotal": 1267221,
+      "statewideTotal": 1267221
+    },
+    {
+      "year": 2002,
+      "state": "46",
+      "counties": 66,
+      "countyTotal": 337508,
+      "statewideTotal": 337501
+    },
+    {
+      "year": 2002,
+      "state": "47",
+      "counties": 95,
+      "countyTotal": 1642421,
+      "statewideTotal": 1642432
+    },
+    {
+      "year": 2002,
+      "state": "48",
+      "counties": 254,
+      "countyTotal": 4514012,
+      "statewideTotal": 4514012
+    },
+    {
+      "year": 2002,
+      "state": "51",
+      "counties": 134,
+      "countyTotal": 1489422,
+      "statewideTotal": 1489422
+    },
+    {
+      "year": 2002,
+      "state": "54",
+      "counties": 55,
+      "countyTotal": 436183,
+      "statewideTotal": 436183
+    },
+    {
+      "year": 2002,
+      "state": "56",
+      "counties": 23,
+      "countyTotal": 183280,
+      "statewideTotal": 183280
+    }
+  ],
+  "excluded": [
+    {
+      "year": 1990,
+      "state": "01",
+      "reason": "County party totals differ materially from the separate statewide archive."
+    },
+    {
+      "year": 1990,
+      "state": "20",
+      "reason": "County party totals differ materially from the separate statewide archive."
+    },
+    {
+      "year": 1990,
+      "state": "22",
+      "reason": "No unambiguous regular contest with a usable statewide tally."
+    },
+    {
+      "year": 1990,
+      "state": "25",
+      "reason": "County party totals differ materially from the separate statewide archive."
+    },
+    {
+      "year": 1992,
+      "state": "01",
+      "reason": "County party totals differ materially from the separate statewide archive."
+    },
+    {
+      "year": 1992,
+      "state": "22",
+      "reason": "No unambiguous regular contest with a usable statewide tally."
+    },
+    {
+      "year": 1992,
+      "state": "24",
+      "reason": "County party totals differ materially from the separate statewide archive."
+    },
+    {
+      "year": 1992,
+      "state": "33",
+      "reason": "County party totals differ materially from the separate statewide archive."
+    },
+    {
+      "year": 1992,
+      "state": "36",
+      "reason": "County party totals differ materially from the separate statewide archive."
+    },
+    {
+      "year": 1994,
+      "state": "30",
+      "reason": "County party totals differ materially from the separate statewide archive."
+    },
+    {
+      "year": 1994,
+      "state": "36",
+      "reason": "County party totals differ materially from the separate statewide archive."
+    },
+    {
+      "year": 1996,
+      "state": "08",
+      "reason": "County party totals differ materially from the separate statewide archive."
+    },
+    {
+      "year": 1996,
+      "state": "31",
+      "reason": "County party totals differ materially from the separate statewide archive."
+    },
+    {
+      "year": 1996,
+      "state": "44",
+      "reason": "County party totals differ materially from the separate statewide archive."
+    },
+    {
+      "year": 1996,
+      "state": "45",
+      "reason": "County party totals differ materially from the separate statewide archive."
+    },
+    {
+      "year": 1998,
+      "state": "05",
+      "reason": "County party totals differ materially from the separate statewide archive."
+    },
+    {
+      "year": 1998,
+      "state": "22",
+      "reason": "Major-party nominee cannot be mapped unambiguously."
+    },
+    {
+      "year": 1998,
+      "state": "32",
+      "reason": "County party totals differ materially from the separate statewide archive."
+    },
+    {
+      "year": 1998,
+      "state": "33",
+      "reason": "County party totals differ materially from the separate statewide archive."
+    },
+    {
+      "year": 1998,
+      "state": "36",
+      "reason": "County party totals differ materially from the separate statewide archive."
+    },
+    {
+      "year": 1998,
+      "state": "45",
+      "reason": "County party totals differ materially from the separate statewide archive."
+    },
+    {
+      "year": 2000,
+      "state": "10",
+      "reason": "County party totals differ materially from the separate statewide archive."
+    },
+    {
+      "year": 2000,
+      "state": "25",
+      "reason": "County party totals differ materially from the separate statewide archive."
+    },
+    {
+      "year": 2000,
+      "state": "32",
+      "reason": "County party totals differ materially from the separate statewide archive."
+    },
+    {
+      "year": 2000,
+      "state": "36",
+      "reason": "County party totals differ materially from the separate statewide archive."
+    },
+    {
+      "year": 2000,
+      "state": "48",
+      "reason": "County party totals differ materially from the separate statewide archive."
+    },
+    {
+      "year": 2002,
+      "state": "13",
+      "reason": "County party totals differ materially from the separate statewide archive."
+    },
+    {
+      "year": 2002,
+      "state": "21",
+      "reason": "County party totals differ materially from the separate statewide archive."
+    },
+    {
+      "year": 2002,
+      "state": "22",
+      "reason": "Major-party nominee cannot be mapped unambiguously."
+    },
+    {
+      "year": 2002,
+      "state": "25",
+      "reason": "County party totals differ materially from the separate statewide archive."
+    },
+    {
+      "year": 2002,
+      "state": "27",
+      "reason": "Major-party nominee cannot be mapped unambiguously."
+    },
+    {
+      "year": 2002,
+      "state": "35",
+      "reason": "County party totals differ materially from the separate statewide archive."
+    },
+    {
+      "year": 2002,
+      "state": "44",
+      "reason": "County party totals differ materially from the separate statewide archive."
+    },
+    {
+      "year": 2002,
+      "state": "45",
+      "reason": "County party totals differ materially from the separate statewide archive."
+    }
+  ]
+}

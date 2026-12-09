@@ -1,0 +1,8 @@
+{
+  "citation": "Heideman, Paul (2026). U.S. county-level election results: President, U.S. House and U.S. Senate, 1990\u20132024, v1.0.0.",
+  "doi": "https://doi.org/10.5281/zenodo.22976553",
+  "license": "CC BY 4.0 (compilation); underlying source terms in county-provenance.csv.gz",
+  "retrieved": "2026-12-09",
+  "input": "1990\u20132002 Senate subset of us_county_results_long.csv; original values retained",
+  "originalSHA256": "da8736c5e6e288b603c2b8a148333ecb3f6363cd6df3521a432fd2e128dfbd04"
+}

@@ -36,7 +36,7 @@ async function results(env,office,year,code,area,raceId){
  const regular=races.filter(r=>!r.special);
  const race=office==='governor'?races[0]:races.find(r=>r.id===raceId)||(office==='senate'?primary(races):regular.length===1?regular[0]:null);
  if(area){
-  if(race){if(!race.counties?.[area])return null;const rows=countyCandidates(race,area);return {rows,total:race.counties[area].reduce((a,b)=>a+b,0),note:race.special?'Special election':race.round||''};}
+  if(race){if(!race.counties?.[area])return null;const rows=countyCandidates(race,area);return {rows,total:race.counties[area].reduce((a,b)=>a+b,0),source:race.countySource,note:[race.special?'Special election':race.round||'',race.countyNote].filter(Boolean).join(' ')};}
   const counties=await json(env,`congress/house-counties-${year}`),votes=counties[code]?.[area];if(!votes)return null;
   return {rows:countyCandidates({counties:{[area]:votes},candidates:[]},area),total:votes.reduce((a,b)=>a+b,0),note:'Combined U.S. House returns across districts; candidate-level results are available by selecting a district in the map.'};
  }
@@ -93,7 +93,7 @@ export default {async fetch(request,env){
  const crumbsMarkup=crumbs.map(([u,n])=>`<a href="${u}"${u===path?' aria-current="page"':''}>${esc(n)}</a>`);
  if(area)crumbsMarkup.push(`<span aria-current="page">${esc(state.areas[area].name)}</span>`);
  let content=`<section id="election-route-content" class="route-results" aria-labelledby="route-results-heading"><nav class="route-breadcrumbs" aria-label="Breadcrumb">${crumbsMarkup.join(' <span aria-hidden="true">›</span> ')}</nav><h2 id="route-results-heading">${esc(year+' '+place+' '+titles[office]+' election results')}</h2><p class="county-result-summary">${esc(insight?.summary||description)}</p>`;
- if(info)content+=table(info.rows,info.total)+`<p class="route-total">Total votes: <strong>${info.total>0?number(info.total):'Unavailable'}</strong>.${info.source?' <a href="'+esc(info.source)+'">Statewide data source</a>.':''}${info.note?' <span class="route-note">'+esc(info.note)+'</span>':''}</p>`;
+ if(info)content+=table(info.rows,info.total)+`<p class="route-total">Total votes: <strong>${info.total>0?number(info.total):'Unavailable'}</strong>.${info.source?' <a href="'+esc(info.source)+'">'+(area?'County data source':'Statewide data source')+'</a>.':''}${info.note?' <span class="route-note">'+esc(info.note)+'</span>':''}</p>`;
 
  if(state&&!Object.keys(state.areas).length)content+='<p class="route-note">County-level returns are unavailable for this contest. The statewide candidate totals are shown above; no county votes are estimated.</p>';
  else if(state)content+='<details'+(!area?' open':'')+'><summary>Browse local results in '+esc(state.name)+'</summary>'+links(Object.values(state.areas).map(a=>[`/${office}/${year}/${state.slug}/${a.slug}`,a.name]))+'</details>';

@@ -1,7 +1,7 @@
 import {isDecidedSenateRace,senateRaceName,congressionalMargin} from './senate-history.js';
 import {syncElectionUrl,getYearPicker} from './election-routing.js?v=cleanup1';
 import {createEqualSeats} from './equal-seats.js?v=compact220261129';
-import {candidateKey,candidateColor,shadeCandidate,countyCandidates} from './candidate-colors.js?v=party-fix-20261205';
+import {candidateKey,candidateColor,shadeCandidate,countyCandidates} from './candidate-colors.js?v=countyhistory-20261209';
 import {resultHeading,attachMapResults,voteRows,voteShare} from './election-results.js';
 import {createElectionMap,loadCities,marginFill} from './map-view.js?v=20261122';
 import {syncExplorerLink} from './explorer-nav.js?v=cleanup1';
@@ -302,6 +302,7 @@ export async function mountCongress(root,office,{url,signal}) {
     const unit = districts ? 'reporting districts' : 'counties / equivalents';
     note.innerHTML = `<strong>${covered}${house && race ? '' : ' of '+expected} ${unit} with returns</strong><span>${covered ? fmt(total)+' county-reported votes' : 'County vote totals are unavailable for this contest.'}${house ? (race ? ' · Selected district only' : ' · Combined regular House races') : ''}</span>`;
     if (race && total && race.total !== total) note.innerHTML += `<span>County sum differs from the statewide/district tally by ${fmt(Math.abs(race.total-total))} votes. Source coverage and counting rounds can differ.</span>`;
+    if (race?.countyNote) note.innerHTML += `<span>${esc(race.countyNote)}</span>`;
     if (house && !race && !candidateRace()) note.innerHTML += '<span>Some unopposed seats have no tabulated votes. County counts can reflect earlier ranked-choice rounds. Missing returns are gray; no votes are estimated.</span>';
     const historical = Object.keys(votes).filter(id=>!geo?.[id]).length;
     if (historical) note.innerHTML += `<span>${historical} additional reporting area${historical===1 ? '' : 's'} appear only in the table; no mapped district is assigned to them.</span>`;

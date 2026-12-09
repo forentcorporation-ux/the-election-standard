@@ -23,7 +23,11 @@ test('The historical Senate extension covers every even year from 1928 through 2
     assert.ok(r.candidates.length);
     assert.ok(Number.isInteger(r.total)&&r.total>=0);
     assert.ok(r.source.startsWith('https://doi.org/'));
-    assert.equal(r.counties,undefined,'No county votes may be inferred from statewide returns');
+    if(r.counties){
+     assert.ok(year>=1990,'Earlier county returns are not imported yet');
+     assert.equal(r.countySource,'https://doi.org/10.5281/zenodo.22976553');
+     assert.ok(!r.special&&r.round!=='First round');
+    }
     let sum=0;
     for(const [name,party,label,votes] of r.candidates){
      assert.ok(name&&label);
@@ -97,7 +101,7 @@ test('New years get crawlable state routes, accurate source notes, search entrie
   assert.equal(response.status,200);
   const html=await response.text();
   assert.ok(html.includes(candidate));
-  assert.match(html,/County-level returns are unavailable/);
+  if(year<1990)assert.match(html,/County-level returns are unavailable/);
   assert.match(html,/Statewide data source/);
  }
  const absent=await worker.fetch(new Request('https://theelectionstandard.com/senate/1928/minnesota/hennepin-county'),env);

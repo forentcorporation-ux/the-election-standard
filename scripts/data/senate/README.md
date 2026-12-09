@@ -50,3 +50,27 @@ Display names are title-cased and one malformed pair of quotation marks is
 repaired. Source spelling is otherwise retained; it has not been independently
 verified for every candidate. These sources are compilations of election records,
 not a claim of a new certification or a verified present-day officeholder roster.
+
+## Historical county returns (first batch)
+
+The statewide importer also runs `import-senate-counties.py`, which can be run
+separately. It uses the committed 1990–2002 Senate subset of Paul Heideman
+(2026), *U.S. county-level election results*, v1.0.0,
+https://doi.org/10.5281/zenodo.22976553 (compilation: CC BY 4.0).
+These state-years originate in the Algara & Amlani historical dataset (CC0).
+`county-sources.json` records the full original CSV checksum;
+`county-provenance.csv.gz` retains the applicable upstream source metadata.
+Source CSV values are unchanged in the filtered, losslessly compressed input.
+
+Only regular contests are imported. Each party's county sum must agree with
+the independent statewide archive within 0.1% or 20 votes, whichever is greater.
+This is a conservative screening rule, not a certification claim. Records with
+wrong-round, fusion-line or other material discrepancies are withheld, not
+rescaled. `county-import-audit.json` lists accepted and excluded state-years.
+
+The batch adds 12,760 county-contest records in 190 state-years, 1990–2002.
+The two major-party nominees are named only where the statewide party match is
+unambiguous. Other candidates remain explicitly grouped; they are not assigned
+to an individual independent/minor-party candidate. Missing or zero-total
+county rows are not converted into election pages. Specials, 1928–1988 and the
+34 excluded state-years remain statewide-only. Existing 2004+ data is untouched.

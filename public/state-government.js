@@ -27,7 +27,7 @@ export function renderGovernment(container,profile,abbr,links,currentGovernor) {
   const status=governmentStatus(government,abbr);
   container.replaceChildren();container.hidden=false;
   container.className='state-government is-'+status.tone;
-  container.append(node('div',government ? government.year+' ELECTION SNAPSHOT' : 'STATE GOVERNMENT','government-date'),node('h3',status.title),node('p',status.description));
+  snapshot(container,government,status);
   if (!government) return;
   const grid=node('div','','government-offices');
   const governor=currentGovernor || government.governor;
@@ -35,13 +35,14 @@ export function renderGovernment(container,profile,abbr,links,currentGovernor) {
   const governorCard=node('a','','government-office government-governor tone-'+governorTone);
   governorCard.href=currentGovernor ? currentGovernor.biography : links.governor;
   const governorHead=node('div','','government-card-heading');
-  governorHead.append(node('span',currentGovernor ? 'Current governor' : 'Governor','government-office-label'),node('span',parties[governor?.party] || 'Not established','government-party-badge'));
+  governorHead.append(node('span',parties[governor?.party] || 'Independent / other','government-party-badge'));
   const spotlight=node('div','','government-governor-spotlight');
   const initials=governor?.name.trim().split(/\s+/).filter(Boolean).map(word=>word[0]);
   const monogram=node('span',initials?.length ? initials[0]+(initials.length>1 ? initials.at(-1) : '') : '—','government-monogram');
   monogram.setAttribute('aria-hidden','true');
   const person=node('div');
-  person.append(node('strong',governor?.name || 'Winner unavailable','government-governor-name'),node('small',currentGovernor ? 'Current officeholder' : governor ? 'Elected '+governor.electionYear : 'No governor result in this archive','government-governor-date'));
+  person.append(node('strong',governor?.name || 'Winner unavailable','government-governor-name'),node('span',currentGovernor ? 'Meet the governor ↗' : 'Explore governor result →','government-card-action'));
+  if (!currentGovernor) person.append(node('small',governor ? 'Elected '+governor.electionYear : 'No governor result in this archive','government-governor-date'));
   if (currentGovernor?.image) {
     const portrait=document.createElement('img');
     portrait.className='government-portrait';portrait.src=currentGovernor.image;
@@ -49,8 +50,11 @@ export function renderGovernment(container,profile,abbr,links,currentGovernor) {
     portrait.addEventListener('error',()=>portrait.replaceWith(monogram),{once:true});
     spotlight.append(portrait,person);
   } else spotlight.append(monogram,person);
-  governorCard.append(governorHead,spotlight,node('span',currentGovernor ? 'Meet the governor ↗' : 'Explore governor result','government-card-action'));
-  grid.append(governorCard);
+  governorCard.append(spotlight,governorHead);
+  if (abbr!=='DC' && governor) {
+    grid.append(node('h3',currentGovernor ? 'Current governor' : 'Governor in this snapshot','government-section-heading'),governorCard);
+  }
+  const chambers=node('div','','government-legislature');
   for (const key of ['house','senate']) {
     const counts=government.chambers[key];if(!counts)continue;
     const party=chamberControl(counts);
@@ -92,9 +96,10 @@ export function renderGovernment(container,profile,abbr,links,currentGovernor) {
       track.append(marker);
     }
     const foot=node('div','','government-chamber-footer');
-    foot.append(node('small','Majority: '+majority+' seats'),node('span','Explore chamber','government-card-action'));
-    card.append(track,foot);grid.append(card);
+    foot.append(node('small','Majority: '+majority+' seats'),node('span','Explore chamber →','government-card-action'));
+    card.append(track,foot);chambers.append(card);
   }
+  if (chambers.childElementCount) grid.append(node('h3','State legislature','government-section-heading'),chambers);
   container.append(grid);
   const note=node('small',currentGovernor ? 'Chamber control reflects the dated election snapshot above. Governor roster checked November 21, 2026. ' : 'Chamber control reflects the dated election snapshot above. ','government-note');
   if(currentGovernor) {
@@ -102,4 +107,13 @@ export function renderGovernment(container,profile,abbr,links,currentGovernor) {
     note.append(credit);
   }
   container.append(note);
+}
+
+function snapshot(container,government,status) {
+  const summary=node('div','','government-snapshot');
+  const header=node('div','','government-snapshot-heading');
+  header.append(node('span',government ? government.year+' ELECTION SNAPSHOT' : 'STATE GOVERNMENT','government-date'));
+  if (government) header.append(node('span','Archived','government-archive-badge'));
+  summary.append(header,node('h3',status.title),node('p',status.description));
+  container.append(summary);
 }

@@ -1,3 +1,4 @@
+import {chamberPresentation} from './chamber-presentation.js?v=20261209';
 import {syncExplorerLink} from './explorer-nav.js?v=cleanup1';
 import {createWashingtonMap} from './wa-legislative-map.js';
 
@@ -47,7 +48,6 @@ function seatPoints(total) {
 function chart(key,counts) {
   const [dem,rep,other,vacant] = counts;
   const total = counts.reduce((a,b) => a+b,0);
-  const majority = Math.floor(total/2)+1;
   const name = chamberName(key);
   const categories = [
     ['dem','Democratic',dem],['rep','Republican',rep],
@@ -58,16 +58,19 @@ function chart(key,counts) {
   const dots = seatPoints(total).map(({x,y},index) =>
     `<circle class="chamber-seat ${distribution[index]}" cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="${radius}"/>`).join('');
   const label = categories.map(([,party,count]) => count+' '+party).join(', ');
-  const status = data.historical ? 'REPORTED SEATS WON' : state === 'NE' ? 'NONPARTISAN' : dem >= majority ? 'DEM SEAT MAJORITY' : rep >= majority ? 'REP SEAT MAJORITY' : 'NO PARTY MAJORITY';
+  const presentation=chamberPresentation(counts,{historical:data.historical,size:data.sizes?.[key],state});
   const count = data.raceCounts?.[key] ?? data.races.filter(race => race.chamber === key).length;
-  return `<article class="card chamber-card" data-chamber-key="${key}">
-    <div class="chamber-heading"><div><div class="eyebrow">${data.historical ? 'ELECTION RESULTS' : 'CHAMBER SNAPSHOT'}</div><h2>${name}</h2></div><span class="tag">${status}</span></div>
-    <svg viewBox="0 0 300 154" role="img" aria-label="${name}, ${label}">
-      ${dots}<text x="150" y="117" class="seat-center">${total}</text><text x="150" y="132" class="seat-caption">${data.historical ? 'REPORTED WINS' : 'TOTAL SEATS'}</text>
+  return `<article class="card chamber-card is-${presentation.tone}" data-chamber-key="${key}">
+    <div class="chamber-heading"><h2>${name}</h2><span class="chamber-status ${presentation.tone}">${presentation.status}</span></div>
+    <p class="seat-context">${presentation.context}</p>
+    <div class="chamber-scoreboard" aria-label="${name} seat totals">
+      ${state==='NE' ? `<div class="score-party score-nonpartisan"><span>Nonpartisan</span><strong>${other}</strong></div>` : `<div class="score-party score-dem"><span>Democratic</span><strong>${dem}</strong></div><div class="score-total"><span>${total} ${data.historical ? 'reported wins' : 'total seats'}</span></div><div class="score-party score-rep"><span>Republican</span><strong>${rep}</strong></div>`}
+    </div>
+    <div class="party-counts"${other&&state!=='NE' || vacant ? '' : ' hidden'}>${categories.filter(([color])=>color==='other'&&state!=='NE'||color==='vacant').map(([color,party,n]) => `<span><i class="legend ${color}"></i><b>${n}</b> ${party}</span>`).join('')}</div>
+    <svg viewBox="0 0 300 154" role="img" aria-label="${name}, ${label}. ${presentation.context}.">
+      ${dots}<text x="150" y="123" class="seat-center">${presentation.center}</text><text x="150" y="138" class="seat-caption">${presentation.caption}</text>
     </svg>
-    <p class="seat-context">${data.historical ? 'Seats won in this election' : 'Full chamber makeup'}</p>
-    <div class="party-counts">${categories.map(([color,party,n]) => `<span><i class="legend ${color}"></i><b>${n}</b> ${party}</span>`).join('')}</div>
-    <div class="chamber-bottom"><span>${data.historical ? (data.sizes[key] ? data.sizes[key]+' seats in the chamber' : 'Election wins only') : majority+' seats for a majority'}</span>${count ? `<button type="button" data-show-races="${key}"${data.timelineOnly ? ' disabled' : ''}>View ${count} ${count === 1 ? 'race' : 'races'} <span aria-hidden="true">↓</span></button>` : '<span>No races listed</span>'}</div>
+    <div class="chamber-bottom"><span>${presentation.footer}</span>${count ? `<button type="button" data-show-races="${key}"${data.timelineOnly ? ' disabled' : ''}>View ${count} ${count === 1 ? 'race' : 'races'} <span aria-hidden="true">⌄</span></button>` : '<span>No races listed</span>'}</div>
   </article>`;
 }
 function raceCard(race) {
@@ -153,6 +156,7 @@ function renderChambers() {
     const next=template.content.firstElementChild;
     const card=current.get(key);
     if (!card) {container.append(next);continue;}
+    card.className=next.className;
     const oldSvg=card.querySelector('svg'), newSvg=next.querySelector('svg');
     const existing=[...oldSvg.querySelectorAll('circle')];
     const incoming=[...newSvg.querySelectorAll('circle')];
@@ -164,7 +168,7 @@ function renderChambers() {
     }
     oldSvg.setAttribute('aria-label',newSvg.getAttribute('aria-label'));
     for (const selector of ['.seat-center','.seat-caption']) oldSvg.querySelector(selector).textContent=newSvg.querySelector(selector).textContent;
-    for (const selector of ['.chamber-heading','.seat-context','.party-counts','.chamber-bottom']) card.querySelector(selector).replaceWith(next.querySelector(selector));
+    for (const selector of ['.chamber-heading','.seat-context','.chamber-scoreboard','.party-counts','.chamber-bottom']) card.querySelector(selector).replaceWith(next.querySelector(selector));
     current.delete(key);
   }
   for (const card of current.values()) card.remove();

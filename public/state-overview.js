@@ -1,4 +1,4 @@
-import {renderGovernment} from './state-government.js?v=profile-chambers-20261209';
+import {renderGovernment} from './state-government.js?v=compact-banner-20261209';
 import {explorerUrl,syncExplorerLink} from './explorer-nav.js?v=cleanup1';
 import {loadProfileData,renderStateProfile} from './profiles.js';
 import {drawStateLabels,marginFill,reducedMotion,createMapMotion,fitBox,nationView} from './map-view.js?v=20261122';

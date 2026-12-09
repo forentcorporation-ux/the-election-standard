@@ -114,6 +114,6 @@ function snapshot(container,government,status) {
   const header=node('div','','government-snapshot-heading');
   header.append(node('span',government ? government.year+' ELECTION SNAPSHOT' : 'STATE GOVERNMENT','government-date'));
   if (government) header.append(node('span','Archived','government-archive-badge'));
-  summary.append(header,node('h3',status.title),node('p',status.description));
-  container.append(summary);
+  summary.append(header,node('h3',status.title));
+  container.append(summary,node('p',status.description,'government-summary-note'));
 }

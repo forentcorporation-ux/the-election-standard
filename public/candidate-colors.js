@@ -16,7 +16,7 @@ export function countyCandidates(race,id) {
   if (race?.countyCandidates?.[id]) return race.countyCandidates[id].map(([name,party,label,votes])=>({name,party,label,votes})).sort((a,b)=>b.votes-a.votes);
   return (race?.counties?.[id] || []).map((votes,i)=>{
     const party=['R','D','O'][i];
-    const matches=(race?.candidates || []).filter(c=>c[1]===party && !c[4]);
+    const matches=party==='O'&&race?.countyOtherGrouped ? [] : (race?.candidates || []).filter(c=>c[1]===party && !c[4]);
     return matches.length===1 ? {name:matches[0][0],party,label:matches[0][2],votes} : {name:party==='D' ? 'Democratic total (not itemized)' : party==='R' ? 'Republican total (not itemized)' : 'Other candidates (not itemized)',party,label:'Candidate detail unavailable in this source',votes,grouped:true};
   }).filter(c=>c.votes>0).sort((a,b)=>b.votes-a.votes);
 }

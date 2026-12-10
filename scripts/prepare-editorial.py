@@ -6,6 +6,7 @@ from datetime import date
 import re
 from html import escape
 from pathlib import Path
+from upcoming_elections import render_upcoming
 
 dist = Path('dist')
 content = json.loads(Path('content/news.json').read_text())
@@ -35,7 +36,7 @@ def page(filename, title, description, active, body, scripts=''):
 <meta name="description" content="{escape(description)}">
 <link rel="stylesheet" href="./style.css">
 <link rel="stylesheet" href="./theme.css?v=standard3">
-<link rel="stylesheet" href="./editorial.css?v=home-seo-20261201">
+<link rel="stylesheet" href="./editorial.css?v=upcoming-20261209">
 <script type="module" src="./site-search.js"></script>
 {scripts}
 </head>
@@ -137,6 +138,7 @@ page('index.html','U.S. Election Results and County Maps | The Election Standard
 <div class="home-map-legend"><span class="dem-text">● Democratic</span><span class="rep-text">● Republican</span><span>Open map</span></div>
 </a>
 </section>
+{render_upcoming()}
 <section class="home-section" aria-labelledby="explore-heading"><div class="editorial-section-heading"><h2 id="explore-heading">Explore The Standard</h2><a href="./builder.html">Build a mock map ↗</a></div><div class="home-tools">{tools}</div></section>
 <section class="home-section home-guide" aria-labelledby="election-results-heading">
 <div class="home-guide-intro"><span class="news-eyebrow">THE RESULTS, WITH CONTEXT</span><h2 id="election-results-heading">Election maps that put the numbers in perspective.</h2><p>The Election Standard brings U.S. election results, county vote totals, and state government information into one place. Start with an election map, select a state, and explore available county returns to see candidate names, vote shares, and winning margins.</p></div>
@@ -150,7 +152,7 @@ page('index.html','U.S. Election Results and County Maps | The Election Standard
 <section class="home-section" aria-labelledby="latest-heading"><div class="editorial-section-heading"><h2 id="latest-heading">From the newsroom</h2><a href="./news.html">All articles ↗</a></div>
 <div class="editorial-grid">{latest}</div></section>
 <footer id="sources" class="editorial-footer"><a href="./president.html#sources">Data &amp; methodology</a><a href="./news.html">News</a></footer>
-''','<script type="module" src="./home.js"></script>')
+''','<script type="module" src="./home.js"></script><script type="module" src="/upcoming-elections.js?v=20261209"></script>')
 
 filters=''.join(f'<button type="button" data-news-filter="{escape(topic)}" aria-pressed="{str(topic=="All").lower()}">{escape(topic)}</button>' for topic in ['All',*topics])
 featured=(article_card(articles[0],variant='lead-story')+'<div class="news-featured-side">'+''.join(article_card(a,variant='side-story') for a in articles[1:3])+'</div>') if articles else ''

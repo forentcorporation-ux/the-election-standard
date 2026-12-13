@@ -24,7 +24,7 @@ const by=p=>p.by ? (/^Elect/.test(p.by)?'Elected':'Appointed by '+p.by) : ''
 const initials=s=>s.replace(/, .*/,'').split(' ').filter((_,i,a)=>!i||i===a.length-1).map(x=>x[0]).join('')
 let data
 export async function showCourt(root,code,active){
-  if(!data) data = await fetch('./courts.json').then(r=>{if(!r.ok)throw Error();return r.json()})
+  if(!data) data = await fetch('/courts.json').then(r=>{if(!r.ok)throw Error();return r.json()})
   if(!active())return
   function render(key){
     const c=data[key], [method,rule]=modes[c.mode], split=data[code+'C']
@@ -38,12 +38,22 @@ export async function showCourt(root,code,active){
       publicVote?'Vote date unconfirmed':'No scheduled vote'
     const title=key==='NY'?'New York Court of Appeals':c.state+' '+c.court
     document.getElementById("court-title").textContent=title
+    document.title=title+' · The Election Standard'
     const first=Math.min(...members.map(p=>year(p.start)))
     root.innerHTML=`
       ${split?'<div class="jd-switch">'+[code,code+'C'].map((k,i)=>'<button type="button" data-court="'+k+'" aria-pressed="'+(key===k)+'">'+(i?'Criminal':'Civil')+'</button>').join('')+'</div>':''}
-      <div class="jd-stats"><span><b>${c.seats}</b>Seats</span><span><b>${c.term?c.term+' years':key==='RI'?'Life':'To age 70'}</b>${key==='NJ'?'Initial term':'Full term'}</span><span><b>${method}</b>Selection</span></div>
-      <p>${special[key]||rule}</p>
-      <div class="jd-note">${next?(publicVote?'Next estimated vote':'Next listed term end')+' · '+next+' · '+count+' seat'+(count===1?'':'s'):'Next appointment depends on a vacancy'}</div>
+      <section class="court-summary" aria-label="Court at a glance">
+        <div class="court-facts">
+          <div><span>Seats</span><strong>${c.seats}</strong></div>
+          <div><span>${key==='NJ'?'Initial term':'Full term'}</span><strong>${c.term?c.term+' years':key==='RI'?'Life':'To age 70'}</strong></div>
+          <div class="court-method"><span>Selection</span><strong>${method}</strong><p>${special[key]||rule}</p></div>
+        </div>
+        <button type="button" class="court-date">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 11h18"/></svg>
+          <span>${next?(publicVote?'Next estimated vote':'Next listed term end'):'Next appointment'}<strong>${next?next+' · '+count+' seat'+(count===1?'':'s'):'Upon vacancy'}</strong></span>
+          <span aria-hidden="true">→</span>
+        </button>
+      </section>
       <div class="jd-switch">${['Bench','Timeline','Calendar'].map((v,i)=>'<button type="button" data-view="'+i+'" aria-pressed="'+(!i)+'">'+v+'</button>').join('')}</div>
       <div class="jd-body"></div>
       <p class="jd-info">December 2026 snapshot · Independent of map year. ${publicVote?'~ indicates a projected seat vote based on term records and election cycles. Dates follow seats, not candidates. Special elections can change timing. A listed term can end before the next vote if the election already took place.':'Term ends are not appointment dates. Vacancies can occur earlier.'} <a href="${esc(c.source)}">Court records ↗</a> · Ballotpedia</p>`
@@ -93,6 +103,11 @@ export async function showCourt(root,code,active){
     }
     root.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>view(+b.dataset.view))
     root.querySelectorAll('[data-court]').forEach(b=>b.onclick=()=>{render(b.dataset.court);root.querySelector('[aria-pressed=true]').focus({preventScroll:true})})
+    root.querySelector('.court-date').onclick=()=>{
+      view(2)
+      root.querySelector('[data-view="2"]').focus()
+      body.scrollIntoView({block:'nearest'})
+    }
     view(0)
   }
   render(code)

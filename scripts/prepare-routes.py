@@ -161,3 +161,6 @@ for row in search:row[2]=clean_link(row[2])
 (data/'site-search.json').write_text(json.dumps(search,ensure_ascii=False,separators=(',',':'))+'\n')
 (root/'route-build-summary.json').write_text(json.dumps({'routeCount':len(allroutes),'sitemaps':len(files)}))
 print(f'Prepared {len(allroutes):,} readable election routes in {len(files)} sitemap files.')
+
+from court_routes import write_courts
+write_courts(root, origin, index['states'], ns)

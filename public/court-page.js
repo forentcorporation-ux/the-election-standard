@@ -1,5 +1,5 @@
-import {showCourt} from './judiciary.js?v=4'
-import {syncExplorerLink} from './explorer-nav.js?v=state-tabs-2'
+import {showCourt} from './judiciary.js?v=5'
+import {syncExplorerLink,explorerUrl} from './explorer-nav.js?v=court5'
 
 const root=document.getElementById('state-courts')
 const picker=document.getElementById('court-state')
@@ -7,14 +7,23 @@ async function init(){
   const states=await fetch('/data/states.json').then(r=>r.json())
   const codes=Object.keys(states).filter(k=>k!=='11').sort((a,b)=>states[a][1].localeCompare(states[b][1]))
   for(const code of codes)picker.add(new Option(states[code][1],code))
-  const urlFor=code=>{
-    const url=new URL('/judiciary',location.origin)
-    if(code)url.searchParams.set('state',code)
-    return url
-  }
+  const urlFor=code=>explorerUrl('judiciary',code)
   function render(){
     const value=(new URLSearchParams(location.search).get('state')||'').toUpperCase()
-    const code=codes.find(k=>k===value||states[k][0]===value)||''
+    const path=location.pathname.replace(/\/$/,'')
+    const code=codes.find(k=>urlFor(k).pathname===path)||
+      codes.find(k=>k===value||states[k][0]===value)||''
+    const target=urlFor(code)
+    if(code && value){
+      const legacy=new URL(location.href)
+      legacy.pathname=target.pathname
+      legacy.searchParams.delete('state')
+      history.replaceState(null,'',legacy)
+    }
+    document.querySelector('link[rel=canonical]').href=target.href
+    document.querySelector('meta[property="og:url"]').content=target.href
+    document.querySelectorAll('a[href$="#sources"],a[href$="#main-content"]').forEach(a=>a.href=target.href+a.hash)
+    document.title='State Judiciary · The Election Standard'
     picker.value=code
     document.getElementById('court-title').textContent=code?states[code][1]+' Judiciary':'State Judiciary'
     picker.parentElement.firstChild.nodeValue=code?'Change state':'Find a court'

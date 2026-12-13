@@ -50,8 +50,8 @@
   background:#071330;box-shadow:inset 0 0 0 1px #839fe229;
 }
 .court-hero::before{
-  -webkit-mask-image:linear-gradient(to right,transparent,black 25%,black 75%,transparent);mask-image:linear-gradient(to right,transparent,black 25%,black 75%,transparent);max-width:684px;margin:auto;
-  content:"";display:block;height:clamp(154px,22vw,228px);
+  -webkit-mask-image:linear-gradient(to right,transparent,black 12%,black 88%,transparent);mask-image:linear-gradient(to right,transparent,black 12%,black 88%,transparent);max-width:684px;margin:auto;
+  content:"";display:block;height:min(39vw,clamp(154px,22vw,228px));
   background:linear-gradient(transparent 48%,#071330bb 76%,#071330 95%),
     url('/courthouse.webp?v=4') center top / auto 100% no-repeat;
 }

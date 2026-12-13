@@ -22,7 +22,7 @@ const names = {
 const officeNames = {president:'President',house:'U.S. House',senate:'U.S. Senate',governor:'Governor',legislature:'State Legislature'};
 const cache = new Map();
 let states,records,year,state,profiles,midterms,mapPaths,currentGovernors;
-let section = params.get('section')==='judiciary' ? 'judiciary' : 'results';
+let section = 'results';
 let version = 0;
 let identityState, identityAnimation;
 
@@ -208,27 +208,15 @@ function renderSelection() {
 }
 
 function renderSection() {
-  const courts = el('state-courts');
-  sections.find(b=>b.dataset.section==='judiciary').hidden = state==='11';
-  if(state==='11' && section==='judiciary') section='results';
-  courts.hidden = section!=='judiciary';
   for (const button of sections) button.setAttribute('aria-pressed',String(button.dataset.section===section));
   panel.hidden = section!=='results';
-  profile.hidden = section==='results' || !courts.hidden;
-  if (!courts.hidden) {
-    const abbr=states[state][0];
-    courts.textContent='Loading judiciary…';
-    import('./judiciary.js').then(module=>module.showCourt(courts,abbr,()=>!courts.hidden && states[state]?.[0]===abbr))
-      .catch(()=>{if(states[state]?.[0]===abbr) courts.textContent='Court records unavailable. Select Judiciary to retry.'});
-    return;
-  }
+  profile.hidden = section==='results';
   if (section==='results') renderDetail();
   else renderStateProfile(profile,state,states,profiles,section);
 }
 
 function updateSelection() {
   const url = explorerUrl('overview',state,year);
-  if(section==='judiciary' && state && state!=='11') url.searchParams.set('section','judiciary');
   url.hash = location.hash;
   history.replaceState(null,'',url);
   syncExplorerLink('president',state,year);
@@ -290,10 +278,6 @@ async function init() {
     el('state-map-back').addEventListener('click',()=>selectState(''));
     for (const button of sections) button.addEventListener('click',()=>{
       section = button.dataset.section;
-      const url=new URL(location.href);
-      if(section==='judiciary') url.searchParams.set('section',section);
-      else url.searchParams.delete('section');
-      history.replaceState(null,'',url);
       renderSection();
     });
     const selectFromMap = event=>{
@@ -320,4 +304,8 @@ async function init() {
     console.error(error);
   }
 }
-init();
+if (params.get('section')==='judiciary') {
+  const target = new URL('/judiciary',location.origin);
+  if(params.get('state')) target.searchParams.set('state',params.get('state'));
+  location.replace(target);
+} else init();

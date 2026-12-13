@@ -1,6 +1,6 @@
 import routes from './election-route-index.js?v=cleanup1';
 const families={president:'presidential',house:'house',senate:'senate',governor:'governor'};
-const paths={legislature:'/legislature',overview:'/states',compare:'/compare'};
+const paths={judiciary:'/judiciary',legislature:'/legislature',overview:'/states',compare:'/compare'};
 export function explorerUrl(target,state,year){
  const family=families[target];
  if(family){
@@ -12,10 +12,11 @@ export function explorerUrl(target,state,year){
  }
  const url=new URL(paths[target],location.origin);
  if(state)url.searchParams.set('state',state);
- if(target!=='compare'&&year&&year!==2024)url.searchParams.set('year',year);
+ if(target!=='judiciary'&&target!=='compare'&&year&&year!==2024)url.searchParams.set('year',year);
  return url;
 }
 export function syncExplorerLink(target,state,year){
+ if(target==='overview') syncExplorerLink('judiciary',state==='11'?'':state);
  for(const link of document.querySelectorAll('[data-explorer="'+target+'"]')){
   const url=explorerUrl(target,state,year);
   if(link.dataset.compareSection==='state')url.searchParams.set('section','state');

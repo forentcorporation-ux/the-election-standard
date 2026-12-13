@@ -1,0 +1,11 @@
+@media(max-width:540px){
+  .view-nav.state-tabs:not([hidden]){
+    display:grid;grid-template-columns:1.1fr 1fr 1.3fr 1fr 1fr;gap:2px;
+  }
+  .view-nav.state-tabs a{
+    display:grid;place-items:center;text-align:center;white-space:normal;
+    font-size:clamp(10px,2.8vw,13px);line-height:1.2;min-height:50px;padding:4px 0;
+  }
+}
+#state-sections .state-section-switcher{grid-template-columns:repeat(3,minmax(0,1fr));box-sizing:border-box}
+#state-sections .state-section-switcher button{min-width:0;font-size:clamp(11px,2.8vw,13px)}

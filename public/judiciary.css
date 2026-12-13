@@ -1,6 +1,3 @@
-#state-sections .state-section-switcher {display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));width:100%;box-sizing:border-box;height:auto}
-#state-sections .state-section-switcher button {min-height:44px;padding:6px;white-space:normal}
-#state-sections [hidden] {display:none!important}
 #state-courts {container-type:inline-size;min-width:0;color:#f4f6ff;padding:18px 0;--gold:#f1ce8a;--muted:#afbed4;font-size:14px;line-height:1.5}
 #state-courts small {color:var(--gold);letter-spacing:.13em;font-weight:750}
 #state-courts h2 {font-size:clamp(21px,5cqw,30px);margin:6px 0 18px;line-height:1.15}
@@ -43,3 +40,14 @@
 .jd-grid {grid-template-columns:100%}
 @container (min-width:480px){.jd-stats{grid-template-columns:1fr 1fr 2fr}.jd-stats span:last-child{grid-column:auto}}
 @container (min-width:560px){.jd-grid{grid-template-columns:1fr 1fr}}
+.court-page main{max-width:1040px}
+.court-heading{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;padding:26px 0;border-bottom:1px solid #33425b}
+.court-heading h1{margin:0 0 6px;font-size:clamp(25px,4vw,38px)}
+.court-heading p,.court-page #sources p{margin:0;color:#afbed4;line-height:1.55}
+.court-heading label{display:grid;gap:4px;font-weight:700;font-size:13px;flex:1;max-width:320px;min-width:min(225px,100%)}
+.court-heading select,.court-list a{font:inherit;background:#182337;color:white;border:1px solid #394b69;border-radius:10px;padding:12px;min-height:46px}
+.court-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:8px}
+.court-list a{text-decoration:none!important;text-align:center}
+.court-list a:hover{border-color:#efca82}
+.court-page #sources{border-top:1px solid #33425b;margin-top:24px;padding:18px 0;font-size:13px}
+@container (min-width:850px){.jd-grid{grid-template-columns:repeat(3,1fr)}}

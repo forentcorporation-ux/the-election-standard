@@ -1,0 +1,45 @@
+#state-sections .state-section-switcher {display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));width:100%;box-sizing:border-box;height:auto}
+#state-sections .state-section-switcher button {min-height:44px;padding:6px;white-space:normal}
+#state-sections [hidden] {display:none!important}
+#state-courts {container-type:inline-size;min-width:0;color:#f4f6ff;padding:18px 0;--gold:#f1ce8a;--muted:#afbed4;font-size:14px;line-height:1.5}
+#state-courts small {color:var(--gold);letter-spacing:.13em;font-weight:750}
+#state-courts h2 {font-size:clamp(21px,5cqw,30px);margin:6px 0 18px;line-height:1.15}
+#state-courts h3 {font-size:18px;margin:16px 0 4px}
+#state-courts p {color:var(--muted);margin:6px 0 14px;font-size:14px}
+.jd-stats,.jd-grid,.jd-switch {display:grid;gap:9px}
+.jd-stats {grid-template-columns:1fr 1fr 2fr;margin-bottom:12px}
+.jd-stats span,.jd-grid details {background:#151f33;border:1px solid #304059;border-radius:14px;padding:13px;min-width:0}
+.jd-stats span {color:var(--muted);font-size:13px}
+.jd-stats b {display:block;color:white;font-size:16px}
+.jd-note {padding:11px 14px;border-radius:10px;background:#edbf6512;color:var(--gold);border:1px solid #e9b65a40;font-weight:650}
+.jd-switch {display:flex;flex-wrap:wrap;margin:15px 0;gap:5px}
+.jd-switch button {flex:1 0 auto;min-height:44px;color:#ced9ec;background:#182337;border:1px solid #33425b;border-radius:10px;font:inherit;font-weight:650;padding:6px 10px;cursor:pointer}
+.jd-switch button[aria-pressed=true] {background:#dce9ff;color:#142239}
+#state-courts :focus-visible {outline:3px solid var(--gold);outline-offset:2px}
+.jd-grid {grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr));align-items:start}
+.jd-grid details {overflow-wrap:anywhere}
+.jd-grid details:hover,.jd-grid details[open] {border-color:#758fb8}
+.jd-grid summary {cursor:pointer;display:flex;align-items:center;gap:11px;list-style:none}
+.jd-grid summary::-webkit-details-marker {display:none}
+.jd-grid summary:after {content:'+';margin-left:auto;color:var(--gold);font-size:20px}
+.jd-grid [open] summary:after {content:'−'}
+.jd-photo {display:grid;place-items:center;overflow:hidden;flex:0 0 48px;height:48px;border-radius:50%;background:linear-gradient(130deg,#344c70,#26334c);color:#dcebff;font-weight:750}
+.jd-photo img {width:48px;height:48px;object-fit:cover;object-position:center 25%}
+.jd-grid summary span span,.jd-grid em,.jd-history span {display:block;color:var(--muted);font-size:13px}
+.jd-grid em,.jd-history b,#state-courts output {color:var(--gold);font-style:normal}
+.jd-grid dl {border-top:1px solid #36445a;padding-top:10px}
+.jd-grid dt {font-size:12px;color:var(--muted)}
+.jd-grid dd {margin:0 0 8px}
+#state-courts a {color:#a9d2ff;text-decoration:underline}
+.jd-grid a {display:block;padding:9px 0}
+#state-courts .jd-info {font-size:12px;margin:18px 0}
+.jd-history div {display:flex;gap:18px;padding:12px 0;border-bottom:1px solid #304059}
+.jd-history strong {display:block;color:#fff;font-size:15px}
+.jd-body input {display:block;width:100%;margin:0;height:36px;accent-color:var(--gold)}
+.jd-years {display:flex;justify-content:space-between;color:var(--muted)}
+@container (max-width:440px){.jd-stats{grid-template-columns:1fr 1fr}.jd-stats span:last-child{grid-column:1/-1}.jd-switch button{font-size:13px}}
+.jd-stats {grid-template-columns:1fr 1fr}
+.jd-stats span:last-child {grid-column:1/-1}
+.jd-grid {grid-template-columns:100%}
+@container (min-width:480px){.jd-stats{grid-template-columns:1fr 1fr 2fr}.jd-stats span:last-child{grid-column:auto}}
+@container (min-width:560px){.jd-grid{grid-template-columns:1fr 1fr}}

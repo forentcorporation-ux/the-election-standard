@@ -37,11 +37,10 @@ export async function showCourt(root,code,active){
     const label=p=>event(p)>2026?(publicVote?kind+' · ~':'Term ends · ')+event(p):
       publicVote?'Vote date unconfirmed':'No scheduled vote'
     const title=key==='NY'?'New York Court of Appeals':c.state+' '+c.court
+    document.getElementById("court-title").textContent=title
     const first=Math.min(...members.map(p=>year(p.start)))
     root.innerHTML=`
       ${split?'<div class="jd-switch">'+[code,code+'C'].map((k,i)=>'<button type="button" data-court="'+k+'" aria-pressed="'+(key===k)+'">'+(i?'Criminal':'Civil')+'</button>').join('')+'</div>':''}
-      <small>STATE JUDICIARY &nbsp; / &nbsp; DEC 2026</small>
-      <h2>${esc(title)}</h2>
       <div class="jd-stats"><span><b>${c.seats}</b>Seats</span><span><b>${c.term?c.term+' years':key==='RI'?'Life':'To age 70'}</b>${key==='NJ'?'Initial term':'Full term'}</span><span><b>${method}</b>Selection</span></div>
       <p>${special[key]||rule}</p>
       <div class="jd-note">${next?(publicVote?'Next estimated vote':'Next listed term end')+' · '+next+' · '+count+' seat'+(count===1?'':'s'):'Next appointment depends on a vacancy'}</div>
@@ -62,10 +61,10 @@ export async function showCourt(root,code,active){
     function view(v){
       root.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.view===v)))
       if(v===0){
-        body.innerHTML='<h3>Meet the bench</h3><p>Select a name for dates and background.</p><div class="jd-grid"></div>'+(members.length<c.seats?'<p>'+members.length+' of '+c.seats+' seats have profiles. Vacant or unverified seats are omitted.</p>':'')
+        body.innerHTML='<h2>Meet the bench</h2><p>Select a name for dates and background.</p><div class="jd-grid"></div>'+(members.length<c.seats?'<p>'+members.length+' of '+c.seats+' seats have profiles. Vacant or unverified seats are omitted.</p>':'')
         cards(members)
       }else if(v===1){
-        body.innerHTML=`<h3>When the current bench took office</h3>
+        body.innerHTML=`<h2>When the current bench took office</h2>
           <p>Explore the sitting members who had started by each year. Former members are excluded.</p>
           <label>Through <output>2026</output><input type="range" min="${first}" max="2026" value="2026"></label>
           <div class="jd-years"><span>${first}</span><span>2026</span></div><div class="jd-history"></div>`
@@ -77,7 +76,7 @@ export async function showCourt(root,code,active){
         }
         slider.oninput()
       }else{
-        body.innerHTML='<h3>'+(publicVote?'Projected seat votes':'Upcoming term ends')+'</h3><p>'+(publicVote?'Choose a year to see the affected seats.':'The next appointment depends on a vacancy or a renewal decision.')+'</p><div class="jd-switch"></div><div class="jd-grid"></div>'
+        body.innerHTML='<h2>'+(publicVote?'Projected seat votes':'Upcoming term ends')+'</h2><p>'+(publicVote?'Choose a year to see the affected seats.':'The next appointment depends on a vacancy or a renewal decision.')+'</p><div class="jd-switch"></div><div class="jd-grid"></div>'
         const bar=body.querySelector('.jd-switch')
         for(const y of [...years,...(members.length>upcoming.length?[0]:[])]){
           const btn=document.createElement('button')

@@ -1,4 +1,4 @@
-import {showCourt} from './judiciary.js'
+import {showCourt} from './judiciary.js?v=4'
 import {syncExplorerLink} from './explorer-nav.js?v=state-tabs-2'
 
 const root=document.getElementById('state-courts')
@@ -16,6 +16,8 @@ async function init(){
     const value=(new URLSearchParams(location.search).get('state')||'').toUpperCase()
     const code=codes.find(k=>k===value||states[k][0]===value)||''
     picker.value=code
+    document.getElementById('court-title').textContent=code?states[code][1]+' Judiciary':'State Judiciary'
+    picker.parentElement.firstChild.nodeValue=code?'Change state':'Find a court'
     const abbr=states[code]?.[0]||''
     syncExplorerLink('overview',code)
     syncExplorerLink('legislature',abbr)

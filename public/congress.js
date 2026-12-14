@@ -85,8 +85,9 @@ export async function mountCongress(root,office,{url,signal}) {
     return {ordered,total,party:ordered[0][1] === ordered[1][1] ? '' : ordered[0][0],margin:pct(ordered[0][1]-ordered[1][1],total)};
   }
   function countySummary(id) {
-    const race = candidateRace();
-    const items = race ? countyCandidates(race,id) : localSummary(localVotes()[id]).ordered.map(([party,votes])=>({name:parties[party][0],party,votes,label:'Combined district votes',grouped:true}));
+    const contest = candidateRace();
+    const race = contest?.counties?.[id]?.some(votes=>votes>0) ? contest : null;
+    const items = countyCandidates(race || {counties:{[id]:localVotes()[id]},candidates:[]},id);
     const total = sum(items.map(c=>c.votes));
     const first=items[0],second=items[1];
     const tied=Boolean(second && first.votes===second.votes);
@@ -246,7 +247,8 @@ export async function mountCongress(root,office,{url,signal}) {
     const term = query.value.trim().toLowerCase();
     const items = currentRaces();
     const mode = !state ? 'states' : statewideOnly() ? 'statewide' : countyView() ? 'counties' : 'districts';
-    const countyRace = mode==='counties' && candidateRace();
+    const contest = mode==='counties' && candidateRace();
+    const countyRace = contest && Object.values(contest.counties||{}).some(votes=>votes.some(v=>v>0)) ? contest : null;
     const candidateColumns = countyRace ? countyRace.candidates.map(c=>c[0]) : [];
     const candidateKeys = candidateColumns.map(candidateKey);
     const headers = {statewide:['Contest','Leader / winner','Party','Votes cast','Margin'],states:house ? ['State','Democratic','Republican','Other','Seats'] : ['State','Contest','Leader / winner','Party','Margin'],districts:['District','Leader / winner','Party','Votes cast','Margin'],counties:countyRace ? ['County / area','Candidate lead',...candidateColumns,'Unitemized / other','Margin'] : ['County / area','Party lead','Republican','Democratic','Other','Margin']}[mode];
@@ -271,8 +273,8 @@ export async function mountCongress(root,office,{url,signal}) {
     } else {
       rows = Object.entries(localVotes()).filter(([id]) => match(countyName(id))).sort((a,b) => countyName(a[0]).localeCompare(countyName(b[0]))).map(([id,v]) => {
         const local = countySummary(id);
-        const columns = countyRace ? [...candidateColumns.map(name=>sum(local.items.filter(c=>candidateKey(c.name)===candidateKey(name)).map(c=>c.votes))),sum(local.items.filter(c=>!candidateKeys.includes(candidateKey(c.name))).map(c=>c.votes))] : v;
-        return row([button(id,countyName(id)),local.tied ? 'Tie' : esc(local.leader),...columns.map(fmt),points(local.margin)]);
+        const columns = countyRace ? [...candidateColumns.map(name=>local.items.find(c=>candidateKey(c.name)===candidateKey(name))?.votes ?? null),sum(local.items.filter(c=>!candidateKeys.includes(candidateKey(c.name))).map(c=>c.votes))] : v;
+        return row([button(id,countyName(id)),local.tied ? 'Tie' : esc(local.leader),...columns.map(vote=>vote===null?'—':fmt(vote)),points(local.margin)]);
       });
     }
     el('list-title').textContent = {statewide:'Statewide Senate contests',states:'State results',districts:'District contests',counties:'County & local results'}[mode];

@@ -23,7 +23,7 @@ export async function decodeElectionUrl(input){
   if(parts[2]&&!entry)throw Error('State unavailable');
   if(entry){url.searchParams.set('state',entry[0]);
    const requested=url.searchParams.get('area')||new URL(input).searchParams.get('area');
-   if(parts[3]||requested){const area=parts[3]?Object.entries(entry[1].areas).find(([,a])=>a.slug===parts[3]||a.aliases?.includes(parts[3])):Object.entries(entry[1].areas).find(([id])=>id===requested);if(!area)throw Error('Reporting area unavailable');url.searchParams.set('area',area[0]);if(office==='house')url.searchParams.set('view','counties');}
+   if(parts[3]||requested){const area=parts[3]?(Object.entries(entry[1].areas).find(([,a])=>a.slug===parts[3])||Object.entries(entry[1].areas).find(([,a])=>a.aliases?.includes(parts[3]))):Object.entries(entry[1].areas).find(([id])=>id===requested);if(!area)throw Error('Reporting area unavailable');url.searchParams.set('area',area[0]);if(office==='house')url.searchParams.set('view','counties');}
   }
  }
  return url;
@@ -36,7 +36,6 @@ export async function readableElectionUrl(office,input){
  if(state){path+='/'+state.slug;if(area){if(!state.areas[area])return null;path+='/'+state.areas[area].slug;}}
  url.pathname=path;for(const k of ['year','state','area'])url.searchParams.delete(k);
  if(office==='house'&&area)url.searchParams.delete('view');
- if(office==='senate'&&url.searchParams.get('race')==='0')url.searchParams.delete('race');
  return url;
 }
 
@@ -67,6 +66,7 @@ export async function syncElectionUrl(office,input){
   for(const anchor of document.querySelectorAll('a[href$="#sources"],a[href$="#main-content"]'))anchor.href=url.pathname+url.search+new URL(anchor.href).hash;
   const response=await fetch(url,{headers:{'X-Election-Fragment':'1'}});
   if(!response.ok||token!==revision)return;
+  if(response.redirected)history.replaceState(null,'',response.url);
   const doc=new DOMParser().parseFromString(await response.text(),'text/html');
   if(token!==revision)return;
   document.title=doc.title;

@@ -1,4 +1,5 @@
-import {isDecidedSenateRace,senateRaceName,congressionalMargin} from './senate-history.js';
+import {percentageTotal,ballotNote} from './election-math.js';
+import {isDecidedSenateRace,senateRaceName,congressionalMargin} from './senate-history.js?v=accuracy-20261213';
 import {syncElectionUrl,getYearPicker} from './election-routing.js?v=cleanup1';
 import {createEqualSeats} from './equal-seats.js?v=compact220261129';
 import {candidateKey,candidateColor,shadeCandidate,countyCandidates} from './candidate-colors.js?v=countyhistory-20261209';
@@ -21,7 +22,7 @@ export async function mountCongress(root,office,{url,signal}) {
   const fmt = n => formatter.format(n);
   const esc = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const pct = (n,total) => total ? n/total*100 : 0;
-  const points = n => n.toFixed(2)+' pp';
+  const points = n => n==null ? 'Margin unavailable' : n.toFixed(2)+' pp';
   const sum = values => values.reduce((a,b) => a+b,0);
   const parties = {D:['Democratic','dem'],R:['Republican','rep'],O:['Other','other']};
   const params = url.searchParams;
@@ -87,7 +88,7 @@ export async function mountCongress(root,office,{url,signal}) {
     const total = sum(items.map(c=>c.votes));
     const first=items[0],second=items[1];
     const tied=Boolean(second && first.votes===second.votes);
-    const gap=total ? pct((first?.votes || 0)-(second?.votes || 0),total) : 0;
+    const gap=total && second ? pct(first.votes-second.votes,total) : null;
     return {items,total,tied,leader:first?.name || 'No returns',party:tied ? '' : first?.party,margin:gap,color:first && candidateColor(race,first.name,first.party)};
   }
   function raceName(race) {
@@ -146,9 +147,9 @@ export async function mountCongress(root,office,{url,signal}) {
     if (county) {
       const summary = countySummary(county);
       const {total,items} = summary;
-      const headline = summary.tied ? 'Candidates are tied' : summary.leader+' leads by '+points(summary.margin);
+      const headline = summary.tied ? 'Candidates are tied' : summary.margin===null ? summary.leader+' · No opposing candidate votes itemized' : summary.leader+' leads by '+points(summary.margin);
       const sourceRace = candidateRace();
-      result.innerHTML = `<div class="returns-enter">${resultHeading(location,year+' '+title+' · '+(sourceRace?.countyRound || (house && race ? raceName(race) : house ? 'All regular districts' : raceName(race))),headline)}${selector}${resultRows(items,total,!sourceRace)}<p>${sourceRace ? 'Individual candidate returns'+(sourceRace.countyRound ? ' · '+esc(sourceRace.countyRound) : '')+'.' : 'Party totals combined across regular House districts; special elections excluded.'}${items.some(c=>c.grouped) ? ' Some candidates are not itemized by this source.' : ''}${house && race ? ' Only the part of this county within the selected district is counted.' : ''}</p><a href="${esc(sourceRace?.countySource || 'https://doi.org/10.5281/zenodo.22976553')}">County data source</a></div>`;
+      result.innerHTML = `<div class="returns-enter">${resultHeading(location,year+' '+title+' · '+(sourceRace?.countyRound || (house && race ? raceName(race) : house ? 'All regular districts' : raceName(race))),headline)}${selector}${resultRows(items,total,!sourceRace)}<p>${sourceRace ? 'Individual candidate returns'+(sourceRace.countyRound ? ' · '+esc(sourceRace.countyRound) : '')+'.' : 'Party totals combined across regular House districts; special elections excluded.'}${sourceRace?.countyNote?' '+esc(sourceRace.countyNote):''}${items.some(c=>c.grouped) ? ' Some candidates are not itemized by this source.' : ''}${house && race ? ' Only the part of this county within the selected district is counted.' : ''}</p><a href="${esc(sourceRace?.countySource || 'https://doi.org/10.5281/zenodo.22976553')}">County data source</a></div>`;
       return;
     }
     if (!state || (house && !race)) {
@@ -168,7 +169,7 @@ export async function mountCongress(root,office,{url,signal}) {
     const candidates = race.candidates.map(([name,party,label,votes,isWriteIn]) => ({name:isWriteIn && /^writein/i.test(name) ? 'Write-ins' : name,party,label:label || (isWriteIn ? 'Write-in' : parties[party][0]),votes}));
     result.innerHTML = `<div class="returns-enter">${resultHeading(location,year+' · '+raceName(race),
       headline+' · '+(gap == null ? '' : points(gap)+' margin · ')+(race.total ? fmt(race.total)+' reported votes' : 'Vote totals unavailable'))}
-      ${selector}${resultRows(candidates,race.total)}${race.rankedChoice ? `<details class="ranked-final" open><summary>Final ranked-choice result</summary>${resultRows(race.rankedChoice.candidates.map(([name,party,label,votes])=>({name,party,label,votes})),race.rankedChoice.total)}<p>Final continuing ballots: ${fmt(race.rankedChoice.total)}. Eliminated candidates and inactive ballots are excluded. Local maps above show first-choice votes.</p><a href="${esc(race.rankedChoice.source)}">Official ranked-choice tabulation</a></details>` : ''}<p>${race.counties ? (house && !countyView() ? 'Switch to Counties to explore this district’s local vote.' : 'Select a reporting area to see candidate totals.') : 'County returns are unavailable for this contest.'}</p>${raceContext(race)}</div>`;
+      ${selector}${resultRows(candidates,percentageTotal(race))}<p class="archive-note">${esc(ballotNote(race))}</p>${race.rankedChoice ? `<details class="ranked-final" open><summary>Final ranked-choice result</summary>${resultRows(race.rankedChoice.candidates.map(([name,party,label,votes])=>({name,party,label,votes})),race.rankedChoice.total)}<p>Final continuing ballots: ${fmt(race.rankedChoice.total)}. Eliminated candidates and inactive ballots are excluded. Local maps above show first-choice votes.</p><a href="${esc(race.rankedChoice.source)}">Official ranked-choice tabulation</a></details>` : ''}<p>${race.counties ? (house && !countyView() ? 'Switch to Counties to explore this district’s local vote.' : 'Select a reporting area to see candidate totals.') : 'County returns are unavailable for this contest.'}</p>${raceContext(race)}</div>`;
   }
 
   function svgPath(id,name,d,party,gap,hint,interactive,total,fill) {

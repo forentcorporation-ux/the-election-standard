@@ -1,0 +1,29 @@
+{
+  "reviewDate": "2026-12-13",
+  "sources": [
+    {
+      "url": "https://www.fec.gov/resources/cms-content/documents/federalelections2016.pdf",
+      "pdfSha256": "d5b10acb1c34ca0c5d4a88a7c0f6943b3bf4118db87dd05d7a1b7b790a2e4841",
+      "printedPage": 81,
+      "pdfPage": 86,
+      "candidateVotes": {
+        "Charles E. Schumer": 5221945,
+        "Wendy Long": 2009355,
+        "Robin Laverne Wilson": 113413,
+        "Alex Merced": 48120,
+        "Scattered write-ins": 3472
+      },
+      "totalCandidateVotes": 7396305,
+      "publishedSchumerPercent": 70.6
+    },
+    {
+      "url": "https://www1.maine.gov/sos/sites/maine.gov.sos/files/content/assets/RCVpowerpointtimeline.UpdateOCT2020.pdf",
+      "description": "Maine Secretary of State ranked-choice voting timeline; December 14, 2018 entry",
+      "finalVotes": {
+        "Jared Golden": 142440,
+        "Bruce Poliquin": 138931
+      },
+      "continuingVotes": 281371
+    }
+  ]
+}

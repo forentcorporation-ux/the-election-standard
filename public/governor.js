@@ -1,3 +1,4 @@
+import {percentageTotal,ballotNote,candidateMargin} from './election-math.js';
 import {syncElectionUrl,decodeElectionUrl,getYearPicker} from './election-routing.js?v=cleanup1';
 import {candidateColor,countyCandidates} from './candidate-colors.js?v=party-fix-20261205';
 import {resultHeading,attachMapResults,voteRows,voteShare} from './election-results.js';
@@ -37,11 +38,7 @@ const currentRace = () => races[state];
 const namedRace = () => currentRace() && {...currentRace(),candidates:currentRace().candidates.map(c=>c.slice(0,4))};
 const place = id => counties[id]?.[0] || id;
 const winningCandidate = race => race.candidates.find(c => c[4]) || race.candidates[0];
-function statewideMargin(race) {
-  const winner = winningCandidate(race);
-  const runner = race.candidates.filter(c => c !== winner && !/^write.ins?$/i.test(c[0])).sort((a,b) => b[3]-a[3])[0];
-  return runner && winner[3] >= runner[3] ? percent(winner[3]-runner[3],race.total) : null;
-}
+const statewideMargin = candidateMargin;
 function localResult(votes) {
   const [r,d,o] = votes;
   const total = sum(votes);
@@ -100,7 +97,7 @@ function renderResult() {
     const {party,margin,total,ordered} = localResult(race.counties[area]);
     const entries=countyCandidates(namedRace(),area);
     const headline = !party ? 'Vote totals are tied' : entries[0].name+' leads by '+points(margin);
-    result.innerHTML = `<div class="returns-enter">${resultHeading(location,year+' Governor',headline)}${resultRows(entries,total)}<p class="gov-note">Candidate names are shown when a party total belongs to one candidate. Unitemized totals remain labeled; votes for multiple candidates are never split by estimation.</p><a class="gov-source" href="${esc(race.localSource || 'https://politylab.org/usa-elections.html')}">County results source ↗</a></div>`;
+    result.innerHTML = `<div class="returns-enter">${resultHeading(location,year+' Governor',headline)}${resultRows(entries,total)}<p class="gov-note">Candidate names are shown when a party total belongs to one candidate. Unitemized totals remain labeled; votes for multiple candidates are never split by estimation. ${esc(race.countyNote||'')}</p><a class="gov-source" href="${esc(race.localSource || 'https://politylab.org/usa-elections.html')}">County results source ↗</a></div>`;
     return;
   }
   const winner = winningCandidate(race);
@@ -110,7 +107,7 @@ function renderResult() {
   if (remainder > 0) entries.push({name:'Other reported votes',party:'O',label:'',votes:remainder});
   result.innerHTML = `<div class="returns-enter">${resultHeading(location,year+' Governor'+(race.special ? ' special election' : ''),
     winner[0]+' won'+(margin == null ? '' : ' · '+points(margin)+' margin')+' · '+fmt(race.total)+' votes')}
-    ${resultRows(entries,race.total)}<a class="gov-source" href="${esc(race.source)}">Statewide results source ↗</a>${years}</div>`;
+    ${resultRows(entries,percentageTotal(race))}<p class="gov-note">${esc(ballotNote(race))}</p><a class="gov-source" href="${esc(race.source)}">Statewide results source ↗</a>${years}</div>`;
 }
 
 function mapPath(id,name,path,party,margin,hint,interactive,total) {

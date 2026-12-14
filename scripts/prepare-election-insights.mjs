@@ -1,3 +1,4 @@
+import {historyComparisonKey} from '../public/election-math.js';
 import {historyShard} from '../worker/election-insights.js';
 // Compact, build-time county histories use the same candidate helpers as the maps.
 // Group by office/state to avoid one asset per county or archive reads per request.
@@ -28,7 +29,7 @@ for(const [office,meta] of Object.entries(index.offices)){
     else{votes=(race?.counties||combined?.[code])?.[id];if(!votes)continue;total=sum(votes);rows=countyCandidates(race||{counties:{[id]:votes},candidates:[]},id);}
     rows=[...rows].sort((a,b)=>b.votes-a.votes);const first=rows[0],second=rows[1];if(!first||!total)continue;
     const grouped=Boolean(first.grouped||second?.grouped||first.name==='Other candidates');
-    const record={year,slug:area.slug,winner:first.name,party:first.party,winnerVotes:first.votes,runner:second?.name||null,runnerVotes:second?.votes||0,total,margin:(first.votes-(second?.votes||0))/total*100,drMargin:(votes[1]-votes[0])/total*100,grouped,tied:Boolean(second&&first.votes===second.votes),raceId:race?.id??null};
+    const record={year,slug:area.slug,winner:first.name,party:first.party,winnerVotes:first.votes,runner:second?.name||null,runnerVotes:second?.votes||0,total,margin:(first.votes-(second?.votes||0))/total*100,drMargin:(votes[1]-votes[0])/total*100,grouped,tied:Boolean(second&&first.votes===second.votes),raceId:race?.id??null,demVotes:votes[1],repVotes:votes[0],comparisonKey:historyComparisonKey(office,year,code,race,area.name)};
     records.push([id,record]);
     (histories[code]??={})[id]??=[];histories[code][id].push(record);count++;
    }

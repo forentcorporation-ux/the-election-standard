@@ -11,6 +11,7 @@ if u.scheme!='https' or not u.netloc or u.path or u.query or u.fragment:
     raise SystemExit('SITE_URL must be an HTTPS origin, such as https://theelectionstandard.com')
 Path('dist').mkdir(exist_ok=True)
 shutil.rmtree('dist');shutil.copytree('public','dist')
+subprocess.run(['node',str(root/'scripts'/'normalize-election-data.mjs')],check=True)
 # This is a generated cache; Markdown is the source of truth.
 from article_content import load_articles
 articles=load_articles()
@@ -19,4 +20,5 @@ env={**os.environ,'SITE_URL':origin}
 for command in ['prepare-editorial.py','prepare-launch.py','prepare-search.py','finalize-editorial.py','check-launch.py','prepare-routes.py']:
     subprocess.run([sys.executable,str(root/'scripts'/command)],env=env,check=True)
 subprocess.run(['node',str(root/'scripts'/'prepare-election-insights.mjs')],env=env,check=True)
+subprocess.run([sys.executable,str(root/'scripts'/'audit-election-data.py')],env=env,check=True)
 print(f'Built {len(articles)} published articles for {origin}; drafts are excluded.')

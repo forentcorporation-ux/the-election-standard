@@ -1,7 +1,7 @@
 import {presidentialYears,presidentialOutcome} from './presidential-history.js';
 import {syncExplorerLink} from './explorer-nav.js?v=cleanup1';
 import {createElectionMap,loadCities,marginFill} from './map-view.js?v=20261122';
-import {democraticMargin as lead,matchReportingAreas} from './election-swing.js';
+import {democraticMargin as lead,matchReportingAreas} from './election-swing.js?v=accuracy-20261213';
 
 const el = id=>document.getElementById(id);
 const map = el('compare-map');

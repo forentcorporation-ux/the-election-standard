@@ -11,7 +11,7 @@ export function countyResearch(records,from,to){
  const first=series[0],last=series.at(-1);
  let streak=0;for(const r of [...series].reverse()){if(r.tied||r.grouped||r.party!==last.party)break;streak++;}
  const relative=series.filter(r=>Number.isFinite(r.stateMargin));
- return {first,last,count:series.length,competitive:mean(series.map(r=>Math.abs(r.drMargin))),shift:last.drMargin-first.drMargin,streak,relative:mean(relative.map(r=>r.drMargin-r.stateMargin)),relativeCount:relative.length};
+ return {first,last,count:series.length,competitive:mean(series.map(r=>Math.abs(r.drMargin))),shift:last.drMargin-first.drMargin,streak,relative:mean(relative.map(r=>r.drMargin-r.stateMargin)),relativeCount:relative.length,streakYears:streak?series.slice(-streak).map(r=>r.year):[],relativeMargins:{county:mean(relative.map(r=>r.drMargin)),state:mean(relative.map(r=>r.stateMargin))}};
 }
 export function closestRace(rows,total){
  if(!(total>0)||rows.length<2||rows.some(r=>!Number.isFinite(r.votes)||r.votes<0)||rows.reduce((s,r)=>s+r.votes,0)!==total)return null;

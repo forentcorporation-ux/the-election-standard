@@ -20,5 +20,6 @@ env={**os.environ,'SITE_URL':origin}
 for command in ['prepare-editorial.py','prepare-launch.py','prepare-search.py','finalize-editorial.py','check-launch.py','prepare-routes.py']:
     subprocess.run([sys.executable,str(root/'scripts'/command)],env=env,check=True)
 subprocess.run(['node',str(root/'scripts'/'prepare-election-insights.mjs')],env=env,check=True)
+subprocess.run(['node',str(root/'scripts'/'prepare-state-insights.mjs')],env=env,check=True)
 subprocess.run([sys.executable,str(root/'scripts'/'audit-election-data.py')],env=env,check=True)
 print(f'Built {len(articles)} published articles for {origin}; drafts are excluded.')

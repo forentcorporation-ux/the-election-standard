@@ -1,0 +1,46 @@
+/* Scoped insights: the map remains the dominant surface. */
+.state-election-insights{margin:22px 0 28px;color:#eaf1fc;min-width:0;scroll-margin-top:24px}
+.state-election-insights[hidden]{display:none!important}
+.insights-inner{padding:24px;border:1px solid #34465f;border-radius:18px;background:linear-gradient(120deg,#172638,#111d2e 72%)}
+.insights-heading{display:flex;justify-content:space-between;align-items:end;gap:18px;margin-bottom:18px}
+.insights-eyebrow{display:block;color:#9eb8d7;font-size:.63rem;font-weight:700;letter-spacing:.16em;margin-bottom:6px}
+.insights-heading h2{font-size:1.55rem;letter-spacing:-.025em;line-height:1.2;margin:0}
+.insights-heading p{font-size:.85rem;color:#b5c7df;margin:5px 0 0}
+.state-election-insights a{color:#abd5fc;text-underline-offset:3px}
+.insights-heading>a{font-size:.75rem;flex:none}
+.insight-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:10px}
+.insight-stat{border:1px solid #3c4c6266;border-radius:12px;background:#1b2b3f80;padding:16px;min-width:0;animation:insight-reveal .32s ease-out both}
+.insight-stat.dem{border-top-color:#69b9ff}.insight-stat.rep{border-top-color:#f58b9a}
+.insight-stat h3{font-size:.74rem;font-weight:600;color:#bccbe0;line-height:1.4;margin:0 0 9px}
+.insight-value{display:block;font-size:clamp(1.5rem,2.3vw,2rem);font-variant-numeric:tabular-nums;line-height:1.1;letter-spacing:-.025em;overflow-wrap:anywhere}
+.insight-value>small{font-size:.9rem;color:#aebdd0}
+.insight-stat.dem .insight-value{color:#91ceff}.insight-stat.rep .insight-value{color:#ffadb6}
+.insight-stat p{font-size:.76rem;line-height:1.6;color:#b1c2d9;margin:10px 0 0;overflow-wrap:anywhere}
+.insight-panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px;align-items:start}
+.insight-detail{border:1px solid #41516b66;border-radius:12px;min-width:0;background:#111c2c60;overflow:hidden}
+.insight-detail>summary{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:15px 16px;cursor:pointer;font-size:.86rem;font-weight:650;list-style:none;min-height:48px}
+.insight-detail>summary::-webkit-details-marker{display:none}
+.insight-detail[open]>summary>span:last-child{transform:rotate(45deg)}
+.insight-detail small{font-size:.7rem;font-weight:400;color:#a6bad4}
+.insight-detail>p{font-size:.74rem;color:#aabbce;line-height:1.6;margin:0;padding:0 16px 12px}
+.insight-county-list,.insight-contributions,.insight-win-list,.insight-history{list-style:none;padding:0 16px 14px;margin:0;max-height:330px;overflow:auto;scrollbar-color:#445d7b transparent}
+.insight-county-list li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid #35475d66;font-size:.75rem;line-height:1.5}
+.insight-county-list li>span{flex:none}
+.insight-contributions li,.insight-win-list li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px 12px;padding:10px 0;font-size:.76rem;line-height:1.4}
+.insight-contributions li>a{min-width:0}.insight-contributions li>strong{font-variant-numeric:tabular-nums}
+.insight-contributions .insight-mini-track,.insight-win-list .insight-mini-track{grid-column:1/-1}
+.insight-mini-track{display:block;height:5px;border-radius:9px;background:#35445b;overflow:hidden;min-width:0}
+.insight-mini-track i{display:block;height:100%;background:#ac8be3;border-radius:inherit;transform-origin:left;animation:insight-fill .55s ease-out both}
+.insight-mini-track .insight-dem{background:#72baff}.insight-mini-track .insight-rep{background:#f38b9b}
+.insight-dem{color:#97d1ff}.insight-rep{color:#ffa8b5}
+.insight-history li{display:grid;grid-template-columns:38px minmax(0,1fr) 66px;gap:12px;align-items:center;padding:8px 0;font-size:.74rem;font-variant-numeric:tabular-nums}
+.insight-history strong{text-align:right;font-weight:500}
+.insight-coverage{border-top:1px solid #43536a80;margin-top:16px;padding-top:12px;font-size:.73rem;line-height:1.65;color:#aebfd5}
+.insight-coverage>summary{cursor:pointer;min-height:28px;max-width:max-content}
+.insight-coverage ul{padding-left:20px;margin:8px 0}.insight-coverage li{margin:5px 0}.insight-coverage p{margin:8px 0 0}
+.state-election-insights :is(a,summary):focus-visible{outline:2px solid #a5d7ff;outline-offset:4px;border-radius:3px}
+@keyframes insight-reveal{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+@keyframes insight-fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media(max-width:650px){.insights-inner{padding:16px 12px;border-radius:14px}.insights-heading{align-items:start;flex-direction:column;gap:8px}.insights-heading h2{font-size:1.35rem}.insight-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.insight-stat{padding:13px 11px}.insight-value{font-size:1.48rem}.insight-stat h3{font-size:.7rem}.insight-stat p{font-size:.71rem}.insight-panels{grid-template-columns:1fr}.insight-county-list li{flex-wrap:wrap}.insights-heading p{font-size:.78rem}}
+@media(max-width:350px){.insight-stats{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.insight-stat,.insight-mini-track i{animation:none}}

@@ -1,3 +1,4 @@
+import {mountStateInsights} from './state-insights.js?v=20261214';
 import {syncElectionUrl,getYearPicker} from './election-routing.js?v=cleanup1';
 import {presidentialCandidates,presidentialOutcome,presidentialRows} from './presidential-history.js';
 import {resultHeading,attachMapResults,voteRows,voteShare} from './election-results.js';
@@ -130,7 +131,9 @@ export async function mountPresidential(root,{url,signal}) {
       ? (row ? '<button class="crumb-btn" data-level="state">' + esc(states[state][1]) + '</button><span class="slash">/</span>' + esc(row[1]) : '<span>' + esc(states[state][1]) + '</span>')
       : '<span>United States</span>';
   }
+  const stateInsights=mountStateInsights(root,{signal,onCounty:id=>{if(county!==id)openCounty(id);}});
   function renderResult() {
+    stateInsights.update('presidential',year,state,'',county);
     const area = local?.rows.find(r => r[0] === county);
     const totals = area ? area.slice(2) : state ? statewide[state] || [0,0,0] : sum(Object.values(statewide));
     const comparable = area

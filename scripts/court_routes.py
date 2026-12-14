@@ -1,5 +1,6 @@
 """Write standalone state court pages after shared navigation has been built."""
 import json
+import re
 from html import escape
 from xml.etree import ElementTree as ET
 
@@ -18,11 +19,20 @@ def write_courts(root, origin, states, ns):
             continue
         court = courts[code]
         path = '/state/judiciary/' + item['slug']
-        title = escape(item['name'] + ' ' + court['court'])
+        court_name = court['court']
+        title = escape(court_name if item['name'].lower() in court_name.lower() else item['name'] + ' ' + court_name)
         url = origin + path
         page = template.replace('State Judiciary ·', title + ' ·').replace(
             'id="court-title" aria-live="polite">State Judiciary', 'id="court-title" aria-live="polite">' + title)
         page = page.replace(origin + '/judiciary"', url + '"').replace('href="/judiciary#', 'href="' + path + '#')
+        description = escape(f"Explore the {court['court']} of {item['name']}, including judicial selection, terms and the court’s history.", quote=True)
+        for attribute, value in [
+            ('name="description"', description),
+            ('property="og:description"', description),
+            ('property="og:title"', title + ' · The Election Standard')
+        ]:
+            pattern = rf'(<meta {attribute} content=")[^"]*"'
+            page = re.sub(pattern, lambda match: match[1] + value + '"', page)
         (folder / (item['slug'] + '.html')).write_text(page)
         links.append(f'<a href="{path}">{escape(item["name"])}</a>')
         ET.SubElement(ET.SubElement(pages.getroot(),ns+'url'),ns+'loc').text = url

@@ -13,7 +13,7 @@ for path in Path('dist').glob('*.html'):
     text=text.replace('</head>','<link rel="alternate" type="application/rss+xml" title="The Election Standard articles" href="/feed.xml"></head>')
     if path.name.startswith('news-'):
         a=next(a for a in articles if path.name=='news-'+a['slug']+'.html')
-        schema={'@context':'https://schema.org','@type':'Article','headline':a['title'],'description':a['summary'],'datePublished':a['published'],'author':{'@type':'Organization','name':cfg['name']},'publisher':{'@type':'Organization','name':cfg['name']},'image':origin+a['cover'],'mainEntityOfPage':origin+'/'+path.name,'articleSection':a['category']}
+        schema={'@context':'https://schema.org','@type':'Article','headline':a['title'],'description':a['summary'],'datePublished':a['published'],'author':{'@type':'Organization','name':cfg['name']},'publisher':{'@type':'Organization','name':cfg['name']},'image':origin+a['cover'],'mainEntityOfPage':origin+'/'+path.stem,'articleSection':a['category']}
         author_name = str(a.get('author') or '').strip()
         if author_name:
             schema['author'] = {'@type': 'Person', 'name': author_name}
@@ -22,9 +22,9 @@ for path in Path('dist').glob('*.html'):
         text=re.sub(r'(<script type="application/ld\+json">).*?(</script>)',lambda m:m[1]+structured+m[2],text,flags=re.S)
     path.write_text(text)
 feed=ET.Element('rss',version='2.0');channel=ET.SubElement(feed,'channel')
-for k,v in [('title',cfg['name']),('link',origin+'/news.html'),('description','Election analysis, map guides, and government explained.')]:ET.SubElement(channel,k).text=v
+for k,v in [('title',cfg['name']),('link',origin+'/news'),('description','Election analysis, map guides, and government explained.')]:ET.SubElement(channel,k).text=v
 for a in articles:
-    item=ET.SubElement(channel,'item');url=origin+'/news-'+a['slug']+'.html'
+    item=ET.SubElement(channel,'item');url=origin+'/news-'+a['slug']
     for k,v in [('title',a['title']),('link',url),('guid',url),('description',a['summary']),('category',a['category']),('pubDate',format_datetime(datetime.combine(date.fromisoformat(a['published']),datetime.min.time(),tzinfo=timezone.utc)))]:ET.SubElement(item,k).text=v
 ET.ElementTree(feed).write('dist/feed.xml',encoding='utf-8',xml_declaration=True)
 # Genuine publication/update dates only; never label a rebuild as an editorial revision.

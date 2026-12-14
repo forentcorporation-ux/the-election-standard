@@ -6,6 +6,6 @@
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
-    "run_worker_first": ["/elections", "/elections/*", "/president", "/president.html", "/presidential/*", "/senate", "/senate.html", "/senate/*", "/house", "/house.html", "/house/*", "/governor", "/governor.html", "/governor/*"]
+    "run_worker_first": ["/elections", "/elections/*", "/president", "/president.html", "/presidential", "/presidential.html", "/presidential/*", "/senate", "/senate.html", "/senate/*", "/house", "/house.html", "/house/*", "/governor", "/governor.html", "/governor/*"]
   }
 }

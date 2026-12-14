@@ -139,6 +139,8 @@ test('Aliases resolve in one hop and the alternate Senate round has its own cano
  assert.match(html,/<link rel="canonical" href="https:\/\/theelectionstandard.com\/senate\/2022\/georgia\?race=0">/);
  assert.match(html,/reported tally for this round/);
  assert.match(html,/<h1>[^<]+First round<\/h1>/);
+ const crumbs=JSON.parse(html.match(/<script id="route-breadcrumb-data" type="application\/ld\+json">([^<]+)<\/script>/)[1]);
+ assert.equal(crumbs.itemListElement.at(-1).item,'https://theelectionstandard.com/senate/2022/georgia?race=0');
  const city=await request('/presidential/2004/virginia/fairfax');
  assert.equal(city.status,200);
  assert.match(await city.text(),/<link rel="canonical" href="https:\/\/theelectionstandard.com\/presidential\/2004\/virginia\/fairfax">/);
@@ -154,4 +156,58 @@ test('Result summaries preserve data and distinguish popular votes from winning 
  assert.doesNotMatch(html,/Al Gore won United States/);
  const county=await (await request('/presidential/2024/wyoming/washakie-county')).text();
  assert.match(county,/points more (?:Democratic|Republican) than Wyoming statewide/);
+});
+
+test('Reported Georgia URLs serve canonical results without JavaScript',async()=>{
+ const canonical='/presidential/2008/georgia/effingham-county';
+ const alias=await request('/presidential/2008/georgia/effingham');
+ assert.equal(alias.status,301);
+ assert.equal(alias.headers.get('location'),'https://theelectionstandard.com'+canonical);
+ for(const path of [canonical,'/house/2016/georgia/jackson-county']){
+  const response=await request(path);
+  assert.equal(response.status,200,path);
+  assert.match(response.headers.get('content-type'),/^text\/html\b/);
+  const html=await response.text();
+  assert.ok(html.includes('<link rel="canonical" href="https://theelectionstandard.com'+path+'">'));
+  assert.match(html,/<caption>Archived vote totals<\/caption>[\s\S]*?<tbody><tr>/);
+  assert.match(html,/<h3>Related election research<\/h3>/);
+  const json=html.match(/<script id="route-breadcrumb-data" type="application\/ld\+json">([^<]+)<\/script>/)[1];
+  const data=JSON.parse(json);
+  assert.equal(data['@context'],'https://schema.org');
+  assert.equal(data['@type'],'BreadcrumbList');
+  assert.equal(data.itemListElement.at(-1).item,'https://theelectionstandard.com'+path);
+  data.itemListElement.forEach((item,index)=>{
+   assert.equal(item['@type'],'ListItem');
+   assert.equal(item.position,index+1);
+   assert.ok(item.name&&item.item.startsWith('https://theelectionstandard.com/'));
+  });
+ }
+});
+
+test('Unsupported explicit elections and unrecognized local identifiers return 404 directly',async()=>{
+ for(const path of [
+  '/presidential/2023','/presidential/2024/absent-state',
+  '/house/2016/georgia/absent-county','/senate/2018/georgia',
+  '/senate.html?state=13&year=unavailable',
+  '/presidential/2008/georgia?area=toString',
+  '/house/2016/georgia/jackson-county?race=not-a-contest'
+ ]){
+  const response=await request(path);
+  assert.equal(response.status,404,path);
+  assert.equal(response.headers.get('location'),null,path);
+ }
+});
+
+test('A missing optional county history shard still serves current results',async()=>{
+ const localEnv={ASSETS:{fetch:r=>new URL(r.url).pathname.startsWith('/data/routes/history/')
+  ? Promise.resolve(new Response('Not found',{status:404})) : env.ASSETS.fetch(r)}};
+ const response=await worker.fetch(new Request('https://theelectionstandard.com/presidential/2008/georgia/effingham-county'),localEnv);
+ assert.equal(response.status,200);
+ assert.match(await response.text(),/<caption>Archived vote totals<\/caption>/);
+});
+
+test('Archive landing page skip link points to main content',async()=>{
+ const html=await (await request('/elections')).text();
+ assert.match(html,/href="\/elections#main-content"/);
+ assert.match(html,/<main[^>]*id="main-content"/);
 });

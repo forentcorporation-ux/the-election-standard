@@ -130,8 +130,8 @@ latest = ''.join(article_card(article) for article in articles[:3])
 page('index.html','U.S. Election Results and County Maps | The Election Standard',
      'Explore presidential results since 1928, county election maps, 2026 House, Senate and governor races, plus vote-volume, swing and comparison tools.', './', f'''
 <section class="home-hero">
-<div class="home-intro"><span class="news-eyebrow home-tagline">See how America voted.</span><h1>U.S. election results.<br>County by county.</h1><p>Explore presidential election results since 1928, county maps, and 2026 House, Senate, and governor races. Compare elections and see where the vote shifted.</p>
-<div class="editorial-actions"><a class="editorial-primary" href="./midterms.html">Explore 2026 results</a><a class="editorial-secondary" href="./news.html">Browse News ↗</a></div></div>
+<div class="home-intro"><span class="news-eyebrow home-tagline">See how America voted.</span><h1>U.S. election results.<br>County by county.</h1><p>An independent election research platform combining historical returns, original statistical analysis and interactive maps. Explore presidential results since 1928 and discover how America’s vote changes over time.</p>
+<div class="editorial-actions"><a class="editorial-primary" href="./midterms.html">Explore 2026 results</a><a class="editorial-secondary" href="/insights/">Discover Election Insights ↗</a></div></div>
 <a class="home-map-preview" href="./president.html" aria-label="Open the 2024 presidential election map">
 <div class="home-map-heading"><strong>2024 presidential vote</strong><span aria-hidden="true">↗</span></div>
 <svg id="home-map" viewBox="-68 0 1040 625" aria-hidden="true"></svg>
@@ -147,11 +147,11 @@ page('index.html','U.S. Election Results and County Maps | The Election Standard
 <section aria-labelledby="election-map-tools-heading"><h3 id="election-map-tools-heading">Compare elections, swing, and vote volume</h3><p><a href="./compare.html">Compare two presidential elections</a> to follow changes in vote share and margin. On a state map, switch to vote-volume bubbles to see how many votes counties contributed, or use swing arrows to see the direction and size of a shift.</p></section>
 <section aria-labelledby="federal-state-results-heading"><h3 id="federal-state-results-heading">Federal races and state government</h3><p>Browse the saved <a href="./midterms.html">2026 House, Senate, and governor results</a> with candidate totals, race calls, and source reporting percentages where available. Visit the <a href="./states.html">State Explorer</a> for government control snapshots, or read our <a href="./news.html">election guides and political analysis</a> for more context.</p></section>
 </div>
-<p class="home-guide-coverage">Know what you’re viewing: historical and county coverage varies; the 2026 results are a saved snapshot, not a live feed. Read <a href="./methodology.html">Methodology &amp; Coverage</a> for sources and limitations.</p>
+<p class="home-guide-coverage">Know what you’re viewing: historical and county coverage varies; the 2026 results are a saved snapshot, not a live feed. Read <a href="/methodology">Methodology &amp; Coverage</a> for sources and limitations.</p>
 </section>
-<section class="home-section" aria-labelledby="latest-heading"><div class="editorial-section-heading"><h2 id="latest-heading">From the newsroom</h2><a href="./news.html">All articles ↗</a></div>
-<div class="editorial-grid">{latest}</div></section>
-<footer id="sources" class="editorial-footer"><a href="./president.html#sources">Data &amp; methodology</a><a href="./news.html">News</a></footer>
+<section class="home-section" aria-labelledby="latest-heading"><div class="editorial-section-heading"><h2 id="latest-heading">Original reporting &amp; analysis</h2><a href="./news.html">All articles ↗</a></div>
+<p class="home-editorial-deck">Independent political analysis, election explainers and stories behind the numbers.</p><div class="editorial-grid">{latest}</div></section>
+<footer id="sources" class="editorial-footer"><a href="/methodology">Data &amp; methodology</a><a href="./news.html">News</a></footer>
 ''','<script type="module" src="./home.js"></script><script type="module" src="/upcoming-elections.js?v=20261209"></script>')
 
 filters=''.join(f'<button type="button" data-news-filter="{escape(topic)}" aria-pressed="{str(topic=="All").lower()}">{escape(topic)}</button>' for topic in ['All',*topics])

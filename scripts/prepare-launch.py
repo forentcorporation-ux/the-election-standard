@@ -71,11 +71,6 @@ footer='''<footer class="site-footer" aria-label="Site information"><div class="
 # Build the main links before research and per-state courts copy these shells.
 def discovery_nav(match):
  nav = re.sub(r'<a [^>]*href="(?:/insights/|/judiciary|\./judiciary.html)"[^>]*>.*?</a>', '', match[0])
- current = ''
- if file.name == 'judiciary.html':
-  nav = nav.replace(' aria-current="page"', '')
-  current = ' aria-current="page"'
- nav = nav.replace('<a href="./news.html"', f'<a href="/judiciary"{current}>Judiciary</a><a href="./news.html"')
  return nav.replace('<details', '<a href="/insights/">Election Insights</a><details', 1)
 
 for file in root.glob('*.html'):

@@ -6,10 +6,12 @@ import {env} from './preview.mjs';
 
 const read=path=>readFile('dist/'+path,'utf8');
 function checkNav(html,path){
- const nav=html.match(/<nav class="group-nav[^>]*>([\s\S]*?)<details/)?.[1]||'';
- for(const [href,label] of [['/judiciary','Judiciary'],['/insights/','Election Insights']]){
-  assert.equal(nav.split('href="'+href+'"').length,2,path+' '+label);
-  assert.ok(nav.includes('>'+label+'</a>'),path);
+ const nav=html.match(/<nav class="group-nav[^>]*>([\s\S]*?)<\/nav>/)?.[1]||'';
+ assert.match(nav,/<a href="\/insights\/"[^>]*>Election Insights<\/a>/,path);
+ assert.doesNotMatch(nav,/href="\/judiciary"/,path);
+ if(/^(states|governor|legislature|judiciary)\.html$|^state\/judiciary\//.test(path)){
+  const tabs=html.match(/<nav class="view-nav wrap state-tabs"[^>]*>([\s\S]*?)<\/nav>/)?.[1]||'';
+  assert.match(tabs,/<a href="\/judiciary"[^>]*>Judiciary<\/a>/,path);
  }
 }
 test('Shared navigation is present in all generated HTML except the legacy profile redirect',async()=>{
@@ -47,4 +49,17 @@ test('National, state and local result HTML links directly to existing studies',
   assert.equal(links.length,2,path);
   for(const [,href] of links)await read(href.slice(1)+'index.html');
  }
+});
+
+test('Eight study cards render distinct archive-backed graphics in HTML',async()=>{
+ const hub=await read('insights/index.html');
+ assert.match(hub,/Beyond the <em>ballot\.<\/em>/);
+ const grid=hub.split('id="research-studies"')[1];
+ const types=[...grid.matchAll(/class="insight-graphic insight-([a-z]+)"/g)].map(match=>match[1]);
+ assert.deepEqual(types,['competition','shift','swing','streak','timeline','contests','comparison','realignment']);
+ assert.match(grid,/mean margins in matched elections/);
+ const home=await read('index.html');
+ assert.equal((home.match(/data-insight-graphic/g)||[]).length,3);
+ assert.match(hub,/\/research-motion\.js/);
+ assert.match(home,/\/research-motion\.js/);
 });

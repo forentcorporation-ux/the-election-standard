@@ -1,3 +1,4 @@
+import {mountNationalAnalysis} from './national-analysis.js?v=20261214';
 import {mountStateInsights} from './state-insights.js?v=20261214';
 import {syncElectionUrl,getYearPicker} from './election-routing.js?v=cleanup1';
 import {presidentialCandidates,presidentialOutcome,presidentialRows} from './presidential-history.js';
@@ -132,7 +133,9 @@ export async function mountPresidential(root,{url,signal}) {
       : '<span>United States</span>';
   }
   const stateInsights=mountStateInsights(root,{signal,onCounty:id=>{if(county!==id)openCounty(id);}});
+  const nationalAnalysis=mountNationalAnalysis(root,{signal,onSelect:code=>openState(code)});
   function renderResult() {
+    nationalAnalysis.update('presidential',year,state);
     stateInsights.update('presidential',year,state,'',county);
     const area = local?.rows.find(r => r[0] === county);
     const totals = area ? area.slice(2) : state ? statewide[state] || [0,0,0] : sum(Object.values(statewide));

@@ -1,3 +1,4 @@
+import {mountNationalAnalysis} from './national-analysis.js?v=20261214';
 import {mountStateInsights} from './state-insights.js?v=20261214';
 import {percentageTotal,ballotNote,candidateMargin} from './election-math.js';
 import {syncElectionUrl,decodeElectionUrl,getYearPicker} from './election-routing.js?v=cleanup1';
@@ -76,7 +77,9 @@ function resultRows(items,total,grouped = false) {
   return voteRows(items.map(item => ({...item,color:candidateColor(namedRace(),item.name,item.party),party:partyClass(item.party),share:voteShare(item.votes,total)})),{grouped});
 }
 const stateInsights=mountStateInsights(document,{onCounty:id=>{if(area!==id)selectArea(id);}});
+const nationalAnalysis=mountNationalAnalysis(document,{onSelect:code=>selectState(code)});
 function renderResult() {
+  nationalAnalysis.update('governor',year,state);
   stateInsights.update('governor',year,state,'',area);
   const result = el('result');
   const location = area ? place(area) : state ? stateName(state) : 'United States';

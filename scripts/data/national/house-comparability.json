@@ -1,0 +1,18 @@
+{
+  "source": "https://www.census.gov/programs-surveys/decennial-census/about/rdo/congressional-districts.119th_Congress.html",
+  "checked": "2026-12-13",
+  "intervals": [
+    {
+      "previous": 2022,
+      "current": 2024,
+      "excludedStates": [
+        "01",
+        "13",
+        "22",
+        "36",
+        "37"
+      ]
+    }
+  ],
+  "basis": "Census explicitly reports unchanged 2022\u20132024 congressional boundaries in all states except Alabama, Georgia, Louisiana, New York and North Carolina. Other multi-district intervals are not certified by this file. Statewide single-member at-large districts can be matched directly when both elections are at-large."
+}

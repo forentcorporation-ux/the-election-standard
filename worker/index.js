@@ -75,6 +75,14 @@ export default {async fetch(request,env){
  let description=`Explore ${year} ${titles[office].toLowerCase()} election results for ${place}: archived vote totals, vote shares, and an interactive results map.`;
  let template=await (await asset(env,'/'+(office==='presidential'?'president':office))).text();
  if(area)template=template.replace(/<div class="control"><label\b[^>]*for="election-year"[^>]*>[\s\S]*?<\/select><\/div>/,'');
+ // National analysis uses static build-time fragments and preserves existing routing.
+ if(!state){
+  const response=await asset(env,`/data/national-analysis/${office}-${year}.json`);
+  if(response.ok){
+   const stored=await response.json();
+   if(stored.html)template=template.replace(/<section id="national-election-analysis"[^>]*><\/section>/,`<section id="national-election-analysis" class="state-election-insights national-election-analysis" aria-labelledby="national-analysis-heading" data-analysis-key="${office}-${year}">${stored.html}</section>`);
+  }
+ }
  // State-specific insight fragments are computed offline, not recalculated per visit.
  if(state&&!area&&office!=='house'){
   const response=await asset(env,`/data/state-insights/${office}-${year}-${code}.json`);

@@ -1,3 +1,4 @@
+import {mountNationalAnalysis} from './national-analysis.js?v=20261214';
 import {mountStateInsights} from './state-insights.js?v=20261214';
 import {percentageTotal,ballotNote} from './election-math.js';
 import {isDecidedSenateRace,senateRaceName,congressionalMargin} from './senate-history.js?v=accuracy-20261213';
@@ -140,7 +141,9 @@ export async function mountCongress(root,office,{url,signal}) {
     return voteRows(items.map(item => ({...item,color:item.color || candidateColor(candidateRace(),item.name,item.party),party:partyColor(item.party),share:voteShare(item.votes,total)})),{grouped});
   }
   const stateInsights=mountStateInsights(root,{signal,onCounty:id=>{if(!busy&&county!==id)selectCounty(id);}});
+  const nationalAnalysis=mountNationalAnalysis(root,{signal,onSelect:(code,id)=>{if(!busy){if(house)view='districts';selectState(code,id);}}});
   function renderResult() {
+    nationalAnalysis.update(office,year,state);
     stateInsights.update(office,year,state,raceId,county);
     const items = currentRaces();
     const race = selectedRace() || (house && items.length===1 ? items[0] : null);

@@ -16,6 +16,7 @@ for(const [office,meta] of Object.entries(index.offices)){
  for(const year of meta.years){
   const catalog=await read(`routes/${office}-${year}`);
   const archive=office==='presidential'?null:await read(office==='governor'?`governor/${year}`:`congress/${office}-${year}`);
+  const statewide=office==='presidential'?await read(`${year}-state`):null;
   const combined=office==='house'?await read(`congress/house-counties-${year}`):null;
   for(const [code,state] of Object.entries(catalog.states)){
    histories[code]??={};
@@ -30,6 +31,15 @@ for(const [office,meta] of Object.entries(index.offices)){
     rows=[...rows].sort((a,b)=>b.votes-a.votes);const first=rows[0],second=rows[1];if(!first||!total)continue;
     const grouped=Boolean(first.grouped||second?.grouped||first.name==='Other candidates');
     const record={year,slug:area.slug,winner:first.name,party:first.party,winnerVotes:first.votes,runner:second?.name||null,runnerVotes:second?.votes||0,total,margin:(first.votes-(second?.votes||0))/total*100,drMargin:(votes[1]-votes[0])/total*100,grouped,tied:Boolean(second&&first.votes===second.votes),raceId:race?.id??null,demVotes:votes[1],repVotes:votes[0],comparisonKey:historyComparisonKey(office,year,code,race,area.name)};
+    // Use matching reported-vote bases only; ranked-choice rounds and partial returns are not interchangeable.
+    if(office==='presidential'&&record.comparisonKey&&local.voteBasis!=='two-party-only'&&statewide[code]?.[2]>0){
+     const [rep,dem,total]=statewide[code];
+     record.stateMargin=(dem-rep)/total*100;
+    }else if(race&&record.comparisonKey&&!race.rankedChoice&&!race.countyRound&&!race.ballotAccounting?.ambiguous&&race.total>0){
+     const dem=race.candidates.filter(c=>c[1]==='DEM'||c[1]==='D').reduce((n,c)=>n+c[3],0);
+     const rep=race.candidates.filter(c=>c[1]==='REP'||c[1]==='R').reduce((n,c)=>n+c[3],0);
+     if(dem>0&&rep>0)record.stateMargin=(dem-rep)/race.total*100;
+    }
     records.push([id,record]);
     (histories[code]??={})[id]??=[];histories[code][id].push(record);count++;
    }

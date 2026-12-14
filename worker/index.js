@@ -1,4 +1,5 @@
 import {percentageTotal,ballotNote,comparableHistory} from '../public/election-math.js';
+import {renderCountyAnalysis} from './county-analysis.js';
 import {describeResult,historyShard} from './election-insights.js';
 import {presidentialRows} from '../public/presidential-history.js';
 import {countyCandidates} from '../public/candidate-colors.js';
@@ -128,6 +129,22 @@ export default {async fetch(request,env){
   if(history.length>displayed.length)content+=`<p class="route-note">Showing ${displayed.length} of ${history.length} available elections.</p>`;
   content+=`<details><summary>Other election years for ${esc(county)}</summary>`+links(history.filter(r=>r.year!==year).map(r=>[`/${office}/${r.year}/${state.slug}/${r.slug}`,`${r.year} ${county}`]))+'</details></section>';
  }else if(!area)content+='<details><summary>Other election years</summary>'+links(years.map(y=>[`/${office}/${y}`+(state?'/'+state.slug:''),`${y} ${state?.name||'United States'}`]))+'</details>';
+ if(area&&record)content+=renderCountyAnalysis(history,record);
+ if(area){
+  const other=[];
+  for(const [family,metadata] of Object.entries(index.offices)){
+   if(family===office)continue;
+   const candidates=metadata.years.filter(y=>metadata.states[y]?.includes(code)).sort((a,b)=>Math.abs(a-year)-Math.abs(b-year)||b-a);
+   // Read the matching history shard once per office; never link to an unavailable county.
+   try{
+    const archive=await json(env,`routes/history/${family}-${code}-${historyShard(area)}`);
+    const available=archive[area]||[];
+    const match=candidates.map(y=>available.find(r=>r.year===y)).find(Boolean);
+    if(match)other.push([`/${family}/${match.year}/${state.slug}/${match.slug}`,`${match.year} ${titles[family]}`]);
+   }catch{}
+  }
+  if(other.length)content+='<h3>Explore other election types in this reporting area</h3>'+links(other);
+ }
  content+='</section>';
  const breadcrumbData={
   '@context':'https://schema.org','@type':'BreadcrumbList',

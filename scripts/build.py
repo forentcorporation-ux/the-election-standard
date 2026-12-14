@@ -25,4 +25,5 @@ subprocess.run(['node',str(root/'scripts'/'prepare-national-analysis.mjs')],env=
 subprocess.run([sys.executable,str(root/'scripts'/'audit-election-data.py')],env=env,check=True)
 subprocess.run(['node',str(root/'scripts'/'prepare-research.mjs')],env=env,check=True)
 subprocess.run([sys.executable,str(root/'scripts'/'check-launch.py')],env=env,check=True)
+subprocess.run([sys.executable,str(root/'scripts'/'audit-content-quality.py')],env=env,check=True)
 print(f'Built {len(articles)} published articles for {origin}; drafts are excluded.')

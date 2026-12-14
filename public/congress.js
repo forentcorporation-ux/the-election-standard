@@ -1,3 +1,4 @@
+import {mountStateInsights} from './state-insights.js?v=20261214';
 import {percentageTotal,ballotNote} from './election-math.js';
 import {isDecidedSenateRace,senateRaceName,congressionalMargin} from './senate-history.js?v=accuracy-20261213';
 import {syncElectionUrl,getYearPicker} from './election-routing.js?v=cleanup1';
@@ -138,7 +139,9 @@ export async function mountCongress(root,office,{url,signal}) {
   function resultRows(items,total,grouped = false) {
     return voteRows(items.map(item => ({...item,color:item.color || candidateColor(candidateRace(),item.name,item.party),party:partyColor(item.party),share:voteShare(item.votes,total)})),{grouped});
   }
+  const stateInsights=mountStateInsights(root,{signal,onCounty:id=>{if(!busy&&county!==id)selectCounty(id);}});
   function renderResult() {
+    stateInsights.update(office,year,state,raceId,county);
     const items = currentRaces();
     const race = selectedRace() || (house && items.length===1 ? items[0] : null);
     const result = el('result');

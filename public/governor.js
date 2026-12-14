@@ -1,3 +1,4 @@
+import {mountStateInsights} from './state-insights.js?v=20261214';
 import {percentageTotal,ballotNote,candidateMargin} from './election-math.js';
 import {syncElectionUrl,decodeElectionUrl,getYearPicker} from './election-routing.js?v=cleanup1';
 import {candidateColor,countyCandidates} from './candidate-colors.js?v=party-fix-20261205';
@@ -74,7 +75,9 @@ function renderTrail() {
 function resultRows(items,total,grouped = false) {
   return voteRows(items.map(item => ({...item,color:candidateColor(namedRace(),item.name,item.party),party:partyClass(item.party),share:voteShare(item.votes,total)})),{grouped});
 }
+const stateInsights=mountStateInsights(document,{onCounty:id=>{if(area!==id)selectArea(id);}});
 function renderResult() {
+  stateInsights.update('governor',year,state,'',area);
   const result = el('result');
   const location = area ? place(area) : state ? stateName(state) : 'United States';
   const race = currentRace();

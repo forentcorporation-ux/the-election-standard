@@ -75,6 +75,16 @@ export default {async fetch(request,env){
  let description=`Explore ${year} ${titles[office].toLowerCase()} election results for ${place}: archived vote totals, vote shares, and an interactive results map.`;
  let template=await (await asset(env,'/'+(office==='presidential'?'president':office))).text();
  if(area)template=template.replace(/<div class="control"><label\b[^>]*for="election-year"[^>]*>[\s\S]*?<\/select><\/div>/,'');
+ // State-specific insight fragments are computed offline, not recalculated per visit.
+ if(state&&!area&&office!=='house'){
+  const response=await asset(env,`/data/state-insights/${office}-${year}-${code}.json`);
+  if(response.ok){
+   const stored=await response.json(),selectedRace=url.searchParams.get('race');
+   const markup=selectedRace?stored.races[selectedRace]||'':stored.default;
+   const raceKey=selectedRace||stored.defaultRaceId||'';
+   if(markup)template=template.replace(/<section id="state-election-insights"[^>]*><\/section>/,`<section id="state-election-insights" class="state-election-insights" aria-labelledby="state-insights-heading" data-insight-key="${office}-${year}-${code}:${esc(raceKey)}">${markup}</section>`);
+  }
+ }
  const info=await results(env,office,year,code,area,url.searchParams.get('race'));
  if(area&&!info)return notFound();
  let history=[],record,insight;

@@ -1,0 +1,15 @@
+{
+  "senate-2016/36/0": {
+    "votes": {"Charles E. Schumer": 5221945, "Wendy Long": 2009355, "Robin Laverne Wilson": 113413, "Alex Merced": 48120, "Scatter": 3472},
+    "total": 7396305,
+    "source": "https://www.fec.gov/resources/cms-content/documents/federalelections2016.pdf#page=86",
+    "note": "Accuracy audit: statewide candidate tallies follow FEC Federal Elections 2016, printed page 81 (PDF page 86). Fusion ballot lines are combined by candidate. Blank and void ballots are recorded separately and excluded from the valid-candidate denominator. County figures retain their independently cited source and are not rescaled to this statewide revision."
+  },
+  "house-2018/23/2": {
+    "votes": {"Jared F Golden": 142440, "Bruce Poliquin": 138931},
+    "total": 281371,
+    "round": "Final ranked-choice round",
+    "source": "https://www1.maine.gov/sos/sites/maine.gov.sos/files/content/assets/RCVpowerpointtimeline.UpdateOCT2020.pdf#page=14",
+    "note": "Accuracy audit: final certified ranked-choice tally is Golden 142,440 and Poliquin 138,931, totaling 281,371 continuing ballots. Earlier stored candidate figures did not reconcile with that total. First-choice and exhausted ballots are not combined with these final-round candidate votes."
+  }
+}

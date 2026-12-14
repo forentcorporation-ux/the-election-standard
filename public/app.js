@@ -3,7 +3,7 @@ import {presidentialCandidates,presidentialOutcome,presidentialRows} from './pre
 import {resultHeading,attachMapResults,voteRows,voteShare} from './election-results.js';
 import {createElectionMap,loadCities,marginFill} from './map-view.js?v=20261122';
 import {syncExplorerLink} from './explorer-nav.js?v=cleanup1';
-import {democraticMargin,matchReportingAreas,swingLabel} from './election-swing.js';
+import {democraticMargin,matchReportingAreas,swingLabel} from './election-swing.js?v=accuracy-20261213';
 
 export async function mountPresidential(root,{url,signal}) {
   const el = id => root.querySelector('#'+id);
@@ -143,7 +143,7 @@ export async function mountPresidential(root,{url,signal}) {
     const shift = comparable?.[2] && t ? margin(totals) - margin(comparable) : null;
     const place = area?.[1] || (state ? states[state][1] : 'United States');
     const headline = !t ? 'No presidential election in this jurisdiction this year' : result.party
-      ? result.name + ' won by ' + result.margin.toFixed(1) + ' points' : 'The leading candidates tied';
+      ? result.name + (area&&local?.voteBasis==='two-party-only'?' led the recorded two-party vote by ':' won by ') + result.margin.toFixed(1) + ' points' : 'The leading candidates tied';
     const shiftLabel = swingFrom ? swingLabel(-shift) : shift === 0 ? 'No change' : shift > 0 ? 'Toward Republicans' : 'Toward Democrats';
     const flat = swingFrom ? Math.abs(shift)<.05 : shift===0;
     const shiftClass = flat ? '' : shift > 0 ? 'rep-text' : 'dem-text';
@@ -153,8 +153,9 @@ export async function mountPresidential(root,{url,signal}) {
     el('result').innerHTML = `<div class="result-content returns-enter">
       ${resultHeading(place,year+' Presidential election',headline)}
       ${voteRows(first.map(row => ({...row,share:voteShare(row.votes,t)})))}
+      ${area&&local?.voteBasisNote?`<p class="returns-summary">${esc(local.voteBasisNote)}</p>`:''}
       ${shift === null ? (swingFrom ? '<p class="returns-summary">Comparable returns are unavailable for this selection.</p>' : '') : `<div class="result-shift"><span class="shift-icon ${shiftClass}" aria-hidden="true"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="${shiftPath}"/></svg></span><div><span>${swingFrom ? swingFrom+' → '+year+' D–R margin shift' : 'D–R margin shift since '+previousYear()}</span><b class="${shiftClass}">${shiftLabel}${swingFrom || shift === 0 ? '' : ' · ' + Math.abs(shift).toFixed(2) + ' pp'}</b></div><small>${marginText(margin(comparable))} → ${marginText(margin(totals))}</small></div>`}
-      <div class="stats"><div class="stat"><span>Total presidential votes</span><b>${fmt(t)}</b></div><div class="stat"><span>Winning vote gap</span><b>${fmt(result.gap)}</b></div></div>
+      <div class="stats"><div class="stat"><span>${area&&local?.voteBasis==='two-party-only'?'Recorded two-party votes':'Total presidential votes'}</span><b>${fmt(t)}</b></div><div class="stat"><span>Winning vote gap</span><b>${fmt(result.gap)}</b></div></div>
       </div>`;
 
   }

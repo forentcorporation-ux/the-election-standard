@@ -87,6 +87,7 @@ function raceCard(race) {
     <span><b>${escapeText(winnerText)}</b><small>${summary}</small></span>
     <span class="chevron" aria-hidden="true">⌄</span></summary>
     <div class="candidate-lines">${candidates.map(candidate => `<div class="candidate-line"><span><b>${escapeText(candidate.name === 'WRITE-IN' ? 'Write-ins' : candidate.name)}</b><small>${[escapeText(candidate.party),winners.includes(candidate) ? 'Elected' : ''].filter(Boolean).join(' · ')}</small></span><span>${candidate.votes == null ? '—' : format.format(candidate.votes)+' votes'}</span><span>${candidate.share == null ? '—' : candidate.share.toFixed(2)+'%'}</span></div>`).join('')}
+    ${race.shareBasisNote?`<p class="archive-note">${escapeText(race.shareBasisNote)}</p>`:''}
     <a class="race-source" href="${escapeText(race.source)}">Election source ↗</a></div>
   </details>`;
 }

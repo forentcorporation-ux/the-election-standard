@@ -5,6 +5,7 @@ export function democraticMargin([rep,dem,total]) {
 const normalizeArea = name => name.toLowerCase().replace(/ county$/,'').replace(/[^a-z0-9]/g,'');
 
 export function matchReportingAreas(earlier,later) {
+  if(earlier?.comparisonBlocked || later?.comparisonBlocked)return new Map();
   const previous = new Map((earlier?.rows || []).map(row=>[row[0],row]));
   return new Map((later?.rows || []).flatMap(row => {
     const [id,name,,,total] = row;

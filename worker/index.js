@@ -69,6 +69,12 @@ export default {async fetch(request,env){
  if(!legacy&&parts[3]){const entry=Object.entries(state.areas).find(([,a])=>a.slug===parts[3])||Object.entries(state.areas).find(([,a])=>a.aliases?.includes(parts[3]));if(!entry)return notFound();area=entry[0];}
  if(!legacy&&!parts[3]&&state&&url.searchParams.has('area'))area=url.searchParams.get('area');
  if(area&&!state?.areas[area])return notFound();
+ if(url.searchParams.has('race')){
+  if(!state||office==='presidential')return notFound();
+  const archive=await json(env,office==='governor'?`governor/${year}`:`congress/${office}-${year}`);
+  const races=office==='governor'?[archive[code]]:archive[code];
+  if(!races?.some(r=>r?.id===url.searchParams.get('race')))return notFound();
+ }
  const path=`/${office}/${year}`+(state?'/'+state.slug:'')+(area?'/'+state.areas[area].slug:'');
  if(legacy||url.pathname!==path){const destination=new URL(path,url);destination.search=url.search;for(const k of ['year','state','area'])destination.searchParams.delete(k);if(office==='house'&&area)destination.searchParams.delete('view');return Response.redirect(destination.href,301);}
  const place=area?`${state.areas[area].name}, ${state.name}`:state?.name||'United States';
@@ -96,6 +102,10 @@ export default {async fetch(request,env){
  }
  const info=await results(env,office,year,code,area,url.searchParams.get('race'));
  if(area&&!info)return notFound();
+ if(!area&&state&&info?.total>0){
+  const count=Object.keys(state.areas).length;
+  description=`${year} ${titles[office]} returns for ${state.name}: ${number(info.total)} recorded votes, ${info.rows.length} listed candidate or party entries, and ${number(count)} available local reporting areas. Explore archived results and source notes.`;
+ }
  let history=[],record,insight;
  if(area){
   const histories=await json(env,`routes/history/${office}-${code}-${historyShard(area)}`);

@@ -25,6 +25,25 @@ function page(template,title,description,path,heading,content,intro=description)
 }
 function notFound(){return new Response('<!doctype html><html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex"><title>Election result not found | The Election Standard</title><h1>Election result not found</h1><p>This election or reporting area is not in the archive.</p><a href="/elections">Browse available election results</a></html>',{status:404,headers:{'Content-Type':'text/html; charset=utf-8'}});}
 const links=(entries)=>'<ul class="route-links">'+entries.map(([url,name])=>`<li><a href="${esc(url)}">${esc(name)}</a></li>`).join('')+'</ul>';
+// Cross-office links explicitly identify the study's scope, including House pages.
+function relatedResearch(office,code,area){
+ const studies=[];
+ if(office==='senate'||office==='governor')
+  studies.push(['closest-senate-governor','Closest Senate and governor races']);
+ if(area){
+  studies.push(['county-state-differences','How counties differ from their state in presidential elections']);
+  if(office==='presidential'||office==='house')
+   studies.push(['competitive-counties','Most competitive presidential counties']);
+ }else if(code){
+  studies.push(['state-realignments','Changes in presidential margins by state']);
+  if(studies.length===1)studies.push(['political-shifts','Largest county shifts in presidential voting']);
+ }else{
+  if(office==='presidential')studies.push(['closest-presidential','Closest presidential popular votes']);
+  if(office==='house')studies.push(['voting-streaks','Presidential voting streaks by county']);
+  studies.push(['swing-states','How often states vote within five points for president']);
+ }
+ return '<h3>Related election research</h3>'+links(studies.map(([key,label])=>['/insights/'+key+'/',label]));
+}
 function table(rows,total,denominator=total){return `<div class="route-table"><table><caption>Archived vote totals</caption><thead><tr><th scope="col">Candidate / party</th><th scope="col">Votes</th><th scope="col">Share</th></tr></thead><tbody>${rows.map(r=>`<tr><th scope="row">${esc(r.name)}<small>${esc(r.label)}</small></th><td>${Number.isFinite(r.votes)?number(r.votes):'Unavailable'}</td><td>${denominator>0&&Number.isFinite(r.votes)?(r.votes/denominator*100).toFixed(1)+'%':'—'}</td></tr>`).join('')}</tbody></table></div>`;}
 async function results(env,office,year,code,area,raceId){
  if(office==='presidential'){
@@ -131,6 +150,7 @@ export default {async fetch(request,env){
  let content=`<section id="election-route-content" class="route-results" aria-labelledby="route-results-heading"><nav class="route-breadcrumbs" aria-label="Breadcrumb">${crumbsMarkup.join(' <span aria-hidden="true">›</span> ')}</nav><h2 id="route-results-heading">${esc(year+' '+place+' '+titles[office]+' election results')}</h2><p class="county-result-summary">${esc(insight?.summary||description)}</p>`;
  if(info)content+=table(info.rows,info.total,info.denominator===undefined?info.total:info.denominator)+`<p class="route-total">Total votes: <strong>${info.total>0?number(info.total):'Unavailable'}</strong>.${info.source?' <a href="'+esc(info.source)+'">'+(area?'County data source':'Statewide data source')+'</a>.':''}${info.note?' <span class="route-note">'+esc(info.note)+'</span>':''}</p>`;
 
+ content+=relatedResearch(office,code,area);
  if(state&&!Object.keys(state.areas).length)content+='<p class="route-note">County-level returns are unavailable for this contest. The statewide candidate totals are shown above; no county votes are estimated.</p>';
  else if(state)content+='<details'+(!area?' open':'')+'><summary>Browse local results in '+esc(state.name)+'</summary>'+links(Object.values(state.areas).map(a=>[`/${office}/${year}/${state.slug}/${a.slug}`,a.name]))+'</details>';
  else content+='<h3>Results by state</h3>'+links(Object.values(catalog.states).map(s=>[`/${office}/${year}/${s.slug}`,s.name]));

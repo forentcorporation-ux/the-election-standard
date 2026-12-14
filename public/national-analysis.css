@@ -1,0 +1,15 @@
+/* Shared typography/cards come from state-insights.css; all extra rules are scoped. */
+.national-election-analysis .insight-stats{grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
+.national-election-analysis .national-overview{font-size:.95rem;line-height:1.8;color:#c6d6e9;max-width:100ch;margin:0 0 20px}
+.national-election-analysis .national-panels{align-items:start}
+.national-race-list{list-style:none;margin:0;padding:0 16px 14px;max-height:330px;overflow:auto;scrollbar-color:#445d7b transparent}
+.national-race-list li{display:flex;align-items:start;justify-content:space-between;gap:15px;padding:12px 0;border-top:1px solid #34475e80;font-size:.8rem;line-height:1.5}
+.national-race-list li>span{min-width:0;overflow-wrap:anywhere}
+.national-race-list li>strong{text-align:right;flex-shrink:0;font-variant-numeric:tabular-nums}
+.national-race-list small,.national-history small{display:block;font-size:.69rem;font-weight:400;color:#a8bdd7;margin-top:3px}
+.national-history{list-style:none;margin:0;padding:0 16px 14px}
+.national-history li{display:grid;grid-template-columns:38px minmax(0,1fr) 120px;align-items:center;gap:12px;margin:14px 0;font-size:.75rem;font-variant-numeric:tabular-nums}
+.national-history strong{text-align:right}.national-history .insight-mini-track{height:8px}
+.national-election-analysis .insight-value a{font-size:1.5rem;line-height:1.3}
+@media(max-width:650px){.national-election-analysis .insight-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.national-election-analysis .national-overview{font-size:.82rem;line-height:1.75}.national-race-list li{font-size:.75rem;gap:10px}.national-history li{grid-template-columns:34px minmax(0,1fr) 110px;gap:8px}.national-election-analysis .insight-value a{font-size:1.3rem}}
+@media(max-width:350px){.national-election-analysis .insight-stats{grid-template-columns:1fr}.national-race-list li{flex-wrap:wrap}.national-history li{grid-template-columns:34px minmax(0,1fr) 100px;gap:6px}}

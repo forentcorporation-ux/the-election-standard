@@ -77,3 +77,33 @@
   .insight-in-view .insight-gap b:last-child {animation:insight-gap .7s ease-out both}
 }
 @keyframes insight-gap {from {left:0}}
+
+/* Study headlines lead with a finding. The figure is its supporting evidence. */
+.research-feature {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  align-items:center;
+  gap:1.5rem;
+}
+.research-feature h2 {margin:.5rem 0 .75rem;max-width:34ch}
+#research-studies .research-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+#research-studies .research-card {padding:clamp(1.1rem,3vw,1.8rem)}
+#research-studies .research-card h2 {font-size:clamp(1.4rem,2.8vw,2.05rem);letter-spacing:-.035em}
+.research-card .research-takeaway {font-size:.95rem;color:#d7e3f5;max-width:60ch}
+.research-scope {font-size:.75rem;color:#aebed4}
+.research-card .research-open {margin-top:0}
+.insight-graphic {margin-top:auto;margin-bottom:.55rem}
+.research-feature .insight-graphic {margin:0;max-width:none}
+.insight-graphic strong {font-size:.78rem}
+.insight-ends>span {display:flex;flex-wrap:wrap;gap:.3rem;align-items:baseline}
+.insight-ends>span:last-child {justify-content:flex-end;text-align:right}
+.insight-ends strong {font-size:.72rem}
+.insight-ends small {color:#bfcfe7}
+.research-line {animation:none}
+@media(prefers-reduced-motion:no-preference) {
+  .research-hero-art.insight-in-view .research-line {animation:research-draw 1.4s ease-out both}
+}
+@media(max-width:720px) {
+  #research-studies .research-grid,.research-feature {grid-template-columns:1fr}
+  .research-feature {gap:.85rem}
+}

@@ -57,7 +57,10 @@ test('Eight study cards render distinct archive-backed graphics in HTML',async()
  const grid=hub.split('id="research-studies"')[1];
  const types=[...grid.matchAll(/class="insight-graphic insight-([a-z]+)"/g)].map(match=>match[1]);
  assert.deepEqual(types,['competition','shift','swing','streak','timeline','contests','comparison','realignment']);
- assert.match(grid,/mean margins in matched elections/);
+ assert.match(grid,/average margins in the same elections/);
+ assert.match(grid,/finished within five points in 5 of 6 presidential elections/);
+ assert.match(grid,/312 votes/);
+ assert.match(grid,/under 0\.01 points/);
  const home=await read('index.html');
  assert.equal((home.match(/data-insight-graphic/g)||[]).length,3);
  assert.match(hub,/\/research-motion\.js/);

@@ -12,6 +12,15 @@ class Page(HTMLParser):
   if 'id' in a:self.ids.append(a['id'])
   for k in ['src','href']:
    if k in a:self.links.append(a[k])
+# Worker-served election routes are enumerated by the generated sitemap shards.
+# Match exact paths, not a blanket exemption for election URL prefixes.
+dynamic_routes=set()
+for shard in (root/'sitemaps').glob('*.xml'):
+ for loc in ET.parse(shard).findall('.//{*}loc'):
+  if loc.text:
+   route=urlsplit(loc.text).path.rstrip('/')
+   if route=='/elections' or re.fullmatch(r'/(presidential|senate|house|governor)/[0-9]{4}(?:/[^/]+){0,2}',route):
+    dynamic_routes.add(route)
 parsed={}
 for f in pages:
  p=Page();p.feed(f.read_text());parsed[f.name]=p
@@ -28,7 +37,10 @@ for f in pages:
   if not target.exists() and not Path(name).suffix:
    name += '.html'
    target=root/name
-  if not target.exists():errors.append((f.name,'missing asset',link));continue
+  if not target.exists():
+   if u.path.rstrip('/') in dynamic_routes:
+    checked+=1;continue
+   errors.append((f.name,'missing asset',link));continue
   if u.fragment and name.endswith('.html') and name in parsed and u.fragment not in parsed[name].ids:errors.append((f.name,'missing anchor',link))
   checked+=1
  if '<main' in s:

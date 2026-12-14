@@ -68,6 +68,16 @@ page('terms.html','Terms of Use','Using The Election Standard, its election data
 page('corrections.html','Corrections Policy','How to report an error, how we review evidence, and where material corrections are recorded.',corrections_body(email_link,json.loads(Path('content/corrections.json').read_text())),updated='December 5, 2026')
 page('404.html','That page isn’t on the map.','The address may have changed. Choose a starting point below.', '<div class="trust-cards"><a href="./"><strong>Return home</strong><span>Explore The Election Standard.</span></a><a href="./president.html"><strong>Federal elections</strong><span>Find a state or county result.</span></a><a href="./news.html"><strong>Read the newsroom</strong><span>Browse guides and explainers.</span></a><a href="./contact.html?type=bug"><strong>Report a broken link</strong><span>Tell us where you found it.</span></a></div>')
 footer='''<footer class="site-footer" aria-label="Site information"><div class="wrap"><div class="site-footer-intro"><strong>The Election Standard</strong><p>Explore the results. Understand your government.</p></div><nav aria-label="About and policies"><a href="/about">About</a><a href="/methodology">Methodology &amp; Data Sources</a><a href="/editorial-standards">Editorial Standards</a><a href="/contact">Contact Us</a><a href="/privacy">Privacy</a><a href="/terms">Terms of Use</a><a href="/corrections">Corrections Policy</a></nav><div class="site-footer-bottom"><span>Independent project · Sources and snapshot dates matter.</span><a data-report-issue href="/contact?type=data">Report an issue with this page</a></div></div></footer>'''
+# Build the main links before research and per-state courts copy these shells.
+def discovery_nav(match):
+ nav = re.sub(r'<a [^>]*href="(?:/insights/|/judiciary|\./judiciary.html)"[^>]*>.*?</a>', '', match[0])
+ current = ''
+ if file.name == 'judiciary.html':
+  nav = nav.replace(' aria-current="page"', '')
+  current = ' aria-current="page"'
+ nav = nav.replace('<a href="./news.html"', f'<a href="/judiciary"{current}>Judiciary</a><a href="./news.html"')
+ return nav.replace('<details', '<a href="/insights/">Election Insights</a><details', 1)
+
 for file in root.glob('*.html'):
  text=file.read_text()
  if '<body' not in text:continue
@@ -86,6 +96,7 @@ for file in root.glob('*.html'):
   text=re.sub(r'<main([^>]*)>',lambda m:'<main'+m[1]+(' id="main-content" tabindex="-1"' if 'id=' not in m[1] else '')+'>',text,count=1)
   text=re.sub(r'(<body[^>]*>)',r'\1<a class="skip-link" href="#main-content">Skip to content</a>',text,count=1)
  text=text.replace('</body>',footer+'</body>')
+ text=re.sub(r'<nav class="group-nav[^"]*"[^>]*>.*?</nav>',discovery_nav,text,flags=re.S)
  # Add discovery links to the existing More menu, without crowding primary navigation.
  text=text.replace('<a href="./builder.html">Election Builder</a>','<a href="./builder.html">Election Builder</a><a data-trust-nav href="/about">About Us</a><a data-trust-nav href="/contact">Contact Us</a><a data-trust-nav href="./methodology.html">Data &amp; coverage</a>')
  # Replace generated metadata when rerunning this script.

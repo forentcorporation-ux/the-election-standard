@@ -2,6 +2,7 @@
 import os, shutil, subprocess, sys, json
 from pathlib import Path
 from urllib.parse import urlsplit
+from research_sitemap import add_research_pages
 root=Path(__file__).resolve().parent.parent
 os.chdir(root)
 config=json.loads(Path('content/site.json').read_text())
@@ -24,6 +25,7 @@ subprocess.run(['node',str(root/'scripts'/'prepare-state-insights.mjs')],env=env
 subprocess.run(['node',str(root/'scripts'/'prepare-national-analysis.mjs')],env=env,check=True)
 subprocess.run([sys.executable,str(root/'scripts'/'audit-election-data.py')],env=env,check=True)
 subprocess.run(['node',str(root/'scripts'/'prepare-research.mjs')],env=env,check=True)
+add_research_pages(Path('dist'), origin)
 subprocess.run([sys.executable,str(root/'scripts'/'check-launch.py')],env=env,check=True)
 subprocess.run([sys.executable,str(root/'scripts'/'audit-content-quality.py')],env=env,check=True)
 print(f'Built {len(articles)} published articles for {origin}; drafts are excluded.')

@@ -599,12 +599,13 @@ body {
   outline-offset:-3px;
 }
 @media(max-width:760px) {
+  .group-nav[aria-label="Main navigation"] > a[href="/insights/"] {grid-column:span 2}
   .mast {min-height:74px;padding-block:10px}
   .mast .method {display:none}
   .brand-symbol {width:48px;height:48px}
   .group-nav[aria-label="Main navigation"] {
     display:grid;
-    grid-template-columns:1.45fr repeat(4,minmax(0,1fr));
+    grid-template-columns:repeat(4,minmax(0,1fr));
     gap:2px;
   }
   .group-nav[aria-label="Main navigation"] > a,

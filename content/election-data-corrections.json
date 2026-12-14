@@ -11,5 +11,30 @@
     "round": "Final ranked-choice round",
     "source": "https://www1.maine.gov/sos/sites/maine.gov.sos/files/content/assets/RCVpowerpointtimeline.UpdateOCT2020.pdf#page=14",
     "note": "Accuracy audit: final certified ranked-choice tally is Golden 142,440 and Poliquin 138,931, totaling 281,371 continuing ballots. Earlier stored candidate figures did not reconcile with that total. First-choice and exhausted ballots are not combined with these final-round candidate votes."
+  },
+  "senate-1966/05/0": {
+    "total": 0,
+    "source": "https://www.sos.arkansas.gov/uploads/elections/historical_report1210.pdf#page=602",
+    "note": "Arkansas records McClellan as unopposed in the general election. His 310,526 votes belong to the separate Democratic primary and are excluded from the general-election table."
+  },
+  "senate-1978/22/0": {
+    "total": 0,
+    "source": "https://www.fec.gov/files/legal/aos/1978-79/1978-79.pdf",
+    "note": "The FEC records that Johnston received a majority in the September 16 open primary and his name therefore did not appear on the November ballot."
+  },
+  "senate-1984/22/0": {
+    "total": 0,
+    "source": "https://www.fec.gov/resources/cms-content/documents/federalelections84.pdf",
+    "note": "The FEC records 838,181 votes (85.75%) for Johnston in the September 29 primary. He was unopposed at the general election and proclaimed elected November 7."
+  },
+  "senate-1990/22/0": {
+    "total": 0,
+    "source": "https://www.fec.gov/resources/cms-content/documents/federalelections90.pdf",
+    "note": "The FEC records 752,902 votes (53.93%) for Johnston in the October 6 primary. He was unopposed at the general election and proclaimed elected November 6."
+  },
+  "senate-1992/22/0": {
+    "total": 0,
+    "source": "https://www.fec.gov/resources/cms-content/documents/federalelections92.pdf",
+    "note": "The FEC records 616,021 votes (73.07%) for Breaux in the October 3 primary. He was unopposed at the general election and proclaimed elected November 3."
   }
 }

@@ -107,3 +107,51 @@ test('Built navigation and search use clean URLs',async()=>{
  assert.ok(links.some(row=>row[2]==='/presidential/2024'));
  assert.ok(links.some(row=>row[2]==='/midterms'));
 });
+
+test('Previously missing House county pages use actual county party totals',async()=>{
+ const audit=JSON.parse(await readFile('dist/data/audit/content-quality.json','utf8'));
+ const recovered=audit.findings.recovered_grouped_house_county;
+ assert.equal(recovered.length,387);
+ assert.equal(audit.finding_counts.missing_local_data??0,0);
+ for(const [path,rep,dem] of [
+  ['/house/2004/north-dakota/adams-county',583,697],
+  ['/house/2014/south-dakota/aurora-county',794,346],
+  ['/house/2018/delaware/kent-county',24556,33162]
+ ]){
+  const res=await request(path);
+  assert.equal(res.status,200,path);
+  const html=await res.text();
+  for(const votes of [rep,dem])assert.match(html,new RegExp('<td>'+votes.toLocaleString('en-US')+'</td>'));
+  assert.match(html,/county returns are available by party only/);
+ }
+});
+
+test('Aliases resolve in one hop and the alternate Senate round has its own canonical',async()=>{
+ const archive=await request('/elections/');
+ assert.equal(archive.status,301);
+ assert.equal(new URL(archive.headers.get('location')).pathname,'/elections');
+ const duplicate=await request('/senate.html?year=2022&state=13&race=0r&mode=volume');
+ assert.equal(duplicate.status,301);
+ assert.equal(duplicate.headers.get('location'),'https://theelectionstandard.com/senate/2022/georgia?mode=volume');
+ const firstRound=await request('/senate/2022/georgia?race=0&mode=volume');
+ const html=await firstRound.text();
+ assert.equal(firstRound.status,200);
+ assert.match(html,/<link rel="canonical" href="https:\/\/theelectionstandard.com\/senate\/2022\/georgia\?race=0">/);
+ assert.match(html,/reported tally for this round/);
+ assert.match(html,/<h1>[^<]+First round<\/h1>/);
+ const city=await request('/presidential/2004/virginia/fairfax');
+ assert.equal(city.status,200);
+ assert.match(await city.text(),/<link rel="canonical" href="https:\/\/theelectionstandard.com\/presidential\/2004\/virginia\/fairfax">/);
+ const county=await request('/president.html?year=2004&state=51&area=51059');
+ assert.equal(county.headers.get('location'),'https://theelectionstandard.com/presidential/2004/virginia/fairfax-county');
+ const unavailable=await (await request('/senate/1966/arkansas')).text();
+ assert.match(unavailable,/McClellan[^<]+Usable vote totals and vote shares are unavailable/);
+});
+
+test('Result summaries preserve data and distinguish popular votes from winning office',async()=>{
+ const html=await (await request('/presidential/2000')).text();
+ assert.match(html,/Al Gore led the national popular vote/);
+ assert.doesNotMatch(html,/Al Gore won United States/);
+ const county=await (await request('/presidential/2024/wyoming/washakie-county')).text();
+ assert.match(county,/points more (?:Democratic|Republican) than Wyoming statewide/);
+});

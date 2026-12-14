@@ -27,7 +27,13 @@ for(const [office,meta] of Object.entries(index.offices)){
    for(const [id,area] of Object.entries(state.areas)){
     let rows,votes,total;
     if(local){const row=local.rows.find(r=>r[0]===id);votes=row.slice(2,5);total=row[4];rows=presidentialRows(year,votes,local.candidates?.[id]||[],code);}
-    else{votes=(race?.counties||combined?.[code])?.[id];if(!votes)continue;total=sum(votes);rows=countyCandidates(race||{counties:{[id]:votes},candidates:[]},id);}
+    else{
+     const countyRace=race?.counties?.[id]?.some(v=>v>0)?race:null;
+     votes=countyRace?.counties[id]||combined?.[code]?.[id];
+     if(!votes)continue;
+     total=sum(votes);
+     rows=countyCandidates(countyRace||{counties:{[id]:votes},candidates:[]},id);
+    }
     rows=[...rows].sort((a,b)=>b.votes-a.votes);const first=rows[0],second=rows[1];if(!first||!total)continue;
     const grouped=Boolean(first.grouped||second?.grouped||first.name==='Other candidates');
     const record={year,slug:area.slug,winner:first.name,party:first.party,winnerVotes:first.votes,runner:second?.name||null,runnerVotes:second?.votes||0,total,margin:(first.votes-(second?.votes||0))/total*100,drMargin:(votes[1]-votes[0])/total*100,grouped,tied:Boolean(second&&first.votes===second.votes),raceId:race?.id??null,demVotes:votes[1],repVotes:votes[0],comparisonKey:historyComparisonKey(office,year,code,race,area.name)};

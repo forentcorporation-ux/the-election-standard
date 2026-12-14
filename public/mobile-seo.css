@@ -1,0 +1,24 @@
+/* Preserve map gestures and table scrolling; constrain individual layout surfaces. */
+.route-quick-links{display:flex;flex-wrap:wrap;gap:.5rem;margin:.5rem 0}
+.route-quick-links a{display:inline-flex;align-items:center;min-height:44px;padding:.4rem .75rem;border:1px solid currentColor;border-radius:8px;font-size:.85rem}
+#route-results-heading{scroll-margin-top:90px}
+@media(max-width:850px){
+.map-explorer main>.grid{grid-template-columns:minmax(0,1fr)}
+.map-explorer .map-controls .explorer-controls:not(:has(#election-year)){grid-template-columns:minmax(0,1fr)}
+.map-explorer .map-controls .filter-row,.map-explorer .map-controls .toolbar,.map-explorer .map-volume-controls{min-width:0;flex-wrap:wrap}
+.map-explorer .map-volume-controls>div[aria-label="Map display"]{flex-wrap:wrap;max-width:100%}
+.map-explorer .map-volume-controls button,#reset-map,#back{min-height:44px;min-width:44px}
+.route-results,.route-table,.county-history,.research-table,.research-grid,.research-card,.research-hero>*{min-width:0;max-width:100%}
+.route-table,.research-table,.tablewrap{overflow-x:auto}
+.route-results h2,.route-results h3,.route-links a,.research-card h2,.research-strip strong{overflow-wrap:anywhere}
+.route-links{grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr))}
+}
+@media(max-width:430px){
+.research-hero h1{font-size:clamp(2rem,10vw,3rem)}
+.research-hero{padding:1rem}
+.research-strip{grid-template-columns:repeat(3,minmax(0,1fr))}
+.home-archive-links{grid-template-columns:minmax(0,1fr)}
+.home-dataset-row{flex-wrap:wrap}
+.map-explorer .map-controls .control select{min-width:0;max-width:100%}
+.map-explorer .map-controls .trail{flex-basis:100%}
+}

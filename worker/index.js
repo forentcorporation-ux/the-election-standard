@@ -20,6 +20,7 @@ function page(template,title,description,path,heading,content,intro=description)
  html=html.replace(/<div class="explorer-title">[\s\S]*?<\/p><\/div>/,`<div class="explorer-title"><div class="eyebrow">ELECTION RESULTS ARCHIVE</div><h1>${esc(heading)}</h1><p>${esc(intro)}</p></div>`);
  html=html.replace(/href="[^"]*#(sources|main-content)"/g,(_,fragment)=>`href="${path}#${esc(fragment)}"`);
  html=html.replace('</main>',content+'</main>');
+ if(html.includes('id="route-results-heading"'))html=html.replace(/(<div class="explorer-title">[\s\S]*?<\/p>)(<\/div>)/, '$1<nav class="route-quick-links" aria-label="Election page sections"><a href="#route-results-heading">Archived results &amp; insights</a></nav>$2');
  return new Response(html,{headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'public, max-age=0, must-revalidate'}});
 }
 function notFound(){return new Response('<!doctype html><html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex"><title>Election result not found | The Election Standard</title><h1>Election result not found</h1><p>This election or reporting area is not in the archive.</p><a href="/elections">Browse available election results</a></html>',{status:404,headers:{'Content-Type':'text/html; charset=utf-8'}});}
@@ -81,6 +82,7 @@ export default {async fetch(request,env){
  const title=`${year} ${place} ${titles[office]} Election Results | The Election Standard`;
  let description=`Explore ${year} ${titles[office].toLowerCase()} election results for ${place}: archived vote totals, vote shares, and an interactive results map.`;
  let template=await (await asset(env,'/'+(office==='presidential'?'president':office))).text();
+ template=template.replace('</head>','<link rel="stylesheet" href="/mobile-seo.css"></head>');
  if(area)template=template.replace(/<div class="control"><label\b[^>]*for="election-year"[^>]*>[\s\S]*?<\/select><\/div>/,'');
  // National analysis uses static build-time fragments and preserves existing routing.
  if(!state){
@@ -117,6 +119,10 @@ export default {async fetch(request,env){
   const previous=history.find(r=>r.year<year&&comparableHistory(record,r));
   insight=describeResult(info,state.areas[area].name,index.states[code].abbreviation,year,titles[office].toLowerCase(),record,previous,state.name);
   if(insight)description=insight.description;
+ }
+ if(!area&&info?.total>0&&office!=='house'){
+  const top=info.rows.filter(r=>Number.isFinite(r.votes)&&r.votes>0).sort((a,b)=>b.votes-a.votes)[0];
+  if(top)description=`${year} ${titles[office]} results for ${place}: ${top.name} received ${number(top.votes)} votes; ${number(info.total)} total recorded votes. Explore archived returns.`;
  }
  const crumbs=[['/elections','Election archive'],[`/${office}/${year}`,`${year} ${titles[office]}`]];
  if(state)crumbs.push([`/${office}/${year}/${state.slug}`,state.name]);

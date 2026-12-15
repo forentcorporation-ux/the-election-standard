@@ -106,6 +106,49 @@ def county_snapshot(source, url, retrieved, updated):
             'retrievedAt': retrieved, 'sourceUpdatedAt': updated}
 
 
+
+def apply_house_runoffs(snapshot, counties):
+    """Use separately sourced runoff totals when the primary feed has an older round."""
+    path = Path(__file__).resolve().parent / 'data' / '2026-house-runoffs.json'
+    overrides = json.loads(path.read_text())
+    for district, result in overrides.items():
+        race, = [row for row in snapshot['races']
+                 if row['office'] == 'U.S. House' and row.get('district') == district]
+        candidates = result['candidates']
+        names = [[name, party] for name, party, _ in candidates]
+        totals = [votes for _, _, votes in candidates]
+        if len(candidates) != 2 or not totals[0] > totals[1] >= 0:
+            raise ValueError(f'Invalid runoff tally for {district}')
+        for fips, votes in result['parishes'].items():
+            if not re.fullmatch(r'22\d{3}', fips) or len(votes) != len(totals) or any(
+                    not isinstance(vote, int) or vote < 0 for vote in votes):
+                raise ValueError(f'Invalid parish tally for {district}: {fips}')
+        if [sum(votes[i] for votes in result['parishes'].values()) for i in range(len(totals))] != totals:
+            raise ValueError(f'Parish totals do not match district totals for {district}')
+        retrieved = result['retrievedAt']
+        parties = {'rep': 'Republican', 'dem': 'Democratic'}
+        returns = {
+            'candidates': [[name, votes] for name, _, votes in candidates],
+            'total': sum(totals), 'counted': 100,
+            'parties': dict(names),
+            'partyNames': {name: parties[party] for name, party in names},
+            'incumbents': {name: False for name, _ in names},
+            'date': result['electionDate'], 'source': result['source'],
+        }
+        name, party = names[0]
+        race.update(status='projected', result=f'{name} ({"R" if party == "rep" else "D"})',
+                    returns=returns, flip=result['flip'], source=result['source'],
+                    statusSource=result['statusSource'], provider='WWNO totals · Associated Press call',
+                    date=result['electionDate'], retrievedAt=retrieved, sourceUpdatedAt=None,
+                    note='December 12 runoff. Complete unofficial returns as published by WWNO.')
+        race.pop('runoffPending', None)
+        counties[district] = {
+            'names': names, 'rows': {fips: [100, *votes] for fips, votes in result['parishes'].items()},
+            'date': result['electionDate'], 'retrievedAt': retrieved,
+            'source': result['countySource'], 'provider': 'Louisiana Democracy Foundation',
+        }
+    return len(overrides)
+
 def main():
     global CACHE
     parser = argparse.ArgumentParser(description=__doc__)
@@ -170,14 +213,15 @@ def main():
             changed += 1
         if table.get('county') and office != 'house':
             counties[race['state'] + ' ' + race['office']] = county_snapshot(table['county'], race['source'], retrieved, updated)
-    snapshot['retrievedAt'] = max(p['retrievedAt'] for p in pages.values())
+    runoffs = apply_house_runoffs(snapshot, counties)
+    snapshot['retrievedAt'] = max(r['retrievedAt'] for r in snapshot['races'] if r.get('retrievedAt'))
     snapshot['reportingNote'] = 'Source reporting percentage; not certification. Race and county snapshots have separate retrieval dates; sourceUpdatedAt is supplied only where available.'
     # Serialization and all fetches/validation finish before either output is replaced.
     outputs = [(DATA / 'ap-midterms-2026.json', snapshot), (DATA / 'midterm-counties-2026.json', counties)]
     serialized = [(p, json.dumps(value, ensure_ascii=False, separators=(',', ':'))) for p, value in outputs]
     for path, text in serialized:
         path.write_text(text)
-    print(f'Refreshed 506 Senate, House, and governor races; vote totals changed in {changed}. Retrieved {retrieved}.')
+    print(f'Refreshed 506 Senate, House, and governor races; vote totals changed in {changed}. Applied separate results for {runoffs} House runoffs. Snapshot timestamp {snapshot["retrievedAt"]}.')
 
 
 if __name__ == '__main__':

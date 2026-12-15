@@ -101,7 +101,9 @@ function raceCard(race, names, countyReturns, showDate, includeVotes=true) {
   }
   if (race.note) card.append(element('p',race.note));
   const links = element('div','','profile-links');
-  links.append(element('span',(race.provider || 'Archived source')+' · Retrieved '+(race.retrievedAt ? retrievedDate(race.retrievedAt) : formatDate(race.date)),'midterm-source'));
+  const sourceText=(race.provider || 'Archived source')+' · Retrieved '+(race.retrievedAt ? retrievedDate(race.retrievedAt) : formatDate(race.date));
+  links.append(race.source ? sourceLink(race.source,sourceText) : element('span',sourceText,'midterm-source'));
+  if(race.statusSource&&race.statusSource!==race.source)links.append(sourceLink(race.statusSource,'Race call ↗'));
   links.append(sourceLink('/states?state='+race.state,'State profile ↗'));
   card.append(links);
   return card;
@@ -180,7 +182,9 @@ async function renderCounties(fips,races,countyReturns,nationalSource,showLayer,
   if (!fips) return;
   const race = races.find(race=>countyReturns[race.district || race.state+' '+race.office]);
   const data = race && countyReturns[race.district || race.state+' '+race.office];
-  countyPanel.append(element('h3','County vote totals'));
+  const areaType = fips==='22' ? 'Parish' : 'County';
+  const areaName = name=>name.endsWith(' '+areaType)?name:name+' '+areaType;
+  countyPanel.append(element('h3',areaType+' vote totals'));
   if (data) {
     coverage.textContent = Object.keys(data.rows).length+' reporting areas with county returns'+(race.district ? ' · '+race.district : '');
     countyPanel.append(element('p',[Object.keys(data.rows).length+' county returns',race.district,showDate(data.date)].filter(Boolean).join(' · '),
@@ -208,7 +212,7 @@ async function renderCounties(fips,races,countyReturns,nationalSource,showLayer,
       const [leaderName,party]=data.names[ranked[0][1]];
       const reference={candidates:data.names.map(([name,p])=>[name,p==='dem' ? 'D' : p==='rep' ? 'R' : 'O'])};
       const fill = margin ? shadeCandidate(candidateColor(reference,leaderName,party==='dem' ? 'D' : party==='rep' ? 'R' : 'O'),total ? margin/total*100 : 0) : fills.missing;
-      return shape(id,name+' County · '+number.format(total)+' votes · '+estimate+'% estimated counted',path,fill,true,'',total);
+      return shape(id,areaName(name)+' · '+number.format(total)+' votes · '+estimate+'% estimated counted',path,fill,true,'',total);
     }).join('');
     if (data && !race.district) {
       const areas = Object.values(geo).filter(([,path])=>path).length;
@@ -222,7 +226,7 @@ async function renderCounties(fips,races,countyReturns,nationalSource,showLayer,
     picker.setAttribute('aria-label','County');
     picker.add(new Option('Choose a county',''));
     for (const id of Object.keys(data.rows).filter(id=>geo[id]).sort((a,b)=>(geo[a]?.[0] || a).localeCompare(geo[b]?.[0] || b))) {
-      picker.add(new Option(geo[id][0]+' County',id));
+      picker.add(new Option(areaName(geo[id][0]),id));
     }
     const details = element('div','','midterm-county-detail');
     details.setAttribute('aria-live','polite');
@@ -230,8 +234,10 @@ async function renderCounties(fips,races,countyReturns,nationalSource,showLayer,
     const stateHint = mapDetail.textContent;
     chooseCounty = id=>{
       picker.value = id;
-      scene.focus(id);
-      mapBack.textContent = id ? '⤢ State view' : '⤢ U.S. view';
+      if(!race.district){
+        scene.focus(id);
+        mapBack.textContent = id ? '⤢ State view' : '⤢ U.S. view';
+      }
       if (!id) {
         mapDetail.textContent = stateHint;
         details.replaceChildren();
@@ -240,7 +246,7 @@ async function renderCounties(fips,races,countyReturns,nationalSource,showLayer,
       }
       const [estimate,...votes] = data.rows[id];
       const total = votes.reduce((a,b)=>a+b,0);
-      const place = geo[id][0]+' County';
+      const place = areaName(geo[id][0]);
       const rows = votes.map((value,i)=>[value,i]).sort((a,b)=>b[0]-a[0]).map(([value,i]) => {
         const [name,party] = data.names[i];
         const reference={candidates:data.names.map(([name,p])=>[name,p==='dem' ? 'D' : p==='rep' ? 'R' : 'O'])};
@@ -249,7 +255,8 @@ async function renderCounties(fips,races,countyReturns,nationalSource,showLayer,
       const results = resultHeading(place,'2026 '+race.office+(race.district ? ' · '+race.district : ''),'Race status · '+resultStatus(race))
         +flipBanner(race)+voteRows(rows,{decimals:1})+incumbentKey(race)+countedVotes(estimate,showDate(data.rowDates?.[id] || data.date));
       details.innerHTML = `<div class="returns-standalone returns-enter">${results}</div>`;
-      details.querySelector('.returns-standalone').append(element('p','Source: Fox News election results · Retrieved '+(data.retrievedAt ? retrievedDate(data.retrievedAt) : formatDate(data.date)))); 
+      const sourceText=(data.provider || 'Fox News election results')+' · Retrieved '+(data.retrievedAt ? retrievedDate(data.retrievedAt) : formatDate(data.date));
+      details.querySelector('.returns-standalone').append(data.source ? sourceLink(data.source,sourceText) : element('p',sourceText));
       mapDetail.textContent = place+' · '+number.format(total)+' votes reported';
       showMapResults(details.querySelector('.returns-standalone').innerHTML);
     };
@@ -399,7 +406,17 @@ async function init() {
         <a href="#midterm-races">All race details ↓</a></div>`);
     }
     showStateResults();
-    if(isHouse){countyRequest++;countyPanel.hidden=true;coverage.textContent='435 congressional districts · Select a district for candidates, votes and reporting';mapBack.textContent=selectedDistrict ? '⤢ State view' : '⤢ U.S. view';mapDetail.textContent=selectedDistrict || names[selected] || ''; }
+    if(isHouse){
+      mapBack.textContent=selectedDistrict ? '⤢ State view' : '⤢ U.S. view';
+      mapDetail.textContent=selectedDistrict || names[selected] || '';
+      if(selectedDistrict && countyReturns[selectedDistrict]){
+        renderCounties(fips[selected],results,countyReturns,nationalSource,()=>{},showStateResults,showDate);
+      }else{
+        countyRequest++;
+        countyPanel.hidden=true;
+        coverage.textContent='435 congressional districts · Select a district for candidates, votes and reporting';
+      }
+    }
     else renderCounties(fips[selected],results,countyReturns,nationalSource,local=>{
       renderMap(local);
       if (!results.some(race=>countyReturns[race.district || race.state+' '+race.office])) {

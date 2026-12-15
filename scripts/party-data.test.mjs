@@ -53,21 +53,40 @@ test('North Dakota combined House counties match corrected district party totals
   assert.deepEqual(counties['38'],races['38'][0].counties);
  }
 });
-test('The 2026 snapshot has complete race coverage, consistent totals, and uncalled Louisiana runoffs',async()=>{
+test('The 2026 snapshot has complete race coverage and reconciled Louisiana runoff returns',async()=>{
  const data=await read('public/data/ap-midterms-2026.json');
  const races=data.races.filter(r=>r.returns);
  assert.equal(races.length,506);
  const house=races.filter(r=>r.office==='U.S. House');
+ const runoffDistricts=new Set(['LA-05','LA-06']);
  assert.equal(house.length,435);assert.equal(new Set(house.map(r=>r.district)).size,435);
  for(const race of races){
   const returns=race.returns;
   assert.equal(returns.candidates.reduce((s,[,v])=>s+v,0),returns.total);
   assert.ok(Number.isFinite(returns.counted)&&returns.counted>=0&&returns.counted<=100);
-  assert.ok(race.retrievedAt&&race.sourceUpdatedAt);
+  assert.ok(race.retrievedAt);
+  if(runoffDistricts.has(race.district))continue;
+  assert.ok(race.sourceUpdatedAt);
   assert.equal(race.source,`https://www.foxnews.com/elections/2026/midterm-results/${race.office==='U.S. House'?'house':race.office==='U.S. Senate'?'senate':'governor'}`);
  }
- for(const district of ['LA-05','LA-06']){
+ const counties=await read('public/data/midterm-counties-2026.json');
+ for(const [district,winner,runner,expected,parishes,flip] of [
+  ['LA-05','Gabe Firment','Patricia Moore',[83499,60718],24,false],
+  ['LA-06','Blake Miguez','Chauna Banks',[80132,62091],11,true]
+ ]){
   const race=house.find(r=>r.district===district);
-  assert.equal(race.status,'uncalled');assert.equal(race.runoffPending,true);assert.equal(race.flip,false);
+  assert.equal(race.status,'projected');
+  assert.equal(race.result,winner+' (R)');
+  assert.equal(race.runoffPending,undefined);
+  assert.equal(race.flip,flip);
+  assert.equal(race.date,'2026-12-12');
+  assert.deepEqual(race.returns.candidates,[[winner,expected[0]],[runner,expected[1]]]);
+  assert.match(race.source,/www[.]wwno[.]org/);
+  assert.match(race.statusSource,/apnews[.]com/);
+  const county=counties[district],rows=Object.values(county.rows);
+  assert.equal(rows.length,parishes);
+  assert.deepEqual(county.names,[[winner,'rep'],[runner,'dem']]);
+  assert.deepEqual([1,2].map(index=>rows.reduce((total,row)=>total+row[index],0)),expected);
  }
+ assert.equal(house.filter(r=>r.status==='projected').length,435);
 });

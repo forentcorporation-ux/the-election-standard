@@ -218,6 +218,7 @@ function renderSection() {
 function updateSelection() {
   const url = explorerUrl('overview',state,year);
   url.hash = location.hash;
+  if(location.pathname!==url.pathname){location.assign(url);return;}
   history.replaceState(null,'',url);
   syncExplorerLink('president',state,year);
   syncExplorerLink('compare',state,year);
@@ -272,7 +273,7 @@ async function init() {
     drawStateLabels(el('state-map-labels'),states,positions);
     year = Number(params.get('year'));
     if (!Number.isInteger(year) || year<2004 || year>2025) year = 2024;
-    const requested = params.get('state');
+    const requested = params.get('state') || document.body.dataset.overviewState;
     state = Object.hasOwn(states,requested) ? requested
       : Object.keys(states).find(code=>states[code][0]===requested?.toUpperCase()) || '';
     el('state-map-back').addEventListener('click',()=>selectState(''));

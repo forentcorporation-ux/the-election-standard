@@ -186,3 +186,34 @@ print(f'Prepared {len(allroutes):,} readable election routes in {len(files)} sit
 
 from court_routes import write_courts
 write_courts(root, origin, index['states'], ns)
+
+# Standalone state overview landing pages, using the existing explorer.
+overview_template=(root/'states.html').read_text()
+overview_folder=root/'state/overview'
+overview_folder.mkdir(parents=True,exist_ok=True)
+pages=ET.parse(sitemaps/'pages.xml')
+directory=[]
+for code,item in sorted(index['states'].items(),key=lambda pair:pair[1]['name']):
+ if code=='11':continue
+ path='/state/overview/'+item['slug']
+ name=escape(item['name'])
+ title=name+' Election Results and State Government'
+ description=f'Explore {name} election results, voting history and state government, with links to archived races and legislative information.'
+ html=overview_template.replace(origin+'/states"',origin+path+'"').replace('href="/states#','href="'+path+'#')
+ html=re.sub(r'<title>.*?</title>',lambda m:'<title>'+title+' · The Election Standard</title>',html,count=1)
+ for attr,value in [('name="description"',description),('property="og:description"',description),('property="og:title"',title+' · The Election Standard')]:
+  html=re.sub(r'(<meta '+attr+r' content=")[^"]*"',lambda m:m[1]+value+'"',html,count=1)
+ html=html.replace('<h1>State Explorer</h1>','<h1>'+title+'</h1>',1)
+ html=html.replace('<body ',f'<body data-overview-state="{code}" ',1)
+ links=[]
+ for office,meta in index['offices'].items():
+  years=[y for y in meta['years'] if code in meta['states'][str(y)]]
+  if years:
+   y=max(years)
+   links.append(f'<li><a href="/{office}/{y}/{item["slug"]}">{name} {y} {office} results</a></li>')
+ html=html.replace('</main>','<section class="route-directory"><h2>Explore '+name+' election records</h2><ul>'+''.join(links)+'</ul><a href="/states">Browse all states</a></section></main>',1)
+ (overview_folder/(item['slug']+'.html')).write_text(html)
+ directory.append(f'<li><a href="{path}">{name}</a></li>')
+ ET.SubElement(ET.SubElement(pages.getroot(),ns+'url'),ns+'loc').text=origin+path
+(root/'states.html').write_text(overview_template.replace('</main>','<section class="route-directory"><h2>State election profiles</h2><ul>'+''.join(directory)+'</ul></section></main>',1))
+pages.write(sitemaps/'pages.xml',encoding='utf-8',xml_declaration=True)

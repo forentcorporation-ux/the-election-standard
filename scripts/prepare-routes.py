@@ -77,6 +77,28 @@ def clean_link(value):
  name=u.path.rsplit('/',1)[-1]
  office={'president.html':'presidential','president':'presidential','senate.html':'senate','house.html':'house','governor.html':'governor'}.get(name)
  q=parse_qs(u.query,keep_blank_values=True)
+ # Resolve old state-page county query links and county aliases to the same
+ # catalog paths used by the Worker. Keep unsupported selections unchanged.
+ parts=u.path.strip('/').split('/')
+ if len(parts) in (2,3,4) and parts[0] in ['president','presidential','senate','house','governor'] and parts[1].isdigit():
+  family='presidential' if parts[0]=='president' else parts[0]
+  catalog_file=out/f'{family}-{parts[1]}.json'
+  if catalog_file.exists():
+   catalog=json.loads(catalog_file.read_text())
+   state=next((v for v in catalog['states'].values() if len(parts)>2 and v['slug']==parts[2]),None)
+   if len(parts)==2 or state:
+    path=f'/{family}/{parts[1]}'
+    if state:
+     path+='/'+state['slug']
+     requested=q.get('area',[''])[0]
+     area=next((a for a in state['areas'].values() if len(parts)==4 and (a['slug']==parts[3] or parts[3] in a.get('aliases',[]))),None) if len(parts)==4 else state['areas'].get(requested)
+     if (len(parts)==4 or requested) and not area:return value
+     if area:
+      path+='/'+area['slug']
+      if family=='house':q.pop('view',None)
+    for key in ['year','state','area']:q.pop(key,None)
+    query=urlencode(q,doseq=True)
+    return path+('?' + query if query else '')+('#'+u.fragment if u.fragment else '')
  if office:
   year=int(q.get('year',['2024'])[0]) if q.get('year',['2024'])[0].isdigit() else 2024
   code=q.get('state',[''])[0];area=q.get('area',[''])[0];meta=index['offices'][office]

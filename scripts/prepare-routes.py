@@ -188,7 +188,7 @@ from court_routes import write_courts
 write_courts(root, origin, index['states'], ns)
 
 # Standalone state overview landing pages, using the existing explorer.
-overview_template=(root/'states.html').read_text()
+overview_template=(root/'states.html').read_text().replace('state-overview.js?v=state-tabs-2','state-overview.js?v=state-paths1')
 overview_folder=root/'state/overview'
 overview_folder.mkdir(parents=True,exist_ok=True)
 pages=ET.parse(sitemaps/'pages.xml')

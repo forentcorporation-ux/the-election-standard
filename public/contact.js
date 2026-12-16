@@ -2,6 +2,14 @@ const form=document.querySelector('#contact-form');
 const status=document.querySelector('#report-status');
 const preview=document.querySelector('#report-preview');
 const params=new URLSearchParams(location.search);
+try {
+ const raw=sessionStorage.getItem('tes-report-context');
+ sessionStorage.removeItem('tes-report-context');
+ if(raw&&!location.search){
+  const context=JSON.parse(raw);
+  if(Date.now()-context.created<300000)for(const key of ['type','office','year','area','page'])if(typeof context[key]==='string')params.set(key,context[key]);
+ }
+} catch { /* The form remains usable without browser storage. */ }
 const labels={suggestion:'Suggestion or feature idea',data:'Election data correction',article:'Article or graphic correction',bug:'Website or accessibility issue',general:'Question or feedback',privacy:'Privacy request'};
 for(const field of ['type','office','year','area','page']){
  const input=form.elements.namedItem(field),value=params.get(field);

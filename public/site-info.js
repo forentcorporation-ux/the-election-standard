@@ -1,21 +1,15 @@
-function contextPlace(url){
-  const code=url.searchParams.get('state');
-  if(!code)return '';
-  const crumb=document.querySelector('#crumb')?.textContent.replace(/\s+/g,' ').trim();
-  if(crumb&&!crumb.includes('United States'))return crumb;
-  const picker=document.querySelector('#state,#midterm-state,#state-picker');
-  const label=picker?.selectedOptions?.[0]?.textContent.trim();
-  return [label&&picker.value?label:code,url.searchParams.get('area')].filter(Boolean).join(' · ');
-}
-for(const link of document.querySelectorAll('[data-report-issue]')){
-  function update(){
-    const now=new URL(location.href),url=new URL('/contact',location.href);
-    if(['/contact','/contact.html'].includes(now.pathname))now.search='';
-    url.searchParams.set('type','data');url.searchParams.set('page',now.href);
-    url.searchParams.set('office',document.title.replace(/\s*[·|].*$/,''));
-    if(now.searchParams.has('year'))url.searchParams.set('year',now.searchParams.get('year'));
-    const place=contextPlace(now);if(place)url.searchParams.set('area',place);
-    link.href=url;
-  }
-  update();link.addEventListener('click',update);
-}
+// Keep report links crawlable at one canonical destination.
+document.addEventListener('click',event=>{
+ const link=event.target.closest?.('[data-report-issue]');
+ if(!link||event.defaultPrevented||event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+ const now=new URL(location.href),parts=now.pathname.split('/').filter(Boolean);
+ if(parts[0]==='contact')return;
+ const context={type:'data',page:now.href,office:document.title.split('·')[0].trim(),created:Date.now()};
+ const year=now.searchParams.get('year')||parts.find(p=>/^\d{4}$/.test(p));
+ if(year)context.year=year;
+ const crumb=document.querySelector('#crumb')?.textContent.replace(/\s+/g,' ').trim();
+ const place=crumb||parts.slice(2).map(p=>p.replace(/-/g,' ')).join(' · ')||now.searchParams.get('state');
+ if(place)context.area=place;
+ try{sessionStorage.setItem('tes-report-context',JSON.stringify(context));}catch{}
+});
+for(const link of document.querySelectorAll('[data-report-issue]'))link.href='/contact';

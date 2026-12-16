@@ -120,6 +120,8 @@ def check():
             url = urlsplit(urljoin(document if not base else ORIGIN+'/',href))
             if url.netloc!=HOST:
                 continue
+            if 'data-report-issue' in attrs:
+                assert url.path == '/contact' and not url.query and not url.fragment, (route,'noncanonical correction link',href)
             path = unquote(url.path)
             file = ROOT / path.lstrip('/')
             assert path in internal or file.is_file(), (route,'broken link',href)

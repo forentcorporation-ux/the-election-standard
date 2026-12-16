@@ -3,6 +3,11 @@ const families={president:'presidential',house:'house',senate:'senate',governor:
 const paths={judiciary:'/judiciary',legislature:'/legislature',overview:'/states',compare:'/compare'};
 export function explorerUrl(target,state,year){
  if(target==='judiciary' && state!=='11' && routes.states[state])return new URL('/state/judiciary/'+routes.states[state].slug,location.origin);
+ if(target==='overview'&&state!=='11'&&routes.states[state]){
+  const url=new URL('/state/overview/'+routes.states[state].slug,location.origin);
+  if(year&&Number(year)!==2024)url.searchParams.set('year',year);
+  return url;
+ }
  const family=families[target];
  if(family){
   const meta=routes.offices[family],known=routes.states[state];

@@ -1,6 +1,6 @@
 import {electionOffice,decodeElectionUrl} from './election-routing.js?v=cleanup1';
 import {mountPresidential} from './app.js?v=local-insights1';
-import {mountCongress} from './congress.js?v=local-insights1';
+import {mountCongress} from './congress.js?v=candidate-profiles1';
 
 const offices = new Set(['president','house','senate']);
 const getOffice = electionOffice;
@@ -100,3 +100,4 @@ mount(main,new URL(location.href),controller.signal).then(explorer => {
   explorer.sync();
   main.querySelector('[data-federal-office]').disabled = false;
 });
+

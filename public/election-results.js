@@ -57,7 +57,7 @@ document.addEventListener('animationstart',event => {
   countFrame ??= requestAnimationFrame(updateCounts);
 });
 
-export function voteRows(items,{grouped = false,decimals = 2} = {}) {
+export function voteRows(items,{grouped = false,decimals = 2,profileLink = null} = {}) {
   return `<div class="returns-table">
     <div class="returns-columns" aria-hidden="true"><span>${grouped ? 'Party totals' : 'Candidates'}</span><span>Votes</span></div>
     <ul aria-label="Vote totals and shares">${items.map(({name,label,party,votes,share,winner,color},index) => {
@@ -69,7 +69,7 @@ export function voteRows(items,{grouped = false,decimals = 2} = {}) {
       const width = Number.isFinite(share) ? Math.min(100,Math.max(0,share)) : null;
       return `<li class="returns-row is-${tone}" style="--row-delay:${Math.min(index,6)*42}ms${/^#[0-9a-f]{6}$/i.test(color || '') ? ';--vote-edge:'+color+';--vote-color:color-mix(in srgb,'+color+' 49%,#10172c)' : ''}">
         ${width === null ? '' : `<span class="returns-fill" style="--vote-share:${width}%" aria-hidden="true"></span>`}
-        <div class="returns-candidate"><strong>${escape(name)}</strong>${winner ? '<span class="returns-winner">Elected</span>' : ''}
+        <div class="returns-candidate"><strong>${profileLink?.(name) ? '<a class="candidate-profile-link" href="'+escape(profileLink(name))+'">'+escape(name)+'</a>' : escape(name)}</strong>${winner ? '<span class="returns-winner">Elected</span>' : ''}
           ${label ? `<small>${escape(label)}</small>` : ''}</div>
         <div class="returns-votes">${width === null ? '' : `<strong>${animatedNumber(width,decimals)}%</strong>`}
           <small>${Number.isFinite(votes) ? animatedNumber(votes)+' votes' : 'Votes unavailable'}</small></div>
@@ -101,3 +101,4 @@ export function attachMapResults(panel,{signal,legend} = {}) {
   mobile.addEventListener('change',placeResults,{signal});
   placeResults();
 }
+

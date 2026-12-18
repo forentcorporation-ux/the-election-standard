@@ -1,0 +1,830 @@
+{
+  "retrieved": "2026-12-18",
+  "members": {
+    "suzan-delbene": [
+      {
+        "congress": 119,
+        "type": "HR",
+        "number": "11207",
+        "title": "Medicare Safe Step Act of 2026",
+        "introduced": "2026-12-03",
+        "latestAction": {
+          "actionDate": "2026-12-03",
+          "text": "Referred to the Committee on Ways and Means, and in addition to the Committee on Energy and Commerce, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+        }
+      },
+      {
+        "congress": 119,
+        "type": "HR",
+        "number": "10774",
+        "title": "SWIMS Act of 2026",
+        "introduced": "2026-10-09",
+        "latestAction": {
+          "actionDate": "2026-10-09",
+          "text": "Referred to the Committee on Natural Resources, and in addition to the Committee on Agriculture, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+        }
+      },
+      {
+        "congress": 119,
+        "type": "HR",
+        "number": "9736",
+        "title": "Stop CHEATERS Act",
+        "introduced": "2026-07-16",
+        "latestAction": {
+          "actionDate": "2026-07-16",
+          "text": "Referred to the House Committee on Appropriations."
+        }
+      },
+      {
+        "congress": 119,
+        "type": "HR",
+        "number": "9509",
+        "title": "Kidney Disease Education Access Expansion Act of 2026",
+        "introduced": "2026-06-29",
+        "latestAction": {
+          "actionDate": "2026-06-29",
+          "text": "Referred to the Committee on Energy and Commerce, and in addition to the Committee on Ways and Means, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+        }
+      },
+      {
+        "congress": 119,
+        "type": "HR",
+        "number": "9121",
+        "title": "Manufacturing Jobs for Veterans Act of 2026",
+        "introduced": "2026-06-03",
+        "latestAction": {
+          "actionDate": "2026-06-03",
+          "text": "Referred to the House Committee on Education and Workforce."
+        }
+      },
+      {
+        "congress": 119,
+        "type": "HR",
+        "number": "9016",
+        "title": "Email Privacy Act",
+        "introduced": "2026-05-22",
+        "latestAction": {
+          "actionDate": "2026-05-22",
+          "text": "Referred to the House Committee on the Judiciary."
+        }
+      },
+      {
+        "congress": 119,
+        "type": "HR",
+        "number": "8261",
+        "title": "Chronic Care Management Improvement Act of 2026",
+        "introduced": "2026-04-14",
+        "latestAction": {
+          "actionDate": "2026-04-14",
+          "text": "Referred to the Committee on Energy and Commerce, and in addition to the Committee on Ways and Means, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+        }
+      },
+      {
+        "congress": 119,
+        "type": "HR",
+        "number": "7868",
+        "title": "Expanding Support for Living Donors Act of 2026",
+        "introduced": "2026-03-09",
+        "latestAction": {
+          "actionDate": "2026-03-09",
+          "text": "Referred to the Committee on Energy and Commerce, and in addition to the Committee on Ways and Means, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+        }
+      }
+    ],
+    "rick-larsen": [
+      {
+        "congress": 119,
+        "type": "HR",
+        "number": "11353",
+        "title": "To amend the Richard B. Russell National School Lunch Act to improve the efficiency of summer meals.",
+        "introduced": "2026-12-10",
+        "latestAction": {
+          "actionDate": "2026-12-10",
+          "text": "Referred to the House Committee on Education and Workforce."
+        }
+      },
+      {
+        "congress": 119,
+        "type": "HR",
+        "number": "11035",
+        "title": "Closing the Substance Use Care Gap Act of 2026",
+        "introduced": "2026-11-13",
+        "latestAction": {
+          "actionDate": "2026-11-13",
+          "text": "Referred to the House Committee on Energy and Commerce."
+        }
+      },
+      {
+        "congress": 119,
+        "type": "HR",
+        "number": "10882",
+        "title": "Veteran Breast Cancer Fairness Act",
+        "introduced": "2026-10-22",
+        "latestAction": {
+          "actionDate": "2026-10-22",
+          "text": "Referred to the House Committee on Veterans' Affairs."
+        }
+      },
+      {
+        "congress": 119,
+        "type": "HR",
+        "number": "10679",
+        "title": "America Votes Act of 2026",
+        "introduced": "2026-10-01",
+        "latestAction": {
+          "actionDate": "2026-10-01",
+          "text": "Referred to the House Committee on House Administration."
+        }
+      },
+      {
+        "congress": 119,
+        "type": "HR",
+        "number": "9986",
+        "title": "Read for Reentry Act of 2026",
+        "introduced": "2026-07-30",
+        "latestAction": {
+          "actionDate": "2026-07-30",
+          "text": "Referred to the House Committee on the Judiciary."
+        }
+      },
+      {
+        "congress": 119,
+        "type": "HR",
+        "number": "9435",
+        "title": "EXCLAVE Act of 2026",
+        "introduced": "2026-06-24",
+        "latestAction": {
+          "actionDate": "2026-06-24",
+          "text": "Referred to the House Committee on the Judiciary."
+        }
+      },
+      {
+        "congress": 119,
+        "type": "HR",
+        "number": "8818",
+        "title": "End Fentanyl Trafficking with Local Task Forces Act of 2026",
+        "introduced": "2026-05-14",
+        "latestAction": {
+          "actionDate": "2026-05-14",
+          "text": "Referred to the House Committee on the Judiciary."
+        }
+      },
+      {
+        "congress": 119,
+        "type": "HR",
+        "number": "8447",
+        "title": "Protecting America from Seasonal and Pandemic Influenza Act of 2026",
+        "introduced": "2026-04-22",
+        "latestAction": {
+          "actionDate": "2026-04-22",
+          "text": "Referred to the Committee on Energy and Commerce, and in addition to the Committee on the Budget, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+        }
+      }
+    ],
+    "marie-gluesenkamp-perez": [
+      {
+        "congress": 119,
+        "type": "HR",
+        "number": "10892",
+        "title": "Performance Life Disclosure Act of 2026",
+        "introduced": "2026-10-22",
+        "latestAction": {
+          "actionDate": "2026-10-22",
+          "text": "Referred to the Committee on Energy and Commerce, and in addition to the Committee on Science, Space, and Technology, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+        }
+      },
+      {
+        "congress": 119,
+        "type": "HR",
+        "number": "10829",
+        "title": "One Front Door for Elder Fraud Act of 2026",
+        "introduced": "2026-10-15",
+        "latestAction": {
+          "actionDate": "2026-10-15",
+          "text": "Referred to the House Committee on Energy and Commerce."
+        }
+      },
+      {
+        "congress": 119,
+        "type": "HR",
+        "number": "10790",
+        "title": "Chemical Safety Board Accountability Act",
+        "introduced": "2026-10-09",
+        "latestAction": {
+          "actionDate": "2026-10-09",
+          "text": "Referred to the House Committee on Energy and Commerce."
+        }
+      },
+      {
+        "congress": 119,
+        "type": "HR",
+        "number": "10694",
+        "title": "More Nurses in Rural Schools Act",
+        "introduced": "2026-10-01",
+        "latestAction": {
+          "actionDate": "2026-10-01",
+          "text": "Referred to the House Committee on Energy and Commerce."
+        }
+      },
+      {
+        "congress": 119,
+        "type": "HR",
+        "number": "10590",
+        "title": "Veteran Owner-Builders Rights Act",
+        "introduced": "2026-09-24",
+        "latestAction": {
+          "actionDate": "2026-10-14",
+          "text": "Referred to the Subcommittee on Economic Opportunity."
+        }
+      },
+      {
+        "congress": 119,
+        "type": "HR",
+        "number": "9637",
+        "title": "Protecting Columbia River Salmon Act of 2026",
+        "introduced": "2026-07-09",
+        "latestAction": {
+          "actionDate": "2026-07-09",
+          "text": "Referred to the House Committee on Natural Resources."
+        }
+      },
+      {
+        "congress": 119,
+        "type": "HR",
+        "number": "8828",
+        "title": "To direct the Attorney General to establish an official station for the United States attorney for the Western District of Washington in the county of Clark, Washington, and for other purposes.",
+        "introduced": "2026-05-14",
+        "latestAction": {
+          "actionDate": "2026-05-14",
+          "text": "Referred to the House Committee on the Judiciary."
+        }
+      },
+      {
+        "congress": 119,
+        "type": "HR",
+        "number": "8799",
+        "title": "Stop Scamming Truckers Act",
+        "introduced": "2026-05-13",
+        "latestAction": {
+          "actionDate": "2026-05-13",
+          "text": "Referred to the House Committee on Transportation and Infrastructure."
+        }
+      }
+    ],
+    "dan-newhouse": [
+      {
+        "congress": 119,
+        "type": "HCONRES",
+        "number": "128",
+        "title": "Providing for corrections in the enrollment of H.R. 1520.",
+        "introduced": "2026-12-10",
+        "latestAction": {
+          "actionDate": "2026-12-11",
+          "text": "Message on Senate action sent to the House."
+        }
+      },
+      {
+        "congress": 119,
+        "type": "HRES",
+        "number": "1552",
+        "title": "Supporting the designation of the week of September 20 through September 26, 2026, as \"Gold Star Families Remembrance Week\".",
+        "introduced": "2026-09-16",
+        "latestAction": {
+          "actionDate": "2026-09-16",
+          "text": "Referred to the Committee on Armed Services, and in addition to the Committee on Veterans' Affairs, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+        }
+      },
+      {
+        "congress": 119,
+        "type": "HR",
+        "number": "8986",
+        "title": "Ensuring Rural Health Care Access for Military and Tribal Families Act",
+        "introduced": "2026-05-21",
+        "latestAction": {
+          "actionDate": "2026-05-21",
+          "text": "Referred to the House Committee on Ways and Means."
+        }
+      },
+      {
+        "congress": 119,
+        "type": "HR",
+        "number": "8703",
+        "title": "To designate the facility of the Federal Aviation Administration located at Yakima Air Terminal in Yakima, Washington, as the \"Roy A. Rutherford Air Traffic Control Tower\".",
+        "introduced": "2026-05-07",
+        "latestAction": {
+          "actionDate": "2026-05-07",
+          "text": "Referred to the House Committee on Transportation and Infrastructure."
+        }
+      },
+      {
+        "congress": 119,
+        "type": "HRES",
+        "number": "1257",
+        "title": "Expressing support for the designation of May 5, 2026, as the \"National Day of Awareness for Missing and Murdered Indigenous Women and Girls\".",
+        "introduced": "2026-05-04",
+        "latestAction": {
+          "actionDate": "2026-05-04",
+          "text": "Referred to the Committee on Natural Resources, and in addition to the Committee on the Judiciary, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+        }
+      },
+      {
+        "congress": 119,
+        "type": "HR",
+        "number": "7406",
+        "title": "Meeting Demand for Organic Produce Act",
+        "introduced": "2026-02-05",
+        "latestAction": {
+          "actionDate": "2026-03-20",
+          "text": "Referred to the Subcommittee on Nutrition and Foreign Agriculture."
+        }
+      },
+      {
+        "congress": 119,
+        "type": "HR",
+        "number": "7074",
+        "title": "Keeping Public Lands Out of Adversarial Hands Act",
+        "introduced": "2026-01-14",
+        "latestAction": {
+          "actionDate": "2026-01-14",
+          "text": "Referred to the Committee on Financial Services, and in addition to the Committees on Energy and Commerce, and Foreign Affairs, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+        }
+      },
+      {
+        "congress": 119,
+        "type": "HR",
+        "number": "6474",
+        "title": "To amend the Internal Revenue Code of 1986 to expand the meaning and eligibility of energy communities for purposes of the increased renewable electricity production and increased clean electricity investment credit rates.",
+        "introduced": "2025-12-04",
+        "latestAction": {
+          "actionDate": "2025-12-04",
+          "text": "Referred to the House Committee on Ways and Means."
+        }
+      }
+    ],
+    "michael-baumgartner": [
+      {
+        "congress": 119,
+        "type": "HR",
+        "number": "10952",
+        "title": "Health Forests Incentives Act of 2026",
+        "introduced": "2026-11-02",
+        "latestAction": {
+          "actionDate": "2026-11-02",
+          "text": "Referred to the Committee on Agriculture, and in addition to the Committees on Ways and Means, and Natural Resources, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+        }
+      },
+      {
+        "congress": 119,
+        "type": "HR",
+        "number": "10109",
+        "title": "Wildfire Event Contract Prohibition Act",
+        "introduced": "2026-08-17",
+        "latestAction": {
+          "actionDate": "2026-08-17",
+          "text": "Referred to the Committee on Agriculture, and in addition to the Committee on the Judiciary, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+        }
+      },
+      {
+        "congress": 119,
+        "type": "HR",
+        "number": "9834",
+        "title": "No Racketeers on our Shores Act",
+        "introduced": "2026-07-22",
+        "latestAction": {
+          "actionDate": "2026-09-16",
+          "text": "Ordered to be Reported (Amended) by the Yeas and Nays: 15 - 8."
+        }
+      },
+      {
+        "congress": 119,
+        "type": "HR",
+        "number": "9621",
+        "title": "Northwest Endangered Salmon Predation Prevention Act of 2026",
+        "introduced": "2026-07-09",
+        "latestAction": {
+          "actionDate": "2026-09-15",
+          "text": "Ordered to be Reported in the Nature of a Substitute (Amended) by Voice Vote."
+        }
+      },
+      {
+        "congress": 119,
+        "type": "HR",
+        "number": "9602",
+        "title": "Less Bureaucracy, Better Foreign Gift Transparency Act",
+        "introduced": "2026-07-09",
+        "latestAction": {
+          "actionDate": "2026-12-16",
+          "text": "Placed on the Union Calendar, Calendar No. 818."
+        }
+      },
+      {
+        "congress": 119,
+        "type": "HR",
+        "number": "9419",
+        "title": "Power and Water for Families Act of 2026",
+        "introduced": "2026-06-24",
+        "latestAction": {
+          "actionDate": "2026-06-24",
+          "text": "Referred to the Committee on Ways and Means, and in addition to the Committee on Energy and Commerce, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+        }
+      },
+      {
+        "congress": 119,
+        "type": "HR",
+        "number": "9137",
+        "title": "Protect College Sports Act of 2026",
+        "introduced": "2026-06-04",
+        "latestAction": {
+          "actionDate": "2026-06-04",
+          "text": "Referred to the Committee on the Judiciary, and in addition to the Committees on Energy and Commerce, and Education and Workforce, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+        }
+      },
+      {
+        "congress": 119,
+        "type": "HR",
+        "number": "8649",
+        "title": "Expanding the Defense Industrial Base Sales Act",
+        "introduced": "2026-05-04",
+        "latestAction": {
+          "actionDate": "2026-05-13",
+          "text": "Ordered to be Reported Unfavorably by the Yeas and Nays: 23 - 23."
+        }
+      }
+    ],
+    "emily-randall": [
+      {
+        "congress": 119,
+        "type": "HRES",
+        "number": "1572",
+        "title": "Encouraging the recognition of a \"National LGBTQ+ Servicemembers and Veterans Day\".",
+        "introduced": "2026-09-21",
+        "latestAction": {
+          "actionDate": "2026-09-21",
+          "text": "Referred to the Committee on Armed Services, and in addition to the Committee on Veterans' Affairs, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+        }
+      },
+      {
+        "congress": 119,
+        "type": "HR",
+        "number": "9134",
+        "title": "Protecting Student Privacy Act",
+        "introduced": "2026-06-03",
+        "latestAction": {
+          "actionDate": "2026-06-03",
+          "text": "Referred to the House Committee on Education and Workforce."
+        }
+      },
+      {
+        "congress": 119,
+        "type": "HCONRES",
+        "number": "102",
+        "title": "Directing the President, pursuant to section 5(c) of the War Powers Resolution, to remove United States Armed Forces from hostilities with Iran.",
+        "introduced": "2026-05-15",
+        "latestAction": {
+          "actionDate": "2026-05-15",
+          "text": "Referred to the House Committee on Foreign Affairs."
+        }
+      },
+      {
+        "congress": 119,
+        "type": "HR",
+        "number": "7774",
+        "title": "FERRIES Act",
+        "introduced": "2026-03-03",
+        "latestAction": {
+          "actionDate": "2026-03-04",
+          "text": "Referred to the Subcommittee on Highways and Transit."
+        }
+      },
+      {
+        "congress": 119,
+        "type": "HR",
+        "number": "7710",
+        "title": "Defense Community Infrastructure Program Tribal Eligibility Act of 2026",
+        "introduced": "2026-02-25",
+        "latestAction": {
+          "actionDate": "2026-02-25",
+          "text": "Referred to the House Committee on Armed Services."
+        }
+      },
+      {
+        "congress": 119,
+        "type": "HR",
+        "number": "7269",
+        "title": "Helping Our People Act of 2026",
+        "introduced": "2026-01-27",
+        "latestAction": {
+          "actionDate": "2026-11-18",
+          "text": "Ordered to be Reported in the Nature of a Substitute by Unanimous Consent."
+        }
+      },
+      {
+        "congress": 119,
+        "type": "HR",
+        "number": "5603",
+        "title": "Emergency Responder Protection Act",
+        "introduced": "2025-09-26",
+        "latestAction": {
+          "actionDate": "2025-09-26",
+          "text": "Referred to the House Committee on the Judiciary."
+        }
+      },
+      {
+        "congress": 119,
+        "type": "HR",
+        "number": "4937",
+        "title": "EQUAL Parks Act",
+        "introduced": "2025-08-08",
+        "latestAction": {
+          "actionDate": "2025-08-08",
+          "text": "Referred to the Committee on Natural Resources, and in addition to the Committees on Agriculture, Transportation and Infrastructure, and Science, Space, and Technology, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+        }
+      }
+    ],
+    "pramila-jayapal": [
+      {
+        "congress": 119,
+        "type": "HRES",
+        "number": "1674",
+        "title": "Supporting the goals and principles of Transgender Day of Remembrance by recognizing the epidemic of violence toward transgender people and memorializing the lives lost this year.",
+        "introduced": "2026-11-20",
+        "latestAction": {
+          "actionDate": "2026-11-20",
+          "text": "Referred to the House Committee on the Judiciary."
+        }
+      },
+      {
+        "congress": 119,
+        "type": "HR",
+        "number": "11101",
+        "title": "Climate Resilience Workforce Act",
+        "introduced": "2026-11-19",
+        "latestAction": {
+          "actionDate": "2026-11-19",
+          "text": "Referred to the Committee on Education and Workforce, and in addition to the Committees on Energy and Commerce, Oversight and Government Reform, the Judiciary, Transportation and Infrastructure, Ways and Means, Agriculture, Natural Resources, and Financial Services, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+        }
+      },
+      {
+        "congress": 119,
+        "type": "HR",
+        "number": "11061",
+        "title": "CALM Modernization Act of 2026",
+        "introduced": "2026-11-18",
+        "latestAction": {
+          "actionDate": "2026-11-18",
+          "text": "Referred to the House Committee on Energy and Commerce."
+        }
+      },
+      {
+        "congress": 119,
+        "type": "HR",
+        "number": "10875",
+        "title": "Improving Medicare Coverage Act",
+        "introduced": "2026-10-22",
+        "latestAction": {
+          "actionDate": "2026-10-22",
+          "text": "Referred to the Committee on Energy and Commerce, and in addition to the Committee on Ways and Means, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+        }
+      },
+      {
+        "congress": 119,
+        "type": "HR",
+        "number": "10561",
+        "title": "Workforce Opportunities for Communities in Recovery Act",
+        "introduced": "2026-09-24",
+        "latestAction": {
+          "actionDate": "2026-09-24",
+          "text": "Referred to the House Committee on Education and Workforce."
+        }
+      },
+      {
+        "congress": 119,
+        "type": "HR",
+        "number": "10563",
+        "title": "Facial Recognition and Biometric Technology Moratorium Act of 2026",
+        "introduced": "2026-09-24",
+        "latestAction": {
+          "actionDate": "2026-09-24",
+          "text": "Referred to the Committee on the Judiciary, and in addition to the Committee on Oversight and Government Reform, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+        }
+      },
+      {
+        "congress": 119,
+        "type": "HR",
+        "number": "10562",
+        "title": "Students Not Profits Act of 2026",
+        "introduced": "2026-09-24",
+        "latestAction": {
+          "actionDate": "2026-09-24",
+          "text": "Referred to the House Committee on Education and Workforce."
+        }
+      },
+      {
+        "congress": 119,
+        "type": "HR",
+        "number": "10520",
+        "title": "South Asian Heart Health Awareness and Research Act of 2026",
+        "introduced": "2026-09-21",
+        "latestAction": {
+          "actionDate": "2026-09-21",
+          "text": "Referred to the House Committee on Energy and Commerce."
+        }
+      }
+    ],
+    "kim-schrier": [
+      {
+        "congress": 119,
+        "type": "HR",
+        "number": "11519",
+        "title": "To amend the Internal Revenue Code of 1986 to allow parents pursuing a higher education degree to take the tax credit for expenses for household and dependent care services.",
+        "introduced": "2026-12-16",
+        "latestAction": {
+          "actionDate": "2026-12-16",
+          "text": "Referred to the House Committee on Ways and Means."
+        }
+      },
+      {
+        "congress": 119,
+        "type": "HR",
+        "number": "11363",
+        "title": "Doctors at the Ready Act",
+        "introduced": "2026-12-10",
+        "latestAction": {
+          "actionDate": "2026-12-10",
+          "text": "Referred to the House Committee on Energy and Commerce."
+        }
+      },
+      {
+        "congress": 119,
+        "type": "HR",
+        "number": "11232",
+        "title": "Helping Families Access Pediatric Care Act of 2026",
+        "introduced": "2026-12-03",
+        "latestAction": {
+          "actionDate": "2026-12-03",
+          "text": "Referred to the Committee on Energy and Commerce, and in addition to the Committees on Education and Workforce, Ways and Means, and Armed Services, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+        }
+      },
+      {
+        "congress": 119,
+        "type": "HR",
+        "number": "11072",
+        "title": "Forest Bioeconomy Act",
+        "introduced": "2026-11-18",
+        "latestAction": {
+          "actionDate": "2026-11-18",
+          "text": "Referred to the Committee on Agriculture, and in addition to the Committees on Science, Space, and Technology, and the Budget, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+        }
+      },
+      {
+        "congress": 119,
+        "type": "HR",
+        "number": "10969",
+        "title": "Healthy Meal Time Act of 2026",
+        "introduced": "2026-11-09",
+        "latestAction": {
+          "actionDate": "2026-11-09",
+          "text": "Referred to the House Committee on Education and Workforce."
+        }
+      },
+      {
+        "congress": 119,
+        "type": "HR",
+        "number": "10604",
+        "title": "Zeus 95 Memorial Act",
+        "introduced": "2026-09-24",
+        "latestAction": {
+          "actionDate": "2026-10-14",
+          "text": "Referred to the Subcommittee on Economic Opportunity."
+        }
+      },
+      {
+        "congress": 119,
+        "type": "HR",
+        "number": "10287",
+        "title": "9-8-8 Crisis Response Act",
+        "introduced": "2026-09-03",
+        "latestAction": {
+          "actionDate": "2026-09-03",
+          "text": "Referred to the House Committee on Energy and Commerce."
+        }
+      },
+      {
+        "congress": 119,
+        "type": "HR",
+        "number": "9445",
+        "title": "Let Doctors Provide Reproductive Health Care Act",
+        "introduced": "2026-06-24",
+        "latestAction": {
+          "actionDate": "2026-06-24",
+          "text": "Referred to the Committee on Energy and Commerce, and in addition to the Committee on the Judiciary, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+        }
+      }
+    ],
+    "adam-smith": [
+      {
+        "congress": 119,
+        "type": "HR",
+        "number": "11365",
+        "title": "Somalia TPS Act",
+        "introduced": "2026-12-10",
+        "latestAction": {
+          "actionDate": "2026-12-10",
+          "text": "Referred to the House Committee on the Judiciary."
+        }
+      },
+      {
+        "congress": 119,
+        "type": "HR",
+        "number": "10708",
+        "title": "Immigrants in Nursing and Allied Health Act of 2026",
+        "introduced": "2026-10-01",
+        "latestAction": {
+          "actionDate": "2026-10-01",
+          "text": "Referred to the House Committee on Energy and Commerce."
+        }
+      },
+      {
+        "congress": 119,
+        "type": "HR",
+        "number": "10707",
+        "title": "Internationally Trained Physicians Assistance Act of 2026",
+        "introduced": "2026-10-01",
+        "latestAction": {
+          "actionDate": "2026-10-01",
+          "text": "Referred to the Committee on Energy and Commerce, and in addition to the Committee on Ways and Means, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+        }
+      },
+      {
+        "congress": 119,
+        "type": "HR",
+        "number": "10077",
+        "title": "Safety Starts at the Top Act of 2026",
+        "introduced": "2026-08-10",
+        "latestAction": {
+          "actionDate": "2026-08-10",
+          "text": "Referred to the House Committee on Transportation and Infrastructure."
+        }
+      },
+      {
+        "congress": 119,
+        "type": "HRES",
+        "number": "1468",
+        "title": "Encouraging Congress to pursue reforms to ensure that all United States citizens contribute to funding the operations of the Federal Government in proportion to the economic gains they realize.",
+        "introduced": "2026-07-30",
+        "latestAction": {
+          "actionDate": "2026-07-30",
+          "text": "Referred to the House Committee on Ways and Means."
+        }
+      },
+      {
+        "congress": 119,
+        "type": "HR",
+        "number": "9765",
+        "title": "Educators for America Act",
+        "introduced": "2026-07-16",
+        "latestAction": {
+          "actionDate": "2026-07-16",
+          "text": "Referred to the House Committee on Education and Workforce."
+        }
+      },
+      {
+        "congress": 119,
+        "type": "HR",
+        "number": "9766",
+        "title": "Building Community in America Act",
+        "introduced": "2026-07-16",
+        "latestAction": {
+          "actionDate": "2026-07-16",
+          "text": "Referred to the House Committee on Education and Workforce."
+        }
+      },
+      {
+        "congress": 119,
+        "type": "HR",
+        "number": "9657",
+        "title": "Protecting American Homes from Hedge Funds Act",
+        "introduced": "2026-07-13",
+        "latestAction": {
+          "actionDate": "2026-07-13",
+          "text": "Referred to the Committee on Ways and Means, and in addition to the Committee on Financial Services, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+        }
+      }
+    ],
+    "marilyn-strickland": [],
+    "maria-cantwell": [
+      {
+        "congress": 119,
+        "type": "S",
+        "number": "5332",
+        "title": "Cooperative Institute Act of 2026",
+        "introduced": "2026-08-06",
+        "latestAction": {
+          "actionDate": "2026-11-20",
+          "text": "Committee on Commerce, Science, and Transportation. Reported by Senator Cruz with an amendment in the nature of a substitute. Without written report."
+        }
+      }
+    ],
+    "patty-murray": []
+  }
+}

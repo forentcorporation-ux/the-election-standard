@@ -26,3 +26,67 @@
 .candidate-scroll th,.candidate-scroll td{padding:10px;border-bottom:1px solid #59647a66}
 .candidate-note{font-size:.9rem;line-height:1.6;color:inherit;opacity:.85}
 .candidate-nav{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0}
+
+
+/* Profile portraits and quick navigation */
+.candidate-person-hero{grid-template-columns:minmax(130px,190px) minmax(0,1fr);align-items:center;gap:25px;padding:clamp(16px,4vw,32px)}
+.candidate-person-hero figure{margin:0;width:100%;max-width:190px}
+.candidate-person-hero figcaption{font-size:.68rem;line-height:1.35;margin:6px 0 0;color:#c6d0df}
+.candidate-person-hero figcaption a{color:inherit}
+.candidate-portrait{display:block;width:100%;height:auto;aspect-ratio:225/275;object-fit:cover;border-radius:12px;background:#26364c}
+.candidate-person-card{display:grid;grid-template-columns:76px minmax(0,1fr);align-items:center;gap:14px}
+.candidate-person-card h3{overflow-wrap:anywhere}
+.candidate-hero-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px}
+.candidate-hero-stats div{padding:10px 0;border-top:1px solid #61748a75;min-width:0}
+.candidate-hero-stats small{display:block;color:#c6d0df;font-size:.78rem}
+.candidate-hero-stats strong{display:block;font-size:clamp(1.2rem,2.7vw,1.9rem);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.candidate-section-nav{display:flex;flex-wrap:wrap;gap:7px;padding:8px;border:1px solid #59647a66;border-radius:12px}
+.candidate-section-nav a{padding:9px 13px;border-radius:8px;background:#748bb018;color:inherit;text-decoration:none;font-size:.9rem;font-weight:650}
+.candidate-section-nav a:hover,.candidate-section-nav a:focus-visible{background:#578ee544;text-decoration:underline}
+.candidate-panel{scroll-margin-top:100px}
+.candidate-timeline{list-style:none;margin:18px 0;padding-left:20px;border-left:2px solid #6a93c9}
+.candidate-timeline li{position:relative;padding:0 0 18px 7px}
+.candidate-timeline li:last-child{padding-bottom:0}
+.candidate-timeline li:before{content:"";position:absolute;left:-26px;top:.35em;width:10px;height:10px;border-radius:50%;background:#548fe6}
+.finance-period{font-size:.9rem;opacity:.85}
+.finance-metrics div{padding:18px;background:#748bb014}
+.finance-metrics small{display:block;line-height:1.4;opacity:.8;margin-top:4px}
+.finance-card{min-width:0;border:1px solid #59647a66;border-radius:14px;padding:clamp(13px,2.5vw,22px);margin-top:16px}
+.finance-card h3{margin:0 0 12px;font-size:1.25rem}
+.finance-emphasis{font-size:1.85rem;color:inherit}
+.finance-stacked{display:flex;height:18px;overflow:hidden;border-radius:6px;background:#748bb02b;margin:18px 0}
+.finance-band{height:100%;min-width:0}
+.finance-band.individual,.finance-key.individual{background:#4c91df}
+.finance-band.unitemized,.finance-key.unitemized{background:#62b9bf}
+.finance-band.committee,.finance-key.committee{background:#aa81da}
+.finance-band.party,.finance-key.party{background:#ec965d}
+.finance-band.candidate,.finance-key.candidate{background:#c2a451}
+.finance-band.transfer,.finance-key.transfer{background:#7589a8}
+.finance-band.other,.finance-key.other{background:#98a5b4}
+.finance-legend,.finance-ranks{list-style:none;padding:0;margin:0}
+.finance-legend li{display:grid;grid-template-columns:10px 1fr auto 51px;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #59647a33;font-size:.9rem}
+.finance-legend li small{text-align:right;opacity:.8}
+.finance-key{width:10px;height:10px;border-radius:2px}
+.finance-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.finance-rank{padding:10px 0}
+.finance-rank-label{display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:7px;align-items:start;line-height:1.35;font-size:.87rem}
+.finance-rank-label a{overflow-wrap:anywhere;text-decoration:underline;text-underline-offset:2px;color:inherit}
+.finance-rank-index{color:inherit;opacity:.7}
+.finance-rank-track{display:block;background:#7b8ea72c;height:7px;border-radius:4px;margin:8px 0 0 27px;overflow:hidden}
+.finance-rank-track i{display:block;height:100%;background:#8c9fdd;border-radius:4px}
+.finance-card summary,.finance-method summary{cursor:pointer;font-weight:700;padding-block:12px;text-decoration:underline;text-underline-offset:3px}
+.finance-method{margin-top:18px}
+.candidate-vote-filter:not([hidden]){display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:16px 0}
+.candidate-vote-filter label{display:flex;flex-direction:column;gap:4px;font-size:.85rem}
+.candidate-vote-filter input,.candidate-vote-filter select{padding:10px;border:1px solid #59647a88;border-radius:8px;background:transparent;color:inherit;max-width:100%}
+.candidate-votes{display:grid;gap:10px}
+.candidate-vote{border:1px solid #59647a66;border-radius:10px;padding:14px}
+.candidate-vote h3{font-size:1.04rem;margin:8px 0}
+.candidate-vote p{margin:4px 0;overflow-wrap:anywhere}
+.candidate-vote-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.candidate-vote-top>span{font-size:.85rem;opacity:.8}
+.vote-status{font-size:.85rem;padding:5px 9px;border:1px solid #8496ad88;border-radius:6px;white-space:nowrap}
+.vote-status.yea{background:#248a6c30;border-color:#39a686}
+.vote-status.nay{background:#c2525930;border-color:#ca6c73}
+@media(max-width:720px){.finance-columns{grid-template-columns:1fr}.candidate-person-hero{grid-template-columns:110px minmax(0,1fr);gap:14px}.candidate-hero-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.candidate-person-hero{grid-template-columns:1fr}.candidate-person-hero figure{max-width:125px}.candidate-hero-stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.candidate-hero-stats strong{font-size:1.15rem}.finance-legend li{grid-template-columns:9px minmax(0,1fr) auto;gap:7px}.finance-legend li small{grid-column:3}.candidate-section-nav a{padding:8px 10px}}

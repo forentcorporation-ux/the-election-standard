@@ -30,7 +30,7 @@ add_research_pages(Path('dist'), origin)
 for page in Path('dist').rglob('*.html'):
     html=page.read_text(encoding='utf-8')
     if '/analytics.js' not in html and '</head>' in html:
-        page.write_text(html.replace('</head>', '<script defer src="/analytics.js"></script></head>', 1), encoding='utf-8')
+        page.write_text(html.replace('</head>', '<script defer src="/analytics.js?v=regional1"></script></head>', 1), encoding='utf-8')
 subprocess.run([sys.executable,str(root/'scripts'/'check-launch.py')],env=env,check=True)
 subprocess.run([sys.executable,str(root/'scripts'/'audit-technical-seo.py')],env=env,check=True)
 subprocess.run([sys.executable,str(root/'scripts'/'audit-content-quality.py')],env=env,check=True)

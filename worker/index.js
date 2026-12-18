@@ -1,3 +1,4 @@
+import {analyticsPolicy} from './analytics-policy.js';
 import {percentageTotal,ballotNote,comparableHistory} from '../public/election-math.js';
 import {renderCountyAnalysis} from './county-analysis.js';
 import {describeResult,historyShard} from './election-insights.js';
@@ -82,6 +83,7 @@ async function results(env,office,year,code,area,raceId){
 }
 export default {async fetch(request,env){
  const url=new URL(request.url),parts=url.pathname.split('/').filter(Boolean),key=parts[0]?.replace(/\.html$/,'');
+ if(url.pathname==='/analytics-policy.json')return analyticsPolicy(request);
  const office=Object.hasOwn(aliases,key)?aliases[key]:undefined;
  if(!office&&url.pathname!=='/elections'&&url.pathname!=='/elections/')return env.ASSETS.fetch(request);
  if(request.method!=='GET'&&request.method!=='HEAD')return new Response('Method not allowed',{status:405,headers:{Allow:'GET, HEAD'}});

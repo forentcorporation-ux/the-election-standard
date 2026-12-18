@@ -11,8 +11,9 @@
 .candidate-card:hover,.candidate-card:focus-visible{border-color:#78aef1;text-decoration:underline}
 .candidate-card h3{margin:8px 0;font-size:1.25rem}
 .candidate-card p{margin:7px 0;line-height:1.5}
-.candidate-panel{padding:clamp(15px,3vw,27px);border:1px solid #59647a66;border-radius:14px;margin:18px 0}
-.candidate-panel h2{margin-top:0}
+.candidate-panel{padding:clamp(15px,3vw,27px);border:1px solid #59647a85;border-radius:14px;margin:28px 0;background:#819dc008;box-shadow:0 6px 20px #0000000d}
+.candidate-panel>h2{position:relative;margin:0 0 20px;padding:0 0 14px 13px;border-bottom:1px solid #59647a66;line-height:1.2}
+.candidate-panel>h2::before{content:"";position:absolute;left:0;top:.12em;width:3px;height:.95em;border-radius:3px;background:#7198c9}
 .candidate-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px}
 .candidate-metrics div{border:1px solid #59647a66;border-radius:10px;padding:14px}
 .candidate-metrics strong{display:block;font-size:clamp(1.4rem,3vw,2rem);margin-top:8px;font-variant-numeric:tabular-nums}
@@ -22,25 +23,37 @@
 .candidate-bar i{height:100%;display:block;background:#548fe6;border-radius:10px}
 .candidate-bar.republican i{background:#d7656b}
 .candidate-scroll{overflow-x:auto}
-.candidate-scroll table{width:100%;border-collapse:collapse;text-align:left}
+.candidate-page .candidate-scroll table{width:100%;min-width:0;border-collapse:collapse;text-align:left;font-size:inherit}
+.candidate-page .candidate-scroll table th{position:static;z-index:auto;background:#242d40;color:#f1f5ff}
+.candidate-page .candidate-scroll table tbody th[scope="row"]{background:#1b263a;color:#edf3ff}
+.candidate-page .candidate-scroll table tbody th[scope="row"] a{color:#aed2ff}
+.candidate-page .candidate-scroll table th,.candidate-page .candidate-scroll table td{padding:10px;min-width:0}
+.candidate-page .candidate-scroll table td:nth-child(2){white-space:normal}
+.candidate-scroll:focus-visible{outline:2px solid #78aef1;outline-offset:3px}
 .candidate-scroll th,.candidate-scroll td{padding:10px;border-bottom:1px solid #59647a66}
 .candidate-note{font-size:.9rem;line-height:1.6;color:inherit;opacity:.85}
 .candidate-nav{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0}
 
 
 /* Profile portraits and quick navigation */
-.candidate-person-hero{grid-template-columns:minmax(130px,190px) minmax(0,1fr);align-items:center;gap:25px;padding:clamp(16px,4vw,32px)}
+.candidate-hero.candidate-person-hero{grid-template-columns:minmax(130px,190px) minmax(0,1fr);grid-template-areas:"portrait identity" "portrait stats" "portrait links";align-items:start;gap:12px 25px;padding:clamp(16px,4vw,32px)}
+.candidate-person-hero figure{grid-area:portrait;align-self:start}
+.candidate-identity{grid-area:identity;min-width:0;overflow-wrap:break-word}
+.candidate-identity p{margin:8px 0}
+.candidate-identity time{white-space:nowrap}
+.candidate-hero-stats{grid-area:stats}
+.candidate-hero-links{grid-area:links;margin:0;gap:8px 18px}
 .candidate-person-hero figure{margin:0;width:100%;max-width:190px}
 .candidate-person-hero figcaption{font-size:.68rem;line-height:1.35;margin:6px 0 0;color:#c6d0df}
 .candidate-person-hero figcaption a{color:inherit}
 .candidate-portrait{display:block;width:100%;height:auto;aspect-ratio:225/275;object-fit:cover;border-radius:12px;background:#26364c}
 .candidate-person-card{display:grid;grid-template-columns:76px minmax(0,1fr);align-items:center;gap:14px}
 .candidate-person-card h3{overflow-wrap:anywhere}
-.candidate-hero-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px}
+.candidate-hero-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:0}
 .candidate-hero-stats div{padding:10px 0;border-top:1px solid #61748a75;min-width:0}
 .candidate-hero-stats small{display:block;color:#c6d0df;font-size:.78rem}
 .candidate-hero-stats strong{display:block;font-size:clamp(1.2rem,2.7vw,1.9rem);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
-.candidate-section-nav{display:flex;flex-wrap:wrap;gap:7px;padding:8px;border:1px solid #59647a66;border-radius:12px}
+.candidate-section-nav{display:flex;flex-wrap:wrap;gap:7px;padding:9px;border:1px solid #59647a85;border-radius:12px;background:#819dc00b}
 .candidate-section-nav a{padding:9px 13px;border-radius:8px;background:#748bb018;color:inherit;text-decoration:none;font-size:.9rem;font-weight:650}
 .candidate-section-nav a:hover,.candidate-section-nav a:focus-visible{background:#578ee544;text-decoration:underline}
 .candidate-panel{scroll-margin-top:100px}
@@ -51,7 +64,7 @@
 .finance-period{font-size:.9rem;opacity:.85}
 .finance-metrics div{padding:18px;background:#748bb014}
 .finance-metrics small{display:block;line-height:1.4;opacity:.8;margin-top:4px}
-.finance-card{min-width:0;border:1px solid #59647a66;border-radius:14px;padding:clamp(13px,2.5vw,22px);margin-top:16px}
+.finance-card{min-width:0;background:#819dc009;border:1px solid #59647a66;border-radius:14px;padding:clamp(13px,2.5vw,22px);margin-top:16px}
 .finance-card h3{margin:0 0 12px;font-size:1.25rem}
 .finance-emphasis{font-size:1.85rem;color:inherit}
 .finance-stacked{display:flex;height:18px;overflow:hidden;border-radius:6px;background:#748bb02b;margin:18px 0}
@@ -88,5 +101,34 @@
 .vote-status{font-size:.85rem;padding:5px 9px;border:1px solid #8496ad88;border-radius:6px;white-space:nowrap}
 .vote-status.yea{background:#248a6c30;border-color:#39a686}
 .vote-status.nay{background:#c2525930;border-color:#ca6c73}
-@media(max-width:720px){.finance-columns{grid-template-columns:1fr}.candidate-person-hero{grid-template-columns:110px minmax(0,1fr);gap:14px}.candidate-hero-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:420px){.candidate-person-hero{grid-template-columns:1fr}.candidate-person-hero figure{max-width:125px}.candidate-hero-stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.candidate-hero-stats strong{font-size:1.15rem}.finance-legend li{grid-template-columns:9px minmax(0,1fr) auto;gap:7px}.finance-legend li small{grid-column:3}.candidate-section-nav a{padding:8px 10px}}
+@media(max-width:720px){
+ .finance-columns{grid-template-columns:1fr}
+ .candidate-hero.candidate-person-hero{grid-template-columns:minmax(88px,112px) minmax(0,1fr);grid-template-areas:"portrait identity" "stats stats" "links links";gap:16px 14px}
+ .candidate-person-hero h1{font-size:clamp(1.5rem,5.4vw,2.25rem);margin:6px 0}
+ .candidate-person-hero .candidate-party{font-size:.81rem;padding-left:7px}
+ .candidate-identity p{font-size:.9rem;line-height:1.4;margin:7px 0}
+ .candidate-identity .candidate-note{font-size:.76rem}
+ .candidate-hero-stats{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) minmax(0,.8fr);gap:7px}
+ .candidate-hero-stats small{font-size:.72rem;line-height:1.4}
+ .candidate-hero-stats strong{font-size:clamp(1rem,3.4vw,1.45rem);white-space:nowrap;overflow-wrap:normal}
+ .candidate-hero-links{font-size:.85rem}
+ .candidate-page .candidate-scroll table{font-size:.8rem}
+ .candidate-page .candidate-scroll table th,.candidate-page .candidate-scroll table td{padding:9px 7px}
+ .candidate-panel{margin:22px 0}
+}
+@media(max-width:420px){
+ .candidate-hero.candidate-person-hero{grid-template-columns:minmax(76px,88px) minmax(0,1fr);gap:12px 10px;padding:14px}
+ .candidate-person-hero figcaption{font-size:.65rem}
+ .candidate-hero-stats strong{font-size:clamp(.91rem,3.5vw,1.15rem)}
+ .finance-legend li{grid-template-columns:9px minmax(0,1fr) auto;gap:7px}
+ .finance-legend li small{grid-column:3}
+ .candidate-section-nav a{padding:8px 10px}
+ .candidate-chart-row{grid-template-columns:3.2rem minmax(0,1fr) 3.6rem;gap:8px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .candidate-panel.candidate-reveal{animation:candidate-panel-enter 460ms cubic-bezier(.2,.7,.3,1) both}
+ .candidate-panel.candidate-reveal .candidate-bar i{transform-origin:left;animation:candidate-bar-enter 700ms cubic-bezier(.2,.7,.3,1) both}
+}
+@keyframes candidate-panel-enter{from{opacity:.65;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes candidate-bar-enter{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media print{.candidate-panel.candidate-reveal,.candidate-panel.candidate-reveal .candidate-bar i{animation:none!important}}

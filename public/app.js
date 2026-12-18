@@ -1,5 +1,5 @@
 import {mountNationalAnalysis} from './national-analysis.js?v=20261214';
-import {mountStateInsights} from './state-insights.js?v=20261214';
+import {mountStateInsights} from './state-insights.js?v=local-insights1';
 import {syncElectionUrl,getYearPicker} from './election-routing.js?v=cleanup1';
 import {presidentialCandidates,presidentialOutcome,presidentialRows} from './presidential-history.js';
 import {resultHeading,attachMapResults,voteRows,voteShare} from './election-results.js';

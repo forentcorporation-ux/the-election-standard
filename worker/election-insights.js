@@ -1,6 +1,6 @@
 import {comparableHistory} from '../public/election-math.js';
 // Stable small shards keep a county request from parsing a whole state's history.
-export const historyShard=id=>[...String(id)].reduce((hash,c)=>(hash*31+c.charCodeAt(0))>>>0,0)%8;
+export {historyShard} from '../public/local-insight-math.js';
 const percent=(votes,total)=>(votes/total*100).toFixed(1);
 const number=value=>Number(value).toLocaleString('en-US');
 const shortName=name=>name?.split(/\s+/).at(-1)||'';

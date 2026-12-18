@@ -1,0 +1,3197 @@
+{
+  "asOf": "2026-12-18",
+  "members": {
+    "suzan-delbene": {
+      "committee": "C00459099",
+      "from": "2025-01-01",
+      "to": "2026-11-23",
+      "receipts": 4478179.24,
+      "spending": 4485160.82,
+      "cash": 1056739.03,
+      "itemized": 1295115.82,
+      "unitemized": 975730.04,
+      "party": 37.68,
+      "otherCommittee": 1860455.67,
+      "candidate": 0,
+      "transfers": 328882,
+      "source": "https://www.fec.gov/data/candidate/H0WA08046/?cycle=2026&election_full=true",
+      "donors": {
+        "cycle": 2026,
+        "fileDate": "2026-12-13",
+        "entries": [
+          {
+            "id": "C00000422",
+            "name": "AMERICAN MEDICAL ASSOCIATION POLITICAL ACTION COMMITTEE",
+            "amount": 10000.0
+          },
+          {
+            "id": "C00002469",
+            "name": "MACHINISTS NON PARTISAN POLITICAL LEAGUE OF THE INTERNATIONAL ASSOCIATION OF MACHINISTS & AEROSPACE WORKERS",
+            "amount": 10000.0
+          },
+          {
+            "id": "C00004275",
+            "name": "AMERICAN BANKERS ASSOCIATION PAC (BANKPAC)",
+            "amount": 10000.0
+          },
+          {
+            "id": "C00004812",
+            "name": "MORTGAGE BANKERS ASSOCIATION POLITICAL ACTION COMMITTEE (MORPAC)",
+            "amount": 10000.0
+          },
+          {
+            "id": "C00005249",
+            "name": "NATIONAL ASSOCIATION OF INSURANCE AND FINANCIAL ADVISORS POLITICAL ACTION COMM",
+            "amount": 10000.0
+          },
+          {
+            "id": "C00007880",
+            "name": "AMERICA'S CREDIT UNIONS PAC",
+            "amount": 10000.0
+          },
+          {
+            "id": "C00007922",
+            "name": "LABORERS' INTERNATIONAL UNION OF NORTH AMERICA (LIUNA) PAC",
+            "amount": 10000.0
+          },
+          {
+            "id": "C00007948",
+            "name": "WEYERHAEUSER COMPANY POLITICAL ACTION COMMITTEE",
+            "amount": 10000.0
+          },
+          {
+            "id": "C00011114",
+            "name": "AMERICAN FEDERATION OF STATE COUNTY & MUNICIPAL EMPLOYEES  P E O P L E",
+            "amount": 10000.0
+          },
+          {
+            "id": "C00012245",
+            "name": "UBS AMERICAS INC. POLITICAL ACTION COMMITTEE (UBS PAC)",
+            "amount": 10000.0
+          },
+          {
+            "id": "C00023028",
+            "name": "NATIONAL COTTON COUNCIL OF AMERICA COMMITTEE FOR THE ADVANCEMENT OF COTTON",
+            "amount": 10000.0
+          },
+          {
+            "id": "C00024521",
+            "name": "AMERICAN ASSOCIATION FOR JUSTICE POLITICAL ACTION COMMITTEE (AAJ PAC)",
+            "amount": 10000.0
+          },
+          {
+            "id": "C00028860",
+            "name": "AMERICAN FEDERATION OF TEACHERS, AFL-CIO COMMITTEE ON POLITICAL EDUCATION",
+            "amount": 10000.0
+          },
+          {
+            "id": "C00029504",
+            "name": "ENGINEERS POLITICAL EDUCATION COMMITTEE (EPEC)/INTERNATIONAL UNION OF OPERATING ENGINEERS",
+            "amount": 10000.0
+          },
+          {
+            "id": "C00030718",
+            "name": "NATIONAL ASSOCIATION OF REALTORS POLITICAL ACTION COMMITTEE",
+            "amount": 10000.0
+          }
+        ]
+      },
+      "geography": {
+        "cycle": 2026,
+        "retrieved": "2026-12-18",
+        "entries": [
+          {
+            "state": "Washington",
+            "code": "WA",
+            "amount": 1096007.32,
+            "count": 5251
+          },
+          {
+            "state": "California",
+            "code": "CA",
+            "amount": 106740.0,
+            "count": 868
+          },
+          {
+            "state": "District Of Columbia",
+            "code": "DC",
+            "amount": 43200.0,
+            "count": 62
+          },
+          {
+            "state": "Massachusetts",
+            "code": "MA",
+            "amount": 39457.5,
+            "count": 137
+          },
+          {
+            "state": "Virginia",
+            "code": "VA",
+            "amount": 29741.0,
+            "count": 60
+          },
+          {
+            "state": "New York",
+            "code": "NY",
+            "amount": 28392.0,
+            "count": 191
+          },
+          {
+            "state": "Maryland",
+            "code": "MD",
+            "amount": 18585.5,
+            "count": 127
+          },
+          {
+            "state": "Texas",
+            "code": "TX",
+            "amount": 17684.0,
+            "count": 78
+          },
+          {
+            "state": "Florida",
+            "code": "FL",
+            "amount": 14902.0,
+            "count": 217
+          },
+          {
+            "state": "Arizona",
+            "code": "AZ",
+            "amount": 12445.0,
+            "count": 44
+          },
+          {
+            "state": "Illinois",
+            "code": "IL",
+            "amount": 11859.0,
+            "count": 86
+          },
+          {
+            "state": "Oregon",
+            "code": "OR",
+            "amount": 9929.0,
+            "count": 108
+          },
+          {
+            "state": "Minnesota",
+            "code": "MN",
+            "amount": 7690.0,
+            "count": 23
+          },
+          {
+            "state": "Oklahoma",
+            "code": "OK",
+            "amount": 6853.0,
+            "count": 10
+          },
+          {
+            "state": "New Jersey",
+            "code": "NJ",
+            "amount": 6384.0,
+            "count": 86
+          },
+          {
+            "state": "Michigan",
+            "code": "MI",
+            "amount": 5183.0,
+            "count": 291
+          },
+          {
+            "state": "Alabama",
+            "code": "AL",
+            "amount": 4885.0,
+            "count": 16
+          },
+          {
+            "state": "Pennsylvania",
+            "code": "PA",
+            "amount": 4317.0,
+            "count": 88
+          },
+          {
+            "state": "Puerto Rico",
+            "code": "PR",
+            "amount": 3500.0,
+            "count": 1
+          },
+          {
+            "state": "North Carolina",
+            "code": "NC",
+            "amount": 3466.5,
+            "count": 136
+          },
+          {
+            "state": "Georgia",
+            "code": "GA",
+            "amount": 3056.0,
+            "count": 62
+          },
+          {
+            "state": "Indiana",
+            "code": "IN",
+            "amount": 2972.0,
+            "count": 38
+          },
+          {
+            "state": "Connecticut",
+            "code": "CT",
+            "amount": 2871.0,
+            "count": 30
+          },
+          {
+            "state": "Colorado",
+            "code": "CO",
+            "amount": 2428.0,
+            "count": 110
+          },
+          {
+            "state": "South Carolina",
+            "code": "SC",
+            "amount": 2162.0,
+            "count": 51
+          },
+          {
+            "state": "Ohio",
+            "code": "OH",
+            "amount": 1957.0,
+            "count": 75
+          },
+          {
+            "state": "New Hampshire",
+            "code": "NH",
+            "amount": 1777.0,
+            "count": 50
+          },
+          {
+            "state": "Idaho",
+            "code": "ID",
+            "amount": 1600.0,
+            "count": 5
+          },
+          {
+            "state": "Delaware",
+            "code": "DE",
+            "amount": 1225.0,
+            "count": 59
+          },
+          {
+            "state": "Arkansas",
+            "code": "AR",
+            "amount": 1000.0,
+            "count": 12
+          },
+          {
+            "state": "Kansas",
+            "code": "KS",
+            "amount": 925.0,
+            "count": 24
+          },
+          {
+            "state": "Iowa",
+            "code": "IA",
+            "amount": 824.5,
+            "count": 17
+          },
+          {
+            "state": "Tennessee",
+            "code": "TN",
+            "amount": 621.0,
+            "count": 18
+          },
+          {
+            "state": "Hawaii",
+            "code": "HI",
+            "amount": 558.0,
+            "count": 22
+          },
+          {
+            "state": "Alaska",
+            "code": "AK",
+            "amount": 500.0,
+            "count": 1
+          },
+          {
+            "state": "Missouri",
+            "code": "MO",
+            "amount": 500.0,
+            "count": 1
+          },
+          {
+            "state": "Vermont",
+            "code": "VT",
+            "amount": 350.0,
+            "count": 7
+          },
+          {
+            "state": "Maine",
+            "code": "ME",
+            "amount": 316.0,
+            "count": 8
+          },
+          {
+            "state": "Nevada",
+            "code": "NV",
+            "amount": 307.0,
+            "count": 10
+          },
+          {
+            "state": "Wyoming",
+            "code": "WY",
+            "amount": 250.0,
+            "count": 1
+          },
+          {
+            "state": "Rhode Island",
+            "code": "RI",
+            "amount": 213.0,
+            "count": 8
+          },
+          {
+            "state": "Wisconsin",
+            "code": "WI",
+            "amount": 187.0,
+            "count": 14
+          },
+          {
+            "state": "Kentucky",
+            "code": "KY",
+            "amount": 172.0,
+            "count": 5
+          },
+          {
+            "state": "Utah",
+            "code": "UT",
+            "amount": 54.0,
+            "count": 2
+          }
+        ]
+      }
+    },
+    "rick-larsen": {
+      "committee": "C00345546",
+      "from": "2025-01-01",
+      "to": "2026-11-23",
+      "receipts": 2845798.91,
+      "spending": 2579581.71,
+      "cash": 513653.67,
+      "itemized": 995077.9,
+      "unitemized": 145131.63,
+      "party": 0,
+      "otherCommittee": 1642825,
+      "candidate": 0,
+      "transfers": 0,
+      "source": "https://www.fec.gov/data/candidate/H0WA02080/?cycle=2026&election_full=true",
+      "donors": {
+        "cycle": 2026,
+        "fileDate": "2026-12-13",
+        "entries": [
+          {
+            "id": "C00001016",
+            "name": "CARPENTERS LEGISLATIVE IMPROVEMENT COMMITTEE UNITED BROTHERHOOD OF CARPENTERS AND JOINERS",
+            "amount": 10000.0
+          },
+          {
+            "id": "C00001636",
+            "name": "SMART TD PAC",
+            "amount": 10000.0
+          },
+          {
+            "id": "C00002972",
+            "name": "NATIONAL RURAL ELECTRIC COOPERATIVE ASSOCIATION AMERICA'S ELECTRIC COOPERATIVES PAC",
+            "amount": 10000.0
+          },
+          {
+            "id": "C00004101",
+            "name": "NATIONAL UTILITY CONTRACTORS ASSOCIATION LEGISLATIVE INFORMATION AND ACTION COMMITTEE",
+            "amount": 10000.0
+          },
+          {
+            "id": "C00008268",
+            "name": "TRANSPORT WORKERS UNION OF AMERICA POLITICAL CONTRIBUTIONS COMMITTEE",
+            "amount": 10000.0
+          },
+          {
+            "id": "C00008748",
+            "name": "SEMPRA ENERGY EMPLOYEES POLITICAL ACTION COMMITTEE- FEDERAL",
+            "amount": 10000.0
+          },
+          {
+            "id": "C00010868",
+            "name": "AMERICAN COUNCIL OF ENGINEERING COMPANIES (ACEC/PAC)",
+            "amount": 10000.0
+          },
+          {
+            "id": "C00011114",
+            "name": "AMERICAN FEDERATION OF STATE COUNTY & MUNICIPAL EMPLOYEES  P E O P L E",
+            "amount": 10000.0
+          },
+          {
+            "id": "C00014878",
+            "name": "GENERAL AVIATION MANUFACTURERS ASSOCIATION POLITICAL ACTION COMMITTEE",
+            "amount": 10000.0
+          },
+          {
+            "id": "C00024349",
+            "name": "ALASKA AIR GROUP INC. POLITICAL ACTION COMMITTEE",
+            "amount": 10000.0
+          },
+          {
+            "id": "C00024752",
+            "name": "MATSON, INC. FEDERAL ELECTION COMMITTEE",
+            "amount": 10000.0
+          },
+          {
+            "id": "C00024869",
+            "name": "GENERAL ELECTRIC COMPANY AEROSPACE EMPLOYEE POLITICAL ACTION COMMITTEE (GE AEROSPACE PAC)",
+            "amount": 10000.0
+          },
+          {
+            "id": "C00027342",
+            "name": "INTERNATIONAL BROTHERHOOD OF ELECTRICAL WORKERS POLITICAL ACTION COMMITTEE",
+            "amount": 10000.0
+          },
+          {
+            "id": "C00027359",
+            "name": "INT'L ASSOCIATION OF BRIDGE, STRUCTURAL, ORNAMENTAL AND REINFORCING IRON WORKERS (IPAL)",
+            "amount": 10000.0
+          },
+          {
+            "id": "C00029504",
+            "name": "ENGINEERS POLITICAL EDUCATION COMMITTEE (EPEC)/INTERNATIONAL UNION OF OPERATING ENGINEERS",
+            "amount": 10000.0
+          }
+        ]
+      },
+      "geography": {
+        "cycle": 2026,
+        "retrieved": "2026-12-18",
+        "entries": [
+          {
+            "state": "Washington",
+            "code": "WA",
+            "amount": 600925.57,
+            "count": 1563
+          },
+          {
+            "state": "District Of Columbia",
+            "code": "DC",
+            "amount": 57043.0,
+            "count": 80
+          },
+          {
+            "state": "California",
+            "code": "CA",
+            "amount": 52595.0,
+            "count": 47
+          },
+          {
+            "state": "Texas",
+            "code": "TX",
+            "amount": 32400.0,
+            "count": 14
+          },
+          {
+            "state": "Maryland",
+            "code": "MD",
+            "amount": 25517.75,
+            "count": 34
+          },
+          {
+            "state": "Virginia",
+            "code": "VA",
+            "amount": 23650.0,
+            "count": 31
+          },
+          {
+            "state": "Florida",
+            "code": "FL",
+            "amount": 16225.0,
+            "count": 13
+          },
+          {
+            "state": "Arkansas",
+            "code": "AR",
+            "amount": 7500.0,
+            "count": 3
+          },
+          {
+            "state": "Arizona",
+            "code": "AZ",
+            "amount": 6250.0,
+            "count": 5
+          },
+          {
+            "state": "Alabama",
+            "code": "AL",
+            "amount": 5000.0,
+            "count": 2
+          },
+          {
+            "state": "Alaska",
+            "code": "AK",
+            "amount": 4000.0,
+            "count": 8
+          },
+          {
+            "state": "Kansas",
+            "code": "KS",
+            "amount": 3850.0,
+            "count": 2
+          },
+          {
+            "state": "Georgia",
+            "code": "GA",
+            "amount": 3750.0,
+            "count": 6
+          },
+          {
+            "state": "Wisconsin",
+            "code": "WI",
+            "amount": 3500.0,
+            "count": 2
+          },
+          {
+            "state": "Connecticut",
+            "code": "CT",
+            "amount": 3325.0,
+            "count": 3
+          },
+          {
+            "state": "New York",
+            "code": "NY",
+            "amount": 3312.75,
+            "count": 4
+          },
+          {
+            "state": "Pennsylvania",
+            "code": "PA",
+            "amount": 2850.0,
+            "count": 6
+          },
+          {
+            "state": "Nebraska",
+            "code": "NE",
+            "amount": 2500.0,
+            "count": 1
+          },
+          {
+            "state": "Colorado",
+            "code": "CO",
+            "amount": 2500.0,
+            "count": 4
+          },
+          {
+            "state": "Missouri",
+            "code": "MO",
+            "amount": 2400.0,
+            "count": 5
+          },
+          {
+            "state": "Louisiana",
+            "code": "LA",
+            "amount": 2000.0,
+            "count": 2
+          },
+          {
+            "state": "Oregon",
+            "code": "OR",
+            "amount": 1500.0,
+            "count": 2
+          },
+          {
+            "state": "Ohio",
+            "code": "OH",
+            "amount": 1500.0,
+            "count": 2
+          },
+          {
+            "state": "Illinois",
+            "code": "IL",
+            "amount": 1250.0,
+            "count": 3
+          },
+          {
+            "state": "South Carolina",
+            "code": "SC",
+            "amount": 1000.0,
+            "count": 1
+          },
+          {
+            "state": "Oklahoma",
+            "code": "OK",
+            "amount": 1000.0,
+            "count": 1
+          },
+          {
+            "state": "Maine",
+            "code": "ME",
+            "amount": 750.0,
+            "count": 1
+          },
+          {
+            "state": "Wyoming",
+            "code": "WY",
+            "amount": 500.0,
+            "count": 1
+          },
+          {
+            "state": "Indiana",
+            "code": "IN",
+            "amount": 500.0,
+            "count": 1
+          },
+          {
+            "state": "Iowa",
+            "code": "IA",
+            "amount": 500.0,
+            "count": 1
+          },
+          {
+            "state": "Minnesota",
+            "code": "MN",
+            "amount": 500.0,
+            "count": 1
+          },
+          {
+            "state": "North Carolina",
+            "code": "NC",
+            "amount": 500.0,
+            "count": 1
+          },
+          {
+            "state": "Kentucky",
+            "code": "KY",
+            "amount": 375.0,
+            "count": 1
+          },
+          {
+            "state": "North Dakota",
+            "code": "ND",
+            "amount": 250.0,
+            "count": 1
+          },
+          {
+            "state": "Idaho",
+            "code": "ID",
+            "amount": 250.0,
+            "count": 1
+          }
+        ]
+      }
+    },
+    "marie-gluesenkamp-perez": {
+      "committee": "C00806174",
+      "from": "2025-01-01",
+      "to": "2026-11-23",
+      "receipts": 10989525.36,
+      "spending": 10943567.91,
+      "cash": 72417.82,
+      "itemized": 3653517.76,
+      "unitemized": 1759805.25,
+      "party": 9976.48,
+      "otherCommittee": 1246460.94,
+      "candidate": 0,
+      "transfers": 4184753.12,
+      "source": "https://www.fec.gov/data/candidate/H2WA03217/?cycle=2026&election_full=true",
+      "donors": {
+        "cycle": 2026,
+        "fileDate": "2026-12-13",
+        "entries": [
+          {
+            "id": "C00007542",
+            "name": "INTERNATIONAL ASSOCIATION OF SHEET METAL, AIR, RAIL AND TRANSPORTATION WORKERS POLITICAL ACTION LEAGUE",
+            "amount": 12500.0
+          },
+          {
+            "id": "C00193433",
+            "name": "EMILYS LIST",
+            "amount": 10020.0
+          },
+          {
+            "id": "C00002469",
+            "name": "MACHINISTS NON PARTISAN POLITICAL LEAGUE OF THE INTERNATIONAL ASSOCIATION OF MACHINISTS & AEROSPACE WORKERS",
+            "amount": 10000.0
+          },
+          {
+            "id": "C00003590",
+            "name": "UNITED STEELWORKERS POLITICAL ACTION FUND",
+            "amount": 10000.0
+          },
+          {
+            "id": "C00003632",
+            "name": "INT'L UNION OF BRICKLAYERS AND ALLIED CRAFTWORKERS",
+            "amount": 10000.0
+          },
+          {
+            "id": "C00010868",
+            "name": "AMERICAN COUNCIL OF ENGINEERING COMPANIES (ACEC/PAC)",
+            "amount": 10000.0
+          },
+          {
+            "id": "C00011114",
+            "name": "AMERICAN FEDERATION OF STATE COUNTY & MUNICIPAL EMPLOYEES  P E O P L E",
+            "amount": 10000.0
+          },
+          {
+            "id": "C00024521",
+            "name": "AMERICAN ASSOCIATION FOR JUSTICE POLITICAL ACTION COMMITTEE (AAJ PAC)",
+            "amount": 10000.0
+          },
+          {
+            "id": "C00027342",
+            "name": "INTERNATIONAL BROTHERHOOD OF ELECTRICAL WORKERS POLITICAL ACTION COMMITTEE",
+            "amount": 10000.0
+          },
+          {
+            "id": "C00028860",
+            "name": "AMERICAN FEDERATION OF TEACHERS, AFL-CIO COMMITTEE ON POLITICAL EDUCATION",
+            "amount": 10000.0
+          },
+          {
+            "id": "C00029447",
+            "name": "INTERNATIONAL ASSOCIATION OF FIREFIGHTERS INTERESTED IN REGISTRATION AND EDUCATION PAC",
+            "amount": 10000.0
+          },
+          {
+            "id": "C00029504",
+            "name": "ENGINEERS POLITICAL EDUCATION COMMITTEE (EPEC)/INTERNATIONAL UNION OF OPERATING ENGINEERS",
+            "amount": 10000.0
+          },
+          {
+            "id": "C00038604",
+            "name": "AMERICAN FINANCIAL SERVICES ASSOCIATION PAC",
+            "amount": 10000.0
+          },
+          {
+            "id": "C00113811",
+            "name": "NATIONAL ELECTRICAL CONTRACTORS ASSOCIATION POLITICAL ACTION COMMITTEE",
+            "amount": 10000.0
+          },
+          {
+            "id": "C00238725",
+            "name": "NATIONAL AIR TRAFFIC CONTROLLERS ASSOCIATION PAC",
+            "amount": 10000.0
+          }
+        ]
+      },
+      "geography": {
+        "cycle": 2026,
+        "retrieved": "2026-12-18",
+        "entries": [
+          {
+            "state": "Washington",
+            "code": "WA",
+            "amount": 2975012.21,
+            "count": 12095
+          },
+          {
+            "state": "New York",
+            "code": "NY",
+            "amount": 1184130.64,
+            "count": 838
+          },
+          {
+            "state": "California",
+            "code": "CA",
+            "amount": 909175.15,
+            "count": 1347
+          },
+          {
+            "state": "Massachusetts",
+            "code": "MA",
+            "amount": 384332.04,
+            "count": 550
+          },
+          {
+            "state": "Oregon",
+            "code": "OR",
+            "amount": 349866.83,
+            "count": 1119
+          },
+          {
+            "state": "Connecticut",
+            "code": "CT",
+            "amount": 178258.03,
+            "count": 136
+          },
+          {
+            "state": "Maryland",
+            "code": "MD",
+            "amount": 154569.12,
+            "count": 247
+          },
+          {
+            "state": "Texas",
+            "code": "TX",
+            "amount": 146300.57,
+            "count": 206
+          },
+          {
+            "state": "Illinois",
+            "code": "IL",
+            "amount": 137229.86,
+            "count": 158
+          },
+          {
+            "state": "District Of Columbia",
+            "code": "DC",
+            "amount": 110366.29,
+            "count": 205
+          },
+          {
+            "state": "New Jersey",
+            "code": "NJ",
+            "amount": 107364.93,
+            "count": 174
+          },
+          {
+            "state": "Colorado",
+            "code": "CO",
+            "amount": 99547.11,
+            "count": 105
+          },
+          {
+            "state": "Florida",
+            "code": "FL",
+            "amount": 95609.74,
+            "count": 219
+          },
+          {
+            "state": "Virginia",
+            "code": "VA",
+            "amount": 48099.05,
+            "count": 107
+          },
+          {
+            "state": "Pennsylvania",
+            "code": "PA",
+            "amount": 37950.0,
+            "count": 71
+          },
+          {
+            "state": "Minnesota",
+            "code": "MN",
+            "amount": 31232.69,
+            "count": 36
+          },
+          {
+            "state": "Arizona",
+            "code": "AZ",
+            "amount": 28414.0,
+            "count": 39
+          },
+          {
+            "state": "North Carolina",
+            "code": "NC",
+            "amount": 22872.5,
+            "count": 62
+          },
+          {
+            "state": "Oklahoma",
+            "code": "OK",
+            "amount": 21378.85,
+            "count": 20
+          },
+          {
+            "state": "Ohio",
+            "code": "OH",
+            "amount": 21075.24,
+            "count": 77
+          },
+          {
+            "state": "Kentucky",
+            "code": "KY",
+            "amount": 20915.0,
+            "count": 30
+          },
+          {
+            "state": "Nevada",
+            "code": "NV",
+            "amount": 20647.0,
+            "count": 23
+          },
+          {
+            "state": "Georgia",
+            "code": "GA",
+            "amount": 19410.0,
+            "count": 44
+          },
+          {
+            "state": "Maine",
+            "code": "ME",
+            "amount": 18559.33,
+            "count": 35
+          },
+          {
+            "state": "Montana",
+            "code": "MT",
+            "amount": 15850.0,
+            "count": 9
+          },
+          {
+            "state": "Missouri",
+            "code": "MO",
+            "amount": 15662.39,
+            "count": 50
+          },
+          {
+            "state": "South Carolina",
+            "code": "SC",
+            "amount": 15410.0,
+            "count": 34
+          },
+          {
+            "state": "New Mexico",
+            "code": "NM",
+            "amount": 14897.72,
+            "count": 87
+          },
+          {
+            "state": "Alabama",
+            "code": "AL",
+            "amount": 14750.0,
+            "count": 8
+          },
+          {
+            "state": "Idaho",
+            "code": "ID",
+            "amount": 13030.0,
+            "count": 33
+          },
+          {
+            "state": "New Hampshire",
+            "code": "NH",
+            "amount": 12888.57,
+            "count": 22
+          },
+          {
+            "state": "Tennessee",
+            "code": "TN",
+            "amount": 12078.49,
+            "count": 35
+          },
+          {
+            "state": "Indiana",
+            "code": "IN",
+            "amount": 12014.29,
+            "count": 36
+          },
+          {
+            "state": "Utah",
+            "code": "UT",
+            "amount": 11953.89,
+            "count": 21
+          },
+          {
+            "state": "Rhode Island",
+            "code": "RI",
+            "amount": 10750.39,
+            "count": 8
+          },
+          {
+            "state": "Wyoming",
+            "code": "WY",
+            "amount": 10050.0,
+            "count": 6
+          },
+          {
+            "state": "Alaska",
+            "code": "AK",
+            "amount": 9230.0,
+            "count": 17
+          },
+          {
+            "state": "Puerto Rico",
+            "code": "PR",
+            "amount": 8500.0,
+            "count": 3
+          },
+          {
+            "state": "Mississippi",
+            "code": "MS",
+            "amount": 7500.0,
+            "count": 3
+          },
+          {
+            "state": "Michigan",
+            "code": "MI",
+            "amount": 6535.0,
+            "count": 36
+          },
+          {
+            "state": "Vermont",
+            "code": "VT",
+            "amount": 5875.0,
+            "count": 14
+          },
+          {
+            "state": "Hawaii",
+            "code": "HI",
+            "amount": 5150.12,
+            "count": 46
+          },
+          {
+            "state": "Wisconsin",
+            "code": "WI",
+            "amount": 5150.0,
+            "count": 18
+          },
+          {
+            "state": "Arkansas",
+            "code": "AR",
+            "amount": 4750.0,
+            "count": 5
+          },
+          {
+            "state": "Louisiana",
+            "code": "LA",
+            "amount": 3489.17,
+            "count": 9
+          },
+          {
+            "state": "Kansas",
+            "code": "KS",
+            "amount": 3235.0,
+            "count": 20
+          },
+          {
+            "state": "Nebraska",
+            "code": "NE",
+            "amount": 2500.0,
+            "count": 3
+          },
+          {
+            "state": "South Dakota",
+            "code": "SD",
+            "amount": 2300.0,
+            "count": 7
+          },
+          {
+            "state": "Delaware",
+            "code": "DE",
+            "amount": 1770.0,
+            "count": 9
+          },
+          {
+            "state": "Foreign Countries",
+            "code": "ZZ",
+            "amount": 1100.0,
+            "count": 4
+          },
+          {
+            "state": "West Virginia",
+            "code": "WV",
+            "amount": 1000.0,
+            "count": 2
+          },
+          {
+            "state": "Iowa",
+            "code": "IA",
+            "amount": 800.0,
+            "count": 6
+          },
+          {
+            "state": "North Dakota",
+            "code": "ND",
+            "amount": 500.0,
+            "count": 1
+          },
+          {
+            "state": "Guam",
+            "code": "GU",
+            "amount": 500.0,
+            "count": 1
+          },
+          {
+            "state": "U.S. Virgin Islands",
+            "code": "VI",
+            "amount": 250.0,
+            "count": 3
+          }
+        ]
+      }
+    },
+    "dan-newhouse": {
+      "committee": "C00559393",
+      "from": "2025-01-01",
+      "to": "2026-09-30",
+      "receipts": 724105.67,
+      "spending": 767529.69,
+      "cash": 61383.43,
+      "itemized": 234841.05,
+      "unitemized": 10390.99,
+      "party": 0,
+      "otherCommittee": 380954,
+      "candidate": 0,
+      "transfers": 6318.71,
+      "source": "https://www.fec.gov/data/candidate/H4WA04104/?cycle=2026&election_full=true",
+      "donors": {
+        "cycle": 2026,
+        "fileDate": "2026-12-13",
+        "entries": [
+          {
+            "id": "C00411116",
+            "name": "SPACE EXPLORATION TECHNOLOGIES CORP. PAC",
+            "amount": 10000.0
+          },
+          {
+            "id": "C00024349",
+            "name": "ALASKA AIR GROUP INC. POLITICAL ACTION COMMITTEE",
+            "amount": 5000.0
+          },
+          {
+            "id": "C00028787",
+            "name": "NATIONAL CATTLEMEN'S BEEF ASSOCIATION POLITICAL ACTION COMMITTEE (NCBA-PAC)",
+            "amount": 5000.0
+          },
+          {
+            "id": "C00029348",
+            "name": "AMERICAN FOREST & PAPER ASSOCIATION POLITICAL ACTION COMMITTEE",
+            "amount": 5000.0
+          },
+          {
+            "id": "C00034405",
+            "name": "INTERNATIONAL PAPER POLITICAL ACTION COMMITTEE (IP-PAC)",
+            "amount": 5000.0
+          },
+          {
+            "id": "C00035006",
+            "name": "CHEVRON EMPLOYEES POLITICAL ACTION COMMITTEE - CHEVRON CORPORATION",
+            "amount": 5000.0
+          },
+          {
+            "id": "C00065219",
+            "name": "WINE INSTITUTE PAC",
+            "amount": 5000.0
+          },
+          {
+            "id": "C00072025",
+            "name": "NATIONAL RURAL LETTER CARRIERS' ASSOCIATION POLITICAL ACTION COMMITTEE",
+            "amount": 5000.0
+          },
+          {
+            "id": "C00079681",
+            "name": "NATIONAL PROPANE GAS ASSOCIATION PAC",
+            "amount": 5000.0
+          },
+          {
+            "id": "C00110338",
+            "name": "AMERICAN CRYSTAL SUGAR COMPANY POLITICAL ACTION COMMITTEE",
+            "amount": 5000.0
+          },
+          {
+            "id": "C00120873",
+            "name": "J. R. SIMPLOT COMPANY POLITICAL ACTION COMMITTEE",
+            "amount": 5000.0
+          },
+          {
+            "id": "C00128231",
+            "name": "INTERNATIONAL DAIRY FOODS ASSOCIATION (IDFA) PAC",
+            "amount": 5000.0
+          },
+          {
+            "id": "C00142711",
+            "name": "THE BOEING COMPANY PAC",
+            "amount": 5000.0
+          },
+          {
+            "id": "C00204099",
+            "name": "DEERE & COMPANY PAC (AKA JOHN DEERE PAC)",
+            "amount": 5000.0
+          },
+          {
+            "id": "C00235739",
+            "name": "BNSF RAILWAY COMPANY RAILPAC (BNSF RAILPAC)",
+            "amount": 5000.0
+          }
+        ]
+      },
+      "geography": {
+        "cycle": 2026,
+        "retrieved": "2026-12-18",
+        "entries": [
+          {
+            "state": "Washington",
+            "code": "WA",
+            "amount": 95650.03,
+            "count": 149
+          },
+          {
+            "state": "District Of Columbia",
+            "code": "DC",
+            "amount": 28250.0,
+            "count": 21
+          },
+          {
+            "state": "Virginia",
+            "code": "VA",
+            "amount": 25750.0,
+            "count": 25
+          },
+          {
+            "state": "Maryland",
+            "code": "MD",
+            "amount": 15650.0,
+            "count": 26
+          },
+          {
+            "state": "California",
+            "code": "CA",
+            "amount": 15250.0,
+            "count": 10
+          },
+          {
+            "state": "North Carolina",
+            "code": "NC",
+            "amount": 8500.0,
+            "count": 3
+          },
+          {
+            "state": "Arkansas",
+            "code": "AR",
+            "amount": 7000.0,
+            "count": 2
+          },
+          {
+            "state": "Arizona",
+            "code": "AZ",
+            "amount": 5000.0,
+            "count": 2
+          },
+          {
+            "state": "Oklahoma",
+            "code": "OK",
+            "amount": 4500.0,
+            "count": 3
+          },
+          {
+            "state": "Connecticut",
+            "code": "CT",
+            "amount": 4000.0,
+            "count": 2
+          },
+          {
+            "state": "Texas",
+            "code": "TX",
+            "amount": 4000.0,
+            "count": 2
+          },
+          {
+            "state": "New Mexico",
+            "code": "NM",
+            "amount": 3500.0,
+            "count": 1
+          },
+          {
+            "state": "Tennessee",
+            "code": "TN",
+            "amount": 3500.0,
+            "count": 1
+          },
+          {
+            "state": "Florida",
+            "code": "FL",
+            "amount": 3000.0,
+            "count": 3
+          },
+          {
+            "state": "Idaho",
+            "code": "ID",
+            "amount": 3000.0,
+            "count": 3
+          },
+          {
+            "state": "Indiana",
+            "code": "IN",
+            "amount": 2500.0,
+            "count": 1
+          },
+          {
+            "state": "Pennsylvania",
+            "code": "PA",
+            "amount": 2500.0,
+            "count": 4
+          },
+          {
+            "state": "Massachusetts",
+            "code": "MA",
+            "amount": 2500.0,
+            "count": 1
+          },
+          {
+            "state": "Missouri",
+            "code": "MO",
+            "amount": 1041.02,
+            "count": 2
+          },
+          {
+            "state": "New York",
+            "code": "NY",
+            "amount": 1000.0,
+            "count": 2
+          },
+          {
+            "state": "Colorado",
+            "code": "CO",
+            "amount": 1000.0,
+            "count": 1
+          },
+          {
+            "state": "Delaware",
+            "code": "DE",
+            "amount": 500.0,
+            "count": 1
+          },
+          {
+            "state": "Minnesota",
+            "code": "MN",
+            "amount": 500.0,
+            "count": 1
+          },
+          {
+            "state": "Ohio",
+            "code": "OH",
+            "amount": 500.0,
+            "count": 1
+          },
+          {
+            "state": "Oregon",
+            "code": "OR",
+            "amount": 250.0,
+            "count": 1
+          }
+        ]
+      }
+    },
+    "michael-baumgartner": {
+      "committee": "C00870758",
+      "from": "2025-01-01",
+      "to": "2026-11-23",
+      "receipts": 2377865.78,
+      "spending": 2412936.98,
+      "cash": 156493.47,
+      "itemized": 1514500.85,
+      "unitemized": 253894.78,
+      "party": 0,
+      "otherCommittee": 535800,
+      "candidate": 0,
+      "transfers": 45035.57,
+      "source": "https://www.fec.gov/data/candidate/H4WA05234/?cycle=2026&election_full=true",
+      "donors": {
+        "cycle": 2026,
+        "fileDate": "2026-12-13",
+        "entries": [
+          {
+            "id": "C00433060",
+            "name": "REPUBLICAN GOVERNANCE GROUP/TUESDAY GROUP PAC",
+            "amount": 15000.0
+          },
+          {
+            "id": "C00235739",
+            "name": "BNSF RAILWAY COMPANY RAILPAC (BNSF RAILPAC)",
+            "amount": 12000.0
+          },
+          {
+            "id": "C00010421",
+            "name": "ASSOCIATED BUILDERS AND CONTRACTORS, INC. POLITICAL ACTION COMMITTEE (ABC PAC)",
+            "amount": 10000.0
+          },
+          {
+            "id": "C00030718",
+            "name": "NATIONAL ASSOCIATION OF REALTORS POLITICAL ACTION COMMITTEE",
+            "amount": 10000.0
+          },
+          {
+            "id": "C00409227",
+            "name": "PREMERA BLUE CROSS POLITICAL ACTION COMMITTEE/PREMERA PAC",
+            "amount": 10000.0
+          },
+          {
+            "id": "C00693796",
+            "name": "BUCKEYE LIBERTY POLITICAL ACTION COMMITTEE",
+            "amount": 10000.0
+          },
+          {
+            "id": "C00797670",
+            "name": "AMERICAN ISRAEL PUBLIC AFFAIRS COMMITTEE POLITICAL ACTION COMMITTEE",
+            "amount": 9494.0
+          },
+          {
+            "id": "C00110585",
+            "name": "CITIZENS ORGANIZED POLITICAL ACTION COMMITTEE",
+            "amount": 8000.0
+          },
+          {
+            "id": "C00238725",
+            "name": "NATIONAL AIR TRAFFIC CONTROLLERS ASSOCIATION PAC",
+            "amount": 8000.0
+          },
+          {
+            "id": "C00769695",
+            "name": "FREEDOM FORCE PAC",
+            "amount": 7000.0
+          },
+          {
+            "id": "C00883413",
+            "name": "AMERICA'S MOUNTAIN PAC",
+            "amount": 7000.0
+          },
+          {
+            "id": "C00900688",
+            "name": "BAUM PAC",
+            "amount": 7000.0
+          },
+          {
+            "id": "C00007948",
+            "name": "WEYERHAEUSER COMPANY POLITICAL ACTION COMMITTEE",
+            "amount": 5500.0
+          },
+          {
+            "id": "C00530865",
+            "name": "TURKISH AMERICAN COALITION PAC- TAC-PAC",
+            "amount": 5400.0
+          },
+          {
+            "id": "C00001016",
+            "name": "CARPENTERS LEGISLATIVE IMPROVEMENT COMMITTEE UNITED BROTHERHOOD OF CARPENTERS AND JOINERS",
+            "amount": 5000.0
+          }
+        ]
+      }
+    },
+    "emily-randall": {
+      "committee": "C00857094",
+      "from": "2025-01-01",
+      "to": "2026-11-23",
+      "receipts": 1487080.61,
+      "spending": 1394444.04,
+      "cash": 120508.25,
+      "itemized": 790712.28,
+      "unitemized": 280162.51,
+      "party": 0,
+      "otherCommittee": 408156.07,
+      "candidate": 0,
+      "transfers": 1594.29,
+      "source": "https://www.fec.gov/data/candidate/H4WA06117/?cycle=2026&election_full=true",
+      "donors": {
+        "cycle": 2026,
+        "fileDate": "2026-12-13",
+        "entries": [
+          {
+            "id": "C00002469",
+            "name": "MACHINISTS NON PARTISAN POLITICAL LEAGUE OF THE INTERNATIONAL ASSOCIATION OF MACHINISTS & AEROSPACE WORKERS",
+            "amount": 10000.0
+          },
+          {
+            "id": "C00002766",
+            "name": "UNITED FOOD AND COMMERCIAL WORKERS INTERNATIONAL UNION ACTIVE BALLOT CLUB",
+            "amount": 10000.0
+          },
+          {
+            "id": "C00039578",
+            "name": "THE COUNCIL OF INSURANCE AGENTS & BROKERS POLITICAL ACTION COMMITTEE",
+            "amount": 10000.0
+          },
+          {
+            "id": "C00365536",
+            "name": "CHC BOLD PAC",
+            "amount": 10000.0
+          },
+          {
+            "id": "C00550970",
+            "name": "EQUALITY PAC",
+            "amount": 10000.0
+          },
+          {
+            "id": "C00617803",
+            "name": "JOBS, EDUCATION, & FAMILIES FIRST  JEFF PAC",
+            "amount": 10000.0
+          },
+          {
+            "id": "C00772848",
+            "name": "NO VOTE LEFT BEHIND PAC",
+            "amount": 10000.0
+          },
+          {
+            "id": "C00892216",
+            "name": "RESISTANCE PAC",
+            "amount": 10000.0
+          },
+          {
+            "id": "C00030718",
+            "name": "NATIONAL ASSOCIATION OF REALTORS POLITICAL ACTION COMMITTEE",
+            "amount": 9000.0
+          },
+          {
+            "id": "C00011114",
+            "name": "AMERICAN FEDERATION OF STATE COUNTY & MUNICIPAL EMPLOYEES  P E O P L E",
+            "amount": 7500.0
+          },
+          {
+            "id": "C00024521",
+            "name": "AMERICAN ASSOCIATION FOR JUSTICE POLITICAL ACTION COMMITTEE (AAJ PAC)",
+            "amount": 7500.0
+          },
+          {
+            "id": "C00410407",
+            "name": "EDJ HOLDING COMPANY, INC. POLITICAL ACTION COMMITTEE (EDWARD JONES PAC)",
+            "amount": 7500.0
+          },
+          {
+            "id": "C00785899",
+            "name": "EQUALITY PROJECT PAC",
+            "amount": 7500.0
+          },
+          {
+            "id": "C00235853",
+            "name": "HUMAN RIGHTS CAMPAIGN PAC",
+            "amount": 7050.0
+          },
+          {
+            "id": "C00072025",
+            "name": "NATIONAL RURAL LETTER CARRIERS' ASSOCIATION POLITICAL ACTION COMMITTEE",
+            "amount": 6500.0
+          }
+        ]
+      },
+      "geography": {
+        "cycle": 2026,
+        "retrieved": "2026-12-18",
+        "entries": [
+          {
+            "state": "Washington",
+            "code": "WA",
+            "amount": 604795.56,
+            "count": 4302
+          },
+          {
+            "state": "California",
+            "code": "CA",
+            "amount": 33062.67,
+            "count": 63
+          },
+          {
+            "state": "District Of Columbia",
+            "code": "DC",
+            "amount": 26350.0,
+            "count": 27
+          },
+          {
+            "state": "New York",
+            "code": "NY",
+            "amount": 20950.0,
+            "count": 17
+          },
+          {
+            "state": "Maryland",
+            "code": "MD",
+            "amount": 12250.0,
+            "count": 11
+          },
+          {
+            "state": "Oklahoma",
+            "code": "OK",
+            "amount": 11700.0,
+            "count": 6
+          },
+          {
+            "state": "Massachusetts",
+            "code": "MA",
+            "amount": 6575.0,
+            "count": 32
+          },
+          {
+            "state": "Arizona",
+            "code": "AZ",
+            "amount": 5500.0,
+            "count": 3
+          },
+          {
+            "state": "Alabama",
+            "code": "AL",
+            "amount": 5500.0,
+            "count": 3
+          },
+          {
+            "state": "North Dakota",
+            "code": "ND",
+            "amount": 3500.0,
+            "count": 1
+          },
+          {
+            "state": "Texas",
+            "code": "TX",
+            "amount": 2750.0,
+            "count": 2
+          },
+          {
+            "state": "Virginia",
+            "code": "VA",
+            "amount": 2150.0,
+            "count": 20
+          },
+          {
+            "state": "Montana",
+            "code": "MT",
+            "amount": 2000.0,
+            "count": 1
+          },
+          {
+            "state": "U.S. Virgin Islands",
+            "code": "VI",
+            "amount": 1750.0,
+            "count": 1
+          },
+          {
+            "state": "Georgia",
+            "code": "GA",
+            "amount": 1750.0,
+            "count": 1
+          },
+          {
+            "state": "Oregon",
+            "code": "OR",
+            "amount": 1560.0,
+            "count": 5
+          },
+          {
+            "state": "North Carolina",
+            "code": "NC",
+            "amount": 1000.0,
+            "count": 1
+          },
+          {
+            "state": "Idaho",
+            "code": "ID",
+            "amount": 1000.0,
+            "count": 1
+          },
+          {
+            "state": "New Hampshire",
+            "code": "NH",
+            "amount": 1000.0,
+            "count": 1
+          },
+          {
+            "state": "Connecticut",
+            "code": "CT",
+            "amount": 1000.0,
+            "count": 1
+          },
+          {
+            "state": "New Jersey",
+            "code": "NJ",
+            "amount": 500.0,
+            "count": 1
+          },
+          {
+            "state": "Nevada",
+            "code": "NV",
+            "amount": 400.0,
+            "count": 8
+          },
+          {
+            "state": "Florida",
+            "code": "FL",
+            "amount": 250.0,
+            "count": 2
+          },
+          {
+            "state": "Pennsylvania",
+            "code": "PA",
+            "amount": 250.0,
+            "count": 1
+          },
+          {
+            "state": "Minnesota",
+            "code": "MN",
+            "amount": 233.45,
+            "count": 10
+          },
+          {
+            "state": "Armed Forces Europe",
+            "code": "AE",
+            "amount": 90.0,
+            "count": 6
+          },
+          {
+            "state": "Illinois",
+            "code": "IL",
+            "amount": 48.0,
+            "count": 6
+          },
+          {
+            "state": "Maine",
+            "code": "ME",
+            "amount": 30.0,
+            "count": 3
+          }
+        ]
+      }
+    },
+    "pramila-jayapal": {
+      "committee": "C00605592",
+      "from": "2025-01-01",
+      "to": "2026-11-23",
+      "receipts": 3084392.82,
+      "spending": 3393754.53,
+      "cash": 1703363.06,
+      "itemized": 1416784.38,
+      "unitemized": 1207041.78,
+      "party": 612.99,
+      "otherCommittee": 390437.5,
+      "candidate": 0,
+      "transfers": 61450,
+      "source": "https://www.fec.gov/data/candidate/H6WA07458/?cycle=2026&election_full=true",
+      "donors": {
+        "cycle": 2026,
+        "fileDate": "2026-12-13",
+        "entries": [
+          {
+            "id": "C00001016",
+            "name": "CARPENTERS LEGISLATIVE IMPROVEMENT COMMITTEE UNITED BROTHERHOOD OF CARPENTERS AND JOINERS",
+            "amount": 10000.0
+          },
+          {
+            "id": "C00002469",
+            "name": "MACHINISTS NON PARTISAN POLITICAL LEAGUE OF THE INTERNATIONAL ASSOCIATION OF MACHINISTS & AEROSPACE WORKERS",
+            "amount": 10000.0
+          },
+          {
+            "id": "C00002766",
+            "name": "UNITED FOOD AND COMMERCIAL WORKERS INTERNATIONAL UNION ACTIVE BALLOT CLUB",
+            "amount": 10000.0
+          },
+          {
+            "id": "C00002840",
+            "name": "UAW - V - CAP (UAW VOLUNTARY COMMUNITY ACTION PROGRAM) 'INT'L UNION UNITED AUTOMOBILE AEROSPACE & AGRICULTURAL IMPLEMENT WORKERS OF AMERICA UAW",
+            "amount": 10000.0
+          },
+          {
+            "id": "C00003632",
+            "name": "INT'L UNION OF BRICKLAYERS AND ALLIED CRAFTWORKERS",
+            "amount": 10000.0
+          },
+          {
+            "id": "C00004036",
+            "name": "SEIU COPE (SERVICE EMPLOYEES INTERNATIONAL UNION COMMITTEE ON POLITICAL EDUCATION)",
+            "amount": 10000.0
+          },
+          {
+            "id": "C00004861",
+            "name": "UNITE HERE TIP CAMPAIGN COMMITTEE",
+            "amount": 10000.0
+          },
+          {
+            "id": "C00010322",
+            "name": "AMERICAN POSTAL WORKERS UNION COMMITTEE ON POLITICAL ACTION",
+            "amount": 10000.0
+          },
+          {
+            "id": "C00011114",
+            "name": "AMERICAN FEDERATION OF STATE COUNTY & MUNICIPAL EMPLOYEES  P E O P L E",
+            "amount": 10000.0
+          },
+          {
+            "id": "C00024521",
+            "name": "AMERICAN ASSOCIATION FOR JUSTICE POLITICAL ACTION COMMITTEE (AAJ PAC)",
+            "amount": 10000.0
+          },
+          {
+            "id": "C00027342",
+            "name": "INTERNATIONAL BROTHERHOOD OF ELECTRICAL WORKERS POLITICAL ACTION COMMITTEE",
+            "amount": 10000.0
+          },
+          {
+            "id": "C00030718",
+            "name": "NATIONAL ASSOCIATION OF REALTORS POLITICAL ACTION COMMITTEE",
+            "amount": 10000.0
+          },
+          {
+            "id": "C00035451",
+            "name": "AIR LINE PILOTS ASSOCIATION PAC",
+            "amount": 10000.0
+          },
+          {
+            "id": "C00461418",
+            "name": "NATIONAL UNION OF HEALTHCARE WORKERS FEDERAL COMMITTEE ON POLITICAL EDUCATION",
+            "amount": 10000.0
+          },
+          {
+            "id": "C00678839",
+            "name": "INDIVISIBLE ACTION",
+            "amount": 10000.0
+          }
+        ]
+      },
+      "geography": {
+        "cycle": 2026,
+        "retrieved": "2026-12-18",
+        "entries": [
+          {
+            "state": "Washington",
+            "code": "WA",
+            "amount": 931808.8,
+            "count": 7619
+          },
+          {
+            "state": "California",
+            "code": "CA",
+            "amount": 218494.7,
+            "count": 1723
+          },
+          {
+            "state": "New York",
+            "code": "NY",
+            "amount": 41028.0,
+            "count": 314
+          },
+          {
+            "state": "Massachusetts",
+            "code": "MA",
+            "amount": 35866.0,
+            "count": 268
+          },
+          {
+            "state": "Illinois",
+            "code": "IL",
+            "amount": 19320.5,
+            "count": 108
+          },
+          {
+            "state": "District Of Columbia",
+            "code": "DC",
+            "amount": 18614.0,
+            "count": 51
+          },
+          {
+            "state": "Texas",
+            "code": "TX",
+            "amount": 15421.5,
+            "count": 105
+          },
+          {
+            "state": "Pennsylvania",
+            "code": "PA",
+            "amount": 12516.2,
+            "count": 283
+          },
+          {
+            "state": "Oregon",
+            "code": "OR",
+            "amount": 10781.0,
+            "count": 201
+          },
+          {
+            "state": "Colorado",
+            "code": "CO",
+            "amount": 10136.0,
+            "count": 119
+          },
+          {
+            "state": "Minnesota",
+            "code": "MN",
+            "amount": 9675.0,
+            "count": 63
+          },
+          {
+            "state": "Kentucky",
+            "code": "KY",
+            "amount": 7362.0,
+            "count": 12
+          },
+          {
+            "state": "Delaware",
+            "code": "DE",
+            "amount": 7000.0,
+            "count": 2
+          },
+          {
+            "state": "Florida",
+            "code": "FL",
+            "amount": 6639.26,
+            "count": 133
+          },
+          {
+            "state": "Maryland",
+            "code": "MD",
+            "amount": 6085.93,
+            "count": 135
+          },
+          {
+            "state": "Wisconsin",
+            "code": "WI",
+            "amount": 4770.5,
+            "count": 116
+          },
+          {
+            "state": "Connecticut",
+            "code": "CT",
+            "amount": 4703.5,
+            "count": 120
+          },
+          {
+            "state": "Hawaii",
+            "code": "HI",
+            "amount": 4691.0,
+            "count": 245
+          },
+          {
+            "state": "Oklahoma",
+            "code": "OK",
+            "amount": 4500.0,
+            "count": 2
+          },
+          {
+            "state": "North Carolina",
+            "code": "NC",
+            "amount": 4014.0,
+            "count": 70
+          },
+          {
+            "state": "New Jersey",
+            "code": "NJ",
+            "amount": 3408.5,
+            "count": 33
+          },
+          {
+            "state": "Virginia",
+            "code": "VA",
+            "amount": 3092.0,
+            "count": 46
+          },
+          {
+            "state": "Michigan",
+            "code": "MI",
+            "amount": 3065.36,
+            "count": 145
+          },
+          {
+            "state": "South Carolina",
+            "code": "SC",
+            "amount": 2548.0,
+            "count": 41
+          },
+          {
+            "state": "New Mexico",
+            "code": "NM",
+            "amount": 2278.0,
+            "count": 36
+          },
+          {
+            "state": "Georgia",
+            "code": "GA",
+            "amount": 2110.0,
+            "count": 48
+          },
+          {
+            "state": "Vermont",
+            "code": "VT",
+            "amount": 1807.0,
+            "count": 68
+          },
+          {
+            "state": "Arizona",
+            "code": "AZ",
+            "amount": 1698.5,
+            "count": 101
+          },
+          {
+            "state": "Idaho",
+            "code": "ID",
+            "amount": 1597.0,
+            "count": 29
+          },
+          {
+            "state": "Indiana",
+            "code": "IN",
+            "amount": 1470.0,
+            "count": 126
+          },
+          {
+            "state": "Tennessee",
+            "code": "TN",
+            "amount": 1430.0,
+            "count": 34
+          },
+          {
+            "state": "Montana",
+            "code": "MT",
+            "amount": 1360.0,
+            "count": 21
+          },
+          {
+            "state": "Utah",
+            "code": "UT",
+            "amount": 1325.0,
+            "count": 43
+          },
+          {
+            "state": "Maine",
+            "code": "ME",
+            "amount": 1324.0,
+            "count": 17
+          },
+          {
+            "state": "Ohio",
+            "code": "OH",
+            "amount": 1120.0,
+            "count": 15
+          },
+          {
+            "state": "Missouri",
+            "code": "MO",
+            "amount": 1100.0,
+            "count": 26
+          },
+          {
+            "state": "Louisiana",
+            "code": "LA",
+            "amount": 915.0,
+            "count": 8
+          },
+          {
+            "state": "New Hampshire",
+            "code": "NH",
+            "amount": 889.5,
+            "count": 31
+          },
+          {
+            "state": "Rhode Island",
+            "code": "RI",
+            "amount": 650.0,
+            "count": 3
+          },
+          {
+            "state": "Kansas",
+            "code": "KS",
+            "amount": 550.0,
+            "count": 9
+          },
+          {
+            "state": "South Dakota",
+            "code": "SD",
+            "amount": 400.0,
+            "count": 6
+          },
+          {
+            "state": "West Virginia",
+            "code": "WV",
+            "amount": 290.0,
+            "count": 23
+          },
+          {
+            "state": "Alaska",
+            "code": "AK",
+            "amount": 256.0,
+            "count": 17
+          },
+          {
+            "state": "Arkansas",
+            "code": "AR",
+            "amount": 250.0,
+            "count": 1
+          },
+          {
+            "state": "Nevada",
+            "code": "NV",
+            "amount": 234.0,
+            "count": 32
+          },
+          {
+            "state": "Mississippi",
+            "code": "MS",
+            "amount": 195.0,
+            "count": 18
+          },
+          {
+            "state": "Iowa",
+            "code": "IA",
+            "amount": 134.0,
+            "count": 4
+          },
+          {
+            "state": "Nebraska",
+            "code": "NE",
+            "amount": 100.0,
+            "count": 2
+          }
+        ]
+      }
+    },
+    "kim-schrier": {
+      "committee": "C00652628",
+      "from": "2025-01-01",
+      "to": "2026-11-23",
+      "receipts": 3923295.84,
+      "spending": 2525778.27,
+      "cash": 3219140.24,
+      "itemized": 2403204.15,
+      "unitemized": 238262.09,
+      "party": 0,
+      "otherCommittee": 1208550,
+      "candidate": 0,
+      "transfers": 12407.53,
+      "source": "https://www.fec.gov/data/candidate/H8WA08189/?cycle=2026&election_full=true",
+      "donors": {
+        "cycle": 2026,
+        "fileDate": "2026-12-13",
+        "entries": [
+          {
+            "id": "C00000422",
+            "name": "AMERICAN MEDICAL ASSOCIATION POLITICAL ACTION COMMITTEE",
+            "amount": 10000.0
+          },
+          {
+            "id": "C00002469",
+            "name": "MACHINISTS NON PARTISAN POLITICAL LEAGUE OF THE INTERNATIONAL ASSOCIATION OF MACHINISTS & AEROSPACE WORKERS",
+            "amount": 10000.0
+          },
+          {
+            "id": "C00005660",
+            "name": "AMERICAN ASSOCIATION OF ORAL & MAXILLOFACIAL SURGEONS POLITICAL ACTION COMMITTEE",
+            "amount": 10000.0
+          },
+          {
+            "id": "C00008839",
+            "name": "AMERICAN PODIATRIC MEDICAL ASSOCIATION POLITICAL ACTION COMMITTEE",
+            "amount": 10000.0
+          },
+          {
+            "id": "C00011114",
+            "name": "AMERICAN FEDERATION OF STATE COUNTY & MUNICIPAL EMPLOYEES  P E O P L E",
+            "amount": 10000.0
+          },
+          {
+            "id": "C00030718",
+            "name": "NATIONAL ASSOCIATION OF REALTORS POLITICAL ACTION COMMITTEE",
+            "amount": 10000.0
+          },
+          {
+            "id": "C00035451",
+            "name": "AIR LINE PILOTS ASSOCIATION PAC",
+            "amount": 10000.0
+          },
+          {
+            "id": "C00040279",
+            "name": "ABBOTT LABORATORIES EMPLOYEE POLITICAL ACTION COMMITTEE",
+            "amount": 10000.0
+          },
+          {
+            "id": "C00113803",
+            "name": "AMERICAN OSTEOPATHIC INFORMATION ASSOCIATION - OSTEOPATHIC POLITICAL ACTION COMMITTEE",
+            "amount": 10000.0
+          },
+          {
+            "id": "C00130773",
+            "name": "NATIONAL MULTIFAMILY HOUSING COUNCIL AND REAL ESTATE TECHNOLOGY AND TRANSFORMATION CENTER POLITICAL ACTION COMMITTEE (NMHC PAC)",
+            "amount": 10000.0
+          },
+          {
+            "id": "C00140061",
+            "name": "NATIONAL EMERGENCY MEDICINE POLITICAL ACTION COMMITTEE / AMERICAN COLLEGE OF EMERGENCY PHYSICIANS",
+            "amount": 10000.0
+          },
+          {
+            "id": "C00161570",
+            "name": "AMERICAN PUBLIC POWER ASSOCIATION, PUBLIC OWNERSHIP OF ELECTRIC RESOURCES PAC",
+            "amount": 10000.0
+          },
+          {
+            "id": "C00293910",
+            "name": "AMERICAN ASSOCIATION OF ORTHODONTISTS POLITICAL ACTION COMMITTEE",
+            "amount": 10000.0
+          },
+          {
+            "id": "C00306449",
+            "name": "AMERICAN ACADEMY OF OTOLARYNGOLOGY-HEAD AND NECK SURGERY ENT PAC",
+            "amount": 10000.0
+          },
+          {
+            "id": "C00325936",
+            "name": "SOCIETY OF THORACIC SURGEONS POLITICAL ACTION COMMITTEE",
+            "amount": 10000.0
+          }
+        ]
+      },
+      "geography": {
+        "cycle": 2026,
+        "retrieved": "2026-12-18",
+        "entries": [
+          {
+            "state": "Washington",
+            "code": "WA",
+            "amount": 1986463.34,
+            "count": 6789
+          },
+          {
+            "state": "California",
+            "code": "CA",
+            "amount": 57788.25,
+            "count": 123
+          },
+          {
+            "state": "District Of Columbia",
+            "code": "DC",
+            "amount": 26760.0,
+            "count": 43
+          },
+          {
+            "state": "New York",
+            "code": "NY",
+            "amount": 25535.25,
+            "count": 44
+          },
+          {
+            "state": "Virginia",
+            "code": "VA",
+            "amount": 18450.0,
+            "count": 23
+          },
+          {
+            "state": "Texas",
+            "code": "TX",
+            "amount": 17025.0,
+            "count": 21
+          },
+          {
+            "state": "Maryland",
+            "code": "MD",
+            "amount": 15505.0,
+            "count": 14
+          },
+          {
+            "state": "Florida",
+            "code": "FL",
+            "amount": 12037.5,
+            "count": 9
+          },
+          {
+            "state": "Kentucky",
+            "code": "KY",
+            "amount": 10500.0,
+            "count": 6
+          },
+          {
+            "state": "Colorado",
+            "code": "CO",
+            "amount": 7987.04,
+            "count": 28
+          },
+          {
+            "state": "Illinois",
+            "code": "IL",
+            "amount": 6058.0,
+            "count": 19
+          },
+          {
+            "state": "Michigan",
+            "code": "MI",
+            "amount": 5200.0,
+            "count": 22
+          },
+          {
+            "state": "Indiana",
+            "code": "IN",
+            "amount": 5176.25,
+            "count": 21
+          },
+          {
+            "state": "Ohio",
+            "code": "OH",
+            "amount": 4474.38,
+            "count": 27
+          },
+          {
+            "state": "Idaho",
+            "code": "ID",
+            "amount": 4000.0,
+            "count": 2
+          },
+          {
+            "state": "Massachusetts",
+            "code": "MA",
+            "amount": 3505.0,
+            "count": 2
+          },
+          {
+            "state": "Wisconsin",
+            "code": "WI",
+            "amount": 3502.47,
+            "count": 8
+          },
+          {
+            "state": "Puerto Rico",
+            "code": "PR",
+            "amount": 3500.0,
+            "count": 1
+          },
+          {
+            "state": "Georgia",
+            "code": "GA",
+            "amount": 2500.0,
+            "count": 3
+          },
+          {
+            "state": "Oklahoma",
+            "code": "OK",
+            "amount": 2000.0,
+            "count": 2
+          },
+          {
+            "state": "Arizona",
+            "code": "AZ",
+            "amount": 2000.0,
+            "count": 2
+          },
+          {
+            "state": "Alabama",
+            "code": "AL",
+            "amount": 1500.0,
+            "count": 2
+          },
+          {
+            "state": "Rhode Island",
+            "code": "RI",
+            "amount": 1500.0,
+            "count": 2
+          },
+          {
+            "state": "Oregon",
+            "code": "OR",
+            "amount": 1420.0,
+            "count": 33
+          },
+          {
+            "state": "South Carolina",
+            "code": "SC",
+            "amount": 1343.33,
+            "count": 3
+          },
+          {
+            "state": "Tennessee",
+            "code": "TN",
+            "amount": 1250.0,
+            "count": 2
+          },
+          {
+            "state": "Missouri",
+            "code": "MO",
+            "amount": 1136.0,
+            "count": 19
+          },
+          {
+            "state": "North Carolina",
+            "code": "NC",
+            "amount": 1005.0,
+            "count": 4
+          },
+          {
+            "state": "Pennsylvania",
+            "code": "PA",
+            "amount": 1000.0,
+            "count": 1
+          },
+          {
+            "state": "Iowa",
+            "code": "IA",
+            "amount": 1000.0,
+            "count": 1
+          },
+          {
+            "state": "Connecticut",
+            "code": "CT",
+            "amount": 810.0,
+            "count": 12
+          },
+          {
+            "state": "New Jersey",
+            "code": "NJ",
+            "amount": 609.0,
+            "count": 4
+          },
+          {
+            "state": "New Mexico",
+            "code": "NM",
+            "amount": 465.0,
+            "count": 46
+          },
+          {
+            "state": "Alaska",
+            "code": "AK",
+            "amount": 375.0,
+            "count": 1
+          },
+          {
+            "state": "Maine",
+            "code": "ME",
+            "amount": 250.0,
+            "count": 1
+          },
+          {
+            "state": "Montana",
+            "code": "MT",
+            "amount": 250.0,
+            "count": 1
+          },
+          {
+            "state": "Kansas",
+            "code": "KS",
+            "amount": 250.0,
+            "count": 1
+          },
+          {
+            "state": "Minnesota",
+            "code": "MN",
+            "amount": 150.0,
+            "count": 6
+          },
+          {
+            "state": "Delaware",
+            "code": "DE",
+            "amount": 99.0,
+            "count": 11
+          },
+          {
+            "state": "Vermont",
+            "code": "VT",
+            "amount": 75.0,
+            "count": 1
+          },
+          {
+            "state": "Nevada",
+            "code": "NV",
+            "amount": 36.09,
+            "count": 3
+          }
+        ]
+      }
+    },
+    "adam-smith": {
+      "committee": "C00304709",
+      "from": "2025-01-01",
+      "to": "2026-11-23",
+      "receipts": 2306733.56,
+      "spending": 2279272.26,
+      "cash": 598214.12,
+      "itemized": 1426312.93,
+      "unitemized": 122330.29,
+      "party": 165.44,
+      "otherCommittee": 754000,
+      "candidate": 0,
+      "transfers": 0,
+      "source": "https://www.fec.gov/data/candidate/H6WA09025/?cycle=2026&election_full=true",
+      "donors": {
+        "cycle": 2026,
+        "fileDate": "2026-12-13",
+        "entries": [
+          {
+            "id": "C00001016",
+            "name": "CARPENTERS LEGISLATIVE IMPROVEMENT COMMITTEE UNITED BROTHERHOOD OF CARPENTERS AND JOINERS",
+            "amount": 10000.0
+          },
+          {
+            "id": "C00002469",
+            "name": "MACHINISTS NON PARTISAN POLITICAL LEAGUE OF THE INTERNATIONAL ASSOCIATION OF MACHINISTS & AEROSPACE WORKERS",
+            "amount": 10000.0
+          },
+          {
+            "id": "C00002766",
+            "name": "UNITED FOOD AND COMMERCIAL WORKERS INTERNATIONAL UNION ACTIVE BALLOT CLUB",
+            "amount": 10000.0
+          },
+          {
+            "id": "C00007922",
+            "name": "LABORERS' INTERNATIONAL UNION OF NORTH AMERICA (LIUNA) PAC",
+            "amount": 10000.0
+          },
+          {
+            "id": "C00011114",
+            "name": "AMERICAN FEDERATION OF STATE COUNTY & MUNICIPAL EMPLOYEES  P E O P L E",
+            "amount": 10000.0
+          },
+          {
+            "id": "C00024752",
+            "name": "MATSON, INC. FEDERAL ELECTION COMMITTEE",
+            "amount": 10000.0
+          },
+          {
+            "id": "C00024869",
+            "name": "GENERAL ELECTRIC COMPANY AEROSPACE EMPLOYEE POLITICAL ACTION COMMITTEE (GE AEROSPACE PAC)",
+            "amount": 10000.0
+          },
+          {
+            "id": "C00030718",
+            "name": "NATIONAL ASSOCIATION OF REALTORS POLITICAL ACTION COMMITTEE",
+            "amount": 10000.0
+          },
+          {
+            "id": "C00075341",
+            "name": "MOTOROLA SOLUTIONS, INC. POLITICAL ACTION COMMITTEE",
+            "amount": 10000.0
+          },
+          {
+            "id": "C00076810",
+            "name": "GENERAL MOTORS COMPANY POLITICAL ACTION COMMITTEE (GM PAC)",
+            "amount": 10000.0
+          },
+          {
+            "id": "C00078451",
+            "name": "GENERAL DYNAMICS CORPORATION POLITICAL ACTION COMMITTEE (GENERAL DYNAMICS EMPLOYEE PAC)",
+            "amount": 10000.0
+          },
+          {
+            "id": "C00088591",
+            "name": "EMPLOYEES OF NORTHROP GRUMMAN CORPORATION PAC",
+            "amount": 10000.0
+          },
+          {
+            "id": "C00096156",
+            "name": "HONEYWELL INTERNATIONAL INC. TECHNOLOGIES PUBLIC AFFAIRS COUNCIL (HONPAC)",
+            "amount": 10000.0
+          },
+          {
+            "id": "C00097568",
+            "name": "EMPLOYEES OF RTX CORPORATION POLITICAL ACTION COMMITTEE",
+            "amount": 10000.0
+          },
+          {
+            "id": "C00100321",
+            "name": "L3HARRIS TECHNOLOGIES, INC. PAC",
+            "amount": 10000.0
+          }
+        ]
+      },
+      "geography": {
+        "cycle": 2026,
+        "retrieved": "2026-12-18",
+        "entries": [
+          {
+            "state": "Washington",
+            "code": "WA",
+            "amount": 606515.55,
+            "count": 1512
+          },
+          {
+            "state": "California",
+            "code": "CA",
+            "amount": 203619.91,
+            "count": 102
+          },
+          {
+            "state": "Virginia",
+            "code": "VA",
+            "amount": 99650.0,
+            "count": 86
+          },
+          {
+            "state": "New York",
+            "code": "NY",
+            "amount": 65328.51,
+            "count": 37
+          },
+          {
+            "state": "Massachusetts",
+            "code": "MA",
+            "amount": 58250.0,
+            "count": 35
+          },
+          {
+            "state": "District Of Columbia",
+            "code": "DC",
+            "amount": 52900.0,
+            "count": 54
+          },
+          {
+            "state": "Maryland",
+            "code": "MD",
+            "amount": 49725.0,
+            "count": 43
+          },
+          {
+            "state": "Florida",
+            "code": "FL",
+            "amount": 34050.0,
+            "count": 23
+          },
+          {
+            "state": "Texas",
+            "code": "TX",
+            "amount": 31999.0,
+            "count": 19
+          },
+          {
+            "state": "Pennsylvania",
+            "code": "PA",
+            "amount": 25000.0,
+            "count": 19
+          },
+          {
+            "state": "New Jersey",
+            "code": "NJ",
+            "amount": 22950.0,
+            "count": 14
+          },
+          {
+            "state": "New Hampshire",
+            "code": "NH",
+            "amount": 21700.0,
+            "count": 16
+          },
+          {
+            "state": "Arizona",
+            "code": "AZ",
+            "amount": 20000.0,
+            "count": 12
+          },
+          {
+            "state": "Nevada",
+            "code": "NV",
+            "amount": 14000.0,
+            "count": 7
+          },
+          {
+            "state": "Wyoming",
+            "code": "WY",
+            "amount": 9000.0,
+            "count": 3
+          },
+          {
+            "state": "Colorado",
+            "code": "CO",
+            "amount": 5500.0,
+            "count": 5
+          },
+          {
+            "state": "Delaware",
+            "code": "DE",
+            "amount": 5000.0,
+            "count": 3
+          },
+          {
+            "state": "Georgia",
+            "code": "GA",
+            "amount": 4500.0,
+            "count": 5
+          },
+          {
+            "state": "Alabama",
+            "code": "AL",
+            "amount": 4000.0,
+            "count": 4
+          },
+          {
+            "state": "North Carolina",
+            "code": "NC",
+            "amount": 4000.0,
+            "count": 2
+          },
+          {
+            "state": "Connecticut",
+            "code": "CT",
+            "amount": 3875.0,
+            "count": 3
+          },
+          {
+            "state": "Puerto Rico",
+            "code": "PR",
+            "amount": 3000.0,
+            "count": 1
+          },
+          {
+            "state": "Tennessee",
+            "code": "TN",
+            "amount": 2000.0,
+            "count": 1
+          },
+          {
+            "state": "Iowa",
+            "code": "IA",
+            "amount": 1500.0,
+            "count": 2
+          },
+          {
+            "state": "Minnesota",
+            "code": "MN",
+            "amount": 1000.0,
+            "count": 1
+          },
+          {
+            "state": "Utah",
+            "code": "UT",
+            "amount": 1000.0,
+            "count": 1
+          },
+          {
+            "state": "South Carolina",
+            "code": "SC",
+            "amount": 1000.0,
+            "count": 1
+          },
+          {
+            "state": "Alaska",
+            "code": "AK",
+            "amount": 500.0,
+            "count": 1
+          },
+          {
+            "state": "Arkansas",
+            "code": "AR",
+            "amount": 500.0,
+            "count": 1
+          },
+          {
+            "state": "Idaho",
+            "code": "ID",
+            "amount": 500.0,
+            "count": 1
+          },
+          {
+            "state": "Oregon",
+            "code": "OR",
+            "amount": 500.0,
+            "count": 1
+          },
+          {
+            "state": "Missouri",
+            "code": "MO",
+            "amount": 400.0,
+            "count": 1
+          },
+          {
+            "state": "Illinois",
+            "code": "IL",
+            "amount": 250.0,
+            "count": 1
+          },
+          {
+            "state": "Montana",
+            "code": "MT",
+            "amount": 225.0,
+            "count": 1
+          }
+        ]
+      }
+    },
+    "marilyn-strickland": {
+      "committee": "C00732826",
+      "from": "2025-01-01",
+      "to": "2026-11-23",
+      "receipts": 2019133.17,
+      "spending": 2101524.55,
+      "cash": 498196.37,
+      "itemized": 996353.21,
+      "unitemized": 80632.72,
+      "party": 0,
+      "otherCommittee": 933379.67,
+      "candidate": 0,
+      "transfers": 0,
+      "source": "https://www.fec.gov/data/candidate/H0WA10034/?cycle=2026&election_full=true",
+      "donors": {
+        "cycle": 2026,
+        "fileDate": "2026-12-13",
+        "entries": [
+          {
+            "id": "C00002469",
+            "name": "MACHINISTS NON PARTISAN POLITICAL LEAGUE OF THE INTERNATIONAL ASSOCIATION OF MACHINISTS & AEROSPACE WORKERS",
+            "amount": 10000.0
+          },
+          {
+            "id": "C00011114",
+            "name": "AMERICAN FEDERATION OF STATE COUNTY & MUNICIPAL EMPLOYEES  P E O P L E",
+            "amount": 10000.0
+          },
+          {
+            "id": "C00012245",
+            "name": "UBS AMERICAS INC. POLITICAL ACTION COMMITTEE (UBS PAC)",
+            "amount": 10000.0
+          },
+          {
+            "id": "C00030718",
+            "name": "NATIONAL ASSOCIATION OF REALTORS POLITICAL ACTION COMMITTEE",
+            "amount": 10000.0
+          },
+          {
+            "id": "C00032995",
+            "name": "AMALGAMATED TRANSIT UNION - COPE",
+            "amount": 10000.0
+          },
+          {
+            "id": "C00035451",
+            "name": "AIR LINE PILOTS ASSOCIATION PAC",
+            "amount": 10000.0
+          },
+          {
+            "id": "C00039578",
+            "name": "THE COUNCIL OF INSURANCE AGENTS & BROKERS POLITICAL ACTION COMMITTEE",
+            "amount": 10000.0
+          },
+          {
+            "id": "C00077321",
+            "name": "AMERICAN INSTITUTE OF CERTIFIED PUBLIC ACCOUNTANTS POLITICAL ACTION COMMITTEE",
+            "amount": 10000.0
+          },
+          {
+            "id": "C00085316",
+            "name": "THE CIGNA GROUP EMPLOYEE POLITICAL ACTION COMMITTEE",
+            "amount": 10000.0
+          },
+          {
+            "id": "C00096156",
+            "name": "HONEYWELL INTERNATIONAL INC. TECHNOLOGIES PUBLIC AFFAIRS COUNCIL (HONPAC)",
+            "amount": 10000.0
+          },
+          {
+            "id": "C00101592",
+            "name": "PUGET SOUND ENERGY INC. PAC FOR GOOD GOVERNMENT",
+            "amount": 10000.0
+          },
+          {
+            "id": "C00107235",
+            "name": "PRICEWATERHOUSECOOPERS POLITICAL ACTION COMMITTEE I",
+            "amount": 10000.0
+          },
+          {
+            "id": "C00130773",
+            "name": "NATIONAL MULTIFAMILY HOUSING COUNCIL AND REAL ESTATE TECHNOLOGY AND TRANSFORMATION CENTER POLITICAL ACTION COMMITTEE (NMHC PAC)",
+            "amount": 10000.0
+          },
+          {
+            "id": "C00142711",
+            "name": "THE BOEING COMPANY PAC",
+            "amount": 10000.0
+          },
+          {
+            "id": "C00158881",
+            "name": "NEW YORK LIFE INSURANCE COMPANY POLITICAL ACTION COMMITTEE",
+            "amount": 10000.0
+          }
+        ]
+      },
+      "geography": {
+        "cycle": 2026,
+        "retrieved": "2026-12-18",
+        "entries": [
+          {
+            "state": "Washington",
+            "code": "WA",
+            "amount": 614739.65,
+            "count": 1571
+          },
+          {
+            "state": "California",
+            "code": "CA",
+            "amount": 81665.0,
+            "count": 62
+          },
+          {
+            "state": "New York",
+            "code": "NY",
+            "amount": 55750.0,
+            "count": 36
+          },
+          {
+            "state": "District Of Columbia",
+            "code": "DC",
+            "amount": 42500.0,
+            "count": 43
+          },
+          {
+            "state": "Florida",
+            "code": "FL",
+            "amount": 22376.0,
+            "count": 13
+          },
+          {
+            "state": "Maryland",
+            "code": "MD",
+            "amount": 13766.45,
+            "count": 14
+          },
+          {
+            "state": "Arizona",
+            "code": "AZ",
+            "amount": 11000.0,
+            "count": 7
+          },
+          {
+            "state": "Virginia",
+            "code": "VA",
+            "amount": 10250.0,
+            "count": 13
+          },
+          {
+            "state": "Texas",
+            "code": "TX",
+            "amount": 9000.0,
+            "count": 4
+          },
+          {
+            "state": "Massachusetts",
+            "code": "MA",
+            "amount": 6605.55,
+            "count": 25
+          },
+          {
+            "state": "Connecticut",
+            "code": "CT",
+            "amount": 5500.0,
+            "count": 2
+          },
+          {
+            "state": "Michigan",
+            "code": "MI",
+            "amount": 5500.0,
+            "count": 2
+          },
+          {
+            "state": "Alabama",
+            "code": "AL",
+            "amount": 4000.0,
+            "count": 4
+          },
+          {
+            "state": "Idaho",
+            "code": "ID",
+            "amount": 4000.0,
+            "count": 2
+          },
+          {
+            "state": "Pennsylvania",
+            "code": "PA",
+            "amount": 3956.7,
+            "count": 3
+          },
+          {
+            "state": "Puerto Rico",
+            "code": "PR",
+            "amount": 3500.0,
+            "count": 1
+          },
+          {
+            "state": "New Jersey",
+            "code": "NJ",
+            "amount": 3250.0,
+            "count": 3
+          },
+          {
+            "state": "Hawaii",
+            "code": "HI",
+            "amount": 3000.0,
+            "count": 3
+          },
+          {
+            "state": "Oklahoma",
+            "code": "OK",
+            "amount": 2500.0,
+            "count": 1
+          },
+          {
+            "state": "North Carolina",
+            "code": "NC",
+            "amount": 2000.0,
+            "count": 1
+          },
+          {
+            "state": "Colorado",
+            "code": "CO",
+            "amount": 1500.0,
+            "count": 1
+          },
+          {
+            "state": "Ohio",
+            "code": "OH",
+            "amount": 1500.0,
+            "count": 1
+          },
+          {
+            "state": "Tennessee",
+            "code": "TN",
+            "amount": 1500.0,
+            "count": 1
+          },
+          {
+            "state": "Minnesota",
+            "code": "MN",
+            "amount": 1032.7,
+            "count": 1
+          },
+          {
+            "state": "Oregon",
+            "code": "OR",
+            "amount": 1000.0,
+            "count": 1
+          },
+          {
+            "state": "Georgia",
+            "code": "GA",
+            "amount": 500.0,
+            "count": 1
+          },
+          {
+            "state": "Missouri",
+            "code": "MO",
+            "amount": 300.0,
+            "count": 1
+          },
+          {
+            "state": "Nevada",
+            "code": "NV",
+            "amount": 250.0,
+            "count": 1
+          },
+          {
+            "state": "Louisiana",
+            "code": "LA",
+            "amount": 200.0,
+            "count": 3
+          }
+        ]
+      }
+    },
+    "maria-cantwell": {
+      "committee": "C00349506",
+      "from": "2025-01-01",
+      "to": "2026-09-30",
+      "receipts": 985139.34,
+      "spending": 1364395.83,
+      "cash": 231954.7,
+      "itemized": 516717.71,
+      "unitemized": 465619.86,
+      "party": 0,
+      "otherCommittee": 0,
+      "candidate": 0,
+      "transfers": 0,
+      "source": "https://www.fec.gov/data/candidate/S8WA00194/",
+      "donors": {
+        "cycle": 2026,
+        "fileDate": "2026-12-13",
+        "entries": [
+          {
+            "id": "C00946111",
+            "name": "ANTHROPIC PBC POLITICAL ACTION COMMITTEE",
+            "amount": 3500.0
+          },
+          {
+            "id": "C00083535",
+            "name": "DUKE ENERGY CORPORATION EMPLOYEE POLITICAL ACTION COMMITTEE (DUKEPAC)",
+            "amount": 2500.0
+          },
+          {
+            "id": "C00009985",
+            "name": "NATIONAL ASSOCIATION OF BROADCASTERS POLITICAL ACTION COMMITTEE (NABPAC)",
+            "amount": 2000.0
+          },
+          {
+            "id": "C00005660",
+            "name": "AMERICAN ASSOCIATION OF ORAL & MAXILLOFACIAL SURGEONS POLITICAL ACTION COMMITTEE",
+            "amount": 1000.0
+          },
+          {
+            "id": "C00207308",
+            "name": "AG PROCESSING INC POLITICAL ACTION COMMITTEE, AGPAC",
+            "amount": 1000.0
+          }
+        ]
+      }
+    },
+    "patty-murray": {
+      "committee": "C00257642",
+      "from": "2023-01-01",
+      "to": "2026-09-30",
+      "receipts": 5687205.21,
+      "spending": 4075132.22,
+      "cash": 2170413.17,
+      "itemized": 3034689.11,
+      "unitemized": 1828611.05,
+      "party": 0,
+      "otherCommittee": 622200.01,
+      "candidate": 0,
+      "transfers": 82000,
+      "source": "https://www.fec.gov/data/candidate/S2WA00189/",
+      "donors": {
+        "cycle": 2026,
+        "fileDate": "2026-12-13",
+        "entries": [
+          {
+            "id": "C00029447",
+            "name": "INTERNATIONAL ASSOCIATION OF FIREFIGHTERS INTERESTED IN REGISTRATION AND EDUCATION PAC",
+            "amount": 10000.0
+          },
+          {
+            "id": "C00213819",
+            "name": "DELTA DENTAL PLANS ASSOCIATION PAC",
+            "amount": 10000.0
+          },
+          {
+            "id": "C00468660",
+            "name": "VERTEX PHARMACEUTICALS INCORPORATED POLITICAL ACTION COMMITTEE (VPAC)",
+            "amount": 6500.0
+          },
+          {
+            "id": "C00082792",
+            "name": "ELI LILLY AND COMPANY POLITICAL ACTION COMMITTEE",
+            "amount": 6250.0
+          },
+          {
+            "id": "C00002261",
+            "name": "FEDERATION OF AMERICAN HOSPITALS PAC",
+            "amount": 5000.0
+          },
+          {
+            "id": "C00009985",
+            "name": "NATIONAL ASSOCIATION OF BROADCASTERS POLITICAL ACTION COMMITTEE (NABPAC)",
+            "amount": 5000.0
+          },
+          {
+            "id": "C00016683",
+            "name": "PFIZER INC. PAC",
+            "amount": 5000.0
+          },
+          {
+            "id": "C00118943",
+            "name": "MASSACHUSETTS MUTUAL LIFE INSURANCE COMPANY POLITICAL ACTION COMMITTEE",
+            "amount": 5000.0
+          },
+          {
+            "id": "C00163212",
+            "name": "OUTDOOR AMUSEMENT BUSINESS ASSOCIATION INC POLITICAL ACTION COMMITTEE",
+            "amount": 5000.0
+          },
+          {
+            "id": "C00164145",
+            "name": "UNITED SERVICES AUTOMOBILE ASSOCIATION EMPLOYEE PAC - USAA EMPLOYEE PAC",
+            "amount": 5000.0
+          },
+          {
+            "id": "C00171330",
+            "name": "HOLLAND & KNIGHT COMMITTEE FOR EFFECTIVE GOVERNMENT",
+            "amount": 5000.0
+          },
+          {
+            "id": "C00197228",
+            "name": "ELEVANCE HEALTH, INC. POLITICAL ACTION COMMITTEE (ELEVANCE HEALTH PAC)",
+            "amount": 5000.0
+          },
+          {
+            "id": "C00252684",
+            "name": "CAMBIA HEALTH SOLUTIONS INC. PAC",
+            "amount": 5000.0
+          },
+          {
+            "id": "C00279216",
+            "name": "IHEARTMEDIA, INC. PAC",
+            "amount": 5000.0
+          },
+          {
+            "id": "C00360669",
+            "name": "SOUTHWEST AIRLINES PILOTS ASSOCIATION POLITICAL ACTION COMMITTEE (SWAPA PAC)",
+            "amount": 5000.0
+          }
+        ]
+      }
+    }
+  },
+  "donorSource": "https://www.fec.gov/files/bulk-downloads/2026/pas226.zip",
+  "committeeSource": "https://www.fec.gov/files/bulk-downloads/2026/cm26.zip"
+}

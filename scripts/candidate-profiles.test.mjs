@@ -25,3 +25,34 @@ test('each profile has dated, sourced seed data',()=>{
   assert.ok(['Yea','Nay','Present','Not Voting'].includes(v));
  }
 });
+
+
+import {receiptSources,financePanel,votingPanel} from './candidate-finance-render.mjs';
+test('finance sources reconcile and all rankings are scoped, descending, sourced',()=>{
+ const profiles=JSON.parse(readFileSync(new URL('../content/candidate-profiles.json',import.meta.url)));
+ const f=JSON.parse(readFileSync(new URL('../content/candidate-finance.json',import.meta.url)));
+ assert.equal(Object.keys(f.members).length,12);
+ for(const [slug,,id] of profiles.members){
+  const row=f.members[slug];assert.ok(row.source.includes(id));assert.ok(row.from<row.to);
+  assert.match(row.committee,/^C\d{8}$/);
+  assert.equal(receiptSources(row).reduce((n,[,v])=>n+Math.round(v*100),0),Math.round(row.receipts*100));
+  const donors=row.donors.entries;
+  assert.ok(donors.length>0);assert.equal(new Set(donors.map(x=>x.id)).size,donors.length);
+  for(let i=0;i<donors.length;i++){assert.match(donors[i].id,/^C\d{8}$/);assert.ok(donors[i].amount>0);if(i)assert.ok(donors[i-1].amount>=donors[i].amount);}
+  const markup=financePanel(row);assert.match(markup,/Largest reported committee contributors/);assert.match(markup,/donor-side file/);
+  assert.ok(markup.includes(row.to));assert.ok(markup.includes(donors[0].id));
+  if(!row.geography)assert.match(markup,/Geographic aggregates are not available/);
+ }
+ assert.throws(()=>receiptSources({receipts:1,itemized:2,unitemized:0,otherCommittee:0,party:0,candidate:0,transfers:0}),/exceed/);
+});
+test('portraits and expanded official voting snapshots cover the roster',()=>{
+ const profiles=JSON.parse(readFileSync(new URL('../content/candidate-profiles.json',import.meta.url)));
+ const portraits=JSON.parse(readFileSync(new URL('../content/candidate-portraits.json',import.meta.url)));
+ const votes=JSON.parse(readFileSync(new URL('../content/candidate-votes.json',import.meta.url)));
+ for(const [slug,id] of profiles.members){
+  assert.equal(Buffer.from(portraits[id],'base64').subarray(8,12).toString(),'WEBP');
+  assert.ok(votes[slug].length>=4);
+  assert.ok(votes[slug].every(x=>['Yea','Nay','Present','Not Voting'].includes(x.vote)&&/^https:\/\/(clerk.house.gov|www.senate.gov)\//.test(x.url)));
+  assert.match(votingPanel(votes[slug],'https://clerk.house.gov/Votes'),/data-vote-topic/);
+ }
+});

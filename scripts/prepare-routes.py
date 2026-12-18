@@ -128,6 +128,7 @@ for file,label,anchor in [('president.html','Presidential','presidential'),('sen
  text=re.sub(r'(<a class="method"[^>]*href=")[^"]*',r'\g<1>/methodology#'+anchor,text)
  path.write_text(text)
 for file,anchor in [('president','presidential'),('senate','senate'),('house','house'),('governor','governor')]:method=method.replace('./'+file+'.html#sources','#'+anchor)
+method=method.replace('</main>','<section id="local-election-insights" class="trust-section"><h2>House and county Election Insights</h2><p>House district margins use audited final candidate votes. Winning-party changes and D–R shifts require matching regular contests, vote basis, round, and verified congressional boundaries. The archive certifies unchanged multi-district boundaries only for 2022–2024 outside Alabama, Georgia, Louisiana, New York and North Carolina; statewide at-large seats may be compared when both years are at-large. Missing returns, preliminary rounds, and unresolved denominators do not receive inferred margins. County D–R margins use the recorded vote denominator, including other candidates where reported. County rankings use comparable reporting bases; historical county trends require matched contest and reporting identifiers, which do not independently prove unchanged boundaries. House county/district portions are not verified across cycles, so their historical swings are withheld. Recorded votes are not turnout rates. Party changes are not measures of incumbent performance or individual split-ticket voting.</p></section></main>')
 methodology.write_text(method)
 
 ns='{http://www.sitemaps.org/schemas/sitemap/0.9}';ET.register_namespace('',ns[1:-1]);sitemaps=root/'sitemaps';sitemaps.mkdir(exist_ok=True)
@@ -151,7 +152,7 @@ for file in files:ET.SubElement(ET.SubElement(summary,ns+'sitemap'),ns+'loc').te
 ET.ElementTree(summary).write(root/'sitemap.xml',encoding='utf-8',xml_declaration=True)
 # A root base keeps shared assets and ordinary links valid at deeply nested routes.
 for path in root.glob('*.html'):
- text=path.read_text();text=re.sub(r'<base\b[^>]*>','',text)
+ text=path.read_text().replace('federal-explorer.js?v=national-20261214','federal-explorer.js?v=local-insights1').replace('governor.js?v=national-20261214','governor.js?v=local-insights1');text=re.sub(r'<base\b[^>]*>','',text)
  text=text.replace('<head>','<head><base href="/">',1)
  text=re.sub(r'href="([^"]+)"',lambda m:'href="'+escape(clean_link(m[1]),quote=True)+'"',text)
  text=re.sub(r'(<meta property="og:url" content=")([^"]+)',lambda m:m[1]+escape(clean_link(m[2]),quote=True),text)

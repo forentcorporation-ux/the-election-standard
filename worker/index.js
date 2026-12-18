@@ -1,3 +1,4 @@
+import {countyInsight,renderCountyInsights} from '../public/local-insight-math.js';
 import {analyticsPolicy} from './analytics-policy.js';
 import {percentageTotal,ballotNote,comparableHistory} from '../public/election-math.js';
 import {renderCountyAnalysis} from './county-analysis.js';
@@ -148,11 +149,11 @@ export default {async fetch(request,env){
   }
  }
  // State-specific insight fragments are computed offline, not recalculated per visit.
- if(state&&!area&&office!=='house'){
+ if(state&&!area){
   const response=await asset(env,`/data/state-insights/${office}-${year}-${code}.json`);
   if(response.ok){
    const stored=await response.json(),selectedRace=url.searchParams.get('race');
-   const markup=selectedRace?stored.races[selectedRace]||'':stored.default;
+   const markup=selectedRace?(Object.hasOwn(stored.races,selectedRace)?stored.races[selectedRace]:''):stored.default;
    const raceKey=selectedRace||stored.defaultRaceId||'';
    if(markup)template=template.replace(/<section id="state-election-insights"[^>]*><\/section>/,`<section id="state-election-insights" class="state-election-insights" aria-labelledby="state-insights-heading" data-insight-key="${office}-${year}-${code}:${esc(raceKey)}">${markup}</section>`);
   }
@@ -164,6 +165,9 @@ export default {async fetch(request,env){
  let history=[],record,insight;
  if(area){
   const available=await countyHistory(env,office,code,area);
+  const selectedRace=url.searchParams.get('race')||'';
+  const markup=renderCountyInsights(countyInsight(available,year,selectedRace));
+  if(markup)template=template.replace(/<section id="state-election-insights"[^>]*><\/section>/,`<section id="state-election-insights" class="state-election-insights" aria-labelledby="state-insights-heading" data-insight-key="${office}-${year}-${code}:${esc(selectedRace)}:${esc(area)}">${markup}</section>`);
   record=available.find(r=>r.year===year);
   const race=url.searchParams.get('race');
   if(record&&race&&race!==record.raceId)record=null;

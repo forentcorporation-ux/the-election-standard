@@ -1,5 +1,5 @@
 import {mountNationalAnalysis} from './national-analysis.js?v=20261214';
-import {mountStateInsights} from './state-insights.js?v=20261214';
+import {mountStateInsights} from './state-insights.js?v=local-insights1';
 import {percentageTotal,ballotNote,candidateMargin} from './election-math.js';
 import {syncElectionUrl,decodeElectionUrl,getYearPicker} from './election-routing.js?v=cleanup1';
 import {candidateColor,countyCandidates} from './candidate-colors.js?v=party-fix-20261205';

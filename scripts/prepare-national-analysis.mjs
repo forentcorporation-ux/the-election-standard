@@ -1,3 +1,4 @@
+import {prepareHouseInsights} from '../public/house-insight-math.js';
 import {readFile,writeFile,mkdir} from 'node:fs/promises';
 import {presidentialRows} from '../public/presidential-history.js';
 import {analyzeNational,renderNationalAnalysis,sum} from '../public/national-analysis-math.js';
@@ -49,8 +50,15 @@ for(const office of ['presidential','senate','house','governor']){
  }
 }
 await mkdir('dist/data/national-analysis',{recursive:true});
+await mkdir('dist/data/state-insights',{recursive:true});
 const report=[];
 for(const current of archive){
+ if(current.office==='house'){
+  for(const code of new Set(current.records.map(r=>r.code))){
+   const scoped=prepareHouseInsights(current,archive,{code,name:index.states[code].name},boundaries);
+   await writeFile(`dist/data/state-insights/house-${current.year}-${code}.json`,JSON.stringify(scoped));
+  }
+ }
  const analysis=analyzeNational(current,archive,{control,boundaries,electoral:current.office==='presidential'?electoral[current.year]:null});
  const stats={office:current.office,year:current.year,available:analysis.available,audited:analysis.auditedCount,rankable:analysis.closest.length,matched:analysis.pairs.length,flips:analysis.flips.length,shifts:analysis.shifts.length,control:analysis.chamber?.label||null,tipping:analysis.tipping?.name||null};
  await writeFile(`dist/data/national-analysis/${current.office}-${current.year}.json`,JSON.stringify({html:renderNationalAnalysis(analysis),stats}));

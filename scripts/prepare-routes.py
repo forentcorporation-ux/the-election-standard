@@ -152,7 +152,7 @@ for file in files:ET.SubElement(ET.SubElement(summary,ns+'sitemap'),ns+'loc').te
 ET.ElementTree(summary).write(root/'sitemap.xml',encoding='utf-8',xml_declaration=True)
 # A root base keeps shared assets and ordinary links valid at deeply nested routes.
 for path in root.glob('*.html'):
- text=path.read_text().replace('federal-explorer.js?v=national-20261214','federal-explorer.js?v=local-insights1').replace('governor.js?v=national-20261214','governor.js?v=local-insights1');text=re.sub(r'<base\b[^>]*>','',text)
+ text=path.read_text().replace('federal-explorer.js?v=national-20261214','federal-explorer.js?v=candidate-profiles1').replace('governor.js?v=national-20261214','governor.js?v=local-insights1');text=re.sub(r'<base\b[^>]*>','',text)
  text=text.replace('<head>','<head><base href="/">',1)
  text=re.sub(r'href="([^"]+)"',lambda m:'href="'+escape(clean_link(m[1]),quote=True)+'"',text)
  text=re.sub(r'(<meta property="og:url" content=")([^"]+)',lambda m:m[1]+escape(clean_link(m[2]),quote=True),text)
@@ -218,3 +218,4 @@ for code,item in sorted(index['states'].items(),key=lambda pair:pair[1]['name'])
  ET.SubElement(ET.SubElement(pages.getroot(),ns+'url'),ns+'loc').text=origin+path
 (root/'states.html').write_text(overview_template.replace('</main>','<section class="route-directory"><h2>State election profiles</h2><ul>'+''.join(directory)+'</ul></section></main>',1))
 pages.write(sitemaps/'pages.xml',encoding='utf-8',xml_declaration=True)
+

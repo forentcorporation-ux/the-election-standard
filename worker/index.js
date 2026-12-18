@@ -1,3 +1,4 @@
+import {profileName} from '../public/candidate-profile-links.js';
 import {countyInsight,renderCountyInsights} from '../public/local-insight-math.js';
 import {analyticsPolicy} from './analytics-policy.js';
 import {percentageTotal,ballotNote,comparableHistory} from '../public/election-math.js';
@@ -53,7 +54,7 @@ function relatedResearch(office,code,area){
  }
  return '<h3>Related election research</h3>'+links(studies.map(([key,label])=>['/insights/'+key+'/',label]));
 }
-function table(rows,total,denominator=total){return `<div class="route-table"><table><caption>Archived vote totals</caption><thead><tr><th scope="col">Candidate / party</th><th scope="col">Votes</th><th scope="col">Share</th></tr></thead><tbody>${rows.map(r=>`<tr><th scope="row">${esc(r.name)}<small>${esc(r.label)}</small></th><td>${Number.isFinite(r.votes)?number(r.votes):'Unavailable'}</td><td>${denominator>0&&Number.isFinite(r.votes)?(r.votes/denominator*100).toFixed(1)+'%':'—'}</td></tr>`).join('')}</tbody></table></div>`;}
+function table(rows,total,denominator=total,office,code){return `<div class="route-table"><table><caption>Archived vote totals</caption><thead><tr><th scope="col">Candidate / party</th><th scope="col">Votes</th><th scope="col">Share</th></tr></thead><tbody>${rows.map(r=>`<tr><th scope="row">${profileName(r.name,office,code,esc)}<small>${esc(r.label)}</small></th><td>${Number.isFinite(r.votes)?number(r.votes):'Unavailable'}</td><td>${denominator>0&&Number.isFinite(r.votes)?(r.votes/denominator*100).toFixed(1)+'%':'—'}</td></tr>`).join('')}</tbody></table></div>`;}
 function contestLabel(office,race){
  if(!race)return '';
  const district=office==='house'&&race.district&&race.district!=='0'?'District '+race.district:'';
@@ -196,9 +197,10 @@ export default {async fetch(request,env){
   ? `<span aria-current="page">${esc(n)}</span>`
   : `<a href="${esc(u)}"${u===canonical?' aria-current="page"':''}>${esc(n)}</a>`);
  let content=`<section id="election-route-content" class="route-results" aria-labelledby="route-results-heading"><nav class="route-breadcrumbs" aria-label="Breadcrumb">${crumbsMarkup.join(' <span aria-hidden="true">›</span> ')}</nav><h2 id="route-results-heading">${esc(year+' '+place+' '+titles[office]+' election results')}</h2><p class="county-result-summary">${esc(insight?.summary||description)}</p>`;
- if(info?.rows.length)content+=table(info.rows,info.total,info.denominator===undefined?info.total:info.denominator)+`<p class="route-total">Total votes: <strong>${info.total>0?number(info.total):'Unavailable'}</strong>.${info.source?' <a href="'+esc(info.source)+'">'+(area?'County data source':'Statewide data source')+'</a>.':''}${info.note?' <span class="route-note">'+esc(info.note)+'</span>':''}</p>`;
+ if(info?.rows.length)content+=table(info.rows,info.total,info.denominator===undefined?info.total:info.denominator,office,code)+`<p class="route-total">Total votes: <strong>${info.total>0?number(info.total):'Unavailable'}</strong>.${info.source?' <a href="'+esc(info.source)+'">'+(area?'County data source':'Statewide data source')+'</a>.':''}${info.note?' <span class="route-note">'+esc(info.note)+'</span>':''}</p>`;
 
  if(info&&!info.rows.length)content+='<p class="route-note">The source contains no usable candidate rows for this election.</p>';
+ if(code==='53' && ['house','senate'].includes(office))content+='<p><a href="/state/washington/representatives">Explore Washington’s congressional delegation and candidate profiles</a></p>';
  content+=relatedResearch(office,code,area);
  if(state&&!Object.keys(state.areas).length)content+='<p class="route-note">County-level returns are unavailable for this contest. The statewide candidate totals are shown above; no county votes are estimated.</p>';
  else if(state)content+='<details'+(!area?' open':'')+'><summary>Browse local results in '+esc(state.name)+'</summary>'+links(Object.values(state.areas).map(a=>[`/${office}/${year}/${state.slug}/${a.slug}`,a.name]))+'</details>';
@@ -238,3 +240,4 @@ export default {async fetch(request,env){
  const response=page(enrichedTemplate,title,description,canonical,`${year} ${place} ${titles[office]} Election Results${contest}`,content,area?`${number(info.total)} votes recorded · ${state.name} · ${year}`:description);
  return request.method==='HEAD'?new Response(null,response):response;
 }};
+

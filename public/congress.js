@@ -1,3 +1,4 @@
+import {profileName,profileUrl} from './candidate-profile-links.js';
 import {mountNationalAnalysis} from './national-analysis.js?v=20261214';
 import {mountStateInsights} from './state-insights.js?v=local-insights1';
 import {percentageTotal,ballotNote} from './election-math.js';
@@ -5,7 +6,7 @@ import {isDecidedSenateRace,senateRaceName,congressionalMargin} from './senate-h
 import {syncElectionUrl,getYearPicker} from './election-routing.js?v=cleanup1';
 import {createEqualSeats} from './equal-seats.js?v=compact220261129';
 import {candidateKey,candidateColor,shadeCandidate,countyCandidates} from './candidate-colors.js?v=countyhistory-20261209';
-import {resultHeading,attachMapResults,voteRows,voteShare} from './election-results.js';
+import {resultHeading,attachMapResults,voteRows,voteShare} from './election-results.js?v=candidate-profiles1';
 import {createElectionMap,loadCities,marginFill} from './map-view.js?v=20261122';
 import {syncExplorerLink} from './explorer-nav.js?v=cleanup1';
 
@@ -139,7 +140,7 @@ export async function mountCongress(root,office,{url,signal}) {
       `<div class="stat"><span>${parties[party][0]} wins</span><b class="${cssParty(party)}-text">${count}</b></div>`).join('')+'</div>';
   }
   function resultRows(items,total,grouped = false) {
-    return voteRows(items.map(item => ({...item,color:item.color || candidateColor(candidateRace(),item.name,item.party),party:partyColor(item.party),share:voteShare(item.votes,total)})),{grouped});
+    return voteRows(items.map(item => ({...item,color:item.color || candidateColor(candidateRace(),item.name,item.party),party:partyColor(item.party),share:voteShare(item.votes,total)})),{grouped,profileLink: grouped ? null : name=>profileUrl(name,office,state)});
   }
   const stateInsights=mountStateInsights(root,{signal,onCounty:id=>{if(!busy&&county!==id)selectCounty(id);}});
   const nationalAnalysis=mountNationalAnalysis(root,{signal,onSelect:(code,id)=>{if(!busy){if(house)view='districts';selectState(code,id);}}});
@@ -265,16 +266,16 @@ export async function mountCongress(root,office,{url,signal}) {
           return match(stateName(id),states[id][0]) ? [row([button(id,stateName(id)),totals.D,totals.R,totals.O,sum(Object.values(totals))])] : [];
         }
         return rs.filter(r => match(stateName(id),states[id][0],winner(r)[0])).map(r =>
-          row([button(id+':'+r.id,stateName(id)),esc(raceName(r)),esc(winner(r)[0]+(r.outcome==='disputed'?' (disputed tally)':'')),esc(winner(r)[2] || parties[winner(r)[1]][0]),margin(r)==null ? '—' : points(margin(r))]));
+          row([button(id+':'+r.id,stateName(id)),esc(raceName(r)),profileName(winner(r)[0],office,id,esc)+(r.outcome==='disputed'?' (disputed tally)':''),esc(winner(r)[2] || parties[winner(r)[1]][0]),margin(r)==null ? '—' : points(margin(r))]));
       });
     } else if (!countyView() || statewideOnly()) {
       rows = items.filter(r => match(raceName(r),...r.candidates.map(c=>c[0]))).map(r =>
-        row([button(r.id,raceName(r)),esc(winner(r)[0]+(r.outcome==='disputed'?' (disputed tally)':'')),esc(winner(r)[2] || parties[winner(r)[1]][0]),r.total ? fmt(r.total) : '—',margin(r)==null ? '—' : points(margin(r))]));
+        row([button(r.id,raceName(r)),profileName(winner(r)[0],office,state,esc)+(r.outcome==='disputed'?' (disputed tally)':''),esc(winner(r)[2] || parties[winner(r)[1]][0]),r.total ? fmt(r.total) : '—',margin(r)==null ? '—' : points(margin(r))]));
     } else {
       rows = Object.entries(localVotes()).filter(([id]) => match(countyName(id))).sort((a,b) => countyName(a[0]).localeCompare(countyName(b[0]))).map(([id,v]) => {
         const local = countySummary(id);
         const columns = countyRace ? [...candidateColumns.map(name=>local.items.find(c=>candidateKey(c.name)===candidateKey(name))?.votes ?? null),sum(local.items.filter(c=>!candidateKeys.includes(candidateKey(c.name))).map(c=>c.votes))] : v;
-        return row([button(id,countyName(id)),local.tied ? 'Tie' : esc(local.leader),...columns.map(vote=>vote===null?'—':fmt(vote)),points(local.margin)]);
+        return row([button(id,countyName(id)),local.tied ? 'Tie' : profileName(local.leader,office,state,esc),...columns.map(vote=>vote===null?'—':fmt(vote)),points(local.margin)]);
       });
     }
     el('list-title').textContent = {statewide:'Statewide Senate contests',states:'State results',districts:'District contests',counties:'County & local results'}[mode];
@@ -444,6 +445,7 @@ export async function mountCongress(root,office,{url,signal}) {
       el('result').addEventListener('change',e=>{if (e.target.id==='senate-contest') selectRace(e.target.value);});
       query.addEventListener('input',()=>{if (!busy) renderTable();});
       el('tbody').addEventListener('click',e=>{
+        if(e.target.closest('a')) return;
         const key = e.target.closest('tr')?.querySelector('[data-row]')?.dataset.row;
         if (!key || busy || getSelection()?.toString()) return;
         if (!state) selectState(...key.split(':'));
@@ -467,3 +469,4 @@ export async function mountCongress(root,office,{url,signal}) {
     updateUrl();
   }};
 }
+

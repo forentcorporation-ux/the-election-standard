@@ -1,0 +1,633 @@
+{
+  "members": {
+    "suzan-delbene": {
+      "cycles": {
+        "2020": {
+          "receipts": 2189500.94,
+          "spending": 1903677.43,
+          "individual": 940431.13,
+          "start": "2019-01-01",
+          "end": "2020-12-31",
+          "source": "https://www.fec.gov/files/bulk-downloads/2020/candidate_summary_2020.csv",
+          "corporate": 557500.0,
+          "corporateSource": "https://www.fec.gov/files/bulk-downloads/2020/pas220.zip",
+          "committee": "C00459099"
+        },
+        "2022": {
+          "receipts": 2502763.72,
+          "spending": 3162336.94,
+          "individual": 1081640.46,
+          "start": "2021-01-01",
+          "end": "2022-12-31",
+          "source": "https://www.fec.gov/files/bulk-downloads/2022/candidate_summary_2022.csv",
+          "corporate": 696600.0,
+          "corporateSource": "https://www.fec.gov/files/bulk-downloads/2022/pas222.zip",
+          "committee": "C00459099"
+        },
+        "2024": {
+          "receipts": 3850571.4,
+          "spending": 3466395.53,
+          "individual": 1635590.56,
+          "start": "2023-01-01",
+          "end": "2024-12-31",
+          "source": "https://www.fec.gov/files/bulk-downloads/2024/candidate_summary_2024.csv",
+          "corporate": 851500.0,
+          "corporateSource": "https://www.fec.gov/files/bulk-downloads/2024/pas224.zip",
+          "committee": "C00459099"
+        }
+      },
+      "ptrReports": [
+        {
+          "id": "20037982",
+          "filed": "2026-12-14",
+          "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20037982.pdf"
+        },
+        {
+          "id": "20036857",
+          "filed": "2026-11-27",
+          "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20036857.pdf"
+        },
+        {
+          "id": "20035779",
+          "filed": "2026-11-13",
+          "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20035779.pdf"
+        },
+        {
+          "id": "20035689",
+          "filed": "2026-10-28",
+          "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20035689.pdf"
+        },
+        {
+          "id": "20035627",
+          "filed": "2026-10-14",
+          "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20035627.pdf"
+        },
+        {
+          "id": "20035498",
+          "filed": "2026-09-30",
+          "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20035498.pdf"
+        },
+        {
+          "id": "20035400",
+          "filed": "2026-09-14",
+          "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20035400.pdf"
+        },
+        {
+          "id": "20035274",
+          "filed": "2026-08-21",
+          "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20035274.pdf"
+        },
+        {
+          "id": "20035175",
+          "filed": "2026-08-11",
+          "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20035175.pdf"
+        },
+        {
+          "id": "20034727",
+          "filed": "2026-06-11",
+          "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20034727.pdf"
+        },
+        {
+          "id": "20034615",
+          "filed": "2026-05-26",
+          "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20034615.pdf"
+        },
+        {
+          "id": "20034466",
+          "filed": "2026-05-08",
+          "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20034466.pdf"
+        },
+        {
+          "id": "20034400",
+          "filed": "2026-04-28",
+          "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20034400.pdf"
+        },
+        {
+          "id": "20034155",
+          "filed": "2026-03-12",
+          "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20034155.pdf"
+        },
+        {
+          "id": "20033835",
+          "filed": "2026-01-23",
+          "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20033835.pdf"
+        },
+        {
+          "id": "20033766",
+          "filed": "2026-01-12",
+          "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20033766.pdf"
+        },
+        {
+          "id": "20033587",
+          "filed": "2025-12-08",
+          "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2025/20033587.pdf"
+        },
+        {
+          "id": "20033431",
+          "filed": "2025-11-12",
+          "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2025/20033431.pdf"
+        },
+        {
+          "id": "20033335",
+          "filed": "2025-10-30",
+          "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2025/20033335.pdf"
+        },
+        {
+          "id": "20032245",
+          "filed": "2025-10-13",
+          "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2025/20032245.pdf"
+        },
+        {
+          "id": "20032102",
+          "filed": "2025-09-28",
+          "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2025/20032102.pdf"
+        },
+        {
+          "id": "20030955",
+          "filed": "2025-08-29",
+          "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2025/20030955.pdf"
+        },
+        {
+          "id": "20030826",
+          "filed": "2025-08-09",
+          "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2025/20030826.pdf"
+        },
+        {
+          "id": "20030619",
+          "filed": "2025-07-17",
+          "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2025/20030619.pdf"
+        },
+        {
+          "id": "20030541",
+          "filed": "2025-06-24",
+          "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2025/20030541.pdf"
+        },
+        {
+          "id": "20030444",
+          "filed": "2025-06-08",
+          "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2025/20030444.pdf"
+        },
+        {
+          "id": "20030289",
+          "filed": "2025-05-07",
+          "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2025/20030289.pdf"
+        },
+        {
+          "id": "20029070",
+          "filed": "2025-04-10",
+          "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2025/20029070.pdf"
+        },
+        {
+          "id": "20027999",
+          "filed": "2025-03-26",
+          "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2025/20027999.pdf"
+        },
+        {
+          "id": "20027807",
+          "filed": "2025-02-25",
+          "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2025/20027807.pdf"
+        },
+        {
+          "id": "20026602",
+          "filed": "2025-02-09",
+          "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2025/20026602.pdf"
+        }
+      ]
+    },
+    "rick-larsen": {
+      "cycles": {
+        "2020": {
+          "receipts": 1284956.04,
+          "spending": 1227913.57,
+          "individual": 407577.93,
+          "start": "2019-01-01",
+          "end": "2020-12-31",
+          "source": "https://www.fec.gov/files/bulk-downloads/2020/candidate_summary_2020.csv",
+          "corporate": 420500.0,
+          "corporateSource": "https://www.fec.gov/files/bulk-downloads/2020/pas220.zip",
+          "committee": "C00345546"
+        },
+        "2022": {
+          "receipts": 1697229.23,
+          "spending": 1766116.9,
+          "individual": 612002.65,
+          "start": "2021-01-01",
+          "end": "2022-12-31",
+          "source": "https://www.fec.gov/files/bulk-downloads/2022/candidate_summary_2022.csv",
+          "corporate": 489500.0,
+          "corporateSource": "https://www.fec.gov/files/bulk-downloads/2022/pas222.zip",
+          "committee": "C00345546"
+        },
+        "2024": {
+          "receipts": 2450006.13,
+          "spending": 2462884.63,
+          "individual": 966214.09,
+          "start": "2023-01-01",
+          "end": "2024-12-31",
+          "source": "https://www.fec.gov/files/bulk-downloads/2024/candidate_summary_2024.csv",
+          "corporate": 699000.0,
+          "corporateSource": "https://www.fec.gov/files/bulk-downloads/2024/pas224.zip",
+          "committee": "C00345546"
+        }
+      },
+      "ptrReports": [
+        {
+          "id": "20035635",
+          "filed": "2026-10-12",
+          "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20035635.pdf"
+        },
+        {
+          "id": "20034977",
+          "filed": "2026-07-12",
+          "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20034977.pdf"
+        },
+        {
+          "id": "20034351",
+          "filed": "2026-04-15",
+          "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20034351.pdf"
+        },
+        {
+          "id": "20033814",
+          "filed": "2026-01-14",
+          "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20033814.pdf"
+        },
+        {
+          "id": "20032298",
+          "filed": "2025-10-16",
+          "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2025/20032298.pdf"
+        },
+        {
+          "id": "20030158",
+          "filed": "2025-04-15",
+          "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2025/20030158.pdf"
+        },
+        {
+          "id": "20026587",
+          "filed": "2025-01-14",
+          "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2025/20026587.pdf"
+        }
+      ]
+    },
+    "dan-newhouse": {
+      "cycles": {
+        "2020": {
+          "receipts": 1184750.4,
+          "spending": 1002461.07,
+          "individual": 499565.13,
+          "start": "2019-01-01",
+          "end": "2020-12-31",
+          "source": "https://www.fec.gov/files/bulk-downloads/2020/candidate_summary_2020.csv",
+          "corporate": 264250.0,
+          "corporateSource": "https://www.fec.gov/files/bulk-downloads/2020/pas220.zip",
+          "committee": "C00559393"
+        },
+        "2022": {
+          "receipts": 2148295.38,
+          "spending": 2433413.22,
+          "individual": 952089.92,
+          "start": "2021-01-01",
+          "end": "2022-12-31",
+          "source": "https://www.fec.gov/files/bulk-downloads/2022/candidate_summary_2022.csv",
+          "corporate": 409500.0,
+          "corporateSource": "https://www.fec.gov/files/bulk-downloads/2022/pas222.zip",
+          "committee": "C00559393"
+        },
+        "2024": {
+          "receipts": 2512738.99,
+          "spending": 2422532.6,
+          "individual": 989050.62,
+          "start": "2023-01-01",
+          "end": "2024-12-31",
+          "source": "https://www.fec.gov/files/bulk-downloads/2024/candidate_summary_2024.csv",
+          "corporate": 451564.0,
+          "corporateSource": "https://www.fec.gov/files/bulk-downloads/2024/pas224.zip",
+          "committee": "C00559393"
+        }
+      },
+      "ptrReports": [
+        {
+          "id": "20034998",
+          "filed": "2026-07-17",
+          "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20034998.pdf"
+        },
+        {
+          "id": "20033654",
+          "filed": "2026-01-15",
+          "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20033654.pdf"
+        },
+        {
+          "id": "20032091",
+          "filed": "2025-09-17",
+          "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2025/20032091.pdf"
+        },
+        {
+          "id": "20030292",
+          "filed": "2025-05-16",
+          "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2025/20030292.pdf"
+        }
+      ]
+    },
+    "pramila-jayapal": {
+      "cycles": {
+        "2020": {
+          "receipts": 2655142.94,
+          "spending": 1555769.06,
+          "individual": 2271953.07,
+          "start": "2019-01-01",
+          "end": "2020-12-31",
+          "source": "https://www.fec.gov/files/bulk-downloads/2020/candidate_summary_2020.csv",
+          "corporate": 1500.0,
+          "corporateSource": "https://www.fec.gov/files/bulk-downloads/2020/pas220.zip",
+          "committee": "C00605592"
+        },
+        "2022": {
+          "receipts": 2772436.29,
+          "spending": 2186228.76,
+          "individual": 2417812.07,
+          "start": "2021-01-01",
+          "end": "2022-12-31",
+          "source": "https://www.fec.gov/files/bulk-downloads/2022/candidate_summary_2022.csv",
+          "corporate": 1000.0,
+          "corporateSource": "https://www.fec.gov/files/bulk-downloads/2022/pas222.zip",
+          "committee": "C00605592"
+        },
+        "2024": {
+          "receipts": 2824206.25,
+          "spending": 3181301.88,
+          "individual": 2393461.1,
+          "start": "2023-01-01",
+          "end": "2024-12-31",
+          "source": "https://www.fec.gov/files/bulk-downloads/2024/candidate_summary_2024.csv",
+          "corporate": 11000.0,
+          "corporateSource": "https://www.fec.gov/files/bulk-downloads/2024/pas224.zip",
+          "committee": "C00605592"
+        }
+      },
+      "ptrReports": [
+        {
+          "id": "20034160",
+          "filed": "2026-03-15",
+          "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20034160.pdf"
+        }
+      ],
+      "outside": {
+        "cycle": 2026,
+        "entries": [
+          {
+            "id": "C90019514",
+            "name": "FUSE WASHINGTON",
+            "direction": "S",
+            "amount": 339.22
+          },
+          {
+            "id": "C00483693",
+            "name": "SIERRA CLUB INDEPENDENT ACTION",
+            "direction": "S",
+            "amount": 10.0
+          }
+        ]
+      }
+    },
+    "kim-schrier": {
+      "cycles": {
+        "2020": {
+          "receipts": 5452642.06,
+          "spending": 3809168.64,
+          "individual": 4468161.7,
+          "start": "2019-01-01",
+          "end": "2020-12-31",
+          "source": "https://www.fec.gov/files/bulk-downloads/2020/candidate_summary_2020.csv",
+          "corporate": 1.0,
+          "corporateSource": "https://www.fec.gov/files/bulk-downloads/2020/pas220.zip",
+          "committee": "C00652628"
+        },
+        "2022": {
+          "receipts": 9640767.33,
+          "spending": 11003511.0,
+          "individual": 7701485.5,
+          "start": "2021-01-01",
+          "end": "2022-12-31",
+          "source": "https://www.fec.gov/files/bulk-downloads/2022/candidate_summary_2022.csv",
+          "corporate": 5555.0,
+          "corporateSource": "https://www.fec.gov/files/bulk-downloads/2022/pas222.zip",
+          "committee": "C00652628"
+        },
+        "2024": {
+          "receipts": 6530378.69,
+          "spending": 5059145.56,
+          "individual": 5080931.14,
+          "start": "2023-01-01",
+          "end": "2024-12-31",
+          "source": "https://www.fec.gov/files/bulk-downloads/2024/candidate_summary_2024.csv",
+          "corporate": 26000.0,
+          "corporateSource": "https://www.fec.gov/files/bulk-downloads/2024/pas224.zip",
+          "committee": "C00652628"
+        }
+      },
+      "ptrReports": []
+    },
+    "adam-smith": {
+      "cycles": {
+        "2020": {
+          "receipts": 1327196.11,
+          "spending": 933144.97,
+          "individual": 550649.11,
+          "start": "2019-01-01",
+          "end": "2020-12-31",
+          "source": "https://www.fec.gov/files/bulk-downloads/2020/candidate_summary_2020.csv",
+          "corporate": 447350.0,
+          "corporateSource": "https://www.fec.gov/files/bulk-downloads/2020/pas220.zip",
+          "committee": "C00304709"
+        },
+        "2022": {
+          "receipts": 1386775.73,
+          "spending": 1378652.77,
+          "individual": 643008.87,
+          "start": "2021-01-01",
+          "end": "2022-12-31",
+          "source": "https://www.fec.gov/files/bulk-downloads/2022/candidate_summary_2022.csv",
+          "corporate": 427600.0,
+          "corporateSource": "https://www.fec.gov/files/bulk-downloads/2022/pas222.zip",
+          "committee": "C00304709"
+        },
+        "2024": {
+          "receipts": 1677915.88,
+          "spending": 1701113.83,
+          "individual": 961177.13,
+          "start": "2023-01-01",
+          "end": "2024-12-31",
+          "source": "https://www.fec.gov/files/bulk-downloads/2024/candidate_summary_2024.csv",
+          "corporate": 437750.0,
+          "corporateSource": "https://www.fec.gov/files/bulk-downloads/2024/pas224.zip",
+          "committee": "C00304709"
+        }
+      },
+      "ptrReports": [
+        {
+          "id": "20030868",
+          "filed": "2025-08-08",
+          "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2025/20030868.pdf"
+        }
+      ]
+    },
+    "marilyn-strickland": {
+      "cycles": {
+        "2022": {
+          "receipts": 1911259.96,
+          "spending": 1485333.24,
+          "individual": 1167243.37,
+          "start": "2021-01-01",
+          "end": "2022-12-31",
+          "source": "https://www.fec.gov/files/bulk-downloads/2022/candidate_summary_2022.csv",
+          "corporate": 318709.0,
+          "corporateSource": "https://www.fec.gov/files/bulk-downloads/2022/pas222.zip",
+          "committee": "C00732826"
+        },
+        "2024": {
+          "receipts": 2067308.22,
+          "spending": 1944672.74,
+          "individual": 1150466.21,
+          "start": "2023-01-01",
+          "end": "2024-12-31",
+          "source": "https://www.fec.gov/files/bulk-downloads/2024/candidate_summary_2024.csv",
+          "corporate": 426329.0,
+          "corporateSource": "https://www.fec.gov/files/bulk-downloads/2024/pas224.zip",
+          "committee": "C00732826"
+        },
+        "2020": {
+          "corporate": 89500.0,
+          "corporateSource": "https://www.fec.gov/files/bulk-downloads/2020/pas220.zip",
+          "committee": "C00732826"
+        }
+      },
+      "ptrReports": [],
+      "legislative": {
+        "congress": 119,
+        "sponsored": 31,
+        "enacted": 1,
+        "latestPassage": 0
+      }
+    },
+    "patty-murray": {
+      "cycles": {
+        "2022": {
+          "receipts": 16112355.03,
+          "spending": 19036980.2,
+          "individual": 11992151.63,
+          "start": "2021-01-01",
+          "end": "2022-12-31",
+          "source": "https://www.fec.gov/files/bulk-downloads/2022/candidate_summary_2022.csv",
+          "corporate": 1030981.0,
+          "corporateSource": "https://www.fec.gov/files/bulk-downloads/2022/pas222.zip",
+          "committee": "C00257642"
+        },
+        "2020": {
+          "corporate": 268000.0,
+          "corporateSource": "https://www.fec.gov/files/bulk-downloads/2020/pas220.zip",
+          "committee": "C00257642"
+        },
+        "2024": {
+          "corporate": 187000.0,
+          "corporateSource": "https://www.fec.gov/files/bulk-downloads/2024/pas224.zip",
+          "committee": "C00257642"
+        }
+      }
+    },
+    "marie-gluesenkamp-perez": {
+      "cycles": {
+        "2024": {
+          "receipts": 11856001.72,
+          "spending": 11895854.48,
+          "individual": 9323061.58,
+          "start": "2023-01-01",
+          "end": "2024-12-31",
+          "source": "https://www.fec.gov/files/bulk-downloads/2024/candidate_summary_2024.csv",
+          "corporate": 6670.0,
+          "corporateSource": "https://www.fec.gov/files/bulk-downloads/2024/pas224.zip",
+          "committee": "C00806174"
+        },
+        "2022": {
+          "corporate": 4160.0,
+          "corporateSource": "https://www.fec.gov/files/bulk-downloads/2022/pas222.zip",
+          "committee": "C00806174"
+        }
+      },
+      "ptrReports": [],
+      "legislative": {
+        "congress": 119,
+        "sponsored": 31,
+        "enacted": 0,
+        "latestPassage": 0
+      }
+    },
+    "maria-cantwell": {
+      "cycles": {
+        "2024": {
+          "receipts": 11147595.82,
+          "spending": 10726015.97,
+          "individual": 10134572.64,
+          "start": "2023-01-01",
+          "end": "2024-12-31",
+          "source": "https://www.fec.gov/files/bulk-downloads/2024/candidate_summary_2024.csv",
+          "corporate": 16800.0,
+          "corporateSource": "https://www.fec.gov/files/bulk-downloads/2024/pas224.zip",
+          "committee": "C00349506"
+        },
+        "2020": {
+          "corporate": 500.0,
+          "corporateSource": "https://www.fec.gov/files/bulk-downloads/2020/pas220.zip",
+          "committee": "C00349506"
+        },
+        "2022": {
+          "corporate": 2500.0,
+          "corporateSource": "https://www.fec.gov/files/bulk-downloads/2022/pas222.zip",
+          "committee": "C00349506"
+        }
+      }
+    },
+    "michael-baumgartner": {
+      "ptrReports": [],
+      "cycles": {
+        "2024": {
+          "corporate": 69000.0,
+          "corporateSource": "https://www.fec.gov/files/bulk-downloads/2024/pas224.zip",
+          "committee": "C00870758"
+        }
+      },
+      "legislative": {
+        "congress": 119,
+        "sponsored": 25,
+        "enacted": 0,
+        "latestPassage": 0
+      }
+    },
+    "emily-randall": {
+      "ptrReports": [
+        {
+          "id": "20026756",
+          "filed": "2025-02-11",
+          "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2025/20026756.pdf"
+        }
+      ],
+      "cycles": {
+        "2024": {
+          "corporate": 13300.0,
+          "corporateSource": "https://www.fec.gov/files/bulk-downloads/2024/pas224.zip",
+          "committee": "C00857094"
+        }
+      },
+      "legislative": {
+        "congress": 119,
+        "sponsored": 14,
+        "enacted": 1,
+        "latestPassage": 0
+      }
+    }
+  },
+  "summaryCycles": [],
+  "pacCycles": [
+    "2020",
+    "2022",
+    "2024"
+  ]
+}

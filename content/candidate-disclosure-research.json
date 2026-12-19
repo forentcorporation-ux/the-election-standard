@@ -1,0 +1,636 @@
+{
+  "members": {
+    "suzan-delbene": {
+      "annual": {
+        "year": 2025,
+        "filed": "2026-05-14",
+        "source": "https://disclosures-clerk.house.gov/public_disc/financial-pdfs/2025/10076133.pdf",
+        "assets": {
+          "count": 56,
+          "low": 31532056,
+          "high": 132430000
+        },
+        "liabilities": null,
+        "major": [
+          {
+            "name": "Columbia Pacific Income Fund II [HE]",
+            "low": 5000001,
+            "high": 25000000
+          },
+          {
+            "name": "Caprock PSP V [HE]",
+            "low": 1000001,
+            "high": 5000000
+          },
+          {
+            "name": "Caprock Real Estate Opportunities I LP [HE]",
+            "low": 1000001,
+            "high": 5000000
+          },
+          {
+            "name": "Cascade Private Capital Fund (CPEFX) [MF]",
+            "low": 1000001,
+            "high": 5000000
+          },
+          {
+            "name": "Fid GR Co Pool CL S [OT]",
+            "low": 1000001,
+            "high": 5000000
+          }
+        ]
+      },
+      "priorAnnual": {
+        "year": 2024,
+        "filed": "2025-05-15",
+        "source": "https://disclosures-clerk.house.gov/public_disc/financial-pdfs/2024/10066931.pdf",
+        "assets": {
+          "count": 53,
+          "low": 28934053,
+          "high": 112210000
+        },
+        "liabilities": null,
+        "major": [
+          {
+            "name": "Columbia Pacific Income Fund II [HE]",
+            "low": 5000001,
+            "high": 25000000
+          },
+          {
+            "name": "Fid GR Co Pool CL S [OT]",
+            "low": 1000001,
+            "high": 5000000
+          },
+          {
+            "name": "iShares Core S&P U.S. Growth ETF (IUSG) [EF]",
+            "low": 1000001,
+            "high": 5000000
+          },
+          {
+            "name": "iShares Core S&P U.S. Value ETF (IUSV) [EF]",
+            "low": 1000001,
+            "high": 5000000
+          },
+          {
+            "name": "Matthews Asia Dividend Fund Insti Class (MIPIX) [MF] JT",
+            "low": 1000001,
+            "high": 5000000
+          }
+        ]
+      }
+    },
+    "rick-larsen": {
+      "annual": {
+        "year": 2025,
+        "filed": "2026-05-13",
+        "source": "https://disclosures-clerk.house.gov/public_disc/financial-pdfs/2025/10075151.pdf",
+        "assets": null,
+        "liabilities": {
+          "count": 1,
+          "low": 250001,
+          "high": 500000
+        },
+        "major": []
+      },
+      "transactions": [
+        {
+          "asset": "Home Depot, Inc. (HD)",
+          "action": "Sale",
+          "date": "2026-10-08",
+          "low": 1001,
+          "high": 15000,
+          "filed": "2026-10-12",
+          "source": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20035635.pdf"
+        }
+      ],
+      "priorAnnual": {
+        "year": 2024,
+        "filed": "2025-07-14",
+        "source": "https://disclosures-clerk.house.gov/public_disc/financial-pdfs/2024/10066875.pdf",
+        "assets": null,
+        "liabilities": {
+          "count": 1,
+          "low": 250001,
+          "high": 500000
+        },
+        "major": []
+      }
+    },
+    "marie-gluesenkamp-perez": {
+      "annual": {
+        "year": 2025,
+        "filed": "2026-09-16",
+        "source": "https://disclosures-clerk.house.gov/public_disc/financial-pdfs/2025/10082762.pdf",
+        "assets": null,
+        "liabilities": {
+          "count": 2,
+          "low": 500002,
+          "high": 1000000
+        },
+        "major": []
+      },
+      "priorAnnual": {
+        "year": 2024,
+        "filed": "2025-05-05",
+        "source": "https://disclosures-clerk.house.gov/public_disc/financial-pdfs/2024/10067183.pdf",
+        "assets": {
+          "count": 1,
+          "low": 50001,
+          "high": 100000
+        },
+        "liabilities": {
+          "count": 2,
+          "low": 500002,
+          "high": 1000000
+        },
+        "major": [
+          {
+            "name": "Dean's Car Care Inc [OL]",
+            "low": 50001,
+            "high": 100000
+          }
+        ]
+      }
+    },
+    "dan-newhouse": {
+      "annual": {
+        "year": 2025,
+        "filed": "2026-05-15",
+        "source": "https://disclosures-clerk.house.gov/public_disc/financial-pdfs/2025/10078107.pdf",
+        "assets": {
+          "count": 8,
+          "low": 6054008,
+          "high": 27160000
+        },
+        "liabilities": {
+          "count": 4,
+          "low": 1525003,
+          "high": 6065000
+        },
+        "major": [
+          {
+            "name": "Cottonwood Estates, 84% Interest [FA]",
+            "low": 5000001,
+            "high": 25000000
+          },
+          {
+            "name": "Newhouse Farms, 69% Interest [FA]",
+            "low": 500001,
+            "high": 1000000
+          },
+          {
+            "name": "Prudential Fixed Annuity 7 year [FN]",
+            "low": 500001,
+            "high": 1000000
+          },
+          {
+            "name": "Ameris Bank Account [BA]",
+            "low": 50001,
+            "high": 100000
+          },
+          {
+            "name": "Congressional Federal Credit Union [BA]",
+            "low": 1001,
+            "high": 15000
+          }
+        ]
+      },
+      "transactions": [
+        {
+          "asset": "CSX Corporation (CSX)",
+          "action": "Sale",
+          "date": "2026-07-10",
+          "low": 1001,
+          "high": 15000,
+          "filed": "2026-07-17",
+          "source": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20034998.pdf"
+        },
+        {
+          "asset": "Duke Energy Corporation (DUK)",
+          "action": "Purchase",
+          "date": "2026-07-10",
+          "low": 1001,
+          "high": 15000,
+          "filed": "2026-07-17",
+          "source": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20034998.pdf"
+        },
+        {
+          "asset": "Palo Alto Networks, Inc. (PANW)",
+          "action": "Sale",
+          "date": "2026-07-10",
+          "low": 1001,
+          "high": 15000,
+          "filed": "2026-07-17",
+          "source": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20034998.pdf"
+        },
+        {
+          "asset": "Palo Alto Networks, Inc. (PANW)",
+          "action": "Purchase",
+          "date": "2025-12-11",
+          "low": 1001,
+          "high": 15000,
+          "filed": "2026-01-15",
+          "source": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20033654.pdf"
+        },
+        {
+          "asset": "T-Mobile US, Inc. (TMUS)",
+          "action": "Purchase",
+          "date": "2025-12-11",
+          "low": 1001,
+          "high": 15000,
+          "filed": "2026-01-15",
+          "source": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20033654.pdf"
+        },
+        {
+          "asset": "AMETEK, Inc. (AME)",
+          "action": "Purchase",
+          "date": "2025-08-18",
+          "low": 1001,
+          "high": 15000,
+          "filed": "2025-09-17",
+          "source": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2025/20032091.pdf"
+        },
+        {
+          "asset": "AT&T Inc. (T)",
+          "action": "Sale",
+          "date": "2025-04-11",
+          "low": 1001,
+          "high": 15000,
+          "filed": "2025-05-16",
+          "source": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2025/20030292.pdf"
+        },
+        {
+          "asset": "Evergy, Inc. (EVRG)",
+          "action": "Sale",
+          "date": "2025-04-11",
+          "low": 1001,
+          "high": 15000,
+          "filed": "2025-05-16",
+          "source": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2025/20030292.pdf"
+        },
+        {
+          "asset": "Fiserv, Inc. Common Stock (FI)",
+          "action": "Sale",
+          "date": "2025-04-11",
+          "low": 1001,
+          "high": 15000,
+          "filed": "2025-05-16",
+          "source": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2025/20030292.pdf"
+        },
+        {
+          "asset": "NiSource Inc Common Stock (NI)",
+          "action": "Sale",
+          "date": "2025-04-11",
+          "low": 1001,
+          "high": 15000,
+          "filed": "2025-05-16",
+          "source": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2025/20030292.pdf"
+        },
+        {
+          "asset": "Pepsico, Inc. (PEP)",
+          "action": "Sale",
+          "date": "2025-04-11",
+          "low": 1001,
+          "high": 15000,
+          "filed": "2025-05-16",
+          "source": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2025/20030292.pdf"
+        },
+        {
+          "asset": "Visa Inc. (V)",
+          "action": "Sale",
+          "date": "2025-04-11",
+          "low": 1001,
+          "high": 15000,
+          "filed": "2025-05-16",
+          "source": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2025/20030292.pdf"
+        }
+      ],
+      "priorAnnual": {
+        "year": 2024,
+        "filed": "2025-05-14",
+        "source": "https://disclosures-clerk.house.gov/public_disc/financial-pdfs/2024/10067441.pdf",
+        "assets": {
+          "count": 6,
+          "low": 5553006,
+          "high": 26145000
+        },
+        "liabilities": {
+          "count": 3,
+          "low": 1510002,
+          "high": 6015000
+        },
+        "major": [
+          {
+            "name": "Cottonwood Estates, 84% Interest [FA]",
+            "low": 5000001,
+            "high": 25000000
+          },
+          {
+            "name": "Newhouse Farms, 69% Interest [FA]",
+            "low": 500001,
+            "high": 1000000
+          },
+          {
+            "name": "Ameris Bank Account [BA]",
+            "low": 50001,
+            "high": 100000
+          },
+          {
+            "name": "Congressional Federal Credit Union [BA]",
+            "low": 1001,
+            "high": 15000
+          },
+          {
+            "name": "Congressional Federal Credit Union [BA]",
+            "low": 1001,
+            "high": 15000
+          }
+        ]
+      }
+    },
+    "michael-baumgartner": {
+      "annual": {
+        "year": 2025,
+        "filed": "2026-09-04",
+        "source": "https://disclosures-clerk.house.gov/public_disc/financial-pdfs/2025/10082778.pdf",
+        "assets": {
+          "count": 3,
+          "low": 52003,
+          "high": 130000
+        },
+        "liabilities": {
+          "count": 1,
+          "low": 100001,
+          "high": 250000
+        },
+        "major": [
+          {
+            "name": "Public Employees' Retirement System Plan 2 [DB]",
+            "low": 50001,
+            "high": 100000
+          },
+          {
+            "name": "Bank of America account [BA]",
+            "low": 1001,
+            "high": 15000
+          },
+          {
+            "name": "NatWest Bank account [BA]",
+            "low": 1001,
+            "high": 15000
+          }
+        ]
+      }
+    },
+    "emily-randall": {
+      "annual": {
+        "year": 2025,
+        "filed": "2026-08-13",
+        "source": "https://disclosures-clerk.house.gov/public_disc/financial-pdfs/2025/10076237.pdf",
+        "assets": {
+          "count": 2,
+          "low": 2002,
+          "high": 30000
+        },
+        "liabilities": {
+          "count": 1,
+          "low": 250001,
+          "high": 500000
+        },
+        "major": [
+          {
+            "name": "Kitsap Credit Union - Savings (Randall) [BA]",
+            "low": 1001,
+            "high": 15000
+          },
+          {
+            "name": "Principal Bank - IRA Traditional [IH]",
+            "low": 1001,
+            "high": 15000
+          }
+        ]
+      },
+      "transactions": [
+        {
+          "asset": "Pepsico, Inc. (PEP)",
+          "action": "Sale",
+          "date": "2025-01-06",
+          "low": 1001,
+          "high": 15000,
+          "filed": "2025-02-11",
+          "source": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2025/20026756.pdf"
+        },
+        {
+          "asset": "Procter & Gamble Company (PG)",
+          "action": "Sale",
+          "date": "2025-01-06",
+          "low": 1001,
+          "high": 15000,
+          "filed": "2025-02-11",
+          "source": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2025/20026756.pdf"
+        }
+      ]
+    },
+    "pramila-jayapal": {
+      "annual": {
+        "year": 2025,
+        "filed": "2026-05-14",
+        "source": "https://disclosures-clerk.house.gov/public_disc/financial-pdfs/2025/10076844.pdf",
+        "assets": null,
+        "liabilities": {
+          "count": 2,
+          "low": 1250002,
+          "high": 5500000
+        },
+        "major": []
+      },
+      "transactions": [
+        {
+          "asset": "Newell Brands Inc. (NWL)",
+          "action": "Sale",
+          "date": "2023-10-31",
+          "low": 1001,
+          "high": 15000,
+          "filed": "2026-03-15",
+          "source": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20034160.pdf"
+        }
+      ],
+      "priorAnnual": {
+        "year": 2024,
+        "filed": "2025-05-14",
+        "source": "https://disclosures-clerk.house.gov/public_disc/financial-pdfs/2024/10067187.pdf",
+        "assets": null,
+        "liabilities": {
+          "count": 2,
+          "low": 1250002,
+          "high": 5500000
+        },
+        "major": []
+      }
+    },
+    "adam-smith": {
+      "annual": {
+        "year": 2025,
+        "filed": "2026-04-14",
+        "source": "https://disclosures-clerk.house.gov/public_disc/financial-pdfs/2025/10075631.pdf",
+        "assets": {
+          "count": 4,
+          "low": 201004,
+          "high": 465000
+        },
+        "liabilities": {
+          "count": 1,
+          "low": 50001,
+          "high": 100000
+        },
+        "major": [
+          {
+            "name": "Vanguard 500 Index Fund Adm. [MF]",
+            "low": 100001,
+            "high": 250000
+          },
+          {
+            "name": "USAA Performance First Savings Account [BA]",
+            "low": 50001,
+            "high": 100000
+          },
+          {
+            "name": "Washington State Retirement Account [OT]",
+            "low": 50001,
+            "high": 100000
+          },
+          {
+            "name": "Chase Checking Account [BA]",
+            "low": 1001,
+            "high": 15000
+          }
+        ]
+      },
+      "transactions": [
+        {
+          "asset": "ABB LTD SPONS ADR (ABBNY)",
+          "action": "Sale",
+          "date": "2025-08-08",
+          "low": 1001,
+          "high": 15000,
+          "filed": "2025-08-08",
+          "source": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2025/20030868.pdf"
+        },
+        {
+          "asset": "Newmont Corporation (NEM)",
+          "action": "Sale",
+          "date": "2025-08-08",
+          "low": 1001,
+          "high": 15000,
+          "filed": "2025-08-08",
+          "source": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2025/20030868.pdf"
+        },
+        {
+          "asset": "Procter & Gamble Company (PG)",
+          "action": "Sale",
+          "date": "2025-08-08",
+          "low": 1001,
+          "high": 15000,
+          "filed": "2025-08-08",
+          "source": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2025/20030868.pdf"
+        },
+        {
+          "asset": "Walt Disney Company (DIS)",
+          "action": "Sale",
+          "date": "2025-08-08",
+          "low": 1001,
+          "high": 15000,
+          "filed": "2025-08-08",
+          "source": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2025/20030868.pdf"
+        }
+      ],
+      "priorAnnual": {
+        "year": 2024,
+        "filed": "2025-04-20",
+        "source": "https://disclosures-clerk.house.gov/public_disc/financial-pdfs/2024/10066320.pdf",
+        "assets": {
+          "count": 6,
+          "low": 230006,
+          "high": 551000
+        },
+        "liabilities": {
+          "count": 1,
+          "low": 100001,
+          "high": 250000
+        },
+        "major": [
+          {
+            "name": "Vanguard 500 Index Fund Adm. [MF]",
+            "low": 100001,
+            "high": 250000
+          },
+          {
+            "name": "USAA Performance First Savings Account [BA]",
+            "low": 50001,
+            "high": 100000
+          },
+          {
+            "name": "Washington State Retirement Account [OT]",
+            "low": 50001,
+            "high": 100000
+          },
+          {
+            "name": "Chase Checking Account [BA]",
+            "low": 15001,
+            "high": 50000
+          },
+          {
+            "name": "USAA Checking Account [BA]",
+            "low": 15001,
+            "high": 50000
+          }
+        ]
+      }
+    },
+    "marilyn-strickland": {
+      "annual": {
+        "year": 2025,
+        "filed": "2026-09-09",
+        "source": "https://disclosures-clerk.house.gov/public_disc/financial-pdfs/2025/10076603.pdf",
+        "assets": null,
+        "liabilities": {
+          "count": 1,
+          "low": 250001,
+          "high": 500000
+        },
+        "major": []
+      },
+      "priorAnnual": {
+        "year": 2024,
+        "filed": "2025-09-04",
+        "source": "https://disclosures-clerk.house.gov/public_disc/financial-pdfs/2024/10068257.pdf",
+        "assets": {
+          "count": 3,
+          "low": 351003,
+          "high": 765000
+        },
+        "liabilities": {
+          "count": 1,
+          "low": 250001,
+          "high": 500000
+        },
+        "major": [
+          {
+            "name": "Key Bank accounts [BA]",
+            "low": 250001,
+            "high": 500000
+          },
+          {
+            "name": "Banner Bank Account [BA]",
+            "low": 100001,
+            "high": 250000
+          },
+          {
+            "name": "Standard Life Insurance [WU]",
+            "low": 1001,
+            "high": 15000
+          }
+        ]
+      }
+    }
+  }
+}

@@ -20,6 +20,7 @@ on:
       - '.github/workflows/candidate-refresh.yml'
       - 'scripts/refresh-candidate-data.py'
       - 'scripts/refresh-candidate-donors.py'
+      - 'scripts/refresh-candidate-research.py'
 
 permissions:
   contents: write
@@ -66,13 +67,20 @@ jobs:
             args+=(--pac)
           fi
           if [[ "$DRY_RUN" == 'true' ]]; then args+=(--dry-run); fi
-          python scripts/refresh-candidate-data.py "${args[@]}"
+          rc=0
+          python scripts/refresh-candidate-data.py "${args[@]}" || rc=1
+          extra=()
+          if [[ "$FORCE_PACS" == 'true' || "$(date -u +%u)" == '7' ]]; then extra+=(--weekly); fi
+          if [[ "$GITHUB_EVENT_NAME" == 'push' ]]; then extra+=(--bootstrap); fi
+          if [[ "$DRY_RUN" == 'true' ]]; then extra+=(--dry-run); fi
+          python scripts/refresh-candidate-research.py "${extra[@]}" || rc=1
+          exit "$rc"
       - name: Detect meaningful changes
         id: changes
         shell: bash
         run: |
           set -euo pipefail
-          files=(content/candidate-finance.json content/candidate-recent-votes.json content/candidate-legislation.json content/candidate-filing-index.json)
+          files=(content/candidate-finance.json content/candidate-recent-votes.json content/candidate-legislation.json content/candidate-filing-index.json content/candidate-research.json content/candidate-roll-archive.json)
           if git diff --quiet -- "${files[@]}"; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
             echo "No snapshot changes. No commit or Cloudflare deploy." >> "$GITHUB_STEP_SUMMARY"
@@ -93,7 +101,7 @@ jobs:
           set -euo pipefail
           git config user.name "the-election-standard-data[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add -- content/candidate-finance.json content/candidate-recent-votes.json content/candidate-legislation.json content/candidate-filing-index.json
+          git add -- content/candidate-finance.json content/candidate-recent-votes.json content/candidate-legislation.json content/candidate-filing-index.json content/candidate-research.json content/candidate-roll-archive.json
           git diff --cached --quiet && exit 0
           git commit -m "Refresh verified Washington candidate snapshots"
           # Non-forced push: concurrent editorial changes stop publication.

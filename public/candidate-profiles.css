@@ -184,3 +184,53 @@
  .candidate-person-hero.has-disclosure-indicator{grid-template-areas:"portrait identity" "disclosures disclosures" "stats stats" "links links"}
  .candidate-disclosure-indicator strong{font-size:.88rem}
 }
+
+/* Expanded research dashboard and accessible controls */
+.candidate-page [hidden]{display:none!important}
+.candidate-section-nav{position:sticky;top:70px;z-index:12;flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;scrollbar-width:thin;background:#172235;color:#f1f5ff;box-shadow:0 6px 16px #0003;}
+.candidate-panel,.research-subsection{scroll-margin-top:140px}
+.research-subsection{padding:22px 0;border-top:1px solid #7c89954d;margin-top:20px;min-width:0}
+.research-subsection:first-child{margin-top:0;padding-top:0;border-top:0}
+.research-subsection h3{font-size:1.26rem;margin:0 0 8px}
+.research-subsection h4{font-size:1.05rem;margin:19px 0 8px}
+.research-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,164px),1fr));gap:12px;margin:14px 0}
+.research-metrics>div{min-width:0;padding:14px;border:1px solid #8298b064;border-radius:11px;background:#819dc010}
+.research-metrics small,.research-metrics span{display:block;font-size:.79rem;line-height:1.45;overflow-wrap:anywhere}
+.research-metrics strong{display:block;font-size:clamp(1.15rem,2.4vw,1.7rem);font-variant-numeric:tabular-nums;margin:8px 0;line-height:1.2;overflow-wrap:anywhere}
+.research-hero-metrics{display:block}
+.research-hero-metrics>.research-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:0;margin:0;padding:0;gap:9px}
+.research-hero-metrics>.research-metrics>div{padding:12px}
+.research-hero-metrics strong{white-space:normal;overflow-wrap:anywhere;font-size:clamp(1rem,2.15vw,1.6rem)}
+.research-controls{display:flex;flex-wrap:wrap;align-items:end;gap:12px;margin:16px 0}
+.research-controls label{display:grid;flex:1 1 140px;gap:5px;min-width:0;font-size:.82rem;font-weight:650}
+.research-controls input,.research-controls select,.candidate-page button[data-full-more]{min-width:0;width:100%;padding:10px;border:1px solid #8193aa99;border-radius:7px;background:#1c2b40;color:#f1f5ff;font:inherit}
+.research-controls input::placeholder{color:#c1cad9}
+.research-controls p{flex-basis:100%;margin:0}
+.research-history-chart{display:grid;gap:11px;margin:24px 0 8px}
+.research-history-chart>div{display:grid;grid-template-columns:3.2rem minmax(0,1fr) minmax(7ch,auto);align-items:center;gap:10px;font-size:.85rem}
+.research-history-bar{display:block;height:11px;background:#8496ad33;border-radius:5px;overflow:hidden}
+.research-history-bar i{height:100%;display:block;background:#549bdc;border-radius:5px}
+.research-map{margin-top:15px;padding:12px;border:1px solid #8193aa66;border-radius:10px}
+.research-map svg{display:block;width:100%;height:auto;max-height:420px}
+.research-map svg path{cursor:pointer;transition:stroke .15s}
+.research-map svg path:hover,.research-map svg path:focus-visible,.research-map svg path[aria-pressed=true]{stroke:#ffb84b;stroke-width:2.5;outline:none}
+.research-map p{margin:.6rem 0 0;font-weight:650}
+.district-research-map{display:block;width:100%;max-width:490px;height:auto;margin:10px 0}
+.research-subsection details{margin:12px 0;border:1px solid #8193aa55;border-radius:8px;padding:10px}
+.research-subsection summary{cursor:pointer;font-weight:650;font-size:.9rem}
+.research-subsection td details{margin:0}
+.research-vote{border:1px solid #8193aa55;border-radius:9px;padding:12px;margin:8px 0;overflow-wrap:anywhere}
+.research-vote h4{margin:8px 0 4px}
+.research-vote p{margin:4px 0;font-size:.87rem}
+.research-vote-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.research-vote-choice{border-radius:6px;background:#819dc024;padding:4px 8px;font-size:.85rem}
+.candidate-page button[data-full-more]{width:auto;cursor:pointer;margin:12px 0}
+.research-compare-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.research-compare-card{min-width:0;padding:16px;border:1px solid #8193aa66;border-radius:10px;overflow-wrap:anywhere}
+.research-compare-card img{object-fit:cover;border-radius:8px}
+.research-compare-card h3{margin:6px 0;font-size:1.15rem}
+.research-compare-card p{font-size:.85rem;margin:5px 0 12px}
+.research-compare-card dt{border-top:1px solid #8193aa55;padding-top:10px;font-size:.8rem}
+.research-compare-card dd{font-weight:650;margin:3px 0 10px}
+@media(max-width:720px){.candidate-section-nav{top:55px;padding:6px;gap:4px}.candidate-panel,.research-subsection{scroll-margin-top:120px}.research-hero-metrics>.research-metrics{gap:6px}.research-hero-metrics>.research-metrics>div{padding:8px}.research-hero-metrics small,.research-hero-metrics span{font-size:.69rem}.research-hero-metrics strong{font-size:clamp(.87rem,3.4vw,1.25rem)}.research-metrics{gap:8px}.research-metrics>div{padding:10px}.research-controls{gap:8px}.research-compare-grid{gap:7px}.research-compare-card{padding:10px}.research-compare-card h3{font-size:1rem}.research-compare-card dd{font-size:.84rem}.research-history-chart>div{font-size:.77rem}.research-subsection{padding:18px 0}}
+.research-links{display:flex;flex-wrap:wrap;gap:7px 13px;margin:0 0 18px;padding:10px;border:1px solid #8193aa55;border-radius:9px;font-size:.83rem}

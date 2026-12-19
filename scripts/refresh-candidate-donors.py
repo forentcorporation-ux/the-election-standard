@@ -23,7 +23,7 @@ def ziprows(path):
   with z.open(member) as f:
    for raw in f:
     yield raw.decode('utf-8',errors='replace').rstrip('\r\n').split('|')
-def refund_totals(oth,roster):
+def refund_totals(oth,roster,cycle=2026):
  # Campaign-reported committee refunds from the same processed FEC cycle.
  # Match filer and recipient IDs, keep distinct transaction IDs, and apply
  # signed corrections. Skip unmatched IDs; never offset another donor's gift.
@@ -45,12 +45,12 @@ def refund_totals(oth,roster):
   if r[5]!='22Z' or r[18].strip():continue
   try:
    date=dt.datetime.strptime(r[13],'%m%d%Y').date()
-   if dt.date(2025,1,1)<=date<=dt.date(2026,12,31):
+   if dt.date(cycle-1,1,1)<=date<=dt.date(cycle,12,31):
     sums[targets[r[0]]][r[15]]+=Decimal(r[14])
   except (ValueError,ArithmeticError):continue
  return sums
 
-def aggregate(pas,cm,roster,oth):
+def aggregate(pas,cm,roster,oth,cycle=2026):
  committees={r[0]:r for r in ziprows(cm) if len(r)>=14}
  # PAS2 contains processed donor-side transaction records. Limit to direct
  # contribution code 24K, matched destination candidate AND principal committee.
@@ -70,10 +70,10 @@ def aggregate(pas,cm,roster,oth):
   if r[5]!='24K' or r[19].strip():continue
   try:
    date=dt.datetime.strptime(r[13],'%m%d%Y').date()
-   if not dt.date(2025,1,1)<=date<=dt.date(2026,12,31):continue
+   if not dt.date(cycle-1,1,1)<=date<=dt.date(cycle,12,31):continue
    sums[slug][r[0]]+=Decimal(r[14])
   except (ValueError,ArithmeticError):continue
- refunds=refund_totals(oth,roster)
+ refunds=refund_totals(oth,roster,cycle)
  result={}
  for slug,committee in roster.values():
   rows=[]

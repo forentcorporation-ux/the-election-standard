@@ -1,0 +1,437 @@
+{
+  "reviewed": "2026-12-18",
+  "members": {
+    "suzan-delbene": {
+      "contact": "https://delbene.house.gov/contact/",
+      "source": "https://delbene.house.gov/contact/offices.htm",
+      "dc": {
+        "city": "Washington, D.C.",
+        "address": [
+          "2311 Rayburn House Office Building",
+          "Washington, DC 20515"
+        ],
+        "phone": "202-225-6311"
+      },
+      "local": [
+        {
+          "city": "Bellevue",
+          "address": [
+            "520 112th Ave NE, Suite 400-C",
+            "Bellevue, WA 98004"
+          ],
+          "phone": "425-485-0085"
+        }
+      ],
+      "casework": "https://delbene.house.gov/forms/casework"
+    },
+    "rick-larsen": {
+      "contact": "https://larsen.house.gov/contact/opinions.htm",
+      "source": "https://larsen.house.gov/contact/offices.htm",
+      "dc": {
+        "city": "Washington, D.C.",
+        "address": [
+          "2163 Rayburn House Office Building",
+          "Washington, DC 20515"
+        ],
+        "phone": "202-225-2605"
+      },
+      "local": [
+        {
+          "city": "Everett",
+          "address": [
+            "2930 Wetmore Avenue, Suite 9F",
+            "Everett, WA 98201"
+          ],
+          "phone": "425-252-3188"
+        },
+        {
+          "city": "Bellingham",
+          "address": [
+            "119 N Commercial Street, Suite 275",
+            "Bellingham, WA 98225"
+          ],
+          "phone": "360-733-4500"
+        }
+      ],
+      "casework": "https://larsen.house.gov/helping-you/help-with-a-federal-agency.htm"
+    },
+    "marie-gluesenkamp-perez": {
+      "contact": "https://gluesenkampperez.house.gov/contact",
+      "source": "https://gluesenkampperez.house.gov/resources/press",
+      "dc": {
+        "city": "Washington, D.C.",
+        "address": [
+          "1431 Longworth House Office Building",
+          "Washington, DC 20515"
+        ],
+        "phone": "202-225-3536"
+      },
+      "local": [
+        {
+          "city": "Vancouver",
+          "address": [
+            "1053 Officers Row",
+            "Vancouver, WA 98661"
+          ],
+          "phone": "360-695-6292"
+        },
+        {
+          "city": "Kelso",
+          "address": [
+            "308 S Pacific Ave, Suite B",
+            "Kelso, WA 98626"
+          ]
+        }
+      ]
+    },
+    "dan-newhouse": {
+      "contact": "https://newhouse.house.gov/contact",
+      "source": "https://newhouse.house.gov/contact/offices",
+      "dc": {
+        "city": "Washington, D.C.",
+        "address": [
+          "460 Cannon House Office Building",
+          "Washington, DC 20515"
+        ],
+        "phone": "202-225-5816"
+      },
+      "local": [
+        {
+          "city": "Richland",
+          "address": [
+            "3100 George Washington Way, #130",
+            "Richland, WA 99354"
+          ],
+          "phone": "509-713-7374"
+        },
+        {
+          "city": "Yakima",
+          "address": [
+            "402 E Yakima Ave, Suite 1000",
+            "Yakima, WA 98901"
+          ],
+          "phone": "509-452-3243"
+        },
+        {
+          "city": "Grand Coulee",
+          "address": [
+            "PO Box 135 (mailing address)",
+            "Grand Coulee, WA 99133"
+          ]
+        }
+      ],
+      "casework": "https://newhouse.house.gov/services/help-federal-agency"
+    },
+    "michael-baumgartner": {
+      "contact": "https://baumgartner.house.gov/contact/email-me/",
+      "source": "https://baumgartner.house.gov/contact/office-locations/",
+      "dc": {
+        "city": "Washington, D.C.",
+        "address": [
+          "124 Cannon House Office Building",
+          "Washington, DC 20515"
+        ],
+        "phone": "202-225-2006"
+      },
+      "local": [
+        {
+          "city": "Spokane",
+          "address": [
+            "528 E Spokane Falls Blvd, #115",
+            "Spokane, WA 99202"
+          ],
+          "phone": "509-353-2374"
+        },
+        {
+          "city": "Spokane Valley",
+          "address": [
+            "5813 E 4th Ave",
+            "Spokane Valley, WA 99212"
+          ],
+          "phone": "509-353-2374"
+        },
+        {
+          "city": "Colville",
+          "address": [
+            "555 S Main St",
+            "Colville, WA 99114"
+          ],
+          "phone": "509-353-2374"
+        }
+      ]
+    },
+    "emily-randall": {
+      "contact": "https://randall.house.gov/contact/email-me",
+      "source": "https://randall.house.gov/contact/office-locations",
+      "dc": {
+        "city": "Washington, D.C.",
+        "address": [
+          "1531 Longworth House Office Building",
+          "Washington, DC 20515"
+        ],
+        "phone": "202-225-5916"
+      },
+      "local": [
+        {
+          "city": "Bremerton",
+          "address": [
+            "345 6th St, Suite 500",
+            "Bremerton, WA 98337"
+          ],
+          "phone": "360-373-9725"
+        },
+        {
+          "city": "Tacoma",
+          "address": [
+            "1102 A St, Suite 326",
+            "Tacoma, WA 98402"
+          ],
+          "phone": "253-272-3515"
+        }
+      ],
+      "casework": "https://randall.house.gov/services/help-federal-agency"
+    },
+    "pramila-jayapal": {
+      "contact": "https://jayapal.house.gov/Contact/",
+      "source": "https://jayapal.house.gov/contact/offices/",
+      "dc": {
+        "city": "Washington, D.C.",
+        "address": [
+          "2346 Rayburn House Office Building",
+          "Washington, DC 20515"
+        ],
+        "phone": "202-225-3106"
+      },
+      "local": [
+        {
+          "city": "Seattle",
+          "address": [
+            "2033 6th Ave, Suite 1011",
+            "Seattle, WA 98121"
+          ],
+          "phone": "206-674-0040"
+        }
+      ],
+      "casework": "https://jayapal.house.gov/services/help-with-a-federal-agency/"
+    },
+    "kim-schrier": {
+      "contact": "https://schrier.house.gov/contact",
+      "source": "https://schrier.house.gov/contact/offices",
+      "dc": {
+        "city": "Washington, D.C.",
+        "address": [
+          "2055 Rayburn House Office Building",
+          "Washington, DC 20515"
+        ],
+        "phone": "202-225-7761"
+      },
+      "local": [
+        {
+          "city": "Issaquah",
+          "address": [
+            "22500 SE 64th Pl, Suite 226",
+            "Issaquah, WA 98027"
+          ],
+          "phone": "425-657-1001"
+        },
+        {
+          "city": "Wenatchee",
+          "address": [
+            "301 Yakima Street, Suite 329",
+            "Wenatchee, WA 98801"
+          ],
+          "phone": "509-850-5340"
+        }
+      ],
+      "casework": "https://schrier.house.gov/services/help-federal-agency",
+      "dcNote": "Room shown by the member's office page; confirm before visiting."
+    },
+    "adam-smith": {
+      "contact": "https://adamsmith.house.gov/contact/email-me",
+      "source": "https://adamsmith.house.gov/contact/offices",
+      "dc": {
+        "city": "Washington, D.C.",
+        "address": [
+          "2264 Rayburn House Office Building",
+          "Washington, DC 20515"
+        ],
+        "phone": "202-225-8901"
+      },
+      "local": [
+        {
+          "city": "Kent",
+          "address": [
+            "6811 S 204th Street, Suite 360",
+            "Kent, WA 98032"
+          ],
+          "phone": "425-793-5180"
+        }
+      ],
+      "casework": "https://adamsmith.house.gov/services/help-federal-agency"
+    },
+    "marilyn-strickland": {
+      "contact": "https://strickland.house.gov/contact/",
+      "source": "https://strickland.house.gov/offices/",
+      "dc": {
+        "city": "Washington, D.C.",
+        "address": [
+          "1201 Longworth House Office Building",
+          "Washington, DC 20515"
+        ],
+        "phone": "202-225-9740"
+      },
+      "local": [
+        {
+          "city": "Lacey",
+          "address": [
+            "420 College St SE, Suite 3000",
+            "Lacey, WA 98503"
+          ],
+          "phone": "360-459-8514"
+        },
+        {
+          "city": "Lakewood",
+          "address": [
+            "6000 Main Street SW, Suite 3B",
+            "Lakewood, WA 98499"
+          ],
+          "phone": "360-459-8514"
+        }
+      ],
+      "casework": "https://strickland.house.gov/services/help-federal-agency/",
+      "dcNote": "Room shown by the member's office page; confirm before visiting."
+    },
+    "maria-cantwell": {
+      "contact": "https://www.cantwell.senate.gov/contact/email",
+      "source": "https://www.cantwell.senate.gov/contact/locations",
+      "dc": {
+        "city": "Washington, D.C.",
+        "address": [
+          "511 Hart Senate Office Building",
+          "Washington, DC 20510"
+        ],
+        "phone": "202-224-3441"
+      },
+      "local": [
+        {
+          "city": "Seattle",
+          "address": [
+            "915 Second Avenue, Suite 3206",
+            "Seattle, WA 98174"
+          ],
+          "phone": "206-220-6400"
+        },
+        {
+          "city": "Spokane",
+          "address": [
+            "920 W Riverside Avenue, Suite 697",
+            "Spokane, WA 99201"
+          ],
+          "phone": "509-353-2507"
+        },
+        {
+          "city": "Tacoma",
+          "address": [
+            "950 Pacific Avenue, Suite 615",
+            "Tacoma, WA 98402"
+          ],
+          "phone": "253-572-2281"
+        },
+        {
+          "city": "Everett",
+          "address": [
+            "2930 Wetmore Avenue, Suite 9B",
+            "Everett, WA 98201"
+          ],
+          "phone": "425-303-0114"
+        },
+        {
+          "city": "Vancouver",
+          "address": [
+            "1313 Officers Row",
+            "Vancouver, WA 98661"
+          ],
+          "phone": "360-696-7838"
+        },
+        {
+          "city": "Richland",
+          "address": [
+            "825 Jadwin Avenue, Suite 206",
+            "Richland, WA 99352"
+          ],
+          "phone": "509-946-8106"
+        }
+      ]
+    },
+    "patty-murray": {
+      "contact": "https://www.murray.senate.gov/write-to-patty/",
+      "source": "https://www.murray.senate.gov/office-locations/",
+      "dc": {
+        "city": "Washington, D.C.",
+        "address": [
+          "154 Russell Senate Office Building",
+          "Washington, DC 20510"
+        ],
+        "phone": "202-224-2621"
+      },
+      "local": [
+        {
+          "city": "Seattle",
+          "address": [
+            "915 2nd Avenue, 2988 Jackson Federal Building",
+            "Seattle, WA 98174"
+          ],
+          "phone": "206-553-5545"
+        },
+        {
+          "city": "Everett",
+          "address": [
+            "2930 Wetmore Avenue, Suite 9D",
+            "Everett, WA 98201"
+          ],
+          "phone": "425-259-6515"
+        },
+        {
+          "city": "Spokane",
+          "address": [
+            "920 W Riverside Ave, Suite 485",
+            "Spokane, WA 99201"
+          ],
+          "phone": "509-624-9515"
+        },
+        {
+          "city": "Tacoma",
+          "address": [
+            "1301 A Street, Suite 213",
+            "Tacoma, WA 98402"
+          ],
+          "phone": "253-572-3636"
+        },
+        {
+          "city": "Vancouver",
+          "address": [
+            "1323 Officer's Row, The Marshall House",
+            "Vancouver, WA 98661"
+          ],
+          "phone": "360-696-7797"
+        },
+        {
+          "city": "Richland",
+          "address": [
+            "825 Jadwin Avenue, Suite 160K",
+            "Richland, WA 99352"
+          ],
+          "phone": "509-453-7462"
+        },
+        {
+          "city": "Olympia",
+          "address": [
+            "711 Capitol Way South, Suite 502",
+            "Olympia, WA 98501"
+          ],
+          "phone": "360-205-2878"
+        }
+      ]
+    }
+  }
+}

@@ -1,7 +1,8 @@
 import {readFileSync,writeFileSync,mkdirSync,existsSync} from 'node:fs';
 import {financePanel,votingPanel,legislationPanel} from './candidate-finance-render.mjs';
 import {disclosureIndicator,disclosuresPanel} from './candidate-disclosures-render.mjs';
-import {dashboard,financeHistory,influencePanel,donorMap,disclosureResearch,voteStats,votingResearch,legislativeResearch,districtMap,money} from './candidate-research-render.mjs';
+import {dashboard,financeHistory,influencePanel,donorMap,disclosureResearch,voteStats,votingResearch,legislativeResearch,money} from './candidate-research-render.mjs';
+import {constituentPanel} from './candidate-constituent-render.mjs';
 import {pacSummary,stockSummary} from './candidate-disclosures-render.mjs';
 import {identities,profileUrl} from '../public/candidate-profile-links.js';
 const read=p=>JSON.parse(readFileSync(p,'utf8'));
@@ -16,7 +17,8 @@ const portraits=read('content/candidate-portraits.json');
 const research=read('content/candidate-research.json').members;
 const personal=read('content/candidate-disclosure-research.json').members;
 const archive=read('content/candidate-roll-archive.json');
-const geometry=read('public/data/states.json'), districtGeometry=read('public/data/wa-districts-2024.json');
+const geometry=read('public/data/states.json'), districtGeometry=read('content/candidate-congressional-geography.json');
+const constituentOffices=read('content/candidate-constituent-offices.json');
 const allStats={};
 mkdirSync('dist/data/candidate-research',{recursive:true});
 mkdirSync('dist/images/candidates',{recursive:true});
@@ -65,7 +67,7 @@ function page(path,title,desc,body){
  for(const [attr,val] of [['name="description"',desc],['property="og:title"',title+' · The Election Standard'],['property="og:description"',desc],['property="og:url"',canonical]]){
   html=html.replace(new RegExp('<meta '+attr+'[^>]*>'),()=>'<meta '+attr+' content="'+escape(val)+'">');
  }
- html=html.replace(/<link rel="canonical"[^>]*>/,()=>'<link rel="canonical" href="'+escape(canonical)+'">').replace(/href="\/about#main-content"/g,'href="'+path+'#main-content"').replace('</head>','<link rel="stylesheet" href="/candidate-profiles.css?v=research-dashboard2"><script defer src="/candidate-profile-ui.js?v=research-dashboard2"></script></head>');
+ html=html.replace(/<link rel="canonical"[^>]*>/,()=>'<link rel="canonical" href="'+escape(canonical)+'">').replace(/href="\/about#main-content"/g,'href="'+path+'#main-content"').replace('</head>','<link rel="stylesheet" href="/candidate-profiles.css?v=constituent-district3"><script defer src="/candidate-profile-ui.js?v=research-dashboard2"></script></head>');
  const file='dist'+path+'.html';mkdirSync(file.slice(0,file.lastIndexOf('/')),{recursive:true});writeFileSync(file,html);files.push(path);
 }
 const partyName=p=>p==='D'?'Democratic Party':'Republican Party';
@@ -125,7 +127,7 @@ for(const r of records){
  const section=(heading,content,id=heading.toLowerCase().replace(/[^a-z]+/g,'-'))=>'<section id="'+id+'" class="candidate-panel"><h2>'+heading+'</h2>'+content+'</section>';
  const latest=rows.find(x=>x.share!==null);
  const electionStats=latest?'<div class="candidate-hero-stats"><div><small>'+latest.year+' archived vote share</small><strong>'+latest.share.toFixed(1)+'%</strong></div><div><small>Reported votes</small><strong>'+number(latest.votes)+'</strong></div><div><small>First elected</small><strong>'+r.elected+'</strong></div></div>':'';
- const profileNav='<nav class="candidate-section-nav" aria-label="Profile sections">'+[['biography','Overview'],['campaign-finance','Finances'],['voting-record','Voting'],['legislation','Legislation'],['election-history','Elections'],['career-and-committee-assignments','Committees']].map(([id,label])=>'<a href="'+path+'#'+id+'">'+label+'</a>').join('')+'</nav>';
+ const profileNav='<nav class="candidate-section-nav" aria-label="Profile sections">'+[['biography','Overview'],['constituent-contact','District & contact'],['campaign-finance','Finances'],['voting-record','Voting'],['legislation','Legislation'],['election-history','Elections'],['career-and-committee-assignments','Committees']].map(([id,label])=>'<a href="'+path+'#'+id+'">'+label+'</a>').join('')+'</nav>';
  const latestFiling=filingIndex[r.slug];
  const reviewedStock=stockDisclosures[r.slug];
  const latestAnnual=latestFiling?.latestAnnual;
@@ -138,7 +140,8 @@ for(const r of records){
  const combinedVotes=[...selectedVotes,...latestVotes.filter(v=>!selectedVotes.some(x=>x.url===v.url))];
  const filingNotice=latestFiling?'<p class="candidate-note">Latest matched House filing indexed '+escape(latestFiling.filed)+'. Filing metadata only; annual stock values above require primary-source review. '+(pendingAnnual?'A newer annual report or amendment is pending review. The earlier annual snapshot is retained. ':'')+'<a href="https://disclosures-clerk.house.gov/FinancialDisclosure">Find official filings</a>.</p>':'';
  const body='<nav class="candidate-nav"><a href="/candidates">Candidate profiles</a><a href="'+directory+'">Washington delegation</a></nav><header class="candidate-hero candidate-person-hero'+(indicator?' has-disclosure-indicator':'')+'"><figure>'+portrait(r,true)+'<figcaption><a href="https://github.com/unitedstates/images">Public-domain photo</a></figcaption></figure><div class="candidate-identity"><div class="candidate-party '+tone(r.party)+'">'+partyName(r.party)+'</div><h1>'+name+'</h1><p>'+seat(r)+'</p><p class="candidate-note">119th Congress snapshot · <time datetime="'+source.asOf+'">'+source.asOf+'</time></p></div>'+indicator+'<div class="candidate-hero-stats research-hero-metrics">'+dashboard(finance[r.slug],reviewedStock,pendingAnnual)+'</div><div class="candidate-nav candidate-hero-links"><a href="'+bio+'">Official biography</a><a href="'+congress+'">Congress.gov record</a><a href="/candidates/compare?first='+r.slug+'">Compare member</a></div></header>'+profileNav
- +section('Biography','<p>'+escape(biography[0])+'</p><a href="'+escape(biography[1])+'">Biographical source</a>'+districtMap(r,districtGeometry,extra.contact))
+ +section('Biography','<p>'+escape(biography[0])+'</p><a href="'+escape(biography[1])+'">Biographical source</a>')
+ +section('District &amp; contact',constituentPanel(r,districtGeometry,extra.contact,constituentOffices.members[r.slug],constituentOffices.reviewed),'constituent-contact')
  +section('Campaign finance','<nav class="research-links" aria-label="Finance sections">'+[['finance-history','Cycle history'],['financial-disclosures','PACs & stocks'],['political-influence','Special interests'],['donor-geography','Donor map'],['personal-finance','Personal disclosures'],['stock-transactions','Stock trades']].map(([id,label])=>'<a href="'+path+'#'+id+'">'+label+'</a>').join('')+'</nav>'+financeHistory(finance[r.slug],extra,path)+financePanel(finance[r.slug],disclosuresPanel(finance[r.slug],stockDisclosures[r.slug])+filingNotice)+influencePanel(finance[r.slug],extra,r.fec)+donorMap(finance[r.slug],extra,geometry)+disclosureResearch(extra,personalData,reviewedStock,senate))
  +section('Voting record',votingResearch(stats,r.slug)+votingPanel(combinedVotes,senate?'https://www.senate.gov/legislative/votes_new.htm':'https://clerk.house.gov/Votes'))
  +section('Legislation',legislativeResearch(extra)+legislationPanel(legislation.members[r.slug],legislation.retrieved,source.legislation[r.slug],congress))
@@ -154,7 +157,7 @@ xml=xml.replace('</urlset>',files.filter(p=>!xml.includes('<loc>'+escape(origin+
 // Shared footer makes the pilot discoverable across static and Worker-rendered election pages.
 for(const file of ['dist/index.html','dist/states.html','dist/house.html','dist/senate.html','dist/state/overview/washington.html']){
  if(!existsSync(file))continue;
- const html=readFileSync(file,'utf8').replace('<a href="/about">About</a>','<a href="/candidates">Candidate profiles</a><a href="/about">About</a>').replace('</head>','<link rel="stylesheet" href="/candidate-profiles.css?v=research-dashboard2"></head>');
+ const html=readFileSync(file,'utf8').replace('<a href="/about">About</a>','<a href="/candidates">Candidate profiles</a><a href="/about">About</a>').replace('</head>','<link rel="stylesheet" href="/candidate-profiles.css?v=constituent-district3"></head>');
  writeFileSync(file,html);
 }
 console.log('Prepared '+files.length+' candidate pages and '+[...history.values()].reduce((a,b)=>a+b.length,0)+' archived candidate contest records.');

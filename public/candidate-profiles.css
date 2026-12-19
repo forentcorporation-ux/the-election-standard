@@ -234,3 +234,39 @@
 .research-compare-card dd{font-weight:650;margin:3px 0 10px}
 @media(max-width:720px){.candidate-section-nav{top:55px;padding:6px;gap:4px}.candidate-panel,.research-subsection{scroll-margin-top:120px}.research-hero-metrics>.research-metrics{gap:6px}.research-hero-metrics>.research-metrics>div{padding:8px}.research-hero-metrics small,.research-hero-metrics span{font-size:.69rem}.research-hero-metrics strong{font-size:clamp(.87rem,3.4vw,1.25rem)}.research-metrics{gap:8px}.research-metrics>div{padding:10px}.research-controls{gap:8px}.research-compare-grid{gap:7px}.research-compare-card{padding:10px}.research-compare-card h3{font-size:1rem}.research-compare-card dd{font-size:.84rem}.research-history-chart>div{font-size:.77rem}.research-subsection{padding:18px 0}}
 .research-links{display:flex;flex-wrap:wrap;gap:7px 13px;margin:0 0 18px;padding:10px;border:1px solid #8193aa55;border-radius:9px;font-size:.83rem}
+
+/* Congressional district boundaries + official constituent contact details */
+.constituent-layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;align-items:start}
+.constituent-map-card,.constituent-contact-card{min-width:0;border:1px solid #7894b84d;border-radius:12px;background:#819dc00a;padding:15px}
+.constituent-map-heading h3,.constituent-contact-card>h3{font-size:1.27rem;line-height:1.3;margin:6px 0 8px}
+.constituent-map-heading p,.constituent-contact-card>p{font-size:.9rem;line-height:1.5;margin:8px 0 13px}
+.constituent-geography-label{font-size:.76rem;font-weight:700;color:#8ebded;letter-spacing:.035em}
+.constituent-map-card figure{margin:12px 0}
+.constituent-map-frame{border:1px solid #7894b84d;border-radius:9px;background:#142434;overflow:hidden}
+.constituent-primary-map{display:block;width:100%;height:auto;aspect-ratio:1.48}
+.constituent-map-neighbor{fill:#40536a;stroke:#607995;stroke-width:.7;opacity:.62}
+.constituent-map-selected{fill:#3d9cdb;stroke:#9bd8ff;stroke-width:1.15}
+.constituent-city-dot{fill:#fff;stroke:#172638;stroke-width:.8;vector-effect:non-scaling-stroke}
+.constituent-city-label{fill:#fff;font-weight:650;stroke:#172638;paint-order:stroke;stroke-linejoin:round}
+.constituent-map-caption{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:9px 0 0;font-size:.77rem;line-height:1.4}
+.constituent-map-key{display:flex;align-items:center;gap:6px;font-weight:700}
+.constituent-map-key i{display:inline-block;width:13px;height:13px;background:#3d9cdb;border:1px solid #9bd8ff;border-radius:3px}
+.constituent-map-note,.constituent-map-source{font-size:.78rem!important;line-height:1.5;opacity:.86}
+.constituent-map-note{display:block;margin:4px 0}
+.constituent-context{flex:0 0 115px;display:grid;justify-items:center;text-align:center;gap:2px}
+.constituent-locator-map{display:block;width:100%;height:auto;background:#142434;border-radius:5px}
+.constituent-context span{font-size:.68rem}
+.constituent-map-source{margin:12px 0 0!important;border-top:1px solid #8193aa44;padding-top:10px}
+.constituent-actions{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px}
+.constituent-actions a{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:7px 12px;border-radius:8px;text-decoration:none;font-size:.89rem;font-weight:700}
+.constituent-action-primary{background:#3287d4;color:#fff!important;border:1px solid #78b8f2;flex:1 1 100%}
+.constituent-action-secondary{border:1px solid #8193aa88;background:#819dc018;color:inherit!important;flex:1 1 auto}
+.constituent-actions a:hover,.constituent-actions a:focus-visible{outline:2px solid #a4d4ff;outline-offset:2px}
+.constituent-offices-heading{font-size:.78rem;text-transform:uppercase;letter-spacing:.04em;margin:18px 0 8px;opacity:.84}
+.constituent-office-list{display:grid;gap:8px}
+.constituent-office{min-width:0;border:1px solid #8193aa4d;border-radius:9px;padding:11px;background:#819dc00b}
+.constituent-office-type{font-size:.73rem;opacity:.78}
+.constituent-office h4{font-size:1rem;margin:2px 0 7px;line-height:1.3}
+.constituent-office address{font-size:.88rem;line-height:1.5;font-style:normal;overflow-wrap:anywhere}
+.constituent-office .constituent-phone{display:inline-flex;margin-top:7px;min-height:32px;align-items:center;font-weight:700;text-underline-offset:2px}
+@media(max-width:760px){.constituent-layout{grid-template-columns:minmax(0,1fr);gap:14px}.constituent-map-card,.constituent-contact-card{padding:12px}.constituent-context{flex-basis:98px}.constituent-map-heading h3,.constituent-contact-card>h3{font-size:1.15rem}.constituent-office-list{grid-template-columns:minmax(0,1fr)}}

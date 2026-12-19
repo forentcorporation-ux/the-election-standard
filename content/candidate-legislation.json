@@ -1,5 +1,5 @@
 {
-  "retrieved": "2026-12-18",
+  "retrieved": "2026-12-19",
   "members": {
     "suzan-delbene": [
       {
@@ -589,17 +589,6 @@
       {
         "congress": 119,
         "type": "HR",
-        "number": "10561",
-        "title": "Workforce Opportunities for Communities in Recovery Act",
-        "introduced": "2026-09-24",
-        "latestAction": {
-          "actionDate": "2026-09-24",
-          "text": "Referred to the House Committee on Education and Workforce."
-        }
-      },
-      {
-        "congress": 119,
-        "type": "HR",
         "number": "10563",
         "title": "Facial Recognition and Biometric Technology Moratorium Act of 2026",
         "introduced": "2026-09-24",
@@ -613,6 +602,17 @@
         "type": "HR",
         "number": "10562",
         "title": "Students Not Profits Act of 2026",
+        "introduced": "2026-09-24",
+        "latestAction": {
+          "actionDate": "2026-09-24",
+          "text": "Referred to the House Committee on Education and Workforce."
+        }
+      },
+      {
+        "congress": 119,
+        "type": "HR",
+        "number": "10561",
+        "title": "Workforce Opportunities for Communities in Recovery Act",
         "introduced": "2026-09-24",
         "latestAction": {
           "actionDate": "2026-09-24",
@@ -780,8 +780,8 @@
       {
         "congress": 119,
         "type": "HR",
-        "number": "9765",
-        "title": "Educators for America Act",
+        "number": "9766",
+        "title": "Building Community in America Act",
         "introduced": "2026-07-16",
         "latestAction": {
           "actionDate": "2026-07-16",
@@ -791,8 +791,8 @@
       {
         "congress": 119,
         "type": "HR",
-        "number": "9766",
-        "title": "Building Community in America Act",
+        "number": "9765",
+        "title": "Educators for America Act",
         "introduced": "2026-07-16",
         "latestAction": {
           "actionDate": "2026-07-16",
@@ -811,7 +811,96 @@
         }
       }
     ],
-    "marilyn-strickland": [],
+    "marilyn-strickland": [
+      {
+        "congress": 119,
+        "type": "HR",
+        "number": "11123",
+        "title": "Enhancing Oversight to End Discrimination in Policing Act",
+        "introduced": "2026-11-19",
+        "latestAction": {
+          "actionDate": "2026-11-19",
+          "text": "Referred to the House Committee on the Judiciary."
+        }
+      },
+      {
+        "congress": 119,
+        "type": "HR",
+        "number": "10710",
+        "title": "Military Officer Promotion Integrity Act of 2026",
+        "introduced": "2026-10-01",
+        "latestAction": {
+          "actionDate": "2026-10-01",
+          "text": "Referred to the House Committee on Armed Services."
+        }
+      },
+      {
+        "congress": 119,
+        "type": "HR",
+        "number": "10709",
+        "title": "Multigenerational HOMES Act",
+        "introduced": "2026-10-01",
+        "latestAction": {
+          "actionDate": "2026-10-01",
+          "text": "Referred to the House Committee on Ways and Means."
+        }
+      },
+      {
+        "congress": 119,
+        "type": "HR",
+        "number": "8590",
+        "title": "CARE for Parenting Students Act",
+        "introduced": "2026-04-29",
+        "latestAction": {
+          "actionDate": "2026-04-29",
+          "text": "Referred to the House Committee on Education and Workforce."
+        }
+      },
+      {
+        "congress": 119,
+        "type": "HR",
+        "number": "8357",
+        "title": "6PPD Task Force Act",
+        "introduced": "2026-04-16",
+        "latestAction": {
+          "actionDate": "2026-04-16",
+          "text": "Referred to the Committee on Science, Space, and Technology, and in addition to the Committees on Transportation and Infrastructure, Energy and Commerce, and Natural Resources, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+        }
+      },
+      {
+        "congress": 119,
+        "type": "HR",
+        "number": "7562",
+        "title": "Office of Small Farms Establishment Act of 2026",
+        "introduced": "2026-02-12",
+        "latestAction": {
+          "actionDate": "2026-03-20",
+          "text": "Referred to the Subcommittee on General Farm Commodities, Risk Management, and Credit."
+        }
+      },
+      {
+        "congress": 119,
+        "type": "HR",
+        "number": "7515",
+        "title": "To direct the Secretary of the Interior to convey to the Nisqually Indian Tribe the Clear Creek Hatchery infrastructure.",
+        "introduced": "2026-02-11",
+        "latestAction": {
+          "actionDate": "2026-04-29",
+          "text": "Subcommittee Hearings Held"
+        }
+      },
+      {
+        "congress": 119,
+        "type": "HR",
+        "number": "7301",
+        "title": "Maximizing Transportation Efficiency Act",
+        "introduced": "2026-01-30",
+        "latestAction": {
+          "actionDate": "2026-01-31",
+          "text": "Referred to the Subcommittee on Highways and Transit."
+        }
+      }
+    ],
     "maria-cantwell": [
       {
         "congress": 119,
@@ -823,8 +912,174 @@
           "actionDate": "2026-11-20",
           "text": "Committee on Commerce, Science, and Transportation. Reported by Senator Cruz with an amendment in the nature of a substitute. Without written report."
         }
+      },
+      {
+        "congress": 119,
+        "type": "S",
+        "number": "4802",
+        "title": "Hurricane Hunter Aircraft Recapitalization Act",
+        "introduced": "2026-06-17",
+        "latestAction": {
+          "actionDate": "2026-12-16",
+          "text": "Held at the desk."
+        }
+      },
+      {
+        "congress": 119,
+        "type": "S",
+        "number": "4471",
+        "title": "Transportation Fuel Market Transparency Act",
+        "introduced": "2026-04-30",
+        "latestAction": {
+          "actionDate": "2026-04-30",
+          "text": "Read twice and referred to the Committee on Commerce, Science, and Transportation."
+        }
+      },
+      {
+        "congress": 119,
+        "type": "S",
+        "number": "4311",
+        "title": "Consumer Protection Remedies Act of 2026",
+        "introduced": "2026-04-15",
+        "latestAction": {
+          "actionDate": "2026-04-15",
+          "text": "Read twice and referred to the Committee on Commerce, Science, and Transportation."
+        }
+      },
+      {
+        "congress": 119,
+        "type": "S",
+        "number": "4014",
+        "title": "A bill to direct the Secretary of the Interior to convey to the Nisqually Indian Tribe the Clear Creek Hatchery infrastructure, and for other purposes.",
+        "introduced": "2026-03-05",
+        "latestAction": {
+          "actionDate": "2026-03-05",
+          "text": "Read twice and referred to the Committee on Environment and Public Works."
+        }
+      },
+      {
+        "congress": 119,
+        "type": "S",
+        "number": "3881",
+        "title": "Tsunami Warning, Research, and Education Act of 2026",
+        "introduced": "2026-02-12",
+        "latestAction": {
+          "actionDate": "2026-02-12",
+          "text": "Read twice and referred to the Committee on Commerce, Science, and Transportation."
+        }
+      },
+      {
+        "congress": 119,
+        "type": "S",
+        "number": "3795",
+        "title": "Radar Next Program Act of 2026",
+        "introduced": "2026-02-05",
+        "latestAction": {
+          "actionDate": "2026-02-05",
+          "text": "Read twice and referred to the Committee on Commerce, Science, and Transportation."
+        }
+      },
+      {
+        "congress": 119,
+        "type": "S",
+        "number": "3769",
+        "title": "Helping Our People Act of 2026",
+        "introduced": "2026-02-03",
+        "latestAction": {
+          "actionDate": "2026-02-03",
+          "text": "Read twice and referred to the Committee on Indian Affairs."
+        }
       }
     ],
-    "patty-murray": []
+    "patty-murray": [
+      {
+        "congress": 119,
+        "type": "S",
+        "number": "5762",
+        "title": "Clarifying Civil Rights Remedies Act of 2026",
+        "introduced": "2026-11-18",
+        "latestAction": {
+          "actionDate": "2026-11-18",
+          "text": "Read twice and referred to the Committee on Health, Education, Labor, and Pensions."
+        }
+      },
+      {
+        "congress": 119,
+        "type": "S",
+        "number": "5546",
+        "title": "Jeanette Acosta Invest in Women\u2019s Health Act of 2026",
+        "introduced": "2026-09-24",
+        "latestAction": {
+          "actionDate": "2026-09-24",
+          "text": "Read twice and referred to the Committee on Health, Education, Labor, and Pensions."
+        }
+      },
+      {
+        "congress": 119,
+        "type": "S",
+        "number": "5539",
+        "title": "Affordability is Access Act of 2026",
+        "introduced": "2026-09-24",
+        "latestAction": {
+          "actionDate": "2026-09-24",
+          "text": "Read twice and referred to the Committee on Health, Education, Labor, and Pensions."
+        }
+      },
+      {
+        "congress": 119,
+        "type": "S",
+        "number": "5494",
+        "title": "Zeus 95 Memorial Act",
+        "introduced": "2026-09-24",
+        "latestAction": {
+          "actionDate": "2026-09-24",
+          "text": "Read twice and referred to the Committee on Veterans' Affairs."
+        }
+      },
+      {
+        "congress": 119,
+        "type": "S",
+        "number": "5247",
+        "title": "Defense Community Infrastructure Program Tribal Eligibility Act of 2026",
+        "introduced": "2026-08-05",
+        "latestAction": {
+          "actionDate": "2026-08-05",
+          "text": "Read twice and referred to the Committee on Armed Services."
+        }
+      },
+      {
+        "congress": 119,
+        "type": "S",
+        "number": "5190",
+        "title": "Restoring Justice for Workers Act",
+        "introduced": "2026-07-30",
+        "latestAction": {
+          "actionDate": "2026-07-30",
+          "text": "Read twice and referred to the Committee on Health, Education, Labor, and Pensions."
+        }
+      },
+      {
+        "congress": 119,
+        "type": "S",
+        "number": "5146",
+        "title": "Higher Education Access and Success for Homeless and Foster Youth Act of 2026",
+        "introduced": "2026-07-28",
+        "latestAction": {
+          "actionDate": "2026-07-28",
+          "text": "Read twice and referred to the Committee on Health, Education, Labor, and Pensions."
+        }
+      },
+      {
+        "congress": 119,
+        "type": "S",
+        "number": "5132",
+        "title": "Tribal Access to Nutrition Assistance Act of 2026",
+        "introduced": "2026-07-23",
+        "latestAction": {
+          "actionDate": "2026-07-23",
+          "text": "Read twice and referred to the Committee on Agriculture, Nutrition, and Forestry."
+        }
+      }
+    ]
   }
 }

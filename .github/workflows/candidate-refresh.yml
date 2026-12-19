@@ -62,7 +62,7 @@ jobs:
         run: |
           set -euo pipefail
           args=()
-          if [[ "$FORCE_PACS" == 'true' || "$(date -u +%u)" == '7' || "$GITHUB_EVENT_NAME" == 'push' ]]; then
+          if [[ "$FORCE_PACS" == 'true' || "$(date -u +%u)" == '7' ]]; then
             args+=(--pac)
           fi
           if [[ "$DRY_RUN" == 'true' ]]; then args+=(--dry-run); fi

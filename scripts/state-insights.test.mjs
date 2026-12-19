@@ -74,7 +74,7 @@ test('Insight markup has crawlable county links, escaping, accessible values and
  assert.match(html,/opposing county margins offset/);assert.match(html,/33\.3%/);
 });
 
-test('Real state routes contain precomputed insights before JavaScript and national/county/House views do not invent them',async()=>{
+test('Real state, county and House routes contain correctly scoped precomputed insights before JavaScript',async()=>{
  const get=async path=>(await worker.fetch(new Request('https://theelectionstandard.com'+path),env)).text();
  const html=await get('/presidential/2024/washington');
  assert.match(html,/id="state-election-insights"[^>]*data-insight-key="presidential-2024-53:"/);
@@ -82,9 +82,11 @@ test('Real state routes contain precomputed insights before JavaScript and natio
  assert.ok(html.indexOf('id="state-election-insights"')>html.indexOf('id="map-frame"'));
  assert.ok(html.indexOf('id="state-election-insights"')<html.indexOf('class="card listing explorer-list"'));
  assert.match(html,/href="\/presidential\/2024\/washington\//);
- for(const path of ['/presidential/2024','/presidential/2024/washington/king-county','/house/2024/washington']){
-  const page=await get(path);assert.doesNotMatch(page,/<h2 id="state-insights-heading">/);
- }
+ assert.doesNotMatch(await get('/presidential/2024'),/<h2 id="state-insights-heading">/);
+ const county=await get('/presidential/2024/washington/king-county');
+ assert.match(county,/<h2 id="state-insights-heading">Election Insights<\/h2><p>King County · Washington · 2024/);
+ const house=await get('/house/2024/washington');
+ assert.match(house,/<h2 id="state-insights-heading">Election Insights<\/h2><p>Washington · 2024 · All regular U.S. House districts/);
  const ny=await get('/senate/2016/new-york');assert.match(ny,/Election Insights/);assert.match(ny,/43\.44 pp/);
  const runoff=await get('/senate/2022/georgia?race=0');assert.doesNotMatch(runoff,/<h2 id="state-insights-heading">/);
  const sameParty=await get('/senate/2016/california');assert.match(sameParty,/Election Insights/);assert.doesNotMatch(sameParty,/Political swing ·/);
@@ -99,7 +101,7 @@ test('Different county tabulation rounds cannot produce candidate contribution c
  assert.equal(data.closest,null);
 });
 
-test('Map filter changes discard slow responses and clear insights on county and House views',async()=>{
+test('Map filters discard stale responses and load correctly scoped county and House insights',async()=>{
  const {mountStateInsights}=await import('../public/state-insights.js');
  const section={dataset:{},hidden:true,innerHTML:'',addEventListener(){}};
  const root={querySelector:()=>section};
@@ -113,8 +115,14 @@ test('Map filter changes discard slow responses and clear insights on county and
   assert.equal(section.innerHTML,'Current state');assert.equal(section.hidden,false);
   pending[0]({ok:true,json:async()=>({default:'Stale state',races:{}})});await first;
   assert.equal(section.innerHTML,'Current state');
-  await controller.update('senate',2022,'02','','02001');assert.equal(section.hidden,true);assert.equal(section.innerHTML,'');
-  await controller.update('house',2022,'02');assert.equal(section.hidden,true);
+  const county=controller.update('senate',2022,'02','','02001');
+  assert.equal(section.hidden,true);assert.equal(section.innerHTML,'');
+  pending[2]({ok:true,json:async()=>({})});await county;
+  assert.equal(section.hidden,true);assert.equal(section.innerHTML,'');
+  const house=controller.update('house',2022,'02');
+  assert.equal(section.hidden,true);
+  pending[3]({ok:true,json:async()=>({default:'House state',races:{}})});await house;
+  assert.equal(section.innerHTML,'House state');assert.equal(section.hidden,false);
   await controller.update('senate',2022,'02');assert.equal(section.innerHTML,'Current state');
  }finally{globalThis.fetch=original;}
 });

@@ -132,3 +132,55 @@
 @keyframes candidate-panel-enter{from{opacity:.65;transform:translateY(12px)}to{opacity:1;transform:none}}
 @keyframes candidate-bar-enter{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @media print{.candidate-panel.candidate-reveal,.candidate-panel.candidate-reveal .candidate-bar i{animation:none!important}}
+
+
+/* Campaign finance transparency and independently disclosed assets */
+.candidate-disclosure-indicator{margin:14px 0 2px;max-width:100%}
+.candidate-disclosure-indicator a{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border:1px solid #63c8a980;background:#226a593b;border-radius:10px;color:#dafbee;text-decoration:none}
+.candidate-disclosure-indicator a:hover,.candidate-disclosure-indicator a:focus-visible{background:#286d596b;text-decoration:underline;text-underline-offset:3px}
+.disclosure-check{display:grid;place-items:center;flex:0 0 23px;height:23px;border-radius:50%;background:#87dfbd;color:#153d30;font-weight:800}
+.candidate-disclosure-indicator strong{display:block;font-size:.92rem;line-height:1.35}
+.candidate-disclosure-indicator small{display:block;color:#c6e6d9;font-size:.78rem;line-height:1.45;margin-top:4px}
+.finance-disclosures{margin:24px 0 18px;scroll-margin-top:110px;padding-top:18px;border-top:1px solid #59647a66}
+.disclosure-heading{margin:0 0 4px;font-size:1.3rem}
+.disclosure-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.disclosure-metric{min-width:0;padding:18px;border:1px solid #7d91b26e;border-top:3px solid #7198c9;border-radius:12px;background:#748bb018}
+.disclosure-metric>span{font-weight:650;font-size:.95rem}
+.disclosure-metric>strong{display:block;margin:10px 0 6px;font-size:clamp(1.38rem,3vw,2.15rem);font-variant-numeric:tabular-nums;line-height:1.15;overflow-wrap:anywhere}
+.disclosure-metric small{display:block;opacity:.84;font-size:.85rem;line-height:1.5}
+.disclosure-pac-bar{height:13px;display:flex;overflow:hidden;border-radius:5px;background:#819dc022;margin:18px 0 4px}
+.disclosure-pac-bar span{height:100%}
+.pac-color-corporate{background:#e6a55d}.pac-color-labor{background:#76b9de}.pac-color-trade{background:#b293db}.pac-color-membership{background:#67b8a5}.pac-color-cooperative{background:#d8c269}.pac-color-nonstock{background:#b68aa0}.pac-color-otherPac{background:#92a6be}.pac-color-party{background:#c3768c}.pac-color-candidate{background:#7894df}.pac-color-other{background:#8a8c99}
+.disclosure-category{border-bottom:1px solid #59647a55}
+.disclosure-category summary{display:flex;align-items:center;gap:10px;cursor:pointer;list-style:none;padding:14px 0;text-decoration:none;font-weight:600}
+.disclosure-category summary::-webkit-details-marker{display:none}
+.disclosure-category summary::after{content:"+";font-size:1.3rem;line-height:1;opacity:.76;width:16px;flex-shrink:0;text-align:center}
+.disclosure-category[open] summary::after{content:"−"}
+.disclosure-category summary span:not(.pac-dot){flex:1;min-width:0;overflow-wrap:anywhere}
+.disclosure-category summary strong{margin-left:auto;text-align:right;font-variant-numeric:tabular-nums;font-size:.95rem}
+.disclosure-category summary small{display:block;font-size:.78rem;opacity:.76;font-weight:400;line-height:1.4}
+.pac-dot{height:10px;width:10px;border-radius:3px;flex-shrink:0}
+.disclosure-donor-list{list-style:none;padding:0;margin:0 0 12px;max-height:480px;overflow:auto;border-top:1px solid #59647a55}
+.disclosure-donor-list li{display:grid;grid-template-columns:minmax(0,1fr) minmax(80px,auto);gap:13px;padding:11px 0;border-bottom:1px solid #59647a33;font-size:.88rem;line-height:1.4}
+.disclosure-donor-list li:last-child{border-bottom:0}
+.disclosure-donor-list a,.disclosure-donor-list strong{overflow-wrap:anywhere;color:inherit}
+.disclosure-donor-list small{display:block;color:inherit;opacity:.75;font-size:.75rem;margin-top:3px}
+.disclosure-donor-amount{text-align:right;font-variant-numeric:tabular-nums;max-width:15ch}
+.disclosure-stock-list .disclosure-donor-amount{max-width:22ch}
+@media(max-width:720px){
+ .candidate-disclosure-indicator{margin:10px 0 0}
+ .candidate-disclosure-indicator strong{font-size:.81rem}
+ .candidate-disclosure-indicator small{font-size:.72rem}
+ .disclosure-metrics{grid-template-columns:1fr;gap:9px}
+ .disclosure-metric{padding:14px}
+ .disclosure-category summary{gap:8px}
+ .disclosure-category summary strong{font-size:.88rem;max-width:44%}
+ .disclosure-donor-list li{grid-template-columns:minmax(0,1fr) minmax(65px,auto);gap:8px}
+ .disclosure-stock-list .disclosure-donor-amount{max-width:13ch}
+}
+.candidate-person-hero.has-disclosure-indicator{grid-template-areas:"portrait identity" "portrait disclosures" "portrait stats" "portrait links"}
+.candidate-disclosure-indicator{grid-area:disclosures;margin:0}
+@media(max-width:720px){
+ .candidate-person-hero.has-disclosure-indicator{grid-template-areas:"portrait identity" "disclosures disclosures" "stats stats" "links links"}
+ .candidate-disclosure-indicator strong{font-size:.88rem}
+}

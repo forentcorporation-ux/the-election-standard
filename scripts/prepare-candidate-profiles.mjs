@@ -1,9 +1,11 @@
 import {readFileSync,writeFileSync,mkdirSync,existsSync} from 'node:fs';
 import {financePanel,votingPanel,legislationPanel} from './candidate-finance-render.mjs';
+import {disclosureIndicator,disclosuresPanel} from './candidate-disclosures-render.mjs';
 import {identities,profileUrl} from '../public/candidate-profile-links.js';
 const read=p=>JSON.parse(readFileSync(p,'utf8'));
 const source=read('content/candidate-profiles.json');
 const finance=read('content/candidate-finance.json').members;
+const stockDisclosures=read('content/candidate-stock-disclosures.json').members;
 const votes=read('content/candidate-votes.json');
 const legislation=read('content/candidate-legislation.json');
 const portraits=read('content/candidate-portraits.json');
@@ -53,7 +55,7 @@ function page(path,title,desc,body){
  for(const [attr,val] of [['name="description"',desc],['property="og:title"',title+' · The Election Standard'],['property="og:description"',desc],['property="og:url"',canonical]]){
   html=html.replace(new RegExp('<meta '+attr+'[^>]*>'),()=>'<meta '+attr+' content="'+escape(val)+'">');
  }
- html=html.replace(/<link rel="canonical"[^>]*>/,()=>'<link rel="canonical" href="'+escape(canonical)+'">').replace(/href="\/about#main-content"/g,'href="'+path+'#main-content"').replace('</head>','<link rel="stylesheet" href="/candidate-profiles.css?v=profile-polish1"><script defer src="/candidate-profile-ui.js?v=profile-polish1"></script></head>');
+ html=html.replace(/<link rel="canonical"[^>]*>/,()=>'<link rel="canonical" href="'+escape(canonical)+'">').replace(/href="\/about#main-content"/g,'href="'+path+'#main-content"').replace('</head>','<link rel="stylesheet" href="/candidate-profiles.css?v=financial-disclosures1"><script defer src="/candidate-profile-ui.js?v=financial-disclosures1"></script></head>');
  const file='dist'+path+'.html';mkdirSync(file.slice(0,file.lastIndexOf('/')),{recursive:true});writeFileSync(file,html);files.push(path);
 }
 const partyName=p=>p==='D'?'Democratic Party':'Republican Party';
@@ -92,11 +94,12 @@ for(const r of records){
  const latest=rows.find(x=>x.share!==null);
  const stats=latest?'<div class="candidate-hero-stats"><div><small>'+latest.year+' archived vote share</small><strong>'+latest.share.toFixed(1)+'%</strong></div><div><small>Reported votes</small><strong>'+number(latest.votes)+'</strong></div><div><small>First elected</small><strong>'+r.elected+'</strong></div></div>':'';
  const profileNav='<nav class="candidate-section-nav" aria-label="Profile sections">'+[['biography','Overview'],['election-history','Elections'],['career-and-committee-assignments','Career'],['campaign-finance','Finances'],['voting-record','Voting record'],['legislation','Legislation']].map(([id,label])=>'<a href="'+path+'#'+id+'">'+label+'</a>').join('')+'</nav>';
- const body='<nav class="candidate-nav"><a href="/candidates">Candidate profiles</a><a href="'+directory+'">Washington delegation</a></nav><header class="candidate-hero candidate-person-hero"><figure>'+portrait(r,true)+'<figcaption><a href="https://github.com/unitedstates/images">Public-domain photo</a></figcaption></figure><div class="candidate-identity"><div class="candidate-party '+tone(r.party)+'">'+partyName(r.party)+'</div><h1>'+name+'</h1><p>'+seat(r)+'</p><p class="candidate-note">119th Congress snapshot · <time datetime="'+source.asOf+'">'+source.asOf+'</time></p></div>'+stats+'<div class="candidate-nav candidate-hero-links"><a href="'+bio+'">Official biography</a><a href="'+congress+'">Congress.gov record</a></div></header>'+profileNav
+ const indicator=disclosureIndicator(finance[r.slug],stockDisclosures[r.slug]);
+ const body='<nav class="candidate-nav"><a href="/candidates">Candidate profiles</a><a href="'+directory+'">Washington delegation</a></nav><header class="candidate-hero candidate-person-hero'+(indicator?' has-disclosure-indicator':'')+'"><figure>'+portrait(r,true)+'<figcaption><a href="https://github.com/unitedstates/images">Public-domain photo</a></figcaption></figure><div class="candidate-identity"><div class="candidate-party '+tone(r.party)+'">'+partyName(r.party)+'</div><h1>'+name+'</h1><p>'+seat(r)+'</p><p class="candidate-note">119th Congress snapshot · <time datetime="'+source.asOf+'">'+source.asOf+'</time></p></div>'+indicator+stats+'<div class="candidate-nav candidate-hero-links"><a href="'+bio+'">Official biography</a><a href="'+congress+'">Congress.gov record</a></div></header>'+profileNav
  +section('Biography','<p>'+escape(biography[0])+'</p><a href="'+escape(biography[1])+'">Biographical source</a>')
  +section('Election history',rows.length?'<p>Available results matched to the candidate in The Election Standard’s Washington election archive. Vote shares are displayed only where the itemized vote totals reconcile to the archived denominator.</p><div class="candidate-chart" aria-label="Archived vote shares">'+chart+'</div><div class="candidate-scroll" tabindex="0" role="region" aria-label="Election results table"><table><thead><tr><th>Year</th><th>Contest</th><th>Votes</th><th>Share</th></tr></thead><tbody>'+table+'</tbody></table></div>':'<p>No matching archived results are available yet for this profile. This is not evidence of no candidacy.</p>')
  +section('Career and committee assignments','<ol class="candidate-timeline">'+timeline+'<li><strong>'+r.elected+'</strong> · First elected to the '+(senate?'Senate':'House')+'.</li><li><strong>119th Congress</strong> · '+seat(r)+'.</li></ol><h3>Committee assignments</h3><ul>'+r.committees.map(c=>'<li>'+escape(c)+'</li>').join('')+'</ul><a href="'+clerk+'">Official committee and membership record</a>')
- +section('Campaign finance',financePanel(finance[r.slug]))
+ +section('Campaign finance',financePanel(finance[r.slug],disclosuresPanel(finance[r.slug],stockDisclosures[r.slug])))
  +section('Voting record',votingPanel(votes[r.slug],senate?'https://www.senate.gov/legislative/votes_new.htm':'https://clerk.house.gov/Votes'))
  +section('Legislation',legislationPanel(legislation.members[r.slug],legislation.retrieved,source.legislation[r.slug],congress))
  +section('Sources and coverage','<p>Profiles are built from the site’s election archive, official congressional records and FEC reporting. This is a dated editorial snapshot, not a live legislative feed. An omitted election, vote or bill does not imply it did not occur.</p><a href="/methodology">Election archive methodology</a> · <a href="/corrections">Report a correction</a>');
@@ -109,9 +112,10 @@ xml=xml.replace('</urlset>',files.map(p=>'<url><loc>'+escape(origin+p)+'</loc></
 // Shared footer makes the pilot discoverable across static and Worker-rendered election pages.
 for(const file of ['dist/index.html','dist/states.html','dist/house.html','dist/senate.html','dist/state/overview/washington.html']){
  if(!existsSync(file))continue;
- const html=readFileSync(file,'utf8').replace('<a href="/about">About</a>','<a href="/candidates">Candidate profiles</a><a href="/about">About</a>').replace('</head>','<link rel="stylesheet" href="/candidate-profiles.css?v=profile-polish1"></head>');
+ const html=readFileSync(file,'utf8').replace('<a href="/about">About</a>','<a href="/candidates">Candidate profiles</a><a href="/about">About</a>').replace('</head>','<link rel="stylesheet" href="/candidate-profiles.css?v=financial-disclosures1"></head>');
  writeFileSync(file,html);
 }
 console.log('Prepared '+files.length+' candidate pages and '+[...history.values()].reduce((a,b)=>a+b.length,0)+' archived candidate contest records.');
+
 
 

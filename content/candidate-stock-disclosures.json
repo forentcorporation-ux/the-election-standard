@@ -1,0 +1,742 @@
+{
+  "reviewed": "2026-12-18",
+  "members": {
+    "suzan-delbene": {
+      "year": 2025,
+      "filed": "2026-05-14",
+      "source": "https://disclosures-clerk.house.gov/public_disc/financial-pdfs/2025/10076133.pdf",
+      "review": "primary",
+      "holdings": []
+    },
+    "rick-larsen": {
+      "year": 2025,
+      "filed": "2026-05-13",
+      "source": "https://disclosures-clerk.house.gov/public_disc/financial-pdfs/2025/10075151.pdf",
+      "review": "primary",
+      "holdings": [
+        {
+          "name": "Abbott Laboratories Common Stock (ABT)",
+          "owner": "Member",
+          "low": 1001,
+          "high": 15000
+        },
+        {
+          "name": "Alphabet Inc. - Class A Common Stock (GOOGL)",
+          "owner": "Member",
+          "low": 1001,
+          "high": 15000
+        },
+        {
+          "name": "American Electric Power Company, Inc. (AEP)",
+          "owner": "Member",
+          "low": 1001,
+          "high": 15000
+        },
+        {
+          "name": "American Express Company Common Stock (AXP)",
+          "owner": "Member",
+          "low": 1001,
+          "high": 15000
+        },
+        {
+          "name": "American Water Works Company, Inc. (AWK)",
+          "owner": "Member",
+          "low": 1001,
+          "high": 15000
+        },
+        {
+          "name": "Amgen Inc. (AMGN)",
+          "owner": "Member",
+          "low": 1001,
+          "high": 15000
+        },
+        {
+          "name": "Apple Inc. (AAPL)",
+          "owner": "Member",
+          "low": 1001,
+          "high": 15000
+        },
+        {
+          "name": "Broadcom Inc. (AVGO)",
+          "owner": "Member",
+          "low": 1001,
+          "high": 15000
+        },
+        {
+          "name": "Broadridge Financial Solutions, Inc. Common Stock (BR)",
+          "owner": "Member",
+          "low": 1001,
+          "high": 15000
+        },
+        {
+          "name": "Cintas Corporation - Common Stock (CTAS)",
+          "owner": "Member",
+          "low": 1001,
+          "high": 15000
+        },
+        {
+          "name": "Costco Wholesale Corporation (COST)",
+          "owner": "Member",
+          "low": 1001,
+          "high": 15000
+        },
+        {
+          "name": "EOG Resources, Inc. (EOG)",
+          "owner": "Member",
+          "low": 1001,
+          "high": 15000
+        },
+        {
+          "name": "Essex Property Trust, Inc. (ESS)",
+          "owner": "Member",
+          "low": 1001,
+          "high": 15000
+        },
+        {
+          "name": "Exxon Mobil Corporation Common Stock (XOM)",
+          "owner": "Member",
+          "low": 1001,
+          "high": 15000
+        },
+        {
+          "name": "FedEx Corporation Common Stock (FDX)",
+          "owner": "Member",
+          "low": 1001,
+          "high": 15000
+        },
+        {
+          "name": "Goldman Sachs Group, Inc. (GS)",
+          "owner": "Member",
+          "low": 1001,
+          "high": 15000
+        },
+        {
+          "name": "Home Depot, Inc. (HD)",
+          "owner": "Member",
+          "low": 1001,
+          "high": 15000
+        },
+        {
+          "name": "Mastercard Incorporated Common Stock (MA)",
+          "owner": "Member",
+          "low": 1001,
+          "high": 15000
+        },
+        {
+          "name": "Merck & Company, Inc. Common Stock (MRK)",
+          "owner": "Member",
+          "low": 1001,
+          "high": 15000
+        },
+        {
+          "name": "Microsoft Corporation (MSFT)",
+          "owner": "Member",
+          "low": 1001,
+          "high": 15000
+        },
+        {
+          "name": "Mondelez International, Inc. - Class A Common Stock (MDLZ)",
+          "owner": "Member",
+          "low": 1001,
+          "high": 15000
+        },
+        {
+          "name": "Motorola Solutions, Inc. Common Stock (MSI)",
+          "owner": "Member",
+          "low": 1001,
+          "high": 15000
+        },
+        {
+          "name": "Nasdaq, Inc. (NDAQ)",
+          "owner": "Member",
+          "low": 1001,
+          "high": 15000
+        },
+        {
+          "name": "Paychex, Inc. - Common Stock (PAYX)",
+          "owner": "Member",
+          "low": 1001,
+          "high": 15000
+        },
+        {
+          "name": "ProLogis, Inc. (PLD)",
+          "owner": "Member",
+          "low": 1001,
+          "high": 15000
+        },
+        {
+          "name": "S&P Global Inc. Common Stock (SPGI)",
+          "owner": "Member",
+          "low": 1001,
+          "high": 15000
+        },
+        {
+          "name": "TJX Companies, Inc. (TJX)",
+          "owner": "Member",
+          "low": 1001,
+          "high": 15000
+        },
+        {
+          "name": "Verisk Analytics, Inc. - Common Stock (VRSK)",
+          "owner": "Member",
+          "low": 1001,
+          "high": 15000
+        },
+        {
+          "name": "Visa Inc. (V)",
+          "owner": "Member",
+          "low": 1001,
+          "high": 15000
+        },
+        {
+          "name": "Walmart Inc. - Common Stock (WMT)",
+          "owner": "Member",
+          "low": 1001,
+          "high": 15000
+        },
+        {
+          "name": "JP Morgan Chase & Co. (JPM)",
+          "owner": "Member",
+          "low": 1,
+          "high": 1000
+        },
+        {
+          "name": "Marsh & McLennan Companies, Inc. Common Stock (MMC)",
+          "owner": "Member",
+          "low": 1,
+          "high": 1000
+        },
+        {
+          "name": "Stryker Corporation (SYK)",
+          "owner": "Member",
+          "low": 1,
+          "high": 1000
+        }
+      ]
+    },
+    "marie-gluesenkamp-perez": {
+      "year": 2025,
+      "filed": "2026-09-16",
+      "source": "https://disclosures-clerk.house.gov/public_disc/financial-pdfs/2025/10082762.pdf",
+      "review": "primary",
+      "holdings": [],
+      "note": "The amended annual report is used."
+    },
+    "dan-newhouse": {
+      "year": 2025,
+      "filed": "2026-05-15",
+      "source": "https://disclosures-clerk.house.gov/public_disc/financial-pdfs/2025/10078107.pdf",
+      "review": "primary",
+      "holdings": [
+        {
+          "name": "AMETEK, Inc. (AME)",
+          "owner": "Spouse",
+          "low": 1001,
+          "high": 15000
+        },
+        {
+          "name": "AT&T Inc. (T)",
+          "owner": "Spouse",
+          "low": 1001,
+          "high": 15000
+        },
+        {
+          "name": "Accenture plc Class A Ordinary Shares (ACN)",
+          "owner": "Spouse",
+          "low": 1001,
+          "high": 15000
+        },
+        {
+          "name": "Adobe Inc. (ADBE)",
+          "owner": "Spouse",
+          "low": 1001,
+          "high": 15000
+        },
+        {
+          "name": "Advanced Micro Devices, Inc. (AMD)",
+          "owner": "Spouse",
+          "low": 1001,
+          "high": 15000
+        },
+        {
+          "name": "Alphabet Inc. - Class A (GOOGL)",
+          "owner": "Spouse",
+          "low": 1001,
+          "high": 15000
+        },
+        {
+          "name": "Amazon.com, Inc. (AMZN)",
+          "owner": "Spouse",
+          "low": 1001,
+          "high": 15000
+        },
+        {
+          "name": "Analog Devices, Inc. - Common Stock (ADI)",
+          "owner": "Spouse",
+          "low": 1001,
+          "high": 15000
+        },
+        {
+          "name": "Apple Inc. (AAPL)",
+          "owner": "Spouse",
+          "low": 1001,
+          "high": 15000
+        },
+        {
+          "name": "Applied Materials, Inc. - Common Stock (AMAT)",
+          "owner": "Spouse",
+          "low": 1001,
+          "high": 15000
+        },
+        {
+          "name": "Automatic Data Processing, Inc. - Common Stock (ADP)",
+          "owner": "Spouse",
+          "low": 1001,
+          "high": 15000
+        },
+        {
+          "name": "BlackRock, Inc. (BLK)",
+          "owner": "Spouse",
+          "low": 1001,
+          "high": 15000
+        },
+        {
+          "name": "Blackstone Inc. Common Stock (BX)",
+          "owner": "Spouse",
+          "low": 1001,
+          "high": 15000
+        },
+        {
+          "name": "Broadcom Inc. (AVGO)",
+          "owner": "Spouse",
+          "low": 1001,
+          "high": 15000
+        },
+        {
+          "name": "Broadridge Financial Solutions, Inc. Common Stock (BR)",
+          "owner": "Spouse",
+          "low": 1001,
+          "high": 15000
+        },
+        {
+          "name": "CSX Corporation (CSX)",
+          "owner": "Spouse",
+          "low": 1001,
+          "high": 15000
+        },
+        {
+          "name": "Charles Schwab Corporation (SCHW)",
+          "owner": "Spouse",
+          "low": 1001,
+          "high": 15000
+        },
+        {
+          "name": "ConocoPhillips Common Stock (COP)",
+          "owner": "Spouse",
+          "low": 1001,
+          "high": 15000
+        },
+        {
+          "name": "Danaher Corporation (DHR)",
+          "owner": "Spouse",
+          "low": 1001,
+          "high": 15000
+        },
+        {
+          "name": "Deere & Company (DE)",
+          "owner": "Spouse",
+          "low": 1001,
+          "high": 15000
+        },
+        {
+          "name": "Elevance Health, Inc. Common Stock (ELV)",
+          "owner": "Spouse",
+          "low": 1001,
+          "high": 15000
+        },
+        {
+          "name": "Eli Lilly and Company (LLY)",
+          "owner": "Spouse",
+          "low": 1001,
+          "high": 15000
+        },
+        {
+          "name": "Equity Residential Common Shares of Beneficial Interest (EQR)",
+          "owner": "Spouse",
+          "low": 1001,
+          "high": 15000
+        },
+        {
+          "name": "Essential Utilities, Inc. Common Stock (WTRG)",
+          "owner": "Spouse",
+          "low": 1001,
+          "high": 15000
+        },
+        {
+          "name": "Evergy, Inc. (EVRG)",
+          "owner": "Spouse",
+          "low": 1001,
+          "high": 15000
+        },
+        {
+          "name": "Exxon Mobil Corporation Common Stock (XOM)",
+          "owner": "Spouse",
+          "low": 1001,
+          "high": 15000
+        },
+        {
+          "name": "FMC Corporation Common Stock (FMC)",
+          "owner": "Spouse",
+          "low": 1001,
+          "high": 15000
+        },
+        {
+          "name": "Fiserv, Inc. (FISV)",
+          "owner": "Spouse",
+          "low": 1001,
+          "high": 15000
+        },
+        {
+          "name": "Fortinet, Inc. (FTNT)",
+          "owner": "Spouse",
+          "low": 1001,
+          "high": 15000
+        },
+        {
+          "name": "General Mills, Inc. Common Stock (GIS)",
+          "owner": "Spouse",
+          "low": 1001,
+          "high": 15000
+        },
+        {
+          "name": "Honeywell International Inc. (HON)",
+          "owner": "Spouse",
+          "low": 1001,
+          "high": 15000
+        },
+        {
+          "name": "Intuit Inc. - Common Stock (INTU)",
+          "owner": "Spouse",
+          "low": 1001,
+          "high": 15000
+        },
+        {
+          "name": "Linde plc Ordinary Shares (LIN)",
+          "owner": "Spouse",
+          "low": 1001,
+          "high": 15000
+        },
+        {
+          "name": "Lowe's Companies, Inc. (LOW)",
+          "owner": "Spouse",
+          "low": 1001,
+          "high": 15000
+        },
+        {
+          "name": "Magna International, Inc. Common Stock (MGA)",
+          "owner": "Spouse",
+          "low": 1001,
+          "high": 15000
+        },
+        {
+          "name": "Marathon Petroleum Corporation (MPC)",
+          "owner": "Spouse",
+          "low": 1001,
+          "high": 15000
+        },
+        {
+          "name": "Microsoft Corporation (MSFT)",
+          "owner": "Spouse",
+          "low": 1001,
+          "high": 15000
+        },
+        {
+          "name": "Mondelez International, Inc. - Class A Common Stock (MDLZ)",
+          "owner": "Spouse",
+          "low": 1001,
+          "high": 15000
+        },
+        {
+          "name": "Moody's Corporation (MCO)",
+          "owner": "Spouse",
+          "low": 1001,
+          "high": 15000
+        },
+        {
+          "name": "NVIDIA Corporation (NVDA)",
+          "owner": "Spouse",
+          "low": 1001,
+          "high": 15000
+        },
+        {
+          "name": "NXP Semiconductors N.V. - Common Stock (NXPI)",
+          "owner": "Spouse",
+          "low": 1001,
+          "high": 15000
+        },
+        {
+          "name": "Netflix, Inc. (NFLX)",
+          "owner": "Spouse",
+          "low": 1001,
+          "high": 15000
+        },
+        {
+          "name": "NextEra Energy, Inc. (NEE)",
+          "owner": "Spouse",
+          "low": 1001,
+          "high": 15000
+        },
+        {
+          "name": "NiSource Inc Common Stock (NI)",
+          "owner": "Spouse",
+          "low": 1001,
+          "high": 15000
+        },
+        {
+          "name": "Nike, Inc. Common Stock (NKE)",
+          "owner": "Spouse",
+          "low": 1001,
+          "high": 15000
+        },
+        {
+          "name": "ONEOK, Inc. Common Stock (OKE)",
+          "owner": "Spouse",
+          "low": 1001,
+          "high": 15000
+        },
+        {
+          "name": "Palo Alto Networks, Inc. (PANW)",
+          "owner": "Spouse",
+          "low": 1001,
+          "high": 15000
+        },
+        {
+          "name": "Pepsico, Inc. (PEP)",
+          "owner": "Spouse",
+          "low": 1001,
+          "high": 15000
+        },
+        {
+          "name": "Prologis, Inc. Common Stock (PLD)",
+          "owner": "Spouse",
+          "low": 1001,
+          "high": 15000
+        },
+        {
+          "name": "RTX Corporation Common Stock (RTX)",
+          "owner": "Spouse",
+          "low": 1001,
+          "high": 15000
+        },
+        {
+          "name": "Ross Stores, Inc. - Common Stock (ROST)",
+          "owner": "Spouse",
+          "low": 1001,
+          "high": 15000
+        },
+        {
+          "name": "Royal Caribbean Cruises Ltd. Common Stock (RCL)",
+          "owner": "Spouse",
+          "low": 1001,
+          "high": 15000
+        },
+        {
+          "name": "S&P Global Inc. Common Stock (SPGI)",
+          "owner": "Spouse",
+          "low": 1001,
+          "high": 15000
+        },
+        {
+          "name": "Salesforce, Inc. (CRM)",
+          "owner": "Spouse",
+          "low": 1001,
+          "high": 15000
+        },
+        {
+          "name": "ServiceNow, Inc. Common Stock (NOW)",
+          "owner": "Spouse",
+          "low": 1001,
+          "high": 15000
+        },
+        {
+          "name": "Synopsys, Inc. - Common Stock (SNPS)",
+          "owner": "Spouse",
+          "low": 1001,
+          "high": 15000
+        },
+        {
+          "name": "T-Mobile US, Inc. (TMUS)",
+          "owner": "Spouse",
+          "low": 1001,
+          "high": 15000
+        },
+        {
+          "name": "Target Corporation Common Stock (TGT)",
+          "owner": "Spouse",
+          "low": 1001,
+          "high": 15000
+        },
+        {
+          "name": "Tesla, Inc. - Common Stock (TSLA)",
+          "owner": "Spouse",
+          "low": 1001,
+          "high": 15000
+        },
+        {
+          "name": "Textron Inc. Common Stock (TXT)",
+          "owner": "Spouse",
+          "low": 1001,
+          "high": 15000
+        },
+        {
+          "name": "The Hershey Company Common Stock (HSY)",
+          "owner": "Spouse",
+          "low": 1001,
+          "high": 15000
+        },
+        {
+          "name": "Thermo Fisher Scientific Inc (TMO)",
+          "owner": "Spouse",
+          "low": 1001,
+          "high": 15000
+        },
+        {
+          "name": "Ulta Beauty, Inc. (ULTA)",
+          "owner": "Spouse",
+          "low": 1001,
+          "high": 15000
+        },
+        {
+          "name": "Union Pacific Corporation (UNP)",
+          "owner": "Spouse",
+          "low": 1001,
+          "high": 15000
+        },
+        {
+          "name": "United Parcel Service, Inc. Common Stock (UPS)",
+          "owner": "Spouse",
+          "low": 1001,
+          "high": 15000
+        },
+        {
+          "name": "UnitedHealth Group Incorporated Common Stock (UNH)",
+          "owner": "Spouse",
+          "low": 1001,
+          "high": 15000
+        },
+        {
+          "name": "V.F. Corporation Common Stock (VFC)",
+          "owner": "Spouse",
+          "low": 1001,
+          "high": 15000
+        },
+        {
+          "name": "Verizon Communications Inc. Common Stock (VZ)",
+          "owner": "Spouse",
+          "low": 1001,
+          "high": 15000
+        },
+        {
+          "name": "Visa Inc. (V)",
+          "owner": "Spouse",
+          "low": 1001,
+          "high": 15000
+        },
+        {
+          "name": "lululemon athletica inc. - Common Stock (LULU)",
+          "owner": "Spouse",
+          "low": 1001,
+          "high": 15000
+        },
+        {
+          "name": "Estee Lauder Companies, Inc. (EL)",
+          "owner": "Spouse",
+          "low": 1,
+          "high": 1000
+        }
+      ]
+    },
+    "michael-baumgartner": {
+      "year": 2025,
+      "filed": "2026-09-04",
+      "source": "https://disclosures-clerk.house.gov/public_disc/financial-pdfs/2025/10082778.pdf",
+      "review": "primary",
+      "holdings": [],
+      "note": "The amended annual report is used."
+    },
+    "emily-randall": {
+      "year": 2025,
+      "filed": "2026-08-13",
+      "source": "https://disclosures-clerk.house.gov/public_disc/financial-pdfs/2025/10076237.pdf",
+      "review": "primary",
+      "holdings": []
+    },
+    "pramila-jayapal": {
+      "year": 2025,
+      "filed": "2026-05-14",
+      "source": "https://disclosures-clerk.house.gov/public_disc/financial-pdfs/2025/10076844.pdf",
+      "review": "primary",
+      "holdings": [],
+      "note": "A March 2026 periodic transaction report records the full sale of Newell Brands shares in October 2023; it does not indicate a stock purchase in 2026.",
+      "relatedSource": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20034160.pdf"
+    },
+    "kim-schrier": {
+      "year": 2025,
+      "filed": "2026-05-15",
+      "source": "https://disclosures-clerk.house.gov/public_disc/financial-pdfs/2025/10075089.pdf",
+      "review": "primary",
+      "holdings": [
+        {
+          "name": "NVIDIA Corporation - Common Stock (NVDA)",
+          "owner": "Dependent child",
+          "low": 50001,
+          "high": 100000
+        },
+        {
+          "name": "NVIDIA Corporation - Common Stock (NVDA)",
+          "owner": "Joint",
+          "low": 50001,
+          "high": 100000
+        }
+      ],
+      "note": "The filing also reports a qualified blind trust whose underlying assets are not disclosed; one listed joint holding was transferred into that trust in 2026.",
+      "hasUndisclosedStockExposure": true
+    },
+    "adam-smith": {
+      "year": 2025,
+      "filed": "2026-04-14",
+      "source": "https://disclosures-clerk.house.gov/public_disc/financial-pdfs/2025/10075631.pdf",
+      "review": "primary",
+      "holdings": [
+        {
+          "name": "International Business Machines Corporation (IBM)",
+          "owner": "Spouse",
+          "low": 1001,
+          "high": 15000
+        }
+      ],
+      "note": "The filing reports that the spouse sold other inherited IRA stocks in August 2025. Only positions with a nonzero year-end value are included."
+    },
+    "marilyn-strickland": {
+      "year": 2025,
+      "filed": "2026-09-09",
+      "source": "https://disclosures-clerk.house.gov/public_disc/financial-pdfs/2025/10076603.pdf",
+      "review": "primary",
+      "holdings": []
+    },
+    "maria-cantwell": {
+      "year": 2025,
+      "filed": "2026-05-15",
+      "source": "https://efdsearch.senate.gov/search/view/annual/46954eab-05b2-4f62-a794-5308f5331aa8/",
+      "review": "primary",
+      "holdings": []
+    },
+    "patty-murray": {
+      "year": 2025,
+      "filed": "2026-04-24",
+      "source": "https://efdsearch.senate.gov/search/view/annual/419e904f-1f31-4f8d-9b66-a05a769bb523/",
+      "review": "primary",
+      "holdings": []
+    }
+  }
+}

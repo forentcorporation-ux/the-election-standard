@@ -6,6 +6,7 @@ import {financePanel} from './candidate-finance-render.mjs';
 const read=p=>JSON.parse(readFileSync(new URL(p,import.meta.url)));
 const finance=read('../content/candidate-finance.json').members;
 const stocks=read('../content/candidate-stock-disclosures.json').members;
+const profilePath='/candidates/pramila-jayapal';
 test('all 12 Washington profiles have classified FEC committee data and primary annual stock disclosures',()=>{
  assert.equal(Object.keys(finance).length,12);
  assert.deepEqual(Object.keys(finance).sort(),Object.keys(stocks).sort());
@@ -29,19 +30,22 @@ test('Jayapal: corporate PAC contribution entirely refunded, 2025 disclosure no 
  assert.deepEqual([p.corporate.gross,p.corporate.refund,p.corporate.net],[1500,1500,0]);
  assert.equal(entry.id,'C00930727');
  assert.equal(stockSummary(s).count,0);
- assert.match(disclosureIndicator(f,s),/\$0 net corporate PAC money/);
+ assert.match(disclosureIndicator(f,s,profilePath),/\$0 net corporate PAC money/);
+ const link=disclosureIndicator(f,s,profilePath).match(/href="([^"]+)"/)[1];
+ assert.equal(new URL(link,'https://theelectionstandard.com/').href,'https://theelectionstandard.com/candidates/pramila-jayapal#financial-disclosures');
+ assert.equal(disclosureIndicator(f,s,undefined),'');
  const html=disclosuresPanel(f,s);
  assert.match(html,/\$1,500 reported · \$1,500 refunded/);
  assert.match(html,/C00930727/);
 });
 test('no zero badge when missing data, positive corporate net, stock holdings or unidentified committee type',()=>{
  const f=finance['pramila-jayapal'],s=stocks['pramila-jayapal'];
- assert.equal(disclosureIndicator({},s),'');
- assert.equal(disclosureIndicator(f,null),'');
- assert.equal(disclosureIndicator(finance['emily-randall'],s),'');
- assert.equal(disclosureIndicator(f,stocks['rick-larsen']),'');
- assert.equal(disclosureIndicator(f,{...s,hasUndisclosedStockExposure:true}),'');
- assert.equal(disclosureIndicator({...f,donors:{...f.donors,entries:[...f.donors.entries,{id:'C12345678',name:'Unknown',committeeType:null,organizationType:null,amount:1,refund:0}]}},s),'');
+ assert.equal(disclosureIndicator({},s,profilePath),'');
+ assert.equal(disclosureIndicator(f,null,profilePath),'');
+ assert.equal(disclosureIndicator(finance['emily-randall'],s,profilePath),'');
+ assert.equal(disclosureIndicator(f,stocks['rick-larsen'],profilePath),'');
+ assert.equal(disclosureIndicator(f,{...s,hasUndisclosedStockExposure:true},profilePath),'');
+ assert.equal(disclosureIndicator({...f,donors:{...f.donors,entries:[...f.donors.entries,{id:'C12345678',name:'Unknown',committeeType:null,organizationType:null,amount:1,refund:0}]}},s,profilePath),'');
  assert.match(disclosuresPanel({},null),/Not available/);
 });
 test('refunds stay with the contributing committee and cannot offset another donor',()=>{

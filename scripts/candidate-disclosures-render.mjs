@@ -33,10 +33,11 @@ export function stockSummary(stock) {
  if(stock.holdings.some(r=>!Number.isInteger(r.low)||!Number.isInteger(r.high)||r.low<0||r.high<=0||r.low>r.high||typeof r.name!=='string'||!['Member','Spouse','Joint','Dependent child'].includes(r.owner)))return null;
  return {count:stock.holdings.length,low:stock.holdings.reduce((s,r)=>s+r.low,0),high:stock.holdings.reduce((s,r)=>s+r.high,0)};
 }
-export function disclosureIndicator(finance,stock) {
+export function disclosureIndicator(finance,stock,profilePath) {
+ if(typeof profilePath!=='string'||!/^\/candidates\/[a-z0-9-]+$/.test(profilePath))return '';
  const pac=pacSummary(finance?.donors),stocks=stockSummary(stock);
  if(!pac||!pac.classified||pac.corporate.net!==0||!stocks||stocks.count!==0||stock.hasUndisclosedStockExposure)return '';
- return '<div class="candidate-disclosure-indicator"><a href="#financial-disclosures"><span class="disclosure-check" aria-hidden="true">✓</span><span><strong>$0 net corporate PAC money · No individual stocks disclosed</strong><small>FEC-processed '+(finance.donors.cycle-1)+'–'+finance.donors.cycle+' cycle, net of matched refunds · '+stock.year+' year-end financial disclosure</small></span></a></div>';
+ return '<div class="candidate-disclosure-indicator"><a href="'+esc(profilePath)+'#financial-disclosures"><span class="disclosure-check" aria-hidden="true">✓</span><span><strong>$0 net corporate PAC money · No individual stocks disclosed</strong><small>FEC-processed '+(finance.donors.cycle-1)+'–'+finance.donors.cycle+' cycle, net of matched refunds · '+stock.year+' year-end financial disclosure</small></span></a></div>';
 }
 const stockRange=(low,high)=>low===high?usd(low):usd(low)+' – '+usd(high);
 function committeeRows(entries){

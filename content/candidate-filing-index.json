@@ -1,0 +1,124 @@
+{
+  "members": {
+    "suzan-delbene": {
+      "id": "20037982",
+      "type": "P",
+      "filed": "2026-12-14",
+      "indexYear": 2026,
+      "latestAnnual": {
+        "id": "10076133",
+        "type": "O",
+        "filed": "2026-05-14",
+        "indexYear": 2025
+      }
+    },
+    "rick-larsen": {
+      "id": "20035635",
+      "type": "P",
+      "filed": "2026-10-12",
+      "indexYear": 2026,
+      "latestAnnual": {
+        "id": "10075151",
+        "type": "O",
+        "filed": "2026-05-13",
+        "indexYear": 2025
+      }
+    },
+    "dan-newhouse": {
+      "id": "20034998",
+      "type": "P",
+      "filed": "2026-07-17",
+      "indexYear": 2026,
+      "latestAnnual": {
+        "id": "10078107",
+        "type": "O",
+        "filed": "2026-05-15",
+        "indexYear": 2025
+      }
+    },
+    "pramila-jayapal": {
+      "id": "10076844",
+      "type": "O",
+      "filed": "2026-05-14",
+      "indexYear": 2025,
+      "latestAnnual": {
+        "id": "10076844",
+        "type": "O",
+        "filed": "2026-05-14",
+        "indexYear": 2025
+      }
+    },
+    "marie-gluesenkamp-perez": {
+      "id": "10082762",
+      "type": "A",
+      "filed": "2026-09-16",
+      "indexYear": 2025,
+      "latestAnnual": {
+        "id": "10082762",
+        "type": "A",
+        "filed": "2026-09-16",
+        "indexYear": 2025
+      }
+    },
+    "michael-baumgartner": {
+      "id": "10082778",
+      "type": "A",
+      "filed": "2026-09-04",
+      "indexYear": 2025,
+      "latestAnnual": {
+        "id": "10082778",
+        "type": "A",
+        "filed": "2026-09-04",
+        "indexYear": 2025
+      }
+    },
+    "emily-randall": {
+      "id": "10076237",
+      "type": "O",
+      "filed": "2026-08-13",
+      "indexYear": 2025,
+      "latestAnnual": {
+        "id": "10076237",
+        "type": "O",
+        "filed": "2026-08-13",
+        "indexYear": 2025
+      }
+    },
+    "kim-schrier": {
+      "id": "10075089",
+      "type": "O",
+      "filed": "2026-05-15",
+      "indexYear": 2025,
+      "latestAnnual": {
+        "id": "10075089",
+        "type": "O",
+        "filed": "2026-05-15",
+        "indexYear": 2025
+      }
+    },
+    "adam-smith": {
+      "id": "10075631",
+      "type": "O",
+      "filed": "2026-04-14",
+      "indexYear": 2025,
+      "latestAnnual": {
+        "id": "10075631",
+        "type": "O",
+        "filed": "2026-04-14",
+        "indexYear": 2025
+      }
+    },
+    "marilyn-strickland": {
+      "id": "10076603",
+      "type": "O",
+      "filed": "2026-09-09",
+      "indexYear": 2025,
+      "latestAnnual": {
+        "id": "10076603",
+        "type": "O",
+        "filed": "2026-09-09",
+        "indexYear": 2025
+      }
+    }
+  }
+}

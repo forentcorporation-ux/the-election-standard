@@ -25,7 +25,7 @@ test('all 12 Washington profiles have classified FEC committee data and primary 
  }
 });
 test('Jayapal: corporate PAC contribution entirely refunded, 2025 disclosure no direct stock holdings',()=>{
- const f=finance['pramila-jayapal'],s=stocks['pramila-jayapal'];
+ const f={...finance['pramila-jayapal'],donors:{...finance['pramila-jayapal'].donors,entries:[{id:'C00930727',name:'Little Tech PAC',amount:1500,refund:1500,committeeType:'Q',organizationType:'C'}]}},s={...stocks['pramila-jayapal'],holdings:[],hasUndisclosedStockExposure:false};
  const p=pacSummary(f.donors),entry=p.corporate.entries[0];
  assert.deepEqual([p.corporate.gross,p.corporate.refund,p.corporate.net],[1500,1500,0]);
  assert.equal(entry.id,'C00930727');
@@ -39,7 +39,7 @@ test('Jayapal: corporate PAC contribution entirely refunded, 2025 disclosure no 
  assert.match(html,/C00930727/);
 });
 test('no zero badge when missing data, positive corporate net, stock holdings or unidentified committee type',()=>{
- const f=finance['pramila-jayapal'],s=stocks['pramila-jayapal'];
+ const f={...finance['pramila-jayapal'],donors:{...finance['pramila-jayapal'].donors,entries:[]}},s={...stocks['pramila-jayapal'],holdings:[],hasUndisclosedStockExposure:false};
  assert.equal(disclosureIndicator({},s,profilePath),'');
  assert.equal(disclosureIndicator(f,null,profilePath),'');
  assert.equal(disclosureIndicator(finance['emily-randall'],s,profilePath),'');

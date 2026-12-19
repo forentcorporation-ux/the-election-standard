@@ -23,14 +23,14 @@ test('Deep election routes retain root-relative policy links',async()=>{
  }
  assert.doesNotMatch(html,/href="(?:\.\/)?(?:contact|terms|corrections)\.html/);
 });
-test('Contact describes an email draft and privacy discloses Google choices without claiming a consent banner exists',async()=>{
+test('Contact describes an email draft and privacy discloses Google choices and separates analytics from advertising consent',async()=>{
  const contact=await read('contact.html'),privacy=await read('privacy.html');
  assert.match(contact,/mailto:forentcorporation@gmail\.com/);
  assert.match(contact,/Opening a draft does not send it/);
  assert.match(privacy,/web beacons \(tracking pixels\)/);
  assert.match(privacy,/https:\/\/adssettings\.google\.com\//);
- assert.match(privacy,/does not currently include Google AdSense advertising scripts/);
- assert.match(privacy,/no on-site advertising preference panel/);
+ assert.match(privacy,/may use Google AdSense for advertising/);
+ assert.match(privacy,/do not replace any advertising consent or opt-out controls/);
 });
 test('About identifies the founder and both community pages expose the Contact Us sub-tab',async()=>{
  const about=await read('about.html');

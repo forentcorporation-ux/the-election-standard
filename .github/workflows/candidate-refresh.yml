@@ -1,0 +1,106 @@
+name: Refresh candidate profiles
+
+on:
+  schedule:
+    # Off the hour; 2:23 AM Pacific in winter, 3:23 AM in summer.
+    - cron: '23 10 * * *'
+  workflow_dispatch:
+    inputs:
+      refresh_pacs:
+        description: Also refresh the large FEC PAC and refund files
+        type: boolean
+        default: true
+      dry_run:
+        description: Check sources without committing or deploying
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/candidate-refresh.yml'
+      - 'scripts/refresh-candidate-data.py'
+      - 'scripts/refresh-candidate-donors.py'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: washington-candidate-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    # Do not publish from arbitrary branches or a fork.
+    if: github.ref == 'refs/heads/main' && github.repository == 'forentcorporation-ux/the-election-standard'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Check out latest main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: true
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Test refresh logic
+        run: python -m unittest discover -s tests -p 'test_candidate_refresh.py'
+      - name: Refresh official data
+        id: refresh
+        continue-on-error: true
+        env:
+          FEC_API_KEY: ${{ secrets.FEC_API_KEY }}
+          CONGRESS_API_KEY: ${{ secrets.CONGRESS_API_KEY }}
+          FORCE_PACS: ${{ inputs.refresh_pacs }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          args=()
+          if [[ "$FORCE_PACS" == 'true' || "$(date -u +%u)" == '7' || "$GITHUB_EVENT_NAME" == 'push' ]]; then
+            args+=(--pac)
+          fi
+          if [[ "$DRY_RUN" == 'true' ]]; then args+=(--dry-run); fi
+          python scripts/refresh-candidate-data.py "${args[@]}"
+      - name: Detect meaningful changes
+        id: changes
+        shell: bash
+        run: |
+          set -euo pipefail
+          files=(content/candidate-finance.json content/candidate-recent-votes.json content/candidate-legislation.json content/candidate-filing-index.json)
+          if git diff --quiet -- "${files[@]}"; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "No snapshot changes. No commit or Cloudflare deploy." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            git diff --stat -- "${files[@]}" >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Validate changed snapshots and production build
+        if: steps.changes.outputs.changed == 'true'
+        run: |
+          python -m pip install -r requirements.txt
+          python scripts/build.py
+          npm test
+      - name: Publish one verified data commit
+        if: steps.changes.outputs.changed == 'true' && inputs.dry_run != true
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "the-election-standard-data[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -- content/candidate-finance.json content/candidate-recent-votes.json content/candidate-legislation.json content/candidate-filing-index.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Refresh verified Washington candidate snapshots"
+          # Non-forced push: concurrent editorial changes stop publication.
+          git push origin HEAD:main
+          echo "Published one data commit; Cloudflare's Git integration handles deployment." >> "$GITHUB_STEP_SUMMARY"
+      - name: Surface source failures
+        if: always() && steps.refresh.outcome == 'failure'
+        run: |
+          echo "::error::One or more official sources failed validation. Last good values were retained for those sources; inspect the refresh summary."
+          exit 1

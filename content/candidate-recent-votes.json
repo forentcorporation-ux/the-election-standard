@@ -1,0 +1,1470 @@
+{
+  "congress": 119,
+  "session": 2,
+  "members": {
+    "suzan-delbene": [
+      {
+        "date": "2026-12-17",
+        "measure": "H R 8730",
+        "title": "Connected Vehicle Security Act",
+        "question": "On Motion to Suspend the Rules and Concur in the Senate Amendments",
+        "outcome": "Passed",
+        "topic": "Recent roll calls",
+        "url": "https://clerk.house.gov/Votes/2026380",
+        "vote": "Yea"
+      },
+      {
+        "date": "2026-12-17",
+        "measure": "H R 185",
+        "title": "Epstein Files Transparency Act II",
+        "question": "Passage, Objections of the President To The Contrary Notwithstanding",
+        "outcome": "Passed",
+        "topic": "Recent roll calls",
+        "url": "https://clerk.house.gov/Votes/2026379",
+        "vote": "Yea"
+      },
+      {
+        "date": "2026-12-16",
+        "measure": "H R 9237",
+        "title": "Take Care of America\u2019s Veterans Act",
+        "question": "On Motion to Suspend the Rules and Concur in the Senate Amendment",
+        "outcome": "Passed",
+        "topic": "Recent roll calls",
+        "url": "https://clerk.house.gov/Votes/2026378",
+        "vote": "Yea"
+      },
+      {
+        "date": "2026-12-16",
+        "measure": "H R 7273",
+        "title": "NASA Authorization Act",
+        "question": "On Motion to Suspend the Rules and Pass, as Amended",
+        "outcome": "Passed",
+        "topic": "Recent roll calls",
+        "url": "https://clerk.house.gov/Votes/2026377",
+        "vote": "Yea"
+      },
+      {
+        "date": "2026-12-16",
+        "measure": "H RES 1704",
+        "title": "Providing for the concurrence by the House in the Senate amendment to H.R. 6703, with amendments",
+        "question": "On Motion to Suspend the Rules and Agree",
+        "outcome": "Passed",
+        "topic": "Recent roll calls",
+        "url": "https://clerk.house.gov/Votes/2026376",
+        "vote": "Yea"
+      },
+      {
+        "date": "2026-12-16",
+        "measure": "S 6019",
+        "title": "James T. Woods Act",
+        "question": "On Motion to Suspend the Rules and Pass",
+        "outcome": "Passed",
+        "topic": "Recent roll calls",
+        "url": "https://clerk.house.gov/Votes/2026375",
+        "vote": "Yea"
+      },
+      {
+        "date": "2026-12-16",
+        "measure": "H R 11346",
+        "title": "D.C. Violent Crime Accountability Act",
+        "question": "On Motion to Suspend the Rules and Pass",
+        "outcome": "Failed",
+        "topic": "Recent roll calls",
+        "url": "https://clerk.house.gov/Votes/2026374",
+        "vote": "Nay"
+      },
+      {
+        "date": "2026-12-16",
+        "measure": "H R 4931",
+        "title": "To authorize the Secretary of the Interior to extend certain leases within units of the National Park System without opening the lease to bidding",
+        "question": "On Motion to Suspend the Rules and Concur in the Senate Amendment",
+        "outcome": "Failed",
+        "topic": "Recent roll calls",
+        "url": "https://clerk.house.gov/Votes/2026373",
+        "vote": "Nay"
+      },
+      {
+        "date": "2026-12-16",
+        "measure": "H J RES 152",
+        "title": "Proposing an amendment to the Constitution of the United States to ensure that only citizens are eligible to vote in Federal elections",
+        "question": "On Motion to Suspend the Rules and Pass",
+        "outcome": "Failed",
+        "topic": "Recent roll calls",
+        "url": "https://clerk.house.gov/Votes/2026372",
+        "vote": "Nay"
+      },
+      {
+        "date": "2026-12-16",
+        "measure": "H R 11115",
+        "title": "Fuel Freedom Act",
+        "question": "On Motion to Suspend the Rules and Pass, as Amended",
+        "outcome": "Failed",
+        "topic": "Recent roll calls",
+        "url": "https://clerk.house.gov/Votes/2026371",
+        "vote": "Nay"
+      },
+      {
+        "date": "2026-12-16",
+        "measure": "H R 11158",
+        "title": "Unaccompanied Children Protection and Accountability Act",
+        "question": "On Motion to Suspend the Rules and Pass",
+        "outcome": "Failed",
+        "topic": "Recent roll calls",
+        "url": "https://clerk.house.gov/Votes/2026370",
+        "vote": "Nay"
+      },
+      {
+        "date": "2026-12-16",
+        "measure": "H R 1144",
+        "title": "Frederick Douglass Trafficking Victims Prevention and Protection Reauthorization Act",
+        "question": "On Motion to Suspend the Rules and Pass, as Amended",
+        "outcome": "Passed",
+        "topic": "Recent roll calls",
+        "url": "https://clerk.house.gov/Votes/2026369",
+        "vote": "Yea"
+      }
+    ],
+    "rick-larsen": [
+      {
+        "date": "2026-12-17",
+        "measure": "H R 8730",
+        "title": "Connected Vehicle Security Act",
+        "question": "On Motion to Suspend the Rules and Concur in the Senate Amendments",
+        "outcome": "Passed",
+        "topic": "Recent roll calls",
+        "url": "https://clerk.house.gov/Votes/2026380",
+        "vote": "Yea"
+      },
+      {
+        "date": "2026-12-17",
+        "measure": "H R 185",
+        "title": "Epstein Files Transparency Act II",
+        "question": "Passage, Objections of the President To The Contrary Notwithstanding",
+        "outcome": "Passed",
+        "topic": "Recent roll calls",
+        "url": "https://clerk.house.gov/Votes/2026379",
+        "vote": "Yea"
+      },
+      {
+        "date": "2026-12-16",
+        "measure": "H R 9237",
+        "title": "Take Care of America\u2019s Veterans Act",
+        "question": "On Motion to Suspend the Rules and Concur in the Senate Amendment",
+        "outcome": "Passed",
+        "topic": "Recent roll calls",
+        "url": "https://clerk.house.gov/Votes/2026378",
+        "vote": "Yea"
+      },
+      {
+        "date": "2026-12-16",
+        "measure": "H R 7273",
+        "title": "NASA Authorization Act",
+        "question": "On Motion to Suspend the Rules and Pass, as Amended",
+        "outcome": "Passed",
+        "topic": "Recent roll calls",
+        "url": "https://clerk.house.gov/Votes/2026377",
+        "vote": "Yea"
+      },
+      {
+        "date": "2026-12-16",
+        "measure": "H RES 1704",
+        "title": "Providing for the concurrence by the House in the Senate amendment to H.R. 6703, with amendments",
+        "question": "On Motion to Suspend the Rules and Agree",
+        "outcome": "Passed",
+        "topic": "Recent roll calls",
+        "url": "https://clerk.house.gov/Votes/2026376",
+        "vote": "Yea"
+      },
+      {
+        "date": "2026-12-16",
+        "measure": "S 6019",
+        "title": "James T. Woods Act",
+        "question": "On Motion to Suspend the Rules and Pass",
+        "outcome": "Passed",
+        "topic": "Recent roll calls",
+        "url": "https://clerk.house.gov/Votes/2026375",
+        "vote": "Yea"
+      },
+      {
+        "date": "2026-12-16",
+        "measure": "H R 11346",
+        "title": "D.C. Violent Crime Accountability Act",
+        "question": "On Motion to Suspend the Rules and Pass",
+        "outcome": "Failed",
+        "topic": "Recent roll calls",
+        "url": "https://clerk.house.gov/Votes/2026374",
+        "vote": "Nay"
+      },
+      {
+        "date": "2026-12-16",
+        "measure": "H R 4931",
+        "title": "To authorize the Secretary of the Interior to extend certain leases within units of the National Park System without opening the lease to bidding",
+        "question": "On Motion to Suspend the Rules and Concur in the Senate Amendment",
+        "outcome": "Failed",
+        "topic": "Recent roll calls",
+        "url": "https://clerk.house.gov/Votes/2026373",
+        "vote": "Nay"
+      },
+      {
+        "date": "2026-12-16",
+        "measure": "H J RES 152",
+        "title": "Proposing an amendment to the Constitution of the United States to ensure that only citizens are eligible to vote in Federal elections",
+        "question": "On Motion to Suspend the Rules and Pass",
+        "outcome": "Failed",
+        "topic": "Recent roll calls",
+        "url": "https://clerk.house.gov/Votes/2026372",
+        "vote": "Nay"
+      },
+      {
+        "date": "2026-12-16",
+        "measure": "H R 11115",
+        "title": "Fuel Freedom Act",
+        "question": "On Motion to Suspend the Rules and Pass, as Amended",
+        "outcome": "Failed",
+        "topic": "Recent roll calls",
+        "url": "https://clerk.house.gov/Votes/2026371",
+        "vote": "Nay"
+      },
+      {
+        "date": "2026-12-16",
+        "measure": "H R 11158",
+        "title": "Unaccompanied Children Protection and Accountability Act",
+        "question": "On Motion to Suspend the Rules and Pass",
+        "outcome": "Failed",
+        "topic": "Recent roll calls",
+        "url": "https://clerk.house.gov/Votes/2026370",
+        "vote": "Nay"
+      },
+      {
+        "date": "2026-12-16",
+        "measure": "H R 1144",
+        "title": "Frederick Douglass Trafficking Victims Prevention and Protection Reauthorization Act",
+        "question": "On Motion to Suspend the Rules and Pass, as Amended",
+        "outcome": "Passed",
+        "topic": "Recent roll calls",
+        "url": "https://clerk.house.gov/Votes/2026369",
+        "vote": "Yea"
+      }
+    ],
+    "marie-gluesenkamp-perez": [
+      {
+        "date": "2026-12-17",
+        "measure": "H R 8730",
+        "title": "Connected Vehicle Security Act",
+        "question": "On Motion to Suspend the Rules and Concur in the Senate Amendments",
+        "outcome": "Passed",
+        "topic": "Recent roll calls",
+        "url": "https://clerk.house.gov/Votes/2026380",
+        "vote": "Yea"
+      },
+      {
+        "date": "2026-12-17",
+        "measure": "H R 185",
+        "title": "Epstein Files Transparency Act II",
+        "question": "Passage, Objections of the President To The Contrary Notwithstanding",
+        "outcome": "Passed",
+        "topic": "Recent roll calls",
+        "url": "https://clerk.house.gov/Votes/2026379",
+        "vote": "Yea"
+      },
+      {
+        "date": "2026-12-16",
+        "measure": "H R 9237",
+        "title": "Take Care of America\u2019s Veterans Act",
+        "question": "On Motion to Suspend the Rules and Concur in the Senate Amendment",
+        "outcome": "Passed",
+        "topic": "Recent roll calls",
+        "url": "https://clerk.house.gov/Votes/2026378",
+        "vote": "Yea"
+      },
+      {
+        "date": "2026-12-16",
+        "measure": "H R 7273",
+        "title": "NASA Authorization Act",
+        "question": "On Motion to Suspend the Rules and Pass, as Amended",
+        "outcome": "Passed",
+        "topic": "Recent roll calls",
+        "url": "https://clerk.house.gov/Votes/2026377",
+        "vote": "Yea"
+      },
+      {
+        "date": "2026-12-16",
+        "measure": "H RES 1704",
+        "title": "Providing for the concurrence by the House in the Senate amendment to H.R. 6703, with amendments",
+        "question": "On Motion to Suspend the Rules and Agree",
+        "outcome": "Passed",
+        "topic": "Recent roll calls",
+        "url": "https://clerk.house.gov/Votes/2026376",
+        "vote": "Yea"
+      },
+      {
+        "date": "2026-12-16",
+        "measure": "S 6019",
+        "title": "James T. Woods Act",
+        "question": "On Motion to Suspend the Rules and Pass",
+        "outcome": "Passed",
+        "topic": "Recent roll calls",
+        "url": "https://clerk.house.gov/Votes/2026375",
+        "vote": "Yea"
+      },
+      {
+        "date": "2026-12-16",
+        "measure": "H R 11346",
+        "title": "D.C. Violent Crime Accountability Act",
+        "question": "On Motion to Suspend the Rules and Pass",
+        "outcome": "Failed",
+        "topic": "Recent roll calls",
+        "url": "https://clerk.house.gov/Votes/2026374",
+        "vote": "Yea"
+      },
+      {
+        "date": "2026-12-16",
+        "measure": "H R 4931",
+        "title": "To authorize the Secretary of the Interior to extend certain leases within units of the National Park System without opening the lease to bidding",
+        "question": "On Motion to Suspend the Rules and Concur in the Senate Amendment",
+        "outcome": "Failed",
+        "topic": "Recent roll calls",
+        "url": "https://clerk.house.gov/Votes/2026373",
+        "vote": "Yea"
+      },
+      {
+        "date": "2026-12-16",
+        "measure": "H J RES 152",
+        "title": "Proposing an amendment to the Constitution of the United States to ensure that only citizens are eligible to vote in Federal elections",
+        "question": "On Motion to Suspend the Rules and Pass",
+        "outcome": "Failed",
+        "topic": "Recent roll calls",
+        "url": "https://clerk.house.gov/Votes/2026372",
+        "vote": "Yea"
+      },
+      {
+        "date": "2026-12-16",
+        "measure": "H R 11115",
+        "title": "Fuel Freedom Act",
+        "question": "On Motion to Suspend the Rules and Pass, as Amended",
+        "outcome": "Failed",
+        "topic": "Recent roll calls",
+        "url": "https://clerk.house.gov/Votes/2026371",
+        "vote": "Yea"
+      },
+      {
+        "date": "2026-12-16",
+        "measure": "H R 11158",
+        "title": "Unaccompanied Children Protection and Accountability Act",
+        "question": "On Motion to Suspend the Rules and Pass",
+        "outcome": "Failed",
+        "topic": "Recent roll calls",
+        "url": "https://clerk.house.gov/Votes/2026370",
+        "vote": "Nay"
+      },
+      {
+        "date": "2026-12-16",
+        "measure": "H R 1144",
+        "title": "Frederick Douglass Trafficking Victims Prevention and Protection Reauthorization Act",
+        "question": "On Motion to Suspend the Rules and Pass, as Amended",
+        "outcome": "Passed",
+        "topic": "Recent roll calls",
+        "url": "https://clerk.house.gov/Votes/2026369",
+        "vote": "Yea"
+      }
+    ],
+    "dan-newhouse": [
+      {
+        "date": "2026-12-17",
+        "measure": "H R 8730",
+        "title": "Connected Vehicle Security Act",
+        "question": "On Motion to Suspend the Rules and Concur in the Senate Amendments",
+        "outcome": "Passed",
+        "topic": "Recent roll calls",
+        "url": "https://clerk.house.gov/Votes/2026380",
+        "vote": "Yea"
+      },
+      {
+        "date": "2026-12-17",
+        "measure": "H R 185",
+        "title": "Epstein Files Transparency Act II",
+        "question": "Passage, Objections of the President To The Contrary Notwithstanding",
+        "outcome": "Passed",
+        "topic": "Recent roll calls",
+        "url": "https://clerk.house.gov/Votes/2026379",
+        "vote": "Yea"
+      },
+      {
+        "date": "2026-12-16",
+        "measure": "H R 9237",
+        "title": "Take Care of America\u2019s Veterans Act",
+        "question": "On Motion to Suspend the Rules and Concur in the Senate Amendment",
+        "outcome": "Passed",
+        "topic": "Recent roll calls",
+        "url": "https://clerk.house.gov/Votes/2026378",
+        "vote": "Yea"
+      },
+      {
+        "date": "2026-12-16",
+        "measure": "H R 7273",
+        "title": "NASA Authorization Act",
+        "question": "On Motion to Suspend the Rules and Pass, as Amended",
+        "outcome": "Passed",
+        "topic": "Recent roll calls",
+        "url": "https://clerk.house.gov/Votes/2026377",
+        "vote": "Yea"
+      },
+      {
+        "date": "2026-12-16",
+        "measure": "H RES 1704",
+        "title": "Providing for the concurrence by the House in the Senate amendment to H.R. 6703, with amendments",
+        "question": "On Motion to Suspend the Rules and Agree",
+        "outcome": "Passed",
+        "topic": "Recent roll calls",
+        "url": "https://clerk.house.gov/Votes/2026376",
+        "vote": "Yea"
+      },
+      {
+        "date": "2026-12-16",
+        "measure": "S 6019",
+        "title": "James T. Woods Act",
+        "question": "On Motion to Suspend the Rules and Pass",
+        "outcome": "Passed",
+        "topic": "Recent roll calls",
+        "url": "https://clerk.house.gov/Votes/2026375",
+        "vote": "Yea"
+      },
+      {
+        "date": "2026-12-16",
+        "measure": "H R 11346",
+        "title": "D.C. Violent Crime Accountability Act",
+        "question": "On Motion to Suspend the Rules and Pass",
+        "outcome": "Failed",
+        "topic": "Recent roll calls",
+        "url": "https://clerk.house.gov/Votes/2026374",
+        "vote": "Yea"
+      },
+      {
+        "date": "2026-12-16",
+        "measure": "H R 4931",
+        "title": "To authorize the Secretary of the Interior to extend certain leases within units of the National Park System without opening the lease to bidding",
+        "question": "On Motion to Suspend the Rules and Concur in the Senate Amendment",
+        "outcome": "Failed",
+        "topic": "Recent roll calls",
+        "url": "https://clerk.house.gov/Votes/2026373",
+        "vote": "Yea"
+      },
+      {
+        "date": "2026-12-16",
+        "measure": "H J RES 152",
+        "title": "Proposing an amendment to the Constitution of the United States to ensure that only citizens are eligible to vote in Federal elections",
+        "question": "On Motion to Suspend the Rules and Pass",
+        "outcome": "Failed",
+        "topic": "Recent roll calls",
+        "url": "https://clerk.house.gov/Votes/2026372",
+        "vote": "Yea"
+      },
+      {
+        "date": "2026-12-16",
+        "measure": "H R 11115",
+        "title": "Fuel Freedom Act",
+        "question": "On Motion to Suspend the Rules and Pass, as Amended",
+        "outcome": "Failed",
+        "topic": "Recent roll calls",
+        "url": "https://clerk.house.gov/Votes/2026371",
+        "vote": "Nay"
+      },
+      {
+        "date": "2026-12-16",
+        "measure": "H R 11158",
+        "title": "Unaccompanied Children Protection and Accountability Act",
+        "question": "On Motion to Suspend the Rules and Pass",
+        "outcome": "Failed",
+        "topic": "Recent roll calls",
+        "url": "https://clerk.house.gov/Votes/2026370",
+        "vote": "Yea"
+      },
+      {
+        "date": "2026-12-16",
+        "measure": "H R 1144",
+        "title": "Frederick Douglass Trafficking Victims Prevention and Protection Reauthorization Act",
+        "question": "On Motion to Suspend the Rules and Pass, as Amended",
+        "outcome": "Passed",
+        "topic": "Recent roll calls",
+        "url": "https://clerk.house.gov/Votes/2026369",
+        "vote": "Yea"
+      }
+    ],
+    "michael-baumgartner": [
+      {
+        "date": "2026-12-17",
+        "measure": "H R 8730",
+        "title": "Connected Vehicle Security Act",
+        "question": "On Motion to Suspend the Rules and Concur in the Senate Amendments",
+        "outcome": "Passed",
+        "topic": "Recent roll calls",
+        "url": "https://clerk.house.gov/Votes/2026380",
+        "vote": "Yea"
+      },
+      {
+        "date": "2026-12-17",
+        "measure": "H R 185",
+        "title": "Epstein Files Transparency Act II",
+        "question": "Passage, Objections of the President To The Contrary Notwithstanding",
+        "outcome": "Passed",
+        "topic": "Recent roll calls",
+        "url": "https://clerk.house.gov/Votes/2026379",
+        "vote": "Yea"
+      },
+      {
+        "date": "2026-12-16",
+        "measure": "H R 9237",
+        "title": "Take Care of America\u2019s Veterans Act",
+        "question": "On Motion to Suspend the Rules and Concur in the Senate Amendment",
+        "outcome": "Passed",
+        "topic": "Recent roll calls",
+        "url": "https://clerk.house.gov/Votes/2026378",
+        "vote": "Yea"
+      },
+      {
+        "date": "2026-12-16",
+        "measure": "H R 7273",
+        "title": "NASA Authorization Act",
+        "question": "On Motion to Suspend the Rules and Pass, as Amended",
+        "outcome": "Passed",
+        "topic": "Recent roll calls",
+        "url": "https://clerk.house.gov/Votes/2026377",
+        "vote": "Yea"
+      },
+      {
+        "date": "2026-12-16",
+        "measure": "H RES 1704",
+        "title": "Providing for the concurrence by the House in the Senate amendment to H.R. 6703, with amendments",
+        "question": "On Motion to Suspend the Rules and Agree",
+        "outcome": "Passed",
+        "topic": "Recent roll calls",
+        "url": "https://clerk.house.gov/Votes/2026376",
+        "vote": "Yea"
+      },
+      {
+        "date": "2026-12-16",
+        "measure": "S 6019",
+        "title": "James T. Woods Act",
+        "question": "On Motion to Suspend the Rules and Pass",
+        "outcome": "Passed",
+        "topic": "Recent roll calls",
+        "url": "https://clerk.house.gov/Votes/2026375",
+        "vote": "Yea"
+      },
+      {
+        "date": "2026-12-16",
+        "measure": "H R 11346",
+        "title": "D.C. Violent Crime Accountability Act",
+        "question": "On Motion to Suspend the Rules and Pass",
+        "outcome": "Failed",
+        "topic": "Recent roll calls",
+        "url": "https://clerk.house.gov/Votes/2026374",
+        "vote": "Yea"
+      },
+      {
+        "date": "2026-12-16",
+        "measure": "H R 4931",
+        "title": "To authorize the Secretary of the Interior to extend certain leases within units of the National Park System without opening the lease to bidding",
+        "question": "On Motion to Suspend the Rules and Concur in the Senate Amendment",
+        "outcome": "Failed",
+        "topic": "Recent roll calls",
+        "url": "https://clerk.house.gov/Votes/2026373",
+        "vote": "Yea"
+      },
+      {
+        "date": "2026-12-16",
+        "measure": "H J RES 152",
+        "title": "Proposing an amendment to the Constitution of the United States to ensure that only citizens are eligible to vote in Federal elections",
+        "question": "On Motion to Suspend the Rules and Pass",
+        "outcome": "Failed",
+        "topic": "Recent roll calls",
+        "url": "https://clerk.house.gov/Votes/2026372",
+        "vote": "Yea"
+      },
+      {
+        "date": "2026-12-16",
+        "measure": "H R 11115",
+        "title": "Fuel Freedom Act",
+        "question": "On Motion to Suspend the Rules and Pass, as Amended",
+        "outcome": "Failed",
+        "topic": "Recent roll calls",
+        "url": "https://clerk.house.gov/Votes/2026371",
+        "vote": "Yea"
+      },
+      {
+        "date": "2026-12-16",
+        "measure": "H R 11158",
+        "title": "Unaccompanied Children Protection and Accountability Act",
+        "question": "On Motion to Suspend the Rules and Pass",
+        "outcome": "Failed",
+        "topic": "Recent roll calls",
+        "url": "https://clerk.house.gov/Votes/2026370",
+        "vote": "Yea"
+      },
+      {
+        "date": "2026-12-16",
+        "measure": "H R 1144",
+        "title": "Frederick Douglass Trafficking Victims Prevention and Protection Reauthorization Act",
+        "question": "On Motion to Suspend the Rules and Pass, as Amended",
+        "outcome": "Passed",
+        "topic": "Recent roll calls",
+        "url": "https://clerk.house.gov/Votes/2026369",
+        "vote": "Yea"
+      }
+    ],
+    "emily-randall": [
+      {
+        "date": "2026-12-17",
+        "measure": "H R 8730",
+        "title": "Connected Vehicle Security Act",
+        "question": "On Motion to Suspend the Rules and Concur in the Senate Amendments",
+        "outcome": "Passed",
+        "topic": "Recent roll calls",
+        "url": "https://clerk.house.gov/Votes/2026380",
+        "vote": "Yea"
+      },
+      {
+        "date": "2026-12-17",
+        "measure": "H R 185",
+        "title": "Epstein Files Transparency Act II",
+        "question": "Passage, Objections of the President To The Contrary Notwithstanding",
+        "outcome": "Passed",
+        "topic": "Recent roll calls",
+        "url": "https://clerk.house.gov/Votes/2026379",
+        "vote": "Yea"
+      },
+      {
+        "date": "2026-12-16",
+        "measure": "H R 9237",
+        "title": "Take Care of America\u2019s Veterans Act",
+        "question": "On Motion to Suspend the Rules and Concur in the Senate Amendment",
+        "outcome": "Passed",
+        "topic": "Recent roll calls",
+        "url": "https://clerk.house.gov/Votes/2026378",
+        "vote": "Nay"
+      },
+      {
+        "date": "2026-12-16",
+        "measure": "H R 7273",
+        "title": "NASA Authorization Act",
+        "question": "On Motion to Suspend the Rules and Pass, as Amended",
+        "outcome": "Passed",
+        "topic": "Recent roll calls",
+        "url": "https://clerk.house.gov/Votes/2026377",
+        "vote": "Yea"
+      },
+      {
+        "date": "2026-12-16",
+        "measure": "H RES 1704",
+        "title": "Providing for the concurrence by the House in the Senate amendment to H.R. 6703, with amendments",
+        "question": "On Motion to Suspend the Rules and Agree",
+        "outcome": "Passed",
+        "topic": "Recent roll calls",
+        "url": "https://clerk.house.gov/Votes/2026376",
+        "vote": "Yea"
+      },
+      {
+        "date": "2026-12-16",
+        "measure": "S 6019",
+        "title": "James T. Woods Act",
+        "question": "On Motion to Suspend the Rules and Pass",
+        "outcome": "Passed",
+        "topic": "Recent roll calls",
+        "url": "https://clerk.house.gov/Votes/2026375",
+        "vote": "Yea"
+      },
+      {
+        "date": "2026-12-16",
+        "measure": "H R 11346",
+        "title": "D.C. Violent Crime Accountability Act",
+        "question": "On Motion to Suspend the Rules and Pass",
+        "outcome": "Failed",
+        "topic": "Recent roll calls",
+        "url": "https://clerk.house.gov/Votes/2026374",
+        "vote": "Nay"
+      },
+      {
+        "date": "2026-12-16",
+        "measure": "H R 4931",
+        "title": "To authorize the Secretary of the Interior to extend certain leases within units of the National Park System without opening the lease to bidding",
+        "question": "On Motion to Suspend the Rules and Concur in the Senate Amendment",
+        "outcome": "Failed",
+        "topic": "Recent roll calls",
+        "url": "https://clerk.house.gov/Votes/2026373",
+        "vote": "Nay"
+      },
+      {
+        "date": "2026-12-16",
+        "measure": "H J RES 152",
+        "title": "Proposing an amendment to the Constitution of the United States to ensure that only citizens are eligible to vote in Federal elections",
+        "question": "On Motion to Suspend the Rules and Pass",
+        "outcome": "Failed",
+        "topic": "Recent roll calls",
+        "url": "https://clerk.house.gov/Votes/2026372",
+        "vote": "Nay"
+      },
+      {
+        "date": "2026-12-16",
+        "measure": "H R 11115",
+        "title": "Fuel Freedom Act",
+        "question": "On Motion to Suspend the Rules and Pass, as Amended",
+        "outcome": "Failed",
+        "topic": "Recent roll calls",
+        "url": "https://clerk.house.gov/Votes/2026371",
+        "vote": "Nay"
+      },
+      {
+        "date": "2026-12-16",
+        "measure": "H R 11158",
+        "title": "Unaccompanied Children Protection and Accountability Act",
+        "question": "On Motion to Suspend the Rules and Pass",
+        "outcome": "Failed",
+        "topic": "Recent roll calls",
+        "url": "https://clerk.house.gov/Votes/2026370",
+        "vote": "Nay"
+      },
+      {
+        "date": "2026-12-16",
+        "measure": "H R 1144",
+        "title": "Frederick Douglass Trafficking Victims Prevention and Protection Reauthorization Act",
+        "question": "On Motion to Suspend the Rules and Pass, as Amended",
+        "outcome": "Passed",
+        "topic": "Recent roll calls",
+        "url": "https://clerk.house.gov/Votes/2026369",
+        "vote": "Yea"
+      }
+    ],
+    "pramila-jayapal": [
+      {
+        "date": "2026-12-17",
+        "measure": "H R 8730",
+        "title": "Connected Vehicle Security Act",
+        "question": "On Motion to Suspend the Rules and Concur in the Senate Amendments",
+        "outcome": "Passed",
+        "topic": "Recent roll calls",
+        "url": "https://clerk.house.gov/Votes/2026380",
+        "vote": "Yea"
+      },
+      {
+        "date": "2026-12-17",
+        "measure": "H R 185",
+        "title": "Epstein Files Transparency Act II",
+        "question": "Passage, Objections of the President To The Contrary Notwithstanding",
+        "outcome": "Passed",
+        "topic": "Recent roll calls",
+        "url": "https://clerk.house.gov/Votes/2026379",
+        "vote": "Yea"
+      },
+      {
+        "date": "2026-12-16",
+        "measure": "H R 9237",
+        "title": "Take Care of America\u2019s Veterans Act",
+        "question": "On Motion to Suspend the Rules and Concur in the Senate Amendment",
+        "outcome": "Passed",
+        "topic": "Recent roll calls",
+        "url": "https://clerk.house.gov/Votes/2026378",
+        "vote": "Nay"
+      },
+      {
+        "date": "2026-12-16",
+        "measure": "H R 7273",
+        "title": "NASA Authorization Act",
+        "question": "On Motion to Suspend the Rules and Pass, as Amended",
+        "outcome": "Passed",
+        "topic": "Recent roll calls",
+        "url": "https://clerk.house.gov/Votes/2026377",
+        "vote": "Yea"
+      },
+      {
+        "date": "2026-12-16",
+        "measure": "H RES 1704",
+        "title": "Providing for the concurrence by the House in the Senate amendment to H.R. 6703, with amendments",
+        "question": "On Motion to Suspend the Rules and Agree",
+        "outcome": "Passed",
+        "topic": "Recent roll calls",
+        "url": "https://clerk.house.gov/Votes/2026376",
+        "vote": "Yea"
+      },
+      {
+        "date": "2026-12-16",
+        "measure": "S 6019",
+        "title": "James T. Woods Act",
+        "question": "On Motion to Suspend the Rules and Pass",
+        "outcome": "Passed",
+        "topic": "Recent roll calls",
+        "url": "https://clerk.house.gov/Votes/2026375",
+        "vote": "Yea"
+      },
+      {
+        "date": "2026-12-16",
+        "measure": "H R 11346",
+        "title": "D.C. Violent Crime Accountability Act",
+        "question": "On Motion to Suspend the Rules and Pass",
+        "outcome": "Failed",
+        "topic": "Recent roll calls",
+        "url": "https://clerk.house.gov/Votes/2026374",
+        "vote": "Nay"
+      },
+      {
+        "date": "2026-12-16",
+        "measure": "H R 4931",
+        "title": "To authorize the Secretary of the Interior to extend certain leases within units of the National Park System without opening the lease to bidding",
+        "question": "On Motion to Suspend the Rules and Concur in the Senate Amendment",
+        "outcome": "Failed",
+        "topic": "Recent roll calls",
+        "url": "https://clerk.house.gov/Votes/2026373",
+        "vote": "Nay"
+      },
+      {
+        "date": "2026-12-16",
+        "measure": "H J RES 152",
+        "title": "Proposing an amendment to the Constitution of the United States to ensure that only citizens are eligible to vote in Federal elections",
+        "question": "On Motion to Suspend the Rules and Pass",
+        "outcome": "Failed",
+        "topic": "Recent roll calls",
+        "url": "https://clerk.house.gov/Votes/2026372",
+        "vote": "Nay"
+      },
+      {
+        "date": "2026-12-16",
+        "measure": "H R 11115",
+        "title": "Fuel Freedom Act",
+        "question": "On Motion to Suspend the Rules and Pass, as Amended",
+        "outcome": "Failed",
+        "topic": "Recent roll calls",
+        "url": "https://clerk.house.gov/Votes/2026371",
+        "vote": "Nay"
+      },
+      {
+        "date": "2026-12-16",
+        "measure": "H R 11158",
+        "title": "Unaccompanied Children Protection and Accountability Act",
+        "question": "On Motion to Suspend the Rules and Pass",
+        "outcome": "Failed",
+        "topic": "Recent roll calls",
+        "url": "https://clerk.house.gov/Votes/2026370",
+        "vote": "Nay"
+      },
+      {
+        "date": "2026-12-16",
+        "measure": "H R 1144",
+        "title": "Frederick Douglass Trafficking Victims Prevention and Protection Reauthorization Act",
+        "question": "On Motion to Suspend the Rules and Pass, as Amended",
+        "outcome": "Passed",
+        "topic": "Recent roll calls",
+        "url": "https://clerk.house.gov/Votes/2026369",
+        "vote": "Yea"
+      }
+    ],
+    "kim-schrier": [
+      {
+        "date": "2026-12-17",
+        "measure": "H R 8730",
+        "title": "Connected Vehicle Security Act",
+        "question": "On Motion to Suspend the Rules and Concur in the Senate Amendments",
+        "outcome": "Passed",
+        "topic": "Recent roll calls",
+        "url": "https://clerk.house.gov/Votes/2026380",
+        "vote": "Yea"
+      },
+      {
+        "date": "2026-12-17",
+        "measure": "H R 185",
+        "title": "Epstein Files Transparency Act II",
+        "question": "Passage, Objections of the President To The Contrary Notwithstanding",
+        "outcome": "Passed",
+        "topic": "Recent roll calls",
+        "url": "https://clerk.house.gov/Votes/2026379",
+        "vote": "Yea"
+      },
+      {
+        "date": "2026-12-16",
+        "measure": "H R 9237",
+        "title": "Take Care of America\u2019s Veterans Act",
+        "question": "On Motion to Suspend the Rules and Concur in the Senate Amendment",
+        "outcome": "Passed",
+        "topic": "Recent roll calls",
+        "url": "https://clerk.house.gov/Votes/2026378",
+        "vote": "Yea"
+      },
+      {
+        "date": "2026-12-16",
+        "measure": "H R 7273",
+        "title": "NASA Authorization Act",
+        "question": "On Motion to Suspend the Rules and Pass, as Amended",
+        "outcome": "Passed",
+        "topic": "Recent roll calls",
+        "url": "https://clerk.house.gov/Votes/2026377",
+        "vote": "Yea"
+      },
+      {
+        "date": "2026-12-16",
+        "measure": "H RES 1704",
+        "title": "Providing for the concurrence by the House in the Senate amendment to H.R. 6703, with amendments",
+        "question": "On Motion to Suspend the Rules and Agree",
+        "outcome": "Passed",
+        "topic": "Recent roll calls",
+        "url": "https://clerk.house.gov/Votes/2026376",
+        "vote": "Yea"
+      },
+      {
+        "date": "2026-12-16",
+        "measure": "S 6019",
+        "title": "James T. Woods Act",
+        "question": "On Motion to Suspend the Rules and Pass",
+        "outcome": "Passed",
+        "topic": "Recent roll calls",
+        "url": "https://clerk.house.gov/Votes/2026375",
+        "vote": "Yea"
+      },
+      {
+        "date": "2026-12-16",
+        "measure": "H R 11346",
+        "title": "D.C. Violent Crime Accountability Act",
+        "question": "On Motion to Suspend the Rules and Pass",
+        "outcome": "Failed",
+        "topic": "Recent roll calls",
+        "url": "https://clerk.house.gov/Votes/2026374",
+        "vote": "Yea"
+      },
+      {
+        "date": "2026-12-16",
+        "measure": "H R 4931",
+        "title": "To authorize the Secretary of the Interior to extend certain leases within units of the National Park System without opening the lease to bidding",
+        "question": "On Motion to Suspend the Rules and Concur in the Senate Amendment",
+        "outcome": "Failed",
+        "topic": "Recent roll calls",
+        "url": "https://clerk.house.gov/Votes/2026373",
+        "vote": "Nay"
+      },
+      {
+        "date": "2026-12-16",
+        "measure": "H J RES 152",
+        "title": "Proposing an amendment to the Constitution of the United States to ensure that only citizens are eligible to vote in Federal elections",
+        "question": "On Motion to Suspend the Rules and Pass",
+        "outcome": "Failed",
+        "topic": "Recent roll calls",
+        "url": "https://clerk.house.gov/Votes/2026372",
+        "vote": "Yea"
+      },
+      {
+        "date": "2026-12-16",
+        "measure": "H R 11115",
+        "title": "Fuel Freedom Act",
+        "question": "On Motion to Suspend the Rules and Pass, as Amended",
+        "outcome": "Failed",
+        "topic": "Recent roll calls",
+        "url": "https://clerk.house.gov/Votes/2026371",
+        "vote": "Nay"
+      },
+      {
+        "date": "2026-12-16",
+        "measure": "H R 11158",
+        "title": "Unaccompanied Children Protection and Accountability Act",
+        "question": "On Motion to Suspend the Rules and Pass",
+        "outcome": "Failed",
+        "topic": "Recent roll calls",
+        "url": "https://clerk.house.gov/Votes/2026370",
+        "vote": "Nay"
+      },
+      {
+        "date": "2026-12-16",
+        "measure": "H R 1144",
+        "title": "Frederick Douglass Trafficking Victims Prevention and Protection Reauthorization Act",
+        "question": "On Motion to Suspend the Rules and Pass, as Amended",
+        "outcome": "Passed",
+        "topic": "Recent roll calls",
+        "url": "https://clerk.house.gov/Votes/2026369",
+        "vote": "Yea"
+      }
+    ],
+    "adam-smith": [
+      {
+        "date": "2026-12-17",
+        "measure": "H R 8730",
+        "title": "Connected Vehicle Security Act",
+        "question": "On Motion to Suspend the Rules and Concur in the Senate Amendments",
+        "outcome": "Passed",
+        "topic": "Recent roll calls",
+        "url": "https://clerk.house.gov/Votes/2026380",
+        "vote": "Yea"
+      },
+      {
+        "date": "2026-12-17",
+        "measure": "H R 185",
+        "title": "Epstein Files Transparency Act II",
+        "question": "Passage, Objections of the President To The Contrary Notwithstanding",
+        "outcome": "Passed",
+        "topic": "Recent roll calls",
+        "url": "https://clerk.house.gov/Votes/2026379",
+        "vote": "Yea"
+      },
+      {
+        "date": "2026-12-16",
+        "measure": "H R 9237",
+        "title": "Take Care of America\u2019s Veterans Act",
+        "question": "On Motion to Suspend the Rules and Concur in the Senate Amendment",
+        "outcome": "Passed",
+        "topic": "Recent roll calls",
+        "url": "https://clerk.house.gov/Votes/2026378",
+        "vote": "Yea"
+      },
+      {
+        "date": "2026-12-16",
+        "measure": "H R 7273",
+        "title": "NASA Authorization Act",
+        "question": "On Motion to Suspend the Rules and Pass, as Amended",
+        "outcome": "Passed",
+        "topic": "Recent roll calls",
+        "url": "https://clerk.house.gov/Votes/2026377",
+        "vote": "Yea"
+      },
+      {
+        "date": "2026-12-16",
+        "measure": "H RES 1704",
+        "title": "Providing for the concurrence by the House in the Senate amendment to H.R. 6703, with amendments",
+        "question": "On Motion to Suspend the Rules and Agree",
+        "outcome": "Passed",
+        "topic": "Recent roll calls",
+        "url": "https://clerk.house.gov/Votes/2026376",
+        "vote": "Yea"
+      },
+      {
+        "date": "2026-12-16",
+        "measure": "S 6019",
+        "title": "James T. Woods Act",
+        "question": "On Motion to Suspend the Rules and Pass",
+        "outcome": "Passed",
+        "topic": "Recent roll calls",
+        "url": "https://clerk.house.gov/Votes/2026375",
+        "vote": "Yea"
+      },
+      {
+        "date": "2026-12-16",
+        "measure": "H R 11346",
+        "title": "D.C. Violent Crime Accountability Act",
+        "question": "On Motion to Suspend the Rules and Pass",
+        "outcome": "Failed",
+        "topic": "Recent roll calls",
+        "url": "https://clerk.house.gov/Votes/2026374",
+        "vote": "Nay"
+      },
+      {
+        "date": "2026-12-16",
+        "measure": "H R 4931",
+        "title": "To authorize the Secretary of the Interior to extend certain leases within units of the National Park System without opening the lease to bidding",
+        "question": "On Motion to Suspend the Rules and Concur in the Senate Amendment",
+        "outcome": "Failed",
+        "topic": "Recent roll calls",
+        "url": "https://clerk.house.gov/Votes/2026373",
+        "vote": "Nay"
+      },
+      {
+        "date": "2026-12-16",
+        "measure": "H J RES 152",
+        "title": "Proposing an amendment to the Constitution of the United States to ensure that only citizens are eligible to vote in Federal elections",
+        "question": "On Motion to Suspend the Rules and Pass",
+        "outcome": "Failed",
+        "topic": "Recent roll calls",
+        "url": "https://clerk.house.gov/Votes/2026372",
+        "vote": "Nay"
+      },
+      {
+        "date": "2026-12-16",
+        "measure": "H R 11115",
+        "title": "Fuel Freedom Act",
+        "question": "On Motion to Suspend the Rules and Pass, as Amended",
+        "outcome": "Failed",
+        "topic": "Recent roll calls",
+        "url": "https://clerk.house.gov/Votes/2026371",
+        "vote": "Nay"
+      },
+      {
+        "date": "2026-12-16",
+        "measure": "H R 11158",
+        "title": "Unaccompanied Children Protection and Accountability Act",
+        "question": "On Motion to Suspend the Rules and Pass",
+        "outcome": "Failed",
+        "topic": "Recent roll calls",
+        "url": "https://clerk.house.gov/Votes/2026370",
+        "vote": "Nay"
+      },
+      {
+        "date": "2026-12-16",
+        "measure": "H R 1144",
+        "title": "Frederick Douglass Trafficking Victims Prevention and Protection Reauthorization Act",
+        "question": "On Motion to Suspend the Rules and Pass, as Amended",
+        "outcome": "Passed",
+        "topic": "Recent roll calls",
+        "url": "https://clerk.house.gov/Votes/2026369",
+        "vote": "Yea"
+      }
+    ],
+    "marilyn-strickland": [
+      {
+        "date": "2026-12-17",
+        "measure": "H R 8730",
+        "title": "Connected Vehicle Security Act",
+        "question": "On Motion to Suspend the Rules and Concur in the Senate Amendments",
+        "outcome": "Passed",
+        "topic": "Recent roll calls",
+        "url": "https://clerk.house.gov/Votes/2026380",
+        "vote": "Yea"
+      },
+      {
+        "date": "2026-12-17",
+        "measure": "H R 185",
+        "title": "Epstein Files Transparency Act II",
+        "question": "Passage, Objections of the President To The Contrary Notwithstanding",
+        "outcome": "Passed",
+        "topic": "Recent roll calls",
+        "url": "https://clerk.house.gov/Votes/2026379",
+        "vote": "Yea"
+      },
+      {
+        "date": "2026-12-16",
+        "measure": "H R 9237",
+        "title": "Take Care of America\u2019s Veterans Act",
+        "question": "On Motion to Suspend the Rules and Concur in the Senate Amendment",
+        "outcome": "Passed",
+        "topic": "Recent roll calls",
+        "url": "https://clerk.house.gov/Votes/2026378",
+        "vote": "Yea"
+      },
+      {
+        "date": "2026-12-16",
+        "measure": "H R 7273",
+        "title": "NASA Authorization Act",
+        "question": "On Motion to Suspend the Rules and Pass, as Amended",
+        "outcome": "Passed",
+        "topic": "Recent roll calls",
+        "url": "https://clerk.house.gov/Votes/2026377",
+        "vote": "Yea"
+      },
+      {
+        "date": "2026-12-16",
+        "measure": "H RES 1704",
+        "title": "Providing for the concurrence by the House in the Senate amendment to H.R. 6703, with amendments",
+        "question": "On Motion to Suspend the Rules and Agree",
+        "outcome": "Passed",
+        "topic": "Recent roll calls",
+        "url": "https://clerk.house.gov/Votes/2026376",
+        "vote": "Yea"
+      },
+      {
+        "date": "2026-12-16",
+        "measure": "S 6019",
+        "title": "James T. Woods Act",
+        "question": "On Motion to Suspend the Rules and Pass",
+        "outcome": "Passed",
+        "topic": "Recent roll calls",
+        "url": "https://clerk.house.gov/Votes/2026375",
+        "vote": "Yea"
+      },
+      {
+        "date": "2026-12-16",
+        "measure": "H R 11346",
+        "title": "D.C. Violent Crime Accountability Act",
+        "question": "On Motion to Suspend the Rules and Pass",
+        "outcome": "Failed",
+        "topic": "Recent roll calls",
+        "url": "https://clerk.house.gov/Votes/2026374",
+        "vote": "Nay"
+      },
+      {
+        "date": "2026-12-16",
+        "measure": "H R 4931",
+        "title": "To authorize the Secretary of the Interior to extend certain leases within units of the National Park System without opening the lease to bidding",
+        "question": "On Motion to Suspend the Rules and Concur in the Senate Amendment",
+        "outcome": "Failed",
+        "topic": "Recent roll calls",
+        "url": "https://clerk.house.gov/Votes/2026373",
+        "vote": "Nay"
+      },
+      {
+        "date": "2026-12-16",
+        "measure": "H J RES 152",
+        "title": "Proposing an amendment to the Constitution of the United States to ensure that only citizens are eligible to vote in Federal elections",
+        "question": "On Motion to Suspend the Rules and Pass",
+        "outcome": "Failed",
+        "topic": "Recent roll calls",
+        "url": "https://clerk.house.gov/Votes/2026372",
+        "vote": "Nay"
+      },
+      {
+        "date": "2026-12-16",
+        "measure": "H R 11115",
+        "title": "Fuel Freedom Act",
+        "question": "On Motion to Suspend the Rules and Pass, as Amended",
+        "outcome": "Failed",
+        "topic": "Recent roll calls",
+        "url": "https://clerk.house.gov/Votes/2026371",
+        "vote": "Nay"
+      },
+      {
+        "date": "2026-12-16",
+        "measure": "H R 11158",
+        "title": "Unaccompanied Children Protection and Accountability Act",
+        "question": "On Motion to Suspend the Rules and Pass",
+        "outcome": "Failed",
+        "topic": "Recent roll calls",
+        "url": "https://clerk.house.gov/Votes/2026370",
+        "vote": "Nay"
+      },
+      {
+        "date": "2026-12-16",
+        "measure": "H R 1144",
+        "title": "Frederick Douglass Trafficking Victims Prevention and Protection Reauthorization Act",
+        "question": "On Motion to Suspend the Rules and Pass, as Amended",
+        "outcome": "Passed",
+        "topic": "Recent roll calls",
+        "url": "https://clerk.house.gov/Votes/2026369",
+        "vote": "Yea"
+      }
+    ],
+    "maria-cantwell": [
+      {
+        "date": "2026-12-18",
+        "measure": "PN1272-6",
+        "title": "Motion to Invoke Cloture: Bradford J. Kelley to be U.S. District Judge for the Eastern District of Louisiana",
+        "question": "On the Cloture Motion",
+        "outcome": "Cloture Motion Agreed to",
+        "topic": "Recent roll calls",
+        "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00324.htm",
+        "vote": "Nay"
+      },
+      {
+        "date": "2026-12-18",
+        "measure": "PN1429-1",
+        "title": "Confirmation: Philip Lawrence Aubart, of North Carolina, to be U.S. District Judge for the Middle District of North Carolina",
+        "question": "On the Nomination",
+        "outcome": "Nomination Confirmed",
+        "topic": "Recent roll calls",
+        "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00323.htm",
+        "vote": "Nay"
+      },
+      {
+        "date": "2026-12-18",
+        "measure": "PN1429-1",
+        "title": "Motion to Invoke Cloture: Philip Lawrence Aubart to be U.S. District Judge for the Middle District of North Carolina",
+        "question": "On the Cloture Motion",
+        "outcome": "Cloture Motion Agreed to",
+        "topic": "Recent roll calls",
+        "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00322.htm",
+        "vote": "Nay"
+      },
+      {
+        "date": "2026-12-18",
+        "measure": "PN1429-7",
+        "title": "Confirmation: Eric James Hamilton, of Nebraska, to be U.S. District Judge for the District of Nebraska",
+        "question": "On the Nomination",
+        "outcome": "Nomination Confirmed",
+        "topic": "Recent roll calls",
+        "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00321.htm",
+        "vote": "Nay"
+      },
+      {
+        "date": "2026-12-18",
+        "measure": "PN1429-7",
+        "title": "Motion to Invoke Cloture: Eric James Hamilton to be U.S. District Judge for the District of Nebraska",
+        "question": "On the Cloture Motion",
+        "outcome": "Cloture Motion Agreed to",
+        "topic": "Recent roll calls",
+        "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00320.htm",
+        "vote": "Nay"
+      },
+      {
+        "date": "2026-12-18",
+        "measure": "PN1429-5",
+        "title": "Confirmation: Joseph Patrick Falvey, of Indiana, to be U.S. District Judge for the Northern District of Indiana",
+        "question": "On the Nomination",
+        "outcome": "Nomination Confirmed",
+        "topic": "Recent roll calls",
+        "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00319.htm",
+        "vote": "Nay"
+      },
+      {
+        "date": "2026-12-18",
+        "measure": "PN1429-5",
+        "title": "Motion to Invoke Cloture: Joseph Patrick Falvey to be U.S. District Judge for the Northern District of Indiana",
+        "question": "On the Cloture Motion",
+        "outcome": "Cloture Motion Agreed to",
+        "topic": "Recent roll calls",
+        "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00318.htm",
+        "vote": "Nay"
+      },
+      {
+        "date": "2026-12-18",
+        "measure": "H.R. 11270",
+        "title": "H.R. 11270",
+        "question": "On Passage of the Bill",
+        "outcome": "Bill Passed",
+        "topic": "Recent roll calls",
+        "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00317.htm",
+        "vote": "Yea"
+      },
+      {
+        "date": "2026-12-17",
+        "measure": "H.R. 185",
+        "title": "Shall the bill H.R. 185 Pass, the Objections of the President of the United States to the Contrary Notwithstanding?",
+        "question": "On Overriding the Veto",
+        "outcome": "Veto Overridden",
+        "topic": "Recent roll calls",
+        "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00316.htm",
+        "vote": "Yea"
+      },
+      {
+        "date": "2026-12-17",
+        "measure": "H.R. 11270",
+        "title": "Motion to Invoke Cloture: H.R. 11270",
+        "question": "On the Cloture Motion",
+        "outcome": "Cloture Motion Agreed to",
+        "topic": "Recent roll calls",
+        "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00315.htm",
+        "vote": "Yea"
+      },
+      {
+        "date": "2026-12-16",
+        "measure": "PN1505-2",
+        "title": "Confirmation: William Grayson Lambert, of South Carolina, to be U.S. District Judge for the District of South Carolina",
+        "question": "On the Nomination",
+        "outcome": "Nomination Confirmed",
+        "topic": "Recent roll calls",
+        "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00314.htm",
+        "vote": "Nay"
+      },
+      {
+        "date": "2026-12-16",
+        "measure": "PN1505-2",
+        "title": "Motion to Invoke Cloture: William Grayson Lambert to be U.S. District Judge for the District of South Carolina",
+        "question": "On the Cloture Motion",
+        "outcome": "Cloture Motion Agreed to",
+        "topic": "Recent roll calls",
+        "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00313.htm",
+        "vote": "Nay"
+      }
+    ],
+    "patty-murray": [
+      {
+        "date": "2026-12-18",
+        "measure": "PN1272-6",
+        "title": "Motion to Invoke Cloture: Bradford J. Kelley to be U.S. District Judge for the Eastern District of Louisiana",
+        "question": "On the Cloture Motion",
+        "outcome": "Cloture Motion Agreed to",
+        "topic": "Recent roll calls",
+        "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00324.htm",
+        "vote": "Nay"
+      },
+      {
+        "date": "2026-12-18",
+        "measure": "PN1429-1",
+        "title": "Confirmation: Philip Lawrence Aubart, of North Carolina, to be U.S. District Judge for the Middle District of North Carolina",
+        "question": "On the Nomination",
+        "outcome": "Nomination Confirmed",
+        "topic": "Recent roll calls",
+        "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00323.htm",
+        "vote": "Nay"
+      },
+      {
+        "date": "2026-12-18",
+        "measure": "PN1429-1",
+        "title": "Motion to Invoke Cloture: Philip Lawrence Aubart to be U.S. District Judge for the Middle District of North Carolina",
+        "question": "On the Cloture Motion",
+        "outcome": "Cloture Motion Agreed to",
+        "topic": "Recent roll calls",
+        "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00322.htm",
+        "vote": "Nay"
+      },
+      {
+        "date": "2026-12-18",
+        "measure": "PN1429-7",
+        "title": "Confirmation: Eric James Hamilton, of Nebraska, to be U.S. District Judge for the District of Nebraska",
+        "question": "On the Nomination",
+        "outcome": "Nomination Confirmed",
+        "topic": "Recent roll calls",
+        "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00321.htm",
+        "vote": "Nay"
+      },
+      {
+        "date": "2026-12-18",
+        "measure": "PN1429-7",
+        "title": "Motion to Invoke Cloture: Eric James Hamilton to be U.S. District Judge for the District of Nebraska",
+        "question": "On the Cloture Motion",
+        "outcome": "Cloture Motion Agreed to",
+        "topic": "Recent roll calls",
+        "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00320.htm",
+        "vote": "Nay"
+      },
+      {
+        "date": "2026-12-18",
+        "measure": "PN1429-5",
+        "title": "Confirmation: Joseph Patrick Falvey, of Indiana, to be U.S. District Judge for the Northern District of Indiana",
+        "question": "On the Nomination",
+        "outcome": "Nomination Confirmed",
+        "topic": "Recent roll calls",
+        "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00319.htm",
+        "vote": "Nay"
+      },
+      {
+        "date": "2026-12-18",
+        "measure": "PN1429-5",
+        "title": "Motion to Invoke Cloture: Joseph Patrick Falvey to be U.S. District Judge for the Northern District of Indiana",
+        "question": "On the Cloture Motion",
+        "outcome": "Cloture Motion Agreed to",
+        "topic": "Recent roll calls",
+        "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00318.htm",
+        "vote": "Nay"
+      },
+      {
+        "date": "2026-12-18",
+        "measure": "H.R. 11270",
+        "title": "H.R. 11270",
+        "question": "On Passage of the Bill",
+        "outcome": "Bill Passed",
+        "topic": "Recent roll calls",
+        "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00317.htm",
+        "vote": "Yea"
+      },
+      {
+        "date": "2026-12-17",
+        "measure": "H.R. 185",
+        "title": "Shall the bill H.R. 185 Pass, the Objections of the President of the United States to the Contrary Notwithstanding?",
+        "question": "On Overriding the Veto",
+        "outcome": "Veto Overridden",
+        "topic": "Recent roll calls",
+        "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00316.htm",
+        "vote": "Yea"
+      },
+      {
+        "date": "2026-12-17",
+        "measure": "H.R. 11270",
+        "title": "Motion to Invoke Cloture: H.R. 11270",
+        "question": "On the Cloture Motion",
+        "outcome": "Cloture Motion Agreed to",
+        "topic": "Recent roll calls",
+        "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00315.htm",
+        "vote": "Yea"
+      },
+      {
+        "date": "2026-12-16",
+        "measure": "PN1505-2",
+        "title": "Confirmation: William Grayson Lambert, of South Carolina, to be U.S. District Judge for the District of South Carolina",
+        "question": "On the Nomination",
+        "outcome": "Nomination Confirmed",
+        "topic": "Recent roll calls",
+        "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00314.htm",
+        "vote": "Nay"
+      },
+      {
+        "date": "2026-12-16",
+        "measure": "PN1505-2",
+        "title": "Motion to Invoke Cloture: William Grayson Lambert to be U.S. District Judge for the District of South Carolina",
+        "question": "On the Cloture Motion",
+        "outcome": "Cloture Motion Agreed to",
+        "topic": "Recent roll calls",
+        "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00313.htm",
+        "vote": "Nay"
+      }
+    ]
+  }
+}

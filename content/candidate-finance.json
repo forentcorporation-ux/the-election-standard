@@ -897,7 +897,7 @@
       "donors": {
         "cycle": 2026,
         "fileDate": "2026-12-13",
-        "classificationDate": "2026-12-18",
+        "classificationDate": "2026-12-20",
         "refundDate": "2026-12-13",
         "coverage": "full-processed-pas2",
         "entries": [
@@ -1175,7 +1175,7 @@
           {"id":"C00632133","name":"SWING LEFT","amount":500.0,"committeeType":"W","organizationType":"","refund":0.0},
           {"id":"C00764753","name":"AHORA PAC","amount":500.0,"committeeType":"Q","organizationType":"","refund":0.0},
           {"id":"C00839886","name":"SUPPORTING EFFECTIVE THOUGHTFUL LEADERSHIP PAC","amount":500.0,"committeeType":"N","organizationType":"","refund":0.0},
-          {"id":"C00916742","name":"ELECTING WOMEN NATIONAL CAPITAL REGION PAC","amount":248.0,"committeeType":"N","organizationType":"","refund":0.0},
+          {"id":"C00916742","name":"ELECTING WOMEN NATIONAL CAPITAL REGION PAC","amount":248.0,"committeeType":"Q","organizationType":"","refund":0.0},
           {"id":"C00797175","name":"BECCA BALINT FOR VERMONT","amount":100.0,"committeeType":"H","organizationType":"","refund":0.0},
           {"id":"C00468314","name":"DEMOCRACY ENGINE, INC., PAC","amount":20.0,"committeeType":"N","organizationType":"C","refund":0.0}
         ]
@@ -1259,7 +1259,7 @@
       "donors": {
         "cycle": 2026,
         "fileDate": "2026-12-13",
-        "classificationDate": "2026-12-18",
+        "classificationDate": "2026-12-20",
         "refundDate": "2026-12-13",
         "coverage": "full-processed-pas2",
         "entries": [
@@ -1315,7 +1315,7 @@
           {"id":"C00089458","name":"NATIONAL STONE, SAND & GRAVEL ASSOCIATION ROCKPAC","amount":2500.0,"committeeType":"Q","organizationType":"T","refund":0.0},
           {"id":"C00093054","name":"WALMART INC. PAC FOR RESPONSIBLE GOVERNMENT","amount":2500.0,"committeeType":"Q","organizationType":"C","refund":0.0},
           {"id":"C00095869","name":"POWERPAC OF THE EDISON ELECTRIC INSTITUTE","amount":2500.0,"committeeType":"Q","organizationType":"T","refund":0.0},
-          {"id":"C00101204","name":"NATIONAL FISHERIES INSTITUTE (FISHPAC)","amount":2500.0,"committeeType":"Q","organizationType":"T","refund":0.0},
+          {"id":"C00101204","name":"NATION SEAFOOD ASSOCIATION (FISHPAC)","amount":2500.0,"committeeType":"Q","organizationType":"T","refund":0.0},
           {"id":"C00112896","name":"CONOCOPHILLIPS SPIRIT PAC","amount":2500.0,"committeeType":"Q","organizationType":"C","refund":0.0},
           {"id":"C00113811","name":"NATIONAL ELECTRICAL CONTRACTORS ASSOCIATION POLITICAL ACTION COMMITTEE","amount":2500.0,"committeeType":"Q","organizationType":"T","refund":0.0},
           {"id":"C00144774","name":"SOUTHERN COMPANY EMPLOYEES PAC","amount":2500.0,"committeeType":"Q","organizationType":"C","refund":0.0},

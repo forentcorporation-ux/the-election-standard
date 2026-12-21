@@ -7,9 +7,9 @@ date: '2026-12-15'
 category: Analysis
 type: Analysis
 summary: 'Opinion: The 2026 Senate and governor elections shattered Republican dominance in Texas. Keeping that coalition together will require Democrats to turn a breakthrough into results.'
-cover: /uploads/texas-2026-election-cover.webp
-imageAlt: Two people on a stage hold their joined hands overhead in front of a large Texas flag.
-caption: 'A scene from a Texas political event. Cover photograph supplied for this article.'
+cover: /uploads/texas-2026-vote-shares.svg
+imageAlt: Texas results for 2026. James Talarico won 55.08% to Ken Paxton’s 42.94%. Gina Hinojosa won 52.81% to Greg Abbott’s 45.65%.
+caption: Graphic by The Election Standard using certified results from the Texas Secretary of State.
 takeaway: 'Texas Democrats’ statewide victories establish that Republican dominance can be broken. Maintaining support will require practical results, durable local relationships and honest governing commitments.'
 sources:
   - label: Texas Secretary of State — Certified November 3, 2026 general election canvass

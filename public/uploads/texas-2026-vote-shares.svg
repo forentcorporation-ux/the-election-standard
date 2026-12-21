@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="1200" height="720" role="img" aria-labelledby="title">
+<title id="title">Two wins in Texas</title>
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#172c4c"/><stop offset="1" stop-color="#081225"/></linearGradient></defs>
+<rect width="1200" height="720" fill="url(#bg)"/>
+<path d="M72 95H1128M72 624H1128" stroke="#4c6483" stroke-width="2"/>
+<path d="M72 54h22l-8 15H64z" fill="#79baff"/><path d="M101 54h22l-8 15H93z" fill="#ff797b"/>
+<g font-family="DejaVu Sans, sans-serif" fill="#f9f7f0">
+<text x="140" y="71" font-size="22" font-weight="bold" text-anchor="start" fill="#d1e5ff">THE ELECTION STANDARD</text>
+<text x="1128" y="71" font-size="22" font-weight="bold" text-anchor="end" fill="#a7c5ec">2026   /   GENERAL ELECTION</text>
+<text x="70" y="192" font-size="64" font-weight="bold" text-anchor="start" fill="#fcf9f2" font-family="DejaVu Serif, serif">Two wins in Texas</text>
+<text x="72" y="270" font-size="23" font-weight="bold" text-anchor="start" fill="#bdd2ee">U.S. SENATE</text>
+<text x="72" y="385" font-size="28" font-weight="bold" text-anchor="start" fill="#91c6ff">James Talarico   55.08%</text>
+<text x="1128" y="385" font-size="28" font-weight="bold" text-anchor="end" fill="#ff9d9e">Ken Paxton   42.94%</text>
+<rect x="72" y="289" width="1056.00" height="51" fill="#a6b3c6"/>
+<rect x="72" y="289" width="581.64" height="51" fill="#4699fa"/>
+<rect x="674.5536" y="289" width="453.45" height="51" fill="#fa706f"/>
+<rect x="598" y="281" width="4.00" height="67" fill="#ffffff"/>
+<text x="72" y="457" font-size="23" font-weight="bold" text-anchor="start" fill="#bdd2ee">GOVERNOR</text>
+<text x="72" y="572" font-size="28" font-weight="bold" text-anchor="start" fill="#91c6ff">Gina Hinojosa   52.81%</text>
+<text x="1128" y="572" font-size="28" font-weight="bold" text-anchor="end" fill="#ff9d9e">Greg Abbott   45.65%</text>
+<rect x="72" y="476" width="1056.00" height="51" fill="#a6b3c6"/>
+<rect x="72" y="476" width="557.67" height="51" fill="#4699fa"/>
+<rect x="645.9359999999999" y="476" width="482.06" height="51" fill="#fa706f"/>
+<rect x="598" y="468" width="4.00" height="67" fill="#ffffff"/>
+<text x="72" y="681" font-size="23" font-weight="bold" text-anchor="start" fill="#bdd2ee">Statewide vote share   /   Gray represents other candidates</text>
+</g></svg>

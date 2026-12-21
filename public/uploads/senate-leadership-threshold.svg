@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="1200" height="720" role="img" aria-labelledby="title">
+<title id="title">The vote for leader</title>
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#172c4c"/><stop offset="1" stop-color="#081225"/></linearGradient></defs>
+<rect width="1200" height="720" fill="url(#bg)"/>
+<path d="M72 95H1128M72 624H1128" stroke="#4c6483" stroke-width="2"/>
+<path d="M72 54h22l-8 15H64z" fill="#79baff"/><path d="M101 54h22l-8 15H93z" fill="#ff797b"/>
+<g font-family="DejaVu Sans, sans-serif" fill="#f9f7f0">
+<text x="140" y="71" font-size="22" font-weight="bold" text-anchor="start" fill="#d1e5ff">THE ELECTION STANDARD</text>
+<text x="1128" y="71" font-size="22" font-weight="bold" text-anchor="end" fill="#a7c5ec">SENATE DEMOCRATS   /   2026</text>
+<text x="70" y="192" font-size="64" font-weight="bold" text-anchor="start" fill="#fcf9f2" font-family="DejaVu Serif, serif">The vote for leader</text>
+<circle cx="205.00" cy="557.00" r="14" fill="#73b9ff"/>
+<circle cx="210.45" cy="515.59" r="14" fill="#73b9ff"/>
+<circle cx="226.44" cy="477.00" r="14" fill="#73b9ff"/>
+<circle cx="251.86" cy="443.86" r="14" fill="#73b9ff"/>
+<circle cx="285.00" cy="418.44" r="14" fill="#73b9ff"/>
+<circle cx="323.59" cy="402.45" r="14" fill="#73b9ff"/>
+<circle cx="365.00" cy="397.00" r="14" fill="#73b9ff"/>
+<circle cx="406.41" cy="402.45" r="14" fill="#415c7f"/>
+<circle cx="445.00" cy="418.44" r="14" fill="#415c7f"/>
+<circle cx="478.14" cy="443.86" r="14" fill="#415c7f"/>
+<circle cx="503.56" cy="477.00" r="14" fill="#415c7f"/>
+<circle cx="519.55" cy="515.59" r="14" fill="#415c7f"/>
+<circle cx="525.00" cy="557.00" r="14" fill="#415c7f"/>
+<circle cx="147.00" cy="557.00" r="14" fill="#73b9ff"/>
+<circle cx="150.71" cy="516.94" r="14" fill="#73b9ff"/>
+<circle cx="161.72" cy="478.25" r="14" fill="#73b9ff"/>
+<circle cx="179.65" cy="442.24" r="14" fill="#73b9ff"/>
+<circle cx="203.90" cy="410.13" r="14" fill="#73b9ff"/>
+<circle cx="233.63" cy="383.03" r="14" fill="#73b9ff"/>
+<circle cx="267.83" cy="361.85" r="14" fill="#73b9ff"/>
+<circle cx="305.34" cy="347.32" r="14" fill="#73b9ff"/>
+<circle cx="344.89" cy="339.93" r="14" fill="#73b9ff"/>
+<circle cx="385.11" cy="339.93" r="14" fill="#415c7f"/>
+<circle cx="424.66" cy="347.32" r="14" fill="#415c7f"/>
+<circle cx="462.17" cy="361.85" r="14" fill="#415c7f"/>
+<circle cx="496.37" cy="383.03" r="14" fill="#415c7f"/>
+<circle cx="526.10" cy="410.13" r="14" fill="#415c7f"/>
+<circle cx="550.35" cy="442.24" r="14" fill="#415c7f"/>
+<circle cx="568.28" cy="478.25" r="14" fill="#415c7f"/>
+<circle cx="579.29" cy="516.94" r="14" fill="#415c7f"/>
+<circle cx="583.00" cy="557.00" r="14" fill="#415c7f"/>
+<circle cx="89.00" cy="557.00" r="14" fill="#73b9ff"/>
+<circle cx="91.57" cy="519.42" r="14" fill="#73b9ff"/>
+<circle cx="99.23" cy="482.54" r="14" fill="#73b9ff"/>
+<circle cx="111.85" cy="447.04" r="14" fill="#73b9ff"/>
+<circle cx="129.18" cy="413.59" r="14" fill="#73b9ff"/>
+<circle cx="150.90" cy="382.82" r="14" fill="#73b9ff"/>
+<circle cx="176.62" cy="355.29" r="14" fill="#73b9ff"/>
+<circle cx="205.84" cy="331.52" r="14" fill="#73b9ff"/>
+<circle cx="238.02" cy="311.94" r="14" fill="#73b9ff"/>
+<circle cx="272.57" cy="296.94" r="14" fill="#73b9ff"/>
+<circle cx="308.85" cy="286.77" r="14" fill="#73b9ff"/>
+<circle cx="346.17" cy="281.64" r="14" fill="#73b9ff"/>
+<circle cx="383.83" cy="281.64" r="14" fill="#415c7f"/>
+<circle cx="421.15" cy="286.77" r="14" fill="#415c7f"/>
+<circle cx="457.43" cy="296.94" r="14" fill="#415c7f"/>
+<circle cx="491.98" cy="311.94" r="14" fill="#415c7f"/>
+<circle cx="524.16" cy="331.52" r="14" fill="#415c7f"/>
+<circle cx="553.38" cy="355.29" r="14" fill="#415c7f"/>
+<circle cx="579.10" cy="382.82" r="14" fill="#415c7f"/>
+<circle cx="600.82" cy="413.59" r="14" fill="#415c7f"/>
+<circle cx="618.15" cy="447.04" r="14" fill="#415c7f"/>
+<circle cx="630.77" cy="482.54" r="14" fill="#415c7f"/>
+<circle cx="638.43" cy="519.42" r="14" fill="#415c7f"/>
+<circle cx="641.00" cy="557.00" r="14" fill="#415c7f"/>
+<text x="721" y="384" font-size="146" font-weight="bold" text-anchor="start" fill="#83c1ff">28</text>
+<text x="729" y="452" font-size="42" font-weight="bold" text-anchor="start" fill="#fcf9f2">votes to win</text>
+<text x="729" y="507" font-size="29" font-weight="bold" text-anchor="start" fill="#ccdff7">if all 55 eligible</text>
+<text x="729" y="548" font-size="29" font-weight="bold" text-anchor="start" fill="#ccdff7">senators vote</text>
+<text x="72" y="681" font-size="23" font-weight="bold" text-anchor="start" fill="#bdd2ee">Illustrative majority threshold   /   Each dot represents one vote</text>
+</g></svg>

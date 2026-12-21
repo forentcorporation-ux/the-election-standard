@@ -12,6 +12,9 @@ if u.scheme!='https' or not u.netloc or u.path or u.query or u.fragment:
     raise SystemExit('SITE_URL must be an HTTPS origin, such as https://theelectionstandard.com')
 Path('dist').mkdir(exist_ok=True)
 shutil.rmtree('dist');shutil.copytree('public','dist')
+# Keep superseded photographs out of public builds until reuse rights are documented.
+for filename in ('texas-2026-election-cover.webp','images.jpg','van-hollen-schumer-senate-leadership.jpg'):
+    (Path('dist/uploads')/filename).unlink(missing_ok=True)
 subprocess.run(['node',str(root/'scripts'/'normalize-election-data.mjs')],check=True)
 # This is a generated cache; Markdown is the source of truth.
 from article_content import load_articles

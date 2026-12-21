@@ -9,8 +9,9 @@ type: Analysis
 summary: >-
   Democrats will control both chambers in 2027. Here’s what they plan to do on
   health care, immigration and ethics, and where Trump’s veto could stop them.
-cover: /uploads/images.jpg
-imageAlt: Explore the 2026 midterm results
+cover: /uploads/congress-2027-majorities.svg
+imageAlt: With all members voting, a simple majority is 218 votes in the House and 51 in the Senate.
+caption: Graphic by The Election Standard. These examples assume full attendance and exclude procedural votes, ties and veto overrides.
 takeaway: >-
   Democrats can set the agenda in both chambers. Their earliest tests are
   restoring health insurance subsidies, moving a stock-trading ban and

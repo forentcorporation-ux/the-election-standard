@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="1200" height="720" role="img" aria-labelledby="title">
+<title id="title">The path to a new law</title>
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#172c4c"/><stop offset="1" stop-color="#081225"/></linearGradient></defs>
+<rect width="1200" height="720" fill="url(#bg)"/>
+<path d="M72 95H1128M72 624H1128" stroke="#4c6483" stroke-width="2"/>
+<path d="M72 54h22l-8 15H64z" fill="#79baff"/><path d="M101 54h22l-8 15H93z" fill="#ff797b"/>
+<g font-family="DejaVu Sans, sans-serif" fill="#f9f7f0">
+<text x="140" y="71" font-size="22" font-weight="bold" text-anchor="start" fill="#d1e5ff">THE ELECTION STANDARD</text>
+<text x="1128" y="71" font-size="22" font-weight="bold" text-anchor="end" fill="#a7c5ec">120TH CONGRESS   /   2027</text>
+<text x="70" y="192" font-size="64" font-weight="bold" text-anchor="start" fill="#fcf9f2" font-family="DejaVu Serif, serif">The path to a new law</text>
+<text x="72" y="285" font-size="26" font-weight="bold" text-anchor="start" fill="#bdd2ee">HOUSE</text>
+<text x="72" y="384" font-size="65" font-weight="bold" text-anchor="start" fill="#ffffff">218 of 435</text>
+<rect x="72" y="420" width="504.00" height="38" fill="#394f70"/>
+<rect x="72" y="420" width="252.58" height="38" fill="#65afff"/>
+<rect x="322" y="411" width="4.00" height="56" fill="#ffffff"/>
+<text x="624" y="285" font-size="26" font-weight="bold" text-anchor="start" fill="#bdd2ee">SENATE</text>
+<text x="624" y="384" font-size="65" font-weight="bold" text-anchor="start" fill="#ffffff">51 of 100</text>
+<rect x="624" y="420" width="504.00" height="38" fill="#394f70"/>
+<rect x="624" y="420" width="257.04" height="38" fill="#65afff"/>
+<rect x="874" y="411" width="4.00" height="56" fill="#ffffff"/>
+<text x="72" y="541" font-size="36" font-weight="bold" text-anchor="start" fill="#fcf9f2">Both chambers must pass the same bill</text>
+<text x="72" y="586" font-size="36" font-weight="bold" text-anchor="start" fill="#fcf9f2">before it goes to the president.</text>
+<text x="72" y="681" font-size="23" font-weight="bold" text-anchor="start" fill="#bdd2ee">Simple majorities assuming all seats are filled and everyone votes</text>
+</g></svg>

@@ -9,8 +9,9 @@ type: Explainer
 summary: Senate Democrats vote Dec. 1 for their next majority leader. Chuck
   Schumer leads in public endorsements, but Chris Van Hollen sees a path through
   the secret ballot.
-cover: /uploads/van-hollen-schumer-senate-leadership.jpg
-imageAlt: Official Senate portraits of Chris Van Hollen, left, and Chuck Schumer, right.
+cover: /uploads/senate-leadership-threshold.svg
+imageAlt: A diagram highlights 28 of 55 votes, the majority needed if every eligible senator votes.
+caption: Graphic by The Election Standard. The dots illustrate the majority threshold, not endorsements or the outcome of the secret ballot.
 takeaway: With 55 eligible senators, 28 votes would win if everyone votes.
   Schumer is favored, and Van Hollen would need substantial support from
   senators who have yet to publicly back either candidate.

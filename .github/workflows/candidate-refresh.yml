@@ -2,8 +2,7 @@ name: Refresh candidate profiles
 
 on:
   schedule:
-    # Off the hour; 2:23 AM Pacific in winter, 3:23 AM in summer.
-    - cron: '23 10 * * *'
+    - cron: '41 12 * * 2'
   workflow_dispatch:
     inputs:
       refresh_pacs:
@@ -14,19 +13,11 @@ on:
         description: Check sources without committing or deploying
         type: boolean
         default: false
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/candidate-refresh.yml'
-      - 'scripts/refresh-candidate-data.py'
-      - 'scripts/refresh-candidate-donors.py'
-      - 'scripts/refresh-candidate-research.py'
-
 permissions:
   contents: write
 
 concurrency:
-  group: washington-candidate-refresh
+  group: congressional-profile-refresh
   cancel-in-progress: false
 
 jobs:
@@ -63,24 +54,27 @@ jobs:
         run: |
           set -euo pipefail
           args=()
-          if [[ "$FORCE_PACS" == 'true' || "$(date -u +%u)" == '7' ]]; then
+          if [[ "$FORCE_PACS" == 'true' || "$GITHUB_EVENT_NAME" == schedule ]]; then
             args+=(--pac)
           fi
           if [[ "$DRY_RUN" == 'true' ]]; then args+=(--dry-run); fi
           rc=0
           python scripts/refresh-candidate-data.py "${args[@]}" || rc=1
           extra=()
-          if [[ "$FORCE_PACS" == 'true' || "$(date -u +%u)" == '7' ]]; then extra+=(--weekly); fi
-          if [[ "$GITHUB_EVENT_NAME" == 'push' ]]; then extra+=(--bootstrap); fi
+          if [[ "$FORCE_PACS" == 'true' || "$GITHUB_EVENT_NAME" == schedule ]]; then extra+=(--weekly); fi
           if [[ "$DRY_RUN" == 'true' ]]; then extra+=(--dry-run); fi
           python scripts/refresh-candidate-research.py "${extra[@]}" || rc=1
+          if [[ "$rc" == 0 && "$DRY_RUN" != true ]] && (( ${#args[@]} )); then
+            date -u +%F > content/wa-profile-check.txt
+            git add --intent-to-add content/wa-profile-check.txt
+          fi
           exit "$rc"
       - name: Detect meaningful changes
         id: changes
         shell: bash
         run: |
           set -euo pipefail
-          files=(content/candidate-finance.json content/candidate-recent-votes.json content/candidate-legislation.json content/candidate-filing-index.json content/candidate-research.json content/candidate-roll-archive.json)
+          files=(content/candidate-finance.json content/candidate-recent-votes.json content/candidate-legislation.json content/candidate-filing-index.json content/candidate-research.json content/candidate-roll-archive.json content/wa-profile-check.txt)
           if git diff --quiet -- "${files[@]}"; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
             echo "No snapshot changes. No commit or Cloudflare deploy." >> "$GITHUB_STEP_SUMMARY"
@@ -101,7 +95,7 @@ jobs:
           set -euo pipefail
           git config user.name "the-election-standard-data[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add -- content/candidate-finance.json content/candidate-recent-votes.json content/candidate-legislation.json content/candidate-filing-index.json content/candidate-research.json content/candidate-roll-archive.json
+          git add -- content/candidate-finance.json content/candidate-recent-votes.json content/candidate-legislation.json content/candidate-filing-index.json content/candidate-research.json content/candidate-roll-archive.json content/wa-profile-check.txt
           git diff --cached --quiet && exit 0
           git commit -m "Refresh verified Washington candidate snapshots"
           # Non-forced push: concurrent editorial changes stop publication.

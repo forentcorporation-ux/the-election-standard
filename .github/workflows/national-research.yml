@@ -11,7 +11,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: national-congressional-research
+  group: congressional-profile-refresh
   cancel-in-progress: false
 jobs:
   refresh:
@@ -20,6 +20,8 @@ jobs:
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - name: Check 119th Congress window
         id: window
         run: |
@@ -44,6 +46,7 @@ jobs:
           sudo apt-get install -y poppler-utils
           python -m pip install -r requirements.txt
           python scripts/national-research.py "$RUNNER_TEMP/national" refresh
+          date -u +%F > content/national-research/last-check.txt
           python scripts/build.py
           npm test
       - name: Commit verified snapshots

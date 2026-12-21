@@ -20,7 +20,7 @@ Data files: PAS2 and OTH dated 2026-12-13, committee master dated 2026-12-17. Fo
 
 Include individually identified stocks with a nonzero year-end disclosed value (House code ST; equivalent Senate stock category), including positions in IRAs and those owned by the filer, spouse, jointly or dependent children. Exclude mutual funds, ETFs, pensions, privately owned businesses, underlying holdings of blind trusts, and sold positions with no year-end value. Add disclosed low and high bounds separately; do not turn ranges into exact present-day valuations. Unknown coverage is not zero. The values are not present-day balances or net worth.
 
-When updating, review new annual filings/amendments and the asset rows before replacing the dated snapshot. Note any opaque stock exposure explicitly. The zero indicator needs valid data on both metrics and reports the annual disclosure year, not current ownership. No live portfolio or periodic transaction tracker is implied.
+When updating, review new annual filings/amendments and the asset rows before replacing the dated snapshot. Note any opaque stock exposure explicitly. The green badge requires a classified, nonempty FEC committee snapshot with zero net corporate PAC contributions after matched refunds. Stock filings have no effect on eligibility. No live portfolio or periodic transaction tracker is implied.
 
 ## Validation
 

@@ -146,7 +146,7 @@ for(const r of records){
  const reviewedStock=stockDisclosures[r.slug];
  const latestAnnual=latestFiling?.latestAnnual;
  const pendingAnnual=Boolean(latestAnnual&&reviewedStock&&latestAnnual.filed>=reviewedStock.filed&&!reviewedStock.source.endsWith('/'+latestAnnual.id+'.pdf'));
- const indicator=pendingAnnual?'':disclosureIndicator(finance[r.slug],reviewedStock,path);
+ const indicator=disclosureIndicator(finance[r.slug],path);
  const stats=voteStats(archive,r.slug,r.office,r.party), extra=research[r.slug]||{}, personalData=personal[r.slug]||{};
  const voteRows=stats.rows.map(({date,measure,title,question,outcome,url,vote,topic})=>({date,measure,title,question,outcome,url,vote,topic}));
  writeFileSync('dist/data/candidate-research/'+r.slug+'-votes.json',JSON.stringify(voteRows));

@@ -30,22 +30,21 @@ test('Jayapal: corporate PAC contribution entirely refunded, 2025 disclosure no 
  assert.deepEqual([p.corporate.gross,p.corporate.refund,p.corporate.net],[1500,1500,0]);
  assert.equal(entry.id,'C00930727');
  assert.equal(stockSummary(s).count,0);
- assert.match(disclosureIndicator(f,s,profilePath),/\$0 net corporate PAC money/);
- const link=disclosureIndicator(f,s,profilePath).match(/href="([^"]+)"/)[1];
+ assert.doesNotMatch(disclosureIndicator(f,profilePath),/stock|holding/i);
+ assert.match(disclosureIndicator(f,profilePath),/\$0 net corporate PAC money/);
+ const link=disclosureIndicator(f,profilePath).match(/href="([^"]+)"/)[1];
  assert.equal(new URL(link,'https://theelectionstandard.com/').href,'https://theelectionstandard.com/candidates/pramila-jayapal#financial-disclosures');
- assert.equal(disclosureIndicator(f,s,undefined),'');
+ assert.equal(disclosureIndicator(f,undefined),'');
  const html=disclosuresPanel(f,s);
  assert.match(html,/\$1,500 reported · \$1,500 refunded/);
  assert.match(html,/C00930727/);
 });
-test('no zero badge when missing data, positive corporate net, stock holdings or unidentified committee type',()=>{
- const f={...finance['pramila-jayapal'],donors:{...finance['pramila-jayapal'].donors,entries:[]}},s={...stocks['pramila-jayapal'],holdings:[],hasUndisclosedStockExposure:false};
- assert.equal(disclosureIndicator({},s,profilePath),'');
- assert.equal(disclosureIndicator(f,null,profilePath),'');
- assert.equal(disclosureIndicator(finance['emily-randall'],s,profilePath),'');
- assert.equal(disclosureIndicator(f,stocks['rick-larsen'],profilePath),'');
- assert.equal(disclosureIndicator(f,{...s,hasUndisclosedStockExposure:true},profilePath),'');
- assert.equal(disclosureIndicator({...f,donors:{...f.donors,entries:[...f.donors.entries,{id:'C12345678',name:'Unknown',committeeType:null,organizationType:null,amount:1,refund:0}]}},s,profilePath),'');
+test('no zero badge for missing, empty, positive or unclassified PAC records',()=>{
+ const f={...finance['pramila-jayapal'],donors:{...finance['pramila-jayapal'].donors,entries:[]}};
+ assert.equal(disclosureIndicator({},profilePath),'');
+ assert.equal(disclosureIndicator(f,profilePath),'');
+ assert.equal(disclosureIndicator(finance['emily-randall'],profilePath),'');
+ assert.equal(disclosureIndicator({...f,donors:{...f.donors,entries:[{id:'C12345678',name:'Unknown',committeeType:null,organizationType:null,amount:1,refund:0}]}},profilePath),'');
  assert.match(disclosuresPanel({},null),/Not available/);
 });
 test('refunds stay with the contributing committee and cannot offset another donor',()=>{
@@ -62,4 +61,14 @@ test('stock ranges sum only positive year-end entries',()=>{
  assert.deepEqual(stockSummary(stocks['kim-schrier']),{count:2,low:100002,high:200000});
  assert.deepEqual(stockSummary(stocks['adam-smith']),{count:1,low:1001,high:15000});
  assert.equal(stockSummary({...stocks['adam-smith'],holdings:[{name:'bad',owner:'Spouse',low:0,high:0}]}),null);
+});
+test('AOC and Jayapal use the same PAC-only badge, regardless of stock coverage',async()=>{
+ const {memberResearch}=await import('./national-research-render.mjs');
+ const aoc=memberResearch({code:'36',slug:'alexandria-ocasio-cortez'});
+ for(const [slug,f] of [['alexandria-ocasio-cortez',aoc.finance],['pramila-jayapal',finance['pramila-jayapal']]]){
+  const badge=disclosureIndicator(f,'/candidates/'+slug);
+  assert.match(badge,/\$0 net corporate PAC money/);
+  assert.ok(badge.includes('/candidates/'+slug+'#financial-disclosures'));
+  assert.doesNotMatch(badge,/stock|holdings/i);
+ }
 });

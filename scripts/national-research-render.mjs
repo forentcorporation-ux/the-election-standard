@@ -1,7 +1,7 @@
 import {gunzipSync} from 'node:zlib';
 import {readFileSync,writeFileSync} from 'node:fs';
 import {financePanel} from './candidate-finance-render.mjs';
-import {pacSummary,stockSummary,disclosuresPanel} from './candidate-disclosures-render.mjs';
+import {pacSummary,stockSummary,disclosureIndicator,disclosuresPanel} from './candidate-disclosures-render.mjs';
 import {dashboard,financeHistory,influencePanel,donorMap,disclosureResearch,voteStats,votingResearch,legislativeResearch,money,esc} from './candidate-research-render.mjs';
 
 const root='content/national-research/';
@@ -51,5 +51,5 @@ export function researchPanels(m,state,geometry){
   coverage:stats.archived+' / '+stats.expected,legislation:String(l.sponsored)
  };
  if(f?.to)Object.assign(compare,{receipts:money(f.receipts),spending:money(f.spending),cash:money(f.cash),period:'2026 cycle through '+f.to});
- return {campaign,legislation,compare,hero:dashboard(f,p.stock,false),voting:votingResearch(stats,m.slug)};
+ return {campaign,legislation,compare,indicator:disclosureIndicator(f,path),hero:dashboard(f,p.stock,false),voting:votingResearch(stats,m.slug)};
 }

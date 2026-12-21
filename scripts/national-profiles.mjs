@@ -1,3 +1,4 @@
+import {memberResearch,researchPanels,snapshot} from './national-research-render.mjs';
 import {readFileSync, writeFileSync} from 'node:fs';
 import {profileUrl} from '../public/candidate-profile-links.js';
 import identities from '../public/national-identities.js';
@@ -65,13 +66,13 @@ export function nationalPages({routes,geometry,records,card,page,filters,escape}
  function memberCard(m){
   if(m.code==='53')return card(m);
   const s=routes.states[m.code];
-  return `<a class="candidate-card candidate-person-card" data-directory-member data-state="${s.abbreviation}" data-party="${m.party}" data-chamber="${m.office}" data-corporate="unknown" data-stocks="unknown" data-name="${escape(searchNames.get(m.slug))}" href="${path(m)}">${portrait(m,true)}<div><span class="candidate-party ${party[m.party].toLowerCase()}">${party[m.party]}</span><h3>${escape(m.name)}</h3><p>${s.name} · ${seat(m)}</p></div></a>`;
+  return `<a class="candidate-card candidate-person-card" data-directory-member data-state="${s.abbreviation}" data-party="${m.party}" data-chamber="${m.office}" data-corporate="${memberResearch(m).corporate}" data-stocks="${memberResearch(m).holdings}" data-name="${escape(searchNames.get(m.slug))}" href="${path(m)}">${portrait(m,true)}<div><span class="candidate-party ${party[m.party].toLowerCase()}">${party[m.party]}</span><h3>${escape(m.name)}</h3><p>${s.name} · ${seat(m)}</p></div></a>`;
  }
  function directory(members,options){
   const controls=filters.replace('<option value="WA">Washington</option>',options.map(([,s])=>`<option value="${s.abbreviation}">${s.name}</option>`).join('')).replace('All covered states','All states');
   return '<nav class="candidate-nav"><a href="/candidates/compare">Compare members</a><a href="/candidates/data-status">Data coverage</a></nav>'+controls+['senate','house'].map(o=>'<section data-directory-group><h2>'+(o==='house'?'U.S. House of Representatives':'U.S. Senate')+'</h2><div class="candidate-grid">'+members.filter(m=>m.office===o).map(memberCard).join('')+'</div></section>').join('')+'<p>'+credit+'</p>';
  }
- page('/candidates','Candidate profiles','Search U.S. senators and representatives across all 50 states by name, party or chamber.',`<header class="candidate-hero"><h1>Candidate profiles</h1><p>Explore ${all.length} members of the 119th Congress across all 50 states. Find election results, campaign finances, votes and contact details.</p><p class="candidate-note">December 2026 snapshot · Vacant seats and incoming members are excluded. Corporate PAC and stock research covers Washington only.</p></header><details class="candidate-panel"><summary>Browse by state</summary><nav class="candidate-nav">${states.map(([,s])=>'<a href="'+delegation(s)+'">'+s.name+'</a>').join('')}</nav></details>`+directory(all,states));
+ page('/candidates','Candidate profiles','Search U.S. senators and representatives across all 50 states by name, party or chamber.',`<header class="candidate-hero"><h1>Candidate profiles</h1><p>Explore ${all.length} members of the 119th Congress across all 50 states. Find election results, campaign finances, votes and contact details.</p><p class="candidate-note">December 2026 snapshot · Vacant seats and incoming members are excluded. PAC data covers matched campaign committees. Disclosure coverage varies by member.</p></header><details class="candidate-panel"><summary>Browse by state</summary><nav class="candidate-nav">${states.map(([,s])=>'<a href="'+delegation(s)+'">'+s.name+'</a>').join('')}</nav></details>`+directory(all,states));
  for(const [code,s] of states){
   const members=all.filter(m=>m.code===code);
   if(members.filter(m=>m.office==='senate').length!==2||members.length<3)throw Error('Incomplete delegation '+code);
@@ -90,21 +91,22 @@ export function nationalPages({routes,geometry,records,card,page,filters,escape}
   const office=m.url|| (m.office==='house'?'https://clerk.house.gov/Members/'+m.id:'https://www.senate.gov/senators/senators-contact.htm');
   if(!/^https:\/\/[\w.-]+\.gov\//.test(office+'/'))throw Error('Invalid office '+office);
   const service=m.service.map(([type,date,count])=>`<li><strong>U.S. ${type==='rep'?'House':'Senate'}</strong> · First served ${date} · ${count} recorded term${count===1?'':'s'}</li>`).join('');
-  const finances=m.finance.slice().reverse().map(([year,id,end,...values])=>['<a href="https://www.fec.gov/data/candidate/'+id+'/?cycle='+year+'">'+year+'</a>',end,...values.map(dollars)]);
+  const research=researchPanels(m,s,geometry);
   const votes=Object.entries(m.votes).map(([id,choice])=>{const v=rolls[id];return ['<a href="'+escape(v.url)+'">'+v.date+'</a>',escape(v.title)+'<br><small>'+escape(v.question)+'</small>',escape(choice),escape(v.outcome)]});
   const body=`<nav class="candidate-nav"><a href="/candidates">All profiles</a><a href="${delegation(s)}">${s.name} delegation</a></nav>
   <header class="candidate-hero candidate-person-hero"><figure>${portrait(m,false)}${photo(m)?'<figcaption>'+credit+'</figcaption>':''}</figure>
   <div class="candidate-identity"><span class="candidate-party ${party[m.party].toLowerCase()}">${party[m.party]}</span><h1>${name}</h1><p>${title}</p><p>119th Congress · Current term began ${m.start}</p></div>
-  <nav class="candidate-nav candidate-hero-links"><a href="${bio}">Official biography</a><a href="${congress}">Legislation</a><a href="/candidates/compare?first=${m.slug}">Compare members</a></nav></header>`
+  <div class="candidate-hero-stats research-hero-metrics">${research.hero}</div><nav class="candidate-nav candidate-hero-links"><a href="${bio}">Official biography</a><a href="${congress}">Legislation</a><a href="/candidates/compare?first=${m.slug}">Compare members</a></nav></header>`
   +panel('District &amp; contact',`<div class="constituent-layout">${mapFor(m,s,geometry)}<div class="constituent-contact-card"><h3>Contact ${name}</h3><p>${escape(m.address)}</p>${m.phone?'<p><a href="tel:+1'+m.phone.replace(/\D/g,'')+'">'+escape(m.phone)+'</a></p>':''}<a href="${escape(office)}">Official office &amp; contact information →</a></div></div>`)
   +panel('Congressional service','<ul>'+service+'</ul>'+(m.committees.length?'<h3>Committee assignments</h3><ul>'+m.committees.map(c=>'<li>'+escape(c)+'</li>').join('')+'</ul>':'<p>See the official biography for available assignments.</p>'))
   +panel('Election history',rows.length?table(['Election','Contest','Votes','Share'],rows)+'<p class="candidate-note">Matched contests in this chamber through 2024. Shares are shown only when vote totals reconcile. District boundaries may change.</p>':'<p>No matched contests in the available archive through 2024. <a href="'+bio+'">See service history</a>.</p>')
-  +panel('Campaign finance',finances.length?table(['FEC cycle','Through','Receipts','Spending','Cash on hand','Individuals','Other committees'],finances)+'<p class="candidate-note">FEC candidate summaries for available 2020–2026 cycles, rounded to dollars. Other committee contributions include multiple committee types and do not identify corporate PACs or outside spending.</p>':'<p>No verified candidate summary in this snapshot. <a href="https://www.fec.gov/data/candidates/">Search the FEC</a>.</p>')
-  +panel('Selected roll calls',table(['Vote date','Measure','Member vote','Outcome'],votes)+'<p class="candidate-note">Matched records from 12 December 2026 chamber votes. Select a date for the official roll call.</p>')
-  +panel('Sources and coverage',`<p>Snapshot prepared ${asOf} using the <a href="https://github.com/unitedstates/congress-legislators/tree/869220c8d07fd1edbe61c100219e636d08aa97a8">congressional roster</a>, <a href="https://www.fec.gov/data/browse-data/?tab=bulk-data">FEC bulk data</a> and <a href="/methodology">our election archive</a>. Missing records do not imply zero activity.</p>`);
+  +panel('Campaign finance',research.campaign)
+  +panel('Voting record',research.voting+'<h3>Selected roll calls</h3>'+table(['Vote date','Measure','Member vote','Outcome'],votes))
+  +panel('Legislation',research.legislation)
+  +panel('Sources and coverage',`<p>Committee files dated ${snapshot.asOf}. Roster snapshot prepared ${asOf} using the <a href="https://github.com/unitedstates/congress-legislators/tree/869220c8d07fd1edbe61c100219e636d08aa97a8">congressional roster</a>, <a href="https://www.fec.gov/data/browse-data/?tab=bulk-data">FEC bulk data</a> and <a href="/methodology">our election archive</a>. Missing records do not imply zero activity.</p>`);
   page(path(m),m.name+' — '+title+' candidate profile','Explore '+m.name+'’s congressional service, election history, campaign finance and recorded votes in '+s.name+'.',body);
   const latest=m.finance.at(-1);
-  comparison.push({name:m.name,slug:m.slug,portrait:photo(m),seat:title,party:party[m.party],receipts:dollars(latest?.[3]),spending:dollars(latest?.[4]),cash:dollars(latest?.[5]),period:latest?latest[0]+' cycle through '+latest[2]:'No summary',corporate:'Unavailable',stocks:'Unavailable',stockYear:'Unreviewed',alignment:'Unavailable',missed:'Unavailable',coverage:votes.length+' selected votes',legislation:'Unavailable'});
+  comparison.push({name:m.name,slug:m.slug,portrait:photo(m),seat:title,party:party[m.party],receipts:dollars(latest?.[3]),spending:dollars(latest?.[4]),cash:dollars(latest?.[5]),period:latest?latest[0]+' cycle through '+latest[2]:'No summary',...research.compare});
  }
  console.log('National directory:',all.length,'members,',photos.size,'additional portraits,',[...results.values()].filter(r=>r.length).length,'additional election histories');
  return comparison;

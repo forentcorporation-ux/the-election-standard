@@ -1,0 +1,57 @@
+name: Refresh national congressional research
+on:
+  schedule:
+    - cron: '41 12 * * 2'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Validate without publishing
+        type: boolean
+        default: true
+permissions:
+  contents: write
+concurrency:
+  group: national-congressional-research
+  cancel-in-progress: false
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check 119th Congress window
+        id: window
+        run: |
+          if [[ $(date -u +%Y%m%d) -lt 20270103 ]]; then
+            echo "active=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Archived 119th Congress. Refresh suspended until the next roster is reviewed." >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - uses: actions/setup-node@v4
+        if: steps.window.outputs.active == 'true'
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        if: steps.window.outputs.active == 'true'
+        with:
+          python-version: '3.12'
+      - name: Rebuild and validate public aggregates
+        if: steps.window.outputs.active == 'true'
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y poppler-utils
+          python -m pip install -r requirements.txt
+          python scripts/national-research.py "$RUNNER_TEMP/national" refresh
+          python scripts/build.py
+          npm test
+      - name: Commit verified snapshots
+        if: steps.window.outputs.active == 'true' && inputs.dry_run != true
+        run: |
+          git add -- content/national-research
+          git diff --cached --quiet && exit 0
+          git config user.name "the-election-standard-data[bot]"
+          git config user.email "the-election-standard-data[bot]@users.noreply.github.com"
+          git commit -m "Refresh national congressional research"
+          git push origin HEAD:main

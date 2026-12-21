@@ -14,14 +14,29 @@ export const identities = [
  ['patty-murray','senate','Patty Murray','Patricia Murray','Patricia Lynn Murray'],
 ];
 const normalize = name => String(name ?? '').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\./g,'').replace(/[^a-z0-9]+/g,' ').trim();
-export function profileUrl(name,office,state) {
- if (String(state)!=='53') return null;
- const text=String(name??'').trim();
- const key=normalize(text.includes(',') ? text.split(',').map(x=>x.trim()).reverse().join(' ') : text);
- const match=identities.find(([,chamber,...names])=>chamber===office && names.some(n=>normalize(n)===key));
- return match ? '/candidates/'+match[0] : null;
-}
 export function profileName(name,office,state,escape) {
  const path=profileUrl(name,office,state);
  return path ? '<a class="candidate-profile-link" href="'+path+'">'+escape(name)+'</a>' : escape(name);
+}
+import national from './national-identities.js';
+const index = new Map();
+function keys(name) {
+ const text=String(name??'').trim();
+ const parts=text.replace(/,?\s+(jr\.?|sr\.?|ii|iii|iv)$/i,'').split(',');
+ const key=normalize(parts.length===2?parts.reverse().join(' '):parts.join(' '));
+ return [key,key.replace(/\b[a-z] /g,'').trim()];
+}
+for(const [code,office,slug,names] of [...national,...identities.map(([slug,office,...names])=>['53',office,slug,names])]){
+ for(const n of names)for(const k of keys(n)){
+  if(!k.includes(' '))continue;
+  const id=[code,office,k].join('|');
+  index.set(id,index.has(id)&&index.get(id)!==slug?null:slug);
+ }
+}
+export function profileUrl(name,office,state) {
+ for(const k of keys(name)){
+  const slug=index.get([state,office,k].join('|'));
+  if(slug)return '/candidates/'+slug;
+ }
+ return null;
 }

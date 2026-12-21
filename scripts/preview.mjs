@@ -7,7 +7,7 @@ export const env={ASSETS:{async fetch(request){
  let pathname=decodeURIComponent(new URL(typeof request==='string'?request:request.url).pathname);
  let file=path.resolve('dist','.'+pathname);
  if(!file.startsWith(path.resolve('dist')+path.sep)&&file!==path.resolve('dist'))return new Response('Not found',{status:404});
- try{if((await stat(file)).isDirectory())file=path.join(file,'index.html');}catch{if(!path.extname(file))file+='.html';}
+ try{if((await stat(file)).isDirectory())file=await stat(file+'.html').then(()=>file+'.html',()=>path.join(file,'index.html'));}catch{if(!path.extname(file))file+='.html';}
  try{const body=await readFile(file),extension=path.extname(file),type={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.xml':'application/xml','.svg':'image/svg+xml','.png':'image/png','.jpg':'image/jpeg','.webp':'image/webp'}[extension]||'application/octet-stream';return new Response(body,{headers:{'Content-Type':type}});}catch{return new Response('Not found',{status:404});}
 }}};
 if(process.argv[1]===new URL(import.meta.url).pathname)http.createServer(async(req,res)=>{

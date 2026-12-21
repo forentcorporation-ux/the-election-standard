@@ -200,7 +200,7 @@ export default {async fetch(request,env){
  if(info?.rows.length)content+=table(info.rows,info.total,info.denominator===undefined?info.total:info.denominator,office,code)+`<p class="route-total">Total votes: <strong>${info.total>0?number(info.total):'Unavailable'}</strong>.${info.source?' <a href="'+esc(info.source)+'">'+(area?'County data source':'Statewide data source')+'</a>.':''}${info.note?' <span class="route-note">'+esc(info.note)+'</span>':''}</p>`;
 
  if(info&&!info.rows.length)content+='<p class="route-note">The source contains no usable candidate rows for this election.</p>';
- if(code==='53' && ['house','senate'].includes(office))content+='<p><a href="/state/washington/representatives">Explore Washington’s congressional delegation and candidate profiles</a></p>';
+ if(state && code!=="11" && ["house","senate"].includes(office))content+=`<p><a href="/state/${state.slug}/representatives">Explore ${esc(state.name)}’s congressional delegation and candidate profiles</a></p>`;
  content+=relatedResearch(office,code,area);
  if(state&&!Object.keys(state.areas).length)content+='<p class="route-note">County-level returns are unavailable for this contest. The statewide candidate totals are shown above; no county votes are estimated.</p>';
  else if(state)content+='<details'+(!area?' open':'')+'><summary>Browse local results in '+esc(state.name)+'</summary>'+links(Object.values(state.areas).map(a=>[`/${office}/${year}/${state.slug}/${a.slug}`,a.name]))+'</details>';

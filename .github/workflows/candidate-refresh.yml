@@ -68,11 +68,11 @@ jobs:
           fi
           if [[ "$DRY_RUN" == 'true' ]]; then args+=(--dry-run); fi
           rc=0
-          timeout -k 15s 20m python -u scripts/refresh-candidate-data.py "${args[@]}" || rc=1
+          timeout -k 15s 20m python -u scripts/refresh-candidate-data.py --cache "$RUNNER_TEMP/wa" "${args[@]}" || rc=1
           extra=()
           if [[ "$FORCE_PACS" == 'true' || "$GITHUB_EVENT_NAME" != workflow_dispatch ]]; then extra+=(--weekly); fi
           if [[ "$DRY_RUN" == 'true' ]]; then extra+=(--dry-run); fi
-          timeout -k 15s 45m python -u scripts/refresh-candidate-research.py "${extra[@]}" || rc=1
+          timeout -k 15s 45m python -u scripts/refresh-candidate-research.py --cache "$RUNNER_TEMP/wa" "${extra[@]}" || rc=1
           if [[ "$rc" == 0 && "$DRY_RUN" != true ]] && (( ${#args[@]} )); then
             date -u +%F > content/wa-profile-check.txt
             git add --intent-to-add content/wa-profile-check.txt

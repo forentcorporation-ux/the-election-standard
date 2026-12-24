@@ -88,7 +88,7 @@ class RefreshTests(unittest.TestCase):
         import subprocess, os
         with tempfile.TemporaryDirectory() as folder:
             n=self.national(folder)
-            with patch.object(n.subprocess,"run",side_effect=[None,subprocess.TimeoutExpired("bills",10),None,subprocess.CalledProcessError(1,"votes")]),patch.object(n,"apply_source") as apply,patch.dict(os.environ,{"GITHUB_STEP_SUMMARY":""}),patch.object(n.dt,"date",wraps=n.dt.date) as date:
+            with patch("builtins.print"),patch.object(n.subprocess,"run",side_effect=[None,subprocess.TimeoutExpired("bills",10),None,subprocess.CalledProcessError(1,"votes")]),patch.object(n,"apply_source") as apply,patch.dict(os.environ,{"GITHUB_STEP_SUMMARY":""}),patch.object(n.dt,"date",wraps=n.dt.date) as date:
                 date.today.return_value=date(2026,12,22)
                 with self.assertRaises(SystemExit) as error:
                     n.refresh()
@@ -116,4 +116,19 @@ class RefreshTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 n.apply_source("votes")
             self.assertEqual(updated,n.unpack("house-2026"))
+    def test_member_updates_merge_without_overwriting_peers(self):
+        with tempfile.TemporaryDirectory() as folder:
+            research=self.national(folder).research
+            old={"members":{"a":{"outside":1},"b":{"outside":2}}}
+            def check(cache,roster,prior):
+                slug=roster[0][0]
+                updated=copy.deepcopy(prior)
+                updated["members"][slug]["contact"]=slug
+                return updated, []
+            with patch.object(research,"single_member_stats",side_effect=check):
+                data,errors=research.bill_stats(Path(folder),[("a","A"),("b","B")],old)
+            self.assertFalse(errors)
+            self.assertEqual(data["members"],{"a":{"outside":1,"contact":"a"},"b":{"outside":2,"contact":"b"}})
+            self.assertNotIn("contact",old["members"]["a"])
+
 if __name__=="__main__": unittest.main()

@@ -112,6 +112,21 @@ def influence(cache,roster,old):
         except Exception as e:errors.append(slug+" geography "+type(e).__name__)
     return result,errors
 def bill_stats(cache,roster,old):
+    # Keep each member's pagination sequential. Separate caches avoid races
+    # when two members cosponsor the same measure.
+    def check(member):
+        folder=cache/member[1]
+        folder.mkdir(exist_ok=True)
+        return member[0],single_member_stats(folder,[member],old)
+    result=copy.deepcopy(old)
+    errors=[]
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        for slug,(updated,issues) in pool.map(check,roster):
+            result["members"][slug]=updated["members"][slug]
+            errors.extend(issues)
+    return result,errors
+
+def single_member_stats(cache,roster,old):
     # Congress.gov list count includes amendments; enumerate and count only
     # bills/resolutions belonging to the 119th Congress. A missing action is not a law.
     result=copy.deepcopy(old);errors=[]
@@ -204,7 +219,7 @@ def official_roll(cache,chamber,year,n,roster):
 def roll_archive(cache,roster,old,limit):
     result=copy.deepcopy(old);errors=[]
     for chamber in ("house","senate"):
-        for year in (2025,2026):
+        for year in (2026,2025):
             ses=year-2024
             prior_session=result["sessions"].get(f"{chamber}-{year}")
             if year == 2025 and prior_session and len(prior_session["rows"]) == prior_session["expected"]:
@@ -220,14 +235,19 @@ def roll_archive(cache,roster,old,limit):
             if maxnum<prior["expected"]:raise ValueError("Roll count regressed")
             # Recheck recent votes for corrections, then fill older gaps. No
             # visitor government requests; never present a partial archive as complete.
-            recent=range(max(1,maxnum-3),maxnum+1) if year==2026 or len(seen)<maxnum else ()
-            missing=[n for n in range(maxnum,0,-1) if n not in seen and n not in recent][:limit]
-            work=list(recent)+missing
-            with ThreadPoolExecutor(max_workers=5) as pool:
+            recent=range(max(1,maxnum-3),maxnum+1) if year==2026 else ()
+            new=[n for n in range(maxnum,prior["expected"],-1) if n not in recent]
+            missing=[n for n in range(prior["expected"],0,-1) if n not in seen and n not in recent][:limit]
+            # Always prioritize new records, then bound historical downloads.
+            work=list(recent)+new+missing
+            print(f"{key}: checking {len(work)} records, {len(seen)}/{maxnum} archived",flush=True)
+            with ThreadPoolExecutor(max_workers=1 if chamber=="senate" else 3) as pool:
                 futures={n:pool.submit(official_roll,cache,chamber,year,n,roster) for n in work}
                 for n,f in futures.items():
                     try:seen[n]=f.result()
-                    except Exception as e:errors.append(f"{key} roll {n}: {type(e).__name__}")
+                    except Exception as e:
+                        reason=str(e) if isinstance(e,RuntimeError) else type(e).__name__
+                        errors.append(f"{key} roll {n}: {reason}")
             result["sessions"][key]={"expected":maxnum,"rows":sorted(seen.values(),key=lambda x:x["number"],reverse=True)}
     return result,errors
 def main():
@@ -236,6 +256,7 @@ def main():
     with tempfile.TemporaryDirectory(prefix="tes-research-") as tmp:
         cache=args.cache or Path(tmp);cache.mkdir(exist_ok=True,parents=True)
         def run(label,name,fn):
+            print("Checking",label,flush=True)
             old=base.load(name)
             try:
                 new=fn(old)
@@ -246,7 +267,7 @@ def main():
             except Exception as e:problems.append(label+": "+type(e).__name__)
         dat="candidate-research.json"; votes="candidate-roll-archive.json"
         if not args.local_seed:
-            run("Full term vote archive (incremental)",votes,lambda x:roll_archive(cache,roster,x,100 if args.bootstrap else 60))
+            run("Full term vote archive (incremental)",votes,lambda x:roll_archive(cache,roster,x,100 if args.bootstrap else 12))
         run("Historical finance",dat,lambda x:history(cache,roster,x,args.weekly or args.bootstrap))
         run("House PTR index",dat,lambda x:ptr_index(cache,roster,x))
         if not args.local_seed:

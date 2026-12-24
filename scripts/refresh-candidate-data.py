@@ -72,8 +72,10 @@ def fetch(cache, name, url, *, limit=500_000_000):
     path = cache / name
     if not path.exists():
         tmp = path.with_suffix(".download")
+        vote_file = name.startswith(("s-", "h-")) and name.endswith(".xml")
         seconds = "45" if limit <= 15_000_000 else "300"
-        result = subprocess.run(["curl", "--fail", "--silent", "--show-error", "--location",
+        retry = ["--retry-all-errors"] if vote_file else []
+        result = subprocess.run(["curl", *retry, "--fail", "--silent", "--show-error", "--location",
                                  "--retry", "2", "--retry-delay", "2", "--connect-timeout", "20",
                                  "--max-time", seconds, "--max-filesize", str(limit), "--output", str(tmp), url],
                                 capture_output=True, timeout=950)
@@ -218,8 +220,8 @@ def recent_rolls(cache, roster, old):
     if len(srolls) < 12:
         raise ValueError("Senate index incomplete")
     # Limit concurrent I/O and avoid spending runner time waiting serially.
-    requests = [(f"house-{n}.xml", f"https://clerk.house.gov/evs/{CYCLE}/roll{n:03}.xml") for n in rolls[:12]]
-    requests += [(f"senate-{n}.xml", f"https://www.senate.gov/legislative/LIS/roll_call_votes/vote{CONGRESS}{SESSION}/vote_{CONGRESS}_{SESSION}_{n:05}.xml") for n in srolls[:12]]
+    requests = [(f"h-{CYCLE}-{n}.xml", f"https://clerk.house.gov/evs/{CYCLE}/roll{n:03}.xml") for n in rolls[:12]]
+    requests += [(f"s-{CYCLE}-{n}.xml", f"https://www.senate.gov/legislative/LIS/roll_call_votes/vote{CONGRESS}{SESSION}/vote_{CONGRESS}_{SESSION}_{n:05}.xml") for n in srolls[:12]]
     with ThreadPoolExecutor(max_workers=4) as pool:
         list(pool.map(lambda pair: fetch(cache, *pair, limit=5_000_000), requests))
     for chamber, nums, targets in (("house", rolls, house), ("senate", srolls, senate)):
@@ -227,7 +229,7 @@ def recent_rolls(cache, roster, old):
         for n in nums[:12]:
             if chamber == "house":
                 xml = f"https://clerk.house.gov/evs/{CYCLE}/roll{n:03}.xml"
-                root = ET.parse(fetch(cache, f"house-{n}.xml", xml, limit=5_000_000)).getroot()
+                root = ET.parse(fetch(cache, f"h-{CYCLE}-{n}.xml", xml, limit=5_000_000)).getroot()
                 meta = root.find("vote-metadata")
                 if required(meta, "congress") != str(CONGRESS) or int(required(meta,"rollcall-num")) != n or required(meta, "session") != "2nd":
                     raise ValueError("Wrong House roll call")
@@ -240,7 +242,7 @@ def recent_rolls(cache, roster, old):
                 matches = [(v.find("legislator").get("name-id"), required(v,"vote")) for v in root.findall("vote-data/recorded-vote") if v.find("legislator") is not None and v.find("legislator").get("name-id") in targets and v.find("legislator").get("state") == "WA"]
             else:
                 prefix = f"https://www.senate.gov/legislative/LIS/roll_call_votes/vote{CONGRESS}{SESSION}/vote_{CONGRESS}_{SESSION}_{n:05}"
-                root = ET.parse(fetch(cache, f"senate-{n}.xml", prefix+".xml", limit=5_000_000)).getroot()
+                root = ET.parse(fetch(cache, f"s-{CYCLE}-{n}.xml", prefix+".xml", limit=5_000_000)).getroot()
                 if required(root,"congress") != str(CONGRESS) or required(root,"session") != str(SESSION) or int(required(root,"vote_number")) != n:
                     raise ValueError("Wrong Senate roll call")
                 question = required(root, "question")

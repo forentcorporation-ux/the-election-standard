@@ -7522,6 +7522,390 @@
               28
             ]
           }
+        },
+        {
+          "year": 2026,
+          "number": 148,
+          "date": "2026-04-30",
+          "measure": "H R 7567",
+          "title": "On Agreeing to the Amendment",
+          "question": "On Agreeing to the Amendment",
+          "outcome": "Agreed to",
+          "url": "https://clerk.house.gov/Votes/2026148",
+          "votes": {
+            "michael-baumgartner": "Nay",
+            "suzan-delbene": "Yea",
+            "pramila-jayapal": "Yea",
+            "rick-larsen": "Yea",
+            "dan-newhouse": "Nay",
+            "marie-gluesenkamp-perez": "Yea",
+            "emily-randall": "Yea",
+            "kim-schrier": "Yea",
+            "adam-smith": "Yea",
+            "marilyn-strickland": "Yea"
+          },
+          "parties": {
+            "D": [
+              207,
+              6
+            ],
+            "R": [
+              73,
+              135
+            ]
+          }
+        },
+        {
+          "year": 2026,
+          "number": 147,
+          "date": "2026-04-30",
+          "measure": "H R 7567",
+          "title": "On Agreeing to the Amendment",
+          "question": "On Agreeing to the Amendment",
+          "outcome": "Failed",
+          "url": "https://clerk.house.gov/Votes/2026147",
+          "votes": {
+            "michael-baumgartner": "Nay",
+            "suzan-delbene": "Nay",
+            "pramila-jayapal": "Nay",
+            "rick-larsen": "Nay",
+            "dan-newhouse": "Nay",
+            "marie-gluesenkamp-perez": "Yea",
+            "emily-randall": "Nay",
+            "kim-schrier": "Nay",
+            "adam-smith": "Nay",
+            "marilyn-strickland": "Nay"
+          },
+          "parties": {
+            "D": [
+              2,
+              210
+            ],
+            "R": [
+              67,
+              144
+            ]
+          }
+        },
+        {
+          "year": 2026,
+          "number": 146,
+          "date": "2026-04-30",
+          "measure": "H R 7567",
+          "title": "On Agreeing to the Amendment",
+          "question": "On Agreeing to the Amendment",
+          "outcome": "Agreed to",
+          "url": "https://clerk.house.gov/Votes/2026146",
+          "votes": {
+            "michael-baumgartner": "Yea",
+            "suzan-delbene": "Yea",
+            "pramila-jayapal": "Yea",
+            "rick-larsen": "Yea",
+            "dan-newhouse": "Yea",
+            "marie-gluesenkamp-perez": "Yea",
+            "emily-randall": "Yea",
+            "kim-schrier": "Yea",
+            "adam-smith": "Yea",
+            "marilyn-strickland": "Yea"
+          },
+          "parties": {
+            "D": [
+              206,
+              7
+            ],
+            "R": [
+              209,
+              1
+            ]
+          }
+        },
+        {
+          "year": 2026,
+          "number": 145,
+          "date": "2026-04-30",
+          "measure": "H R 7567",
+          "title": "On Agreeing to the Amendment",
+          "question": "On Agreeing to the Amendment",
+          "outcome": "Agreed to",
+          "url": "https://clerk.house.gov/Votes/2026145",
+          "votes": {
+            "michael-baumgartner": "Yea",
+            "suzan-delbene": "Yea",
+            "pramila-jayapal": "Yea",
+            "rick-larsen": "Yea",
+            "dan-newhouse": "Yea",
+            "marie-gluesenkamp-perez": "Yea",
+            "emily-randall": "Yea",
+            "kim-schrier": "Yea",
+            "adam-smith": "Yea",
+            "marilyn-strickland": "Yea"
+          },
+          "parties": {
+            "D": [
+              196,
+              12
+            ],
+            "R": [
+              187,
+              23
+            ]
+          }
+        },
+        {
+          "year": 2026,
+          "number": 144,
+          "date": "2026-04-30",
+          "measure": "H R 7567",
+          "title": "On Agreeing to the Amendment",
+          "question": "On Agreeing to the Amendment",
+          "outcome": "Failed",
+          "url": "https://clerk.house.gov/Votes/2026144",
+          "votes": {
+            "michael-baumgartner": "Yea",
+            "suzan-delbene": "Yea",
+            "pramila-jayapal": "Nay",
+            "rick-larsen": "Yea",
+            "dan-newhouse": "Yea",
+            "marie-gluesenkamp-perez": "Yea",
+            "emily-randall": "Yea",
+            "kim-schrier": "Yea",
+            "adam-smith": "Yea",
+            "marilyn-strickland": "Yea"
+          },
+          "parties": {
+            "D": [
+              37,
+              176
+            ],
+            "R": [
+              172,
+              40
+            ]
+          }
+        },
+        {
+          "year": 2026,
+          "number": 143,
+          "date": "2026-04-29",
+          "measure": "S CON RES 33",
+          "title": "Setting forth the congressional budget for the United States Government for fiscal year 2026 and setting forth the appropriate budgetary levels for fiscal years 2027 through 2035",
+          "question": "On Agreeing to the Resolution",
+          "outcome": "Passed",
+          "url": "https://clerk.house.gov/Votes/2026143",
+          "votes": {
+            "michael-baumgartner": "Yea",
+            "suzan-delbene": "Nay",
+            "pramila-jayapal": "Nay",
+            "rick-larsen": "Nay",
+            "dan-newhouse": "Yea",
+            "marie-gluesenkamp-perez": "Nay",
+            "emily-randall": "Nay",
+            "kim-schrier": "Nay",
+            "adam-smith": "Nay",
+            "marilyn-strickland": "Nay"
+          },
+          "parties": {
+            "D": [
+              0,
+              211
+            ],
+            "R": [
+              215,
+              0
+            ]
+          }
+        },
+        {
+          "year": 2026,
+          "number": 142,
+          "date": "2026-04-29",
+          "measure": "S 1318",
+          "title": "Fallen Servicemembers Religious Heritage Restoration Act",
+          "question": "On Passage",
+          "outcome": "Passed",
+          "url": "https://clerk.house.gov/Votes/2026142",
+          "votes": {
+            "michael-baumgartner": "Yea",
+            "suzan-delbene": "Nay",
+            "pramila-jayapal": "Nay",
+            "rick-larsen": "Nay",
+            "dan-newhouse": "Yea",
+            "marie-gluesenkamp-perez": "Yea",
+            "emily-randall": "Nay",
+            "kim-schrier": "Yea",
+            "adam-smith": "Nay",
+            "marilyn-strickland": "Yea"
+          },
+          "parties": {
+            "D": [
+              42,
+              169
+            ],
+            "R": [
+              192,
+              22
+            ]
+          }
+        },
+        {
+          "year": 2026,
+          "number": 141,
+          "date": "2026-04-29",
+          "measure": "H RES 1224",
+          "title": "Providing for consideration of the bills H.R. 7567, H.R. 2616, S. 1318, and H.R. 1346; and providing for consideration of the concurrent resolution S. Con. Res. 33",
+          "question": "On Agreeing to the Resolution",
+          "outcome": "Passed",
+          "url": "https://clerk.house.gov/Votes/2026141",
+          "votes": {
+            "michael-baumgartner": "Yea",
+            "suzan-delbene": "Nay",
+            "pramila-jayapal": "Nay",
+            "rick-larsen": "Nay",
+            "dan-newhouse": "Yea",
+            "marie-gluesenkamp-perez": "Nay",
+            "emily-randall": "Nay",
+            "kim-schrier": "Nay",
+            "adam-smith": "Nay",
+            "marilyn-strickland": "Nay"
+          },
+          "parties": {
+            "D": [
+              0,
+              210
+            ],
+            "R": [
+              215,
+              0
+            ]
+          }
+        },
+        {
+          "year": 2026,
+          "number": 140,
+          "date": "2026-04-29",
+          "measure": "H RES 1224",
+          "title": "Providing for consideration of the bills H.R. 7567, H.R. 2616, S. 1318, and H.R. 1346; and providing for consideration of the concurrent resolution S. Con. Res. 33",
+          "question": "On Ordering the Previous Question",
+          "outcome": "Passed",
+          "url": "https://clerk.house.gov/Votes/2026140",
+          "votes": {
+            "michael-baumgartner": "Yea",
+            "suzan-delbene": "Nay",
+            "pramila-jayapal": "Nay",
+            "rick-larsen": "Nay",
+            "dan-newhouse": "Yea",
+            "marie-gluesenkamp-perez": "Nay",
+            "emily-randall": "Nay",
+            "kim-schrier": "Nay",
+            "adam-smith": "Nay",
+            "marilyn-strickland": "Nay"
+          },
+          "parties": {
+            "D": [
+              0,
+              210
+            ],
+            "R": [
+              214,
+              0
+            ]
+          }
+        },
+        {
+          "year": 2026,
+          "number": 139,
+          "date": "2026-04-27",
+          "measure": "H R 227",
+          "title": "Clergy Act",
+          "question": "On Motion to Suspend the Rules and Pass, as Amended",
+          "outcome": "Passed",
+          "url": "https://clerk.house.gov/Votes/2026139",
+          "votes": {
+            "michael-baumgartner": "Not Voting",
+            "suzan-delbene": "Yea",
+            "pramila-jayapal": "Yea",
+            "rick-larsen": "Yea",
+            "dan-newhouse": "Yea",
+            "marie-gluesenkamp-perez": "Yea",
+            "emily-randall": "Yea",
+            "kim-schrier": "Yea",
+            "adam-smith": "Not Voting",
+            "marilyn-strickland": "Not Voting"
+          },
+          "parties": {
+            "D": [
+              183,
+              1
+            ],
+            "R": [
+              166,
+              4
+            ]
+          }
+        },
+        {
+          "year": 2026,
+          "number": 138,
+          "date": "2026-04-27",
+          "measure": "H R 7959",
+          "title": "IRS Whistleblower Program Improvement Act",
+          "question": "On Motion to Suspend the Rules and Pass, as Amended",
+          "outcome": "Passed",
+          "url": "https://clerk.house.gov/Votes/2026138",
+          "votes": {
+            "michael-baumgartner": "Not Voting",
+            "suzan-delbene": "Yea",
+            "pramila-jayapal": "Yea",
+            "rick-larsen": "Yea",
+            "dan-newhouse": "Yea",
+            "marie-gluesenkamp-perez": "Yea",
+            "emily-randall": "Yea",
+            "kim-schrier": "Yea",
+            "adam-smith": "Not Voting",
+            "marilyn-strickland": "Not Voting"
+          },
+          "parties": {
+            "D": [
+              183,
+              1
+            ],
+            "R": [
+              162,
+              9
+            ]
+          }
+        },
+        {
+          "year": 2026,
+          "number": 137,
+          "date": "2026-04-23",
+          "measure": "H R 5587",
+          "title": "HEATS Act",
+          "question": "On Passage",
+          "outcome": "Passed",
+          "url": "https://clerk.house.gov/Votes/2026137",
+          "votes": {
+            "michael-baumgartner": "Yea",
+            "suzan-delbene": "Nay",
+            "pramila-jayapal": "Nay",
+            "rick-larsen": "Nay",
+            "dan-newhouse": "Yea",
+            "marie-gluesenkamp-perez": "Yea",
+            "emily-randall": "Nay",
+            "kim-schrier": "Nay",
+            "adam-smith": "Nay",
+            "marilyn-strickland": "Nay"
+          },
+          "parties": {
+            "D": [
+              22,
+              186
+            ],
+            "R": [
+              208,
+              0
+            ]
+          }
         }
       ]
     },
@@ -9474,6 +9858,102 @@
         },
         {
           "year": 2026,
+          "number": 259,
+          "date": "2026-11-12",
+          "measure": "PN1181-1",
+          "title": "Motion to Invoke Cloture: Gregory Carl Cook to be U.S. District Judge for the Northern District of Alabama",
+          "question": "On the Cloture Motion",
+          "outcome": "Cloture Motion Agreed to",
+          "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00259.htm",
+          "votes": {
+            "maria-cantwell": "Nay",
+            "patty-murray": "Nay"
+          },
+          "parties": {
+            "D": [
+              0,
+              27
+            ],
+            "R": [
+              50,
+              0
+            ]
+          }
+        },
+        {
+          "year": 2026,
+          "number": 258,
+          "date": "2026-11-10",
+          "measure": "H.R. 2347",
+          "title": "Motion to Proceed to H.R. 2347",
+          "question": "On the Motion to Proceed",
+          "outcome": "Motion to Proceed Agreed to",
+          "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00258.htm",
+          "votes": {
+            "maria-cantwell": "Nay",
+            "patty-murray": "Nay"
+          },
+          "parties": {
+            "D": [
+              15,
+              19
+            ],
+            "R": [
+              46,
+              1
+            ]
+          }
+        },
+        {
+          "year": 2026,
+          "number": 257,
+          "date": "2026-11-09",
+          "measure": "H.R. 2347",
+          "title": "Motion to Invoke Cloture: Motion to Proceed to H.R. 2347",
+          "question": "On Cloture on the Motion to Proceed",
+          "outcome": "Cloture on the Motion to Proceed Agreed to",
+          "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00257.htm",
+          "votes": {
+            "maria-cantwell": "Nay",
+            "patty-murray": "Nay"
+          },
+          "parties": {
+            "D": [
+              21,
+              23
+            ],
+            "R": [
+              51,
+              1
+            ]
+          }
+        },
+        {
+          "year": 2026,
+          "number": 256,
+          "date": "2026-09-30",
+          "measure": "PN1129",
+          "title": "Confirmation: Keith Sonderling, of F.L., to be Secretary of Labor",
+          "question": "On the Nomination",
+          "outcome": "Nomination Confirmed",
+          "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00256.htm",
+          "votes": {
+            "maria-cantwell": "Nay",
+            "patty-murray": "Nay"
+          },
+          "parties": {
+            "D": [
+              0,
+              39
+            ],
+            "R": [
+              47,
+              0
+            ]
+          }
+        },
+        {
+          "year": 2026,
           "number": 255,
           "date": "2026-09-30",
           "measure": "PN1129",
@@ -9498,6 +9978,126 @@
         },
         {
           "year": 2026,
+          "number": 254,
+          "date": "2026-09-30",
+          "measure": "H.R. 9340",
+          "title": "Motion to Invoke Cloture on the Motion to Proceed to H.R. 9340",
+          "question": "On Cloture on the Motion to Proceed",
+          "outcome": "Cloture on the Motion to Proceed Rejected",
+          "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00254.htm",
+          "votes": {
+            "maria-cantwell": "Nay",
+            "patty-murray": "Nay"
+          },
+          "parties": {
+            "D": [
+              4,
+              41
+            ],
+            "R": [
+              53,
+              0
+            ]
+          }
+        },
+        {
+          "year": 2026,
+          "number": 253,
+          "date": "2026-09-30",
+          "measure": "H.R. 7008",
+          "title": "Motion to Invoke Cloture on the Motion to Proceed: H.R. 7008",
+          "question": "On Cloture on the Motion to Proceed",
+          "outcome": "Cloture on the Motion to Proceed Rejected",
+          "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00253.htm",
+          "votes": {
+            "maria-cantwell": "Nay",
+            "patty-murray": "Nay"
+          },
+          "parties": {
+            "D": [
+              0,
+              45
+            ],
+            "R": [
+              53,
+              0
+            ]
+          }
+        },
+        {
+          "year": 2026,
+          "number": 252,
+          "date": "2026-09-29",
+          "measure": "S.Res. 852",
+          "title": "Motion to Discharge S. Res. 852",
+          "question": "On the Motion to Discharge",
+          "outcome": "Motion to Discharge Rejected",
+          "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00252.htm",
+          "votes": {
+            "maria-cantwell": "Yea",
+            "patty-murray": "Yea"
+          },
+          "parties": {
+            "D": [
+              44,
+              1
+            ],
+            "R": [
+              1,
+              50
+            ]
+          }
+        },
+        {
+          "year": 2026,
+          "number": 251,
+          "date": "2026-09-29",
+          "measure": "S.J.Res. 197",
+          "title": "Motion to Proceed to S.J. Res. 197",
+          "question": "On the Motion to Proceed",
+          "outcome": "Motion to Proceed Rejected",
+          "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00251.htm",
+          "votes": {
+            "maria-cantwell": "Yea",
+            "patty-murray": "Yea"
+          },
+          "parties": {
+            "D": [
+              45,
+              0
+            ],
+            "R": [
+              1,
+              51
+            ]
+          }
+        },
+        {
+          "year": 2026,
+          "number": 250,
+          "date": "2026-09-28",
+          "measure": "S. 4668",
+          "title": "S. 4668, as amended",
+          "question": "On Passage of the Bill",
+          "outcome": "Bill Passed",
+          "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00250.htm",
+          "votes": {
+            "maria-cantwell": "Yea",
+            "patty-murray": "Yea"
+          },
+          "parties": {
+            "D": [
+              26,
+              19
+            ],
+            "R": [
+              50,
+              2
+            ]
+          }
+        },
+        {
+          "year": 2026,
           "number": 249,
           "date": "2026-09-28",
           "measure": "Roll call 249",
@@ -9517,6 +10117,78 @@
             "R": [
               1,
               51
+            ]
+          }
+        },
+        {
+          "year": 2026,
+          "number": 248,
+          "date": "2026-09-28",
+          "measure": "Roll call 248",
+          "title": "Booker Amdt. No. 6805",
+          "question": "On the Amendment",
+          "outcome": "Amendment Rejected",
+          "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00248.htm",
+          "votes": {
+            "maria-cantwell": "Yea",
+            "patty-murray": "Yea"
+          },
+          "parties": {
+            "D": [
+              45,
+              0
+            ],
+            "R": [
+              2,
+              50
+            ]
+          }
+        },
+        {
+          "year": 2026,
+          "number": 247,
+          "date": "2026-09-28",
+          "measure": "Roll call 247",
+          "title": "Kennedy Amdt. No. 6760",
+          "question": "On the Amendment",
+          "outcome": "Amendment Rejected",
+          "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00247.htm",
+          "votes": {
+            "maria-cantwell": "Nay",
+            "patty-murray": "Yea"
+          },
+          "parties": {
+            "D": [
+              31,
+              14
+            ],
+            "R": [
+              9,
+              40
+            ]
+          }
+        },
+        {
+          "year": 2026,
+          "number": 246,
+          "date": "2026-09-28",
+          "measure": "Roll call 246",
+          "title": "Paul Amdt. No. 6758",
+          "question": "On the Amendment",
+          "outcome": "Amendment Rejected",
+          "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00246.htm",
+          "votes": {
+            "maria-cantwell": "Nay",
+            "patty-murray": "Nay"
+          },
+          "parties": {
+            "D": [
+              0,
+              44
+            ],
+            "R": [
+              1,
+              48
             ]
           }
         }
@@ -16948,6 +17620,390 @@
               0
             ]
           }
+        },
+        {
+          "year": 2025,
+          "number": 130,
+          "date": "2025-05-15",
+          "measure": "H R 2255",
+          "title": "Federal Law Enforcement Officer Service Weapon Purchase Act",
+          "question": "On Passage",
+          "outcome": "Passed",
+          "url": "https://clerk.house.gov/Votes/2025130",
+          "votes": {
+            "michael-baumgartner": "Yea",
+            "suzan-delbene": "Nay",
+            "pramila-jayapal": "Nay",
+            "rick-larsen": "Nay",
+            "dan-newhouse": "Not Voting",
+            "marie-gluesenkamp-perez": "Yea",
+            "emily-randall": "Nay",
+            "kim-schrier": "Nay",
+            "adam-smith": "Nay",
+            "marilyn-strickland": "Nay"
+          },
+          "parties": {
+            "D": [
+              20,
+              182
+            ],
+            "R": [
+              214,
+              0
+            ]
+          }
+        },
+        {
+          "year": 2025,
+          "number": 129,
+          "date": "2025-05-14",
+          "measure": "H RES 352",
+          "title": "Calling on elected officials and civil society leaders to counter antisemitism and educate the public on the contributions of the Jewish American community",
+          "question": "On Motion to Suspend the Rules and Agree",
+          "outcome": "Passed",
+          "url": "https://clerk.house.gov/Votes/2025129",
+          "votes": {
+            "michael-baumgartner": "Yea",
+            "suzan-delbene": "Yea",
+            "pramila-jayapal": "Yea",
+            "rick-larsen": "Yea",
+            "dan-newhouse": "Yea",
+            "marie-gluesenkamp-perez": "Yea",
+            "emily-randall": "Yea",
+            "kim-schrier": "Yea",
+            "adam-smith": "Yea",
+            "marilyn-strickland": "Yea"
+          },
+          "parties": {
+            "D": [
+              207,
+              0
+            ],
+            "R": [
+              214,
+              1
+            ]
+          }
+        },
+        {
+          "year": 2025,
+          "number": 128,
+          "date": "2025-05-14",
+          "measure": "H R 2243",
+          "title": "LEOSA Reform Act",
+          "question": "On Passage",
+          "outcome": "Passed",
+          "url": "https://clerk.house.gov/Votes/2025128",
+          "votes": {
+            "michael-baumgartner": "Yea",
+            "suzan-delbene": "Nay",
+            "pramila-jayapal": "Nay",
+            "rick-larsen": "Nay",
+            "dan-newhouse": "Yea",
+            "marie-gluesenkamp-perez": "Yea",
+            "emily-randall": "Nay",
+            "kim-schrier": "Nay",
+            "adam-smith": "Nay",
+            "marilyn-strickland": "Nay"
+          },
+          "parties": {
+            "D": [
+              14,
+              193
+            ],
+            "R": [
+              215,
+              0
+            ]
+          }
+        },
+        {
+          "year": 2025,
+          "number": 127,
+          "date": "2025-05-14",
+          "measure": "H RES 405",
+          "title": "Providing for consideration of the bills (H.R. 2240) Improving Law Enforcement Officer Safety and Wellness Through Data Act, (H.R. 2243) LEOSA Reform Act, and (H.R. 2255) Federal Law Enforcement Officer Service Weapon Purchase Act",
+          "question": "On Agreeing to the Resolution",
+          "outcome": "Passed",
+          "url": "https://clerk.house.gov/Votes/2025127",
+          "votes": {
+            "michael-baumgartner": "Yea",
+            "suzan-delbene": "Nay",
+            "pramila-jayapal": "Nay",
+            "rick-larsen": "Nay",
+            "dan-newhouse": "Yea",
+            "marie-gluesenkamp-perez": "Nay",
+            "emily-randall": "Nay",
+            "kim-schrier": "Nay",
+            "adam-smith": "Nay",
+            "marilyn-strickland": "Nay"
+          },
+          "parties": {
+            "D": [
+              0,
+              203
+            ],
+            "R": [
+              216,
+              0
+            ]
+          }
+        },
+        {
+          "year": 2025,
+          "number": 126,
+          "date": "2025-05-14",
+          "measure": "H RES 405",
+          "title": "Providing for consideration of the bills (H.R. 2240) Improving Law Enforcement Officer Safety and Wellness Through Data Act, (H.R. 2243) LEOSA Reform Act, and (H.R. 2255) Federal Law Enforcement Officer Service Weapon Purchase Act",
+          "question": "On Ordering the Previous Question",
+          "outcome": "Passed",
+          "url": "https://clerk.house.gov/Votes/2025126",
+          "votes": {
+            "michael-baumgartner": "Yea",
+            "suzan-delbene": "Nay",
+            "pramila-jayapal": "Nay",
+            "rick-larsen": "Nay",
+            "dan-newhouse": "Yea",
+            "marie-gluesenkamp-perez": "Nay",
+            "emily-randall": "Nay",
+            "kim-schrier": "Nay",
+            "adam-smith": "Nay",
+            "marilyn-strickland": "Nay"
+          },
+          "parties": {
+            "D": [
+              0,
+              204
+            ],
+            "R": [
+              216,
+              0
+            ]
+          }
+        },
+        {
+          "year": 2025,
+          "number": 125,
+          "date": "2025-05-14",
+          "measure": "H R 2215",
+          "title": "Salem Maritime National Historical Park Redesignation and Boundary Study Act",
+          "question": "On Motion to Suspend the Rules and Pass",
+          "outcome": "Passed",
+          "url": "https://clerk.house.gov/Votes/2025125",
+          "votes": {
+            "michael-baumgartner": "Yea",
+            "suzan-delbene": "Yea",
+            "pramila-jayapal": "Yea",
+            "rick-larsen": "Yea",
+            "dan-newhouse": "Yea",
+            "marie-gluesenkamp-perez": "Yea",
+            "emily-randall": "Yea",
+            "kim-schrier": "Yea",
+            "adam-smith": "Yea",
+            "marilyn-strickland": "Yea"
+          },
+          "parties": {
+            "D": [
+              200,
+              0
+            ],
+            "R": [
+              182,
+              31
+            ]
+          }
+        },
+        {
+          "year": 2025,
+          "number": 124,
+          "date": "2025-05-13",
+          "measure": "H R 249",
+          "title": "To redesignate certain facilities at Paterson Great Falls National Historical Park in honor of Congressman Bill Pascrell, Jr.",
+          "question": "On Motion to Suspend the Rules and Pass",
+          "outcome": "Passed",
+          "url": "https://clerk.house.gov/Votes/2025124",
+          "votes": {
+            "michael-baumgartner": "Yea",
+            "suzan-delbene": "Yea",
+            "pramila-jayapal": "Not Voting",
+            "rick-larsen": "Not Voting",
+            "dan-newhouse": "Yea",
+            "marie-gluesenkamp-perez": "Yea",
+            "emily-randall": "Yea",
+            "kim-schrier": "Yea",
+            "adam-smith": "Yea",
+            "marilyn-strickland": "Yea"
+          },
+          "parties": {
+            "D": [
+              200,
+              0
+            ],
+            "R": [
+              162,
+              50
+            ]
+          }
+        },
+        {
+          "year": 2025,
+          "number": 123,
+          "date": "2025-05-13",
+          "measure": "H CON RES 30",
+          "title": "Expressing support for local law enforcement officers",
+          "question": "On Motion to Suspend the Rules and Agree",
+          "outcome": "Passed",
+          "url": "https://clerk.house.gov/Votes/2025123",
+          "votes": {
+            "michael-baumgartner": "Yea",
+            "suzan-delbene": "Yea",
+            "pramila-jayapal": "Not Voting",
+            "rick-larsen": "Not Voting",
+            "dan-newhouse": "Yea",
+            "marie-gluesenkamp-perez": "Yea",
+            "emily-randall": "Yea",
+            "kim-schrier": "Yea",
+            "adam-smith": "Yea",
+            "marilyn-strickland": "Not Voting"
+          },
+          "parties": {
+            "D": [
+              197,
+              1
+            ],
+            "R": [
+              214,
+              0
+            ]
+          }
+        },
+        {
+          "year": 2025,
+          "number": 122,
+          "date": "2025-05-08",
+          "measure": "H R 276",
+          "title": "Gulf of America Act",
+          "question": "On Passage",
+          "outcome": "Passed",
+          "url": "https://clerk.house.gov/Votes/2025122",
+          "votes": {
+            "michael-baumgartner": "Yea",
+            "suzan-delbene": "Nay",
+            "pramila-jayapal": "Nay",
+            "rick-larsen": "Nay",
+            "dan-newhouse": "Yea",
+            "marie-gluesenkamp-perez": "Nay",
+            "emily-randall": "Nay",
+            "kim-schrier": "Nay",
+            "adam-smith": "Nay",
+            "marilyn-strickland": "Nay"
+          },
+          "parties": {
+            "D": [
+              0,
+              205
+            ],
+            "R": [
+              211,
+              1
+            ]
+          }
+        },
+        {
+          "year": 2025,
+          "number": 121,
+          "date": "2025-05-08",
+          "measure": "H R 276",
+          "title": "Gulf of America Act",
+          "question": "On Motion to Recommit",
+          "outcome": "Failed",
+          "url": "https://clerk.house.gov/Votes/2025121",
+          "votes": {
+            "michael-baumgartner": "Nay",
+            "suzan-delbene": "Yea",
+            "pramila-jayapal": "Yea",
+            "rick-larsen": "Yea",
+            "dan-newhouse": "Nay",
+            "marie-gluesenkamp-perez": "Yea",
+            "emily-randall": "Yea",
+            "kim-schrier": "Yea",
+            "adam-smith": "Yea",
+            "marilyn-strickland": "Yea"
+          },
+          "parties": {
+            "D": [
+              202,
+              0
+            ],
+            "R": [
+              1,
+              213
+            ]
+          }
+        },
+        {
+          "year": 2025,
+          "number": 120,
+          "date": "2025-05-07",
+          "measure": "H R 881",
+          "title": "DHS Restrictions on Confucius Institutes and Chinese Entities of Concern Act",
+          "question": "On Passage",
+          "outcome": "Passed",
+          "url": "https://clerk.house.gov/Votes/2025120",
+          "votes": {
+            "michael-baumgartner": "Yea",
+            "suzan-delbene": "Nay",
+            "pramila-jayapal": "Nay",
+            "rick-larsen": "Nay",
+            "dan-newhouse": "Yea",
+            "marie-gluesenkamp-perez": "Yea",
+            "emily-randall": "Nay",
+            "kim-schrier": "Nay",
+            "adam-smith": "Nay",
+            "marilyn-strickland": "Nay"
+          },
+          "parties": {
+            "D": [
+              55,
+              153
+            ],
+            "R": [
+              211,
+              0
+            ]
+          }
+        },
+        {
+          "year": 2025,
+          "number": 119,
+          "date": "2025-05-07",
+          "measure": "H R 1503",
+          "title": "Stop Forced Organ Harvesting Act",
+          "question": "On Motion to Suspend the Rules and Pass",
+          "outcome": "Passed",
+          "url": "https://clerk.house.gov/Votes/2025119",
+          "votes": {
+            "michael-baumgartner": "Yea",
+            "suzan-delbene": "Yea",
+            "pramila-jayapal": "Yea",
+            "rick-larsen": "Yea",
+            "dan-newhouse": "Yea",
+            "marie-gluesenkamp-perez": "Yea",
+            "emily-randall": "Yea",
+            "kim-schrier": "Yea",
+            "adam-smith": "Yea",
+            "marilyn-strickland": "Yea"
+          },
+          "parties": {
+            "D": [
+              203,
+              0
+            ],
+            "R": [
+              203,
+              1
+            ]
+          }
         }
       ]
     },
@@ -20556,6 +21612,30 @@
         },
         {
           "year": 2025,
+          "number": 509,
+          "date": "2025-09-09",
+          "measure": "PN346-3",
+          "title": "Confirmation: Kyle Christopher Dudek, of Florida, to be U.S. District Judge for the Middle District of Florida",
+          "question": "On the Nomination",
+          "outcome": "Nomination Confirmed",
+          "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00509.htm",
+          "votes": {
+            "maria-cantwell": "Nay",
+            "patty-murray": "Nay"
+          },
+          "parties": {
+            "D": [
+              1,
+              43
+            ],
+            "R": [
+              52,
+              0
+            ]
+          }
+        },
+        {
+          "year": 2025,
           "number": 508,
           "date": "2025-09-09",
           "measure": "PN346-3",
@@ -20892,6 +21972,30 @@
         },
         {
           "year": 2025,
+          "number": 494,
+          "date": "2025-08-02",
+          "measure": "PN12-26",
+          "title": "Confirmation: Luke Lindberg, of South Dakota, to be Under Secretary of Agriculture for Trade and Foreign Agricultural Affairs",
+          "question": "On the Nomination",
+          "outcome": "Nomination Confirmed",
+          "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00494.htm",
+          "votes": {
+            "maria-cantwell": "Yea",
+            "patty-murray": "Nay"
+          },
+          "parties": {
+            "D": [
+              27,
+              16
+            ],
+            "R": [
+              50,
+              0
+            ]
+          }
+        },
+        {
+          "year": 2025,
           "number": 493,
           "date": "2025-08-02",
           "measure": "PN12-26",
@@ -20988,6 +22092,30 @@
         },
         {
           "year": 2025,
+          "number": 489,
+          "date": "2025-08-02",
+          "measure": "PN26-40",
+          "title": "Motion to Invoke Cloture: Jason Reding Quinones to be United States Attorney for the Southern District of Florida",
+          "question": "On the Cloture Motion",
+          "outcome": "Cloture Motion Agreed to",
+          "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00489.htm",
+          "votes": {
+            "maria-cantwell": "Nay",
+            "patty-murray": "Nay"
+          },
+          "parties": {
+            "D": [
+              0,
+              43
+            ],
+            "R": [
+              49,
+              0
+            ]
+          }
+        },
+        {
+          "year": 2025,
           "number": 488,
           "date": "2025-08-02",
           "measure": "PN26-5",
@@ -21060,6 +22188,30 @@
         },
         {
           "year": 2025,
+          "number": 485,
+          "date": "2025-08-02",
+          "measure": "PN26-39",
+          "title": "Motion to Invoke Cloture: Andrew Puzder to be Representative of the United States of America to the European Union with the rank of Ambassador",
+          "question": "On the Cloture Motion",
+          "outcome": "Cloture Motion Agreed to",
+          "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00485.htm",
+          "votes": {
+            "maria-cantwell": "Nay",
+            "patty-murray": "Nay"
+          },
+          "parties": {
+            "D": [
+              2,
+              39
+            ],
+            "R": [
+              50,
+              1
+            ]
+          }
+        },
+        {
+          "year": 2025,
           "number": 484,
           "date": "2025-08-01",
           "measure": "PN25-26",
@@ -21102,6 +22254,30 @@
             ],
             "R": [
               50,
+              0
+            ]
+          }
+        },
+        {
+          "year": 2025,
+          "number": 482,
+          "date": "2025-08-01",
+          "measure": "PN55-36",
+          "title": "Confirmation: Luigi Rinaldi, of New York, to be Ambassador of the United States of America to the Oriental Republic of Uruguay",
+          "question": "On the Nomination",
+          "outcome": "Nomination Confirmed",
+          "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00482.htm",
+          "votes": {
+            "maria-cantwell": "Nay",
+            "patty-murray": "Nay"
+          },
+          "parties": {
+            "D": [
+              0,
+              43
+            ],
+            "R": [
+              51,
               0
             ]
           }
@@ -21156,6 +22332,30 @@
         },
         {
           "year": 2025,
+          "number": 479,
+          "date": "2025-08-01",
+          "measure": "Roll call 479",
+          "title": "Collins Amdt. No. 3411, as amended",
+          "question": "On the Amendment",
+          "outcome": "Amendment Agreed to",
+          "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00479.htm",
+          "votes": {
+            "maria-cantwell": "Yea",
+            "patty-murray": "Yea"
+          },
+          "parties": {
+            "D": [
+              37,
+              6
+            ],
+            "R": [
+              49,
+              2
+            ]
+          }
+        },
+        {
+          "year": 2025,
           "number": 478,
           "date": "2025-08-01",
           "measure": "Roll call 478",
@@ -21175,6 +22375,54 @@
             "R": [
               21,
               30
+            ]
+          }
+        },
+        {
+          "year": 2025,
+          "number": 477,
+          "date": "2025-08-01",
+          "measure": "Roll call 477",
+          "title": "Scott (FL) Amdt. No. 3113, as modified",
+          "question": "On the Amendment",
+          "outcome": "Amendment Rejected",
+          "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00477.htm",
+          "votes": {
+            "maria-cantwell": "Nay",
+            "patty-murray": "Nay"
+          },
+          "parties": {
+            "D": [
+              0,
+              43
+            ],
+            "R": [
+              15,
+              36
+            ]
+          }
+        },
+        {
+          "year": 2025,
+          "number": 476,
+          "date": "2025-08-01",
+          "measure": "Roll call 476",
+          "title": "Kennedy Amdt. No. 3414",
+          "question": "On the Amendment",
+          "outcome": "Amendment Rejected",
+          "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00476.htm",
+          "votes": {
+            "maria-cantwell": "Nay",
+            "patty-murray": "Nay"
+          },
+          "parties": {
+            "D": [
+              0,
+              42
+            ],
+            "R": [
+              14,
+              37
             ]
           }
         },
@@ -21276,6 +22524,30 @@
         },
         {
           "year": 2025,
+          "number": 471,
+          "date": "2025-08-01",
+          "measure": "PN55-36",
+          "title": "Motion to Invoke Cloture: Luigi Rinaldi to be Ambassador Extraordinary and Plenipotentiary of the United States of America to the Oriental Republic of Uruguay",
+          "question": "On the Cloture Motion",
+          "outcome": "Cloture Motion Agreed to",
+          "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00471.htm",
+          "votes": {
+            "maria-cantwell": "Nay",
+            "patty-murray": "Nay"
+          },
+          "parties": {
+            "D": [
+              0,
+              43
+            ],
+            "R": [
+              52,
+              0
+            ]
+          }
+        },
+        {
+          "year": 2025,
           "number": 470,
           "date": "2025-08-01",
           "measure": "PN25-35",
@@ -21324,6 +22596,30 @@
         },
         {
           "year": 2025,
+          "number": 468,
+          "date": "2025-08-01",
+          "measure": "PN13-11",
+          "title": "Motion to Invoke Cloture: Brian Nesvik to be Director of the United States Fish and Wildlife Service",
+          "question": "On the Cloture Motion",
+          "outcome": "Cloture Motion Agreed to",
+          "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00468.htm",
+          "votes": {
+            "maria-cantwell": "Nay",
+            "patty-murray": "Nay"
+          },
+          "parties": {
+            "D": [
+              3,
+              39
+            ],
+            "R": [
+              52,
+              0
+            ]
+          }
+        },
+        {
+          "year": 2025,
           "number": 467,
           "date": "2025-07-31",
           "measure": "PN25-26",
@@ -21339,6 +22635,54 @@
             "D": [
               0,
               43
+            ],
+            "R": [
+              52,
+              0
+            ]
+          }
+        },
+        {
+          "year": 2025,
+          "number": 466,
+          "date": "2025-07-31",
+          "measure": "PN26-49",
+          "title": "Motion to Invoke Cloture: David Woll to be General Counsel of the Department of Housing and Urban Development",
+          "question": "On the Cloture Motion",
+          "outcome": "Cloture Motion Agreed to",
+          "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00466.htm",
+          "votes": {
+            "maria-cantwell": "Nay",
+            "patty-murray": "Nay"
+          },
+          "parties": {
+            "D": [
+              0,
+              43
+            ],
+            "R": [
+              52,
+              0
+            ]
+          }
+        },
+        {
+          "year": 2025,
+          "number": 465,
+          "date": "2025-07-31",
+          "measure": "PN13-11",
+          "title": "Motion to Invoke Cloture: Casey Mulligan to be Chief Counsel for Advocacy, Small Business Administration",
+          "question": "On the Cloture Motion",
+          "outcome": "Cloture Motion Agreed to",
+          "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00465.htm",
+          "votes": {
+            "maria-cantwell": "Nay",
+            "patty-murray": "Nay"
+          },
+          "parties": {
+            "D": [
+              0,
+              42
             ],
             "R": [
               52,

@@ -1,5 +1,6 @@
 """Offline build inputs. Run from repo root with a fresh, private scratch directory."""
 import collections, concurrent.futures, csv, datetime as dt, importlib.util, json, os, re, sys, zipfile
+import gzip, subprocess
 from pathlib import Path
 from urllib.request import urlopen
 from shutil import copyfileobj
@@ -186,16 +187,36 @@ def finance():
         result[slug]=f
     save('finance',result)
 if sys.argv[2]=='finance':finance()
-def roll_data():
+def roll_data(incremental=False):
     roster=[(m['slug'],m['id'],None,None,m['district']) for m in members]
     base.SENATE_IDS.update(read('content/national-senate-ids.json'))
     archive={}
     for key,session in read('content/candidate-roll-archive.json')['sessions'].items():
         office,year=key.split('-')
+        prior={}
+        expected=session['expected']
+        if incremental:
+            previous=unpack(key)
+            prior={v['number']:v for v in previous['rows']}
+            expected=max(expected,previous['expected'])
+            if year=='2026':
+                if office=='house':
+                    index=base.fetch(cache,'house-index.html',base.HOUSE_INDEX,limit=10_000_000)
+                    latest=base.house_window(index.read_text(),2026)[0]
+                else:
+                    index=base.fetch(cache,'senate-index.xml',base.SENATE_INDEX,limit=10_000_000)
+                    root=ET.parse(index).getroot()
+                    if root.findtext('congress')!='119' or root.findtext('session')!='2':
+                        raise ValueError('Wrong Senate index')
+                    latest=max(int(v.findtext('vote_number')) for v in root.findall('votes/vote'))
+                if latest<expected or latest>5000:raise ValueError('Invalid roll count '+key)
+                expected=latest
         rows=[]
-        for n in range(session['expected'],0,-1):
+        for n in range(expected,0,-1):
+            if n in prior and (year=='2025' or n<=expected-4):
+                rows.append(prior[n])
+                continue
             path=cache/f'{office[0]}-{year}-{n}.xml'
-            if not path.exists():raise ValueError(path)
             vote=research.official_roll(cache,office,int(year),n,roster)
             if len(vote['votes'])<(350 if office=='house' else 75):raise ValueError(key+str(n))
             # Store only exceptions to the snapshot party, including midterm switches.
@@ -203,7 +224,7 @@ def roll_data():
             affiliations={v.get('name-id'):v.get('party') for v in xml.findall('.//legislator')} if office=='house' else {v.findtext('lis_member_id'):v.findtext('party') for v in xml.findall('.//member')}
             vote['affiliations']={m['slug']:affiliations.get(base.SENATE_IDS.get(m['id'],m['id'])) or '?' for m in members if m['slug'] in vote['votes'] and affiliations.get(base.SENATE_IDS.get(m['id'],m['id']))!=m['party']}
             rows.append(vote)
-        archive[key]=dict(expected=session['expected'],rows=rows)
+        archive[key]=dict(expected=expected,rows=rows)
     save('votes',dict(sessions=archive))
 if sys.argv[2]=='votes':roll_data()
 def parse_report(r,seat):
@@ -285,9 +306,18 @@ def publish():
     save_date=filedate('pas226.zip')
     (out/'snapshot.json').write_text(json.dumps(dict(asOf=save_date,sessions=list(archive['sessions'])),indent=2)+'\n')
 if sys.argv[2]=='publish':publish()
-def refresh():
-    if dt.date.today()>=dt.date(2027,1,3):
-        raise SystemExit('Review membership and data windows for the next Congress before refreshing.')
+OUT=Path('content/national-research')
+def unpack(key):
+    return json.loads(gzip.decompress((OUT/(key+'.json.gz')).read_bytes()))
+
+def store_group(key, data):
+    raw=json.dumps(data,ensure_ascii=False,sort_keys=True,separators=(',',':'),allow_nan=False).encode()
+    path=OUT/(key+'.json.gz')
+    tmp=path.with_suffix('.tmp')
+    tmp.write_bytes(gzip.compress(raw,compresslevel=6,mtime=0))
+    tmp.replace(path)
+
+def refresh_finance():
     files=['cn26.zip','cm26.zip','pas226.zip','oth26.zip','indiv26.zip','weball26.zip','candidate_summary_2026.csv']
     batch([(f,'https://www.fec.gov/files/bulk-downloads/2026/'+f) for f in files])
     for year in (2020,2022,2024):
@@ -297,12 +327,77 @@ def refresh():
     pac(2026)
     geography()
     finance()
+
+def refresh_bills():
     batch([(f'BILLSTATUS-119-{t}.zip',f'https://www.govinfo.gov/bulkdata/BILLSTATUS/119/{t}/BILLSTATUS-119-{t}.zip') for t in BILLS])
     bills()
+
+def refresh_personal():
     batch([(f'{y}.zip',f'https://disclosures-clerk.house.gov/public_disc/financial-pdfs/{y}FD.zip') for y in [2025,2026]])
     batch(sorted({(r['id']+'.pdf',r['url']) for docs in filings().values() for r in docs if r['kind']!='A'}))
     personal()
-    batch(roll_files())
-    roll_data()
-    publish()
+def apply_source(source):
+    snapshot=read(OUT/'snapshot.json')
+    if source=='votes':
+        sessions=load('votes')['sessions']
+        if set(sessions)!=set(snapshot['sessions']):raise ValueError('Missing session')
+        for key,session in sessions.items():
+            if session['expected']<unpack(key)['expected'] or [v['number'] for v in session['rows']]!=list(range(session['expected'],0,-1)):
+                raise ValueError('Incomplete session '+key)
+        for key,session in sessions.items():
+            if session!=unpack(key):store_group(key,session)
+        return
+    data=load(source)
+    field='legislative' if source=='bills' else source
+    if source=='finance':
+        date=filedate('pas226.zip')
+        if date<snapshot['asOf'] or len(data)<510:raise ValueError('Finance coverage regressed')
+        snapshot['asOf']=date
+    if source=='personal' and len(data)<380:raise ValueError('Disclosure coverage incomplete')
+    if source=='bills' and not any(v['sponsored'] for v in data.values()):raise ValueError('Empty bills')
+    groups={code:unpack(code) for code in {m['code'] for m in members}}
+    if len(groups)!=49:raise ValueError('Roster mismatch')
+    changed=set()
+    for m in members:
+        record=groups[m['code']][m['slug']]
+        old=record[field]
+        new=data.get(m['id'] if source=='bills' else m['slug'])
+        if new is None:
+            if old or source=='bills':raise ValueError('Missing record '+m['slug'])
+            continue
+        if old and source=='finance':
+            if new.get('to','')<old.get('to','') or any(k in old and k not in new for k in ('donors','geography')):
+                raise ValueError('Finance regression '+m['slug'])
+        if old and source=='personal':
+            for key in ('ptrReports','filings'):
+                if not {v['id'] for v in old.get(key,[])}.issubset(v['id'] for v in new[key]):
+                    raise ValueError('Missing filing '+m['slug'])
+        if new!=old:
+            changed.add(m['code'])
+            record[field]=new
+    for code in sorted(changed):store_group(code,groups[code])
+    if source=='finance':
+        (OUT/'snapshot.json').write_text(json.dumps(snapshot,indent=2)+chr(10))
+
+sources={'finance':refresh_finance,'bills':refresh_bills,'personal':refresh_personal,'votes':lambda:roll_data(True)}
+def refresh():
+    if dt.date.today()>=dt.date(2027,1,3):
+        raise SystemExit('Review the next Congress before updating the archive.')
+    failed=[]
+    for name,minutes in [('finance',35),('bills',15),('personal',25),('votes',10)]:
+        print('Checking',name,flush=True)
+        try:
+            subprocess.run([sys.executable,__file__,str(cache),'source',name],timeout=minutes*60,check=True)
+            apply_source(name)
+            status='verified'
+        except (subprocess.SubprocessError,ValueError,KeyError) as error:
+            failed.append(name)
+            status='failed validation or download: '+str(error)
+        print(name,status,flush=True)
+        if os.getenv('GITHUB_STEP_SUMMARY'):
+            with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as summary:
+                print('-',name,status,file=summary)
+    if failed:raise SystemExit(2)
+
+if sys.argv[2]=='source':sources[sys.argv[3]]()
 if sys.argv[2]=='refresh':refresh()

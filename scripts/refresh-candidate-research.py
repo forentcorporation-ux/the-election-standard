@@ -206,9 +206,12 @@ def roll_archive(cache,roster,old,limit):
     for chamber in ("house","senate"):
         for year in (2025,2026):
             ses=year-2024
+            prior_session=result["sessions"].get(f"{chamber}-{year}")
+            if year == 2025 and prior_session and len(prior_session["rows"]) == prior_session["expected"]:
+                continue
             if chamber=="house":
                 p=base.fetch(cache,f"h-index-{year}.html",f"https://clerk.house.gov/evslegacy/{year}/index.asp",limit=10_000_000)
-                nums=[int(n) for n in re.findall(r'year='+str(year)+r'&(?:amp;)?rollnumber=(\d+)',p.read_text(),re.I)]
+                nums=base.house_window(p.read_text(),year)
             else:
                 p=base.fetch(cache,f"s-index-{year}.xml",f"https://www.senate.gov/legislative/LIS/roll_call_lists/vote_menu_119_{ses}.xml",limit=10_000_000)
                 nums=[int(v.findtext("vote_number")) for v in ET.parse(p).getroot().findall("votes/vote")]
@@ -242,13 +245,14 @@ def main():
                 report.append(label+": "+("verified changes" if changed else "no changes"))
             except Exception as e:problems.append(label+": "+type(e).__name__)
         dat="candidate-research.json"; votes="candidate-roll-archive.json"
+        if not args.local_seed:
+            run("Full term vote archive (incremental)",votes,lambda x:roll_archive(cache,roster,x,100 if args.bootstrap else 60))
         run("Historical finance",dat,lambda x:history(cache,roster,x,args.weekly or args.bootstrap))
         run("House PTR index",dat,lambda x:ptr_index(cache,roster,x))
         if not args.local_seed:
             if args.weekly or args.bootstrap or any(not base.load(dat).get("members",{}).get(m[0],{}).get("outside") or not base.load(dat).get("members",{}).get(m[0],{}).get("legislative") for m in roster):
                 run("Outside spending and geography",dat,lambda x:influence(cache,roster,x))
                 run("Legislative metrics and constituent contact",dat,lambda x:bill_stats(cache,roster,x))
-            run("Full term vote archive (incremental)",votes,lambda x:roll_archive(cache,roster,x,100 if args.bootstrap else 60))
     lines=["# Expanded profile data",*["- "+x for x in report],*["- ATTENTION: "+x for x in problems]]
     print("\n".join(lines))
     if os.getenv("GITHUB_STEP_SUMMARY"):

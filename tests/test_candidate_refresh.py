@@ -68,4 +68,52 @@ class RefreshTests(unittest.TestCase):
             self.assertNotIn("holdings",result["members"]["suzan-delbene"])
             self.assertEqual(r.house_filings(cache,roster,result),result)
 
+    def test_short_house_page_and_query_order(self):
+        for href in ('?rollnumber=383&amp;year=2026','?year=2026&rollnumber=383','/evs/2026/roll383'):
+            self.assertEqual(r.house_window(f'119th Congress <a href="{href}">383</a>',2026),list(range(383,371,-1)))
+        for html in ('119th Congress', '119 <a href="?year=2025&rollnumber=383">', '<a href="?year=2026&rollnumber=383">'):
+            with self.assertRaises(ValueError):
+                r.house_window(html,2026)
+
+    def national(self,folder):
+        import sys
+        spec=importlib.util.spec_from_file_location("national",Path(r.__file__).with_name("national-research.py"))
+        module=importlib.util.module_from_spec(spec)
+        with patch.object(sys,"argv",["national",folder,"test"]),patch.object(Path,"read_text",return_value='{"people":[]}'):
+            spec.loader.exec_module(module)
+        module.OUT=Path(folder)
+        return module
+
+    def test_partial_refresh_keeps_other_sources(self):
+        import subprocess, os
+        with tempfile.TemporaryDirectory() as folder:
+            n=self.national(folder)
+            with patch.object(n.subprocess,"run",side_effect=[None,subprocess.TimeoutExpired("bills",10),None,subprocess.CalledProcessError(1,"votes")]),patch.object(n,"apply_source") as apply,patch.dict(os.environ,{"GITHUB_STEP_SUMMARY":""}),patch.object(n.dt,"date",wraps=n.dt.date) as date:
+                date.today.return_value=date(2026,12,22)
+                with self.assertRaises(SystemExit) as error:
+                    n.refresh()
+                self.assertEqual(error.exception.code,2)
+                self.assertEqual([c.args[0] for c in apply.call_args_list],["finance","personal"])
+
+    def test_incremental_vote_archive(self):
+        with tempfile.TemporaryDirectory() as folder:
+            n=self.national(folder)
+            session={"expected":13,"rows":[{"number":i} for i in range(13,0,-1)]}
+            n.store_group("house-2026",session)
+            index=Path(folder)/"index"
+            index.write_text('119 <a href="?year=2026&rollnumber=14">')
+            def vote(cache,office,year,num,roster):
+                (cache/f"h-{year}-{num}.xml").write_text("<root/>")
+                return {"number":num,"votes":{str(i):"Yea" for i in range(350)}}
+            with patch.object(n,"read",side_effect=[{},{"sessions":{"house-2026":session}}]),patch.object(n.base,"fetch",return_value=index),patch.object(n.research,"official_roll",side_effect=vote) as fetch:
+                n.roll_data(True)
+                self.assertEqual([c.args[3] for c in fetch.call_args_list],[14,13,12,11])
+            (n.OUT/"snapshot.json").write_text('{"sessions":["house-2026"]}')
+            n.apply_source("votes")
+            updated=n.unpack("house-2026")
+            self.assertEqual(updated["expected"],14)
+            n.save("votes",{"sessions":{"house-2026":session}})
+            with self.assertRaises(ValueError):
+                n.apply_source("votes")
+            self.assertEqual(updated,n.unpack("house-2026"))
 if __name__=="__main__": unittest.main()

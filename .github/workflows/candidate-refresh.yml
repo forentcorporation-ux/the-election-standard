@@ -1,6 +1,9 @@
 name: Refresh candidate profiles
 
 on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/candidate-refresh.yml']
   schedule:
     - cron: '41 12 * * 2'
   workflow_dispatch:
@@ -25,7 +28,7 @@ jobs:
     # Do not publish from arbitrary branches or a fork.
     if: github.ref == 'refs/heads/main' && github.repository == 'forentcorporation-ux/the-election-standard'
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 90
     steps:
       - name: Check out latest main
         uses: actions/checkout@v4
@@ -40,6 +43,12 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Check reviewed roster window
+        run: |
+          if [[ $(date -u +%Y%m%d) -ge 20270103 ]]; then
+            echo "::error::Review the 120th Congress roster, sessions and FEC cycle before updating Washington profiles."
+            exit 1
+          fi
       - name: Test refresh logic
         run: python -m unittest discover -s tests -p 'test_candidate_refresh.py'
       - name: Refresh official data
@@ -54,16 +63,16 @@ jobs:
         run: |
           set -euo pipefail
           args=()
-          if [[ "$FORCE_PACS" == 'true' || "$GITHUB_EVENT_NAME" == schedule ]]; then
+          if [[ "$FORCE_PACS" == 'true' || "$GITHUB_EVENT_NAME" != workflow_dispatch ]]; then
             args+=(--pac)
           fi
           if [[ "$DRY_RUN" == 'true' ]]; then args+=(--dry-run); fi
           rc=0
-          python scripts/refresh-candidate-data.py "${args[@]}" || rc=1
+          timeout -k 15s 20m python -u scripts/refresh-candidate-data.py "${args[@]}" || rc=1
           extra=()
-          if [[ "$FORCE_PACS" == 'true' || "$GITHUB_EVENT_NAME" == schedule ]]; then extra+=(--weekly); fi
+          if [[ "$FORCE_PACS" == 'true' || "$GITHUB_EVENT_NAME" != workflow_dispatch ]]; then extra+=(--weekly); fi
           if [[ "$DRY_RUN" == 'true' ]]; then extra+=(--dry-run); fi
-          python scripts/refresh-candidate-research.py "${extra[@]}" || rc=1
+          timeout -k 15s 45m python -u scripts/refresh-candidate-research.py "${extra[@]}" || rc=1
           if [[ "$rc" == 0 && "$DRY_RUN" != true ]] && (( ${#args[@]} )); then
             date -u +%F > content/wa-profile-check.txt
             git add --intent-to-add content/wa-profile-check.txt
@@ -95,7 +104,8 @@ jobs:
           set -euo pipefail
           git config user.name "the-election-standard-data[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add -- content/candidate-finance.json content/candidate-recent-votes.json content/candidate-legislation.json content/candidate-filing-index.json content/candidate-research.json content/candidate-roll-archive.json content/wa-profile-check.txt
+          git add -- content/candidate-finance.json content/candidate-recent-votes.json content/candidate-legislation.json content/candidate-filing-index.json content/candidate-research.json content/candidate-roll-archive.json
+          if [[ -f content/wa-profile-check.txt ]]; then git add -- content/wa-profile-check.txt; fi
           git diff --cached --quiet && exit 0
           git commit -m "Refresh verified Washington candidate snapshots"
           # Non-forced push: concurrent editorial changes stop publication.
@@ -106,3 +116,23 @@ jobs:
         run: |
           echo "::error::One or more official sources failed validation. Last good values were retained for those sources; inspect the refresh summary."
           exit 1
+
+  alert:
+    needs: refresh
+    if: always() && needs.refresh.result == 'failure' && inputs.dry_run != true
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - name: Track failed checks in one issue per workflow
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title="Data refresh needs review — $GITHUB_WORKFLOW"
+          url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          number=$(gh issue list -R "$GITHUB_REPOSITORY" --state open --author 'app/github-actions' --json number,title --limit 100 | jq -r --arg t "$title" '[.[] | select(.title==$t)][0].number // empty')
+          if [[ -n "$number" ]]; then
+            gh issue comment "$number" -R "$GITHUB_REPOSITORY" --body "Another incomplete check: $url"
+          else
+            gh issue create -R "$GITHUB_REPOSITORY" --title "$title" --body "Review the source summary and publication steps before treating this check as complete. $url"
+          fi

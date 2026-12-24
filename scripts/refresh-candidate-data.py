@@ -72,9 +72,10 @@ def fetch(cache, name, url, *, limit=500_000_000):
     path = cache / name
     if not path.exists():
         tmp = path.with_suffix(".download")
+        seconds = "45" if limit <= 15_000_000 else "300"
         result = subprocess.run(["curl", "--fail", "--silent", "--show-error", "--location",
                                  "--retry", "2", "--retry-delay", "2", "--connect-timeout", "20",
-                                 "--max-time", "300", "--max-filesize", str(limit), "--output", str(tmp), url],
+                                 "--max-time", seconds, "--max-filesize", str(limit), "--output", str(tmp), url],
                                 capture_output=True, timeout=950)
         if result.returncode:
             tmp.unlink(missing_ok=True)
@@ -185,15 +186,31 @@ def required(root, path):
         raise ValueError(f"Missing XML field: {path}")
     return " ".join(value.split())
 
+def house_window(html, year):
+    # The Clerk paginates the index. The newest page can have just one vote.
+    import html as markup
+    from urllib.parse import parse_qs, urlsplit
+    numbers = set()
+    for href in re.findall(r"""href\s*=\s*["']([^"']+)["']""", html, re.I):
+        link = urlsplit(markup.unescape(href).lower())
+        query = parse_qs(link.query)
+        if query.get("year") == [str(year)]:
+            numbers.update(int(x) for x in query.get("rollnumber", []) if x.isdecimal())
+        match = re.fullmatch(fr"/evs/{year}/roll(\d+)(?:\.xml)?", link.path)
+        if match:
+            numbers.add(int(match[1]))
+    latest = max(numbers, default=0)
+    if not 12 <= latest <= 5000 or str(CONGRESS) not in html:
+        raise ValueError("House index incomplete")
+    return list(range(latest, latest-12, -1))
+
 def recent_rolls(cache, roster, old):
     """Latest twelve recorded votes per chamber, separate from editorial picks."""
     result = {"congress": CONGRESS, "session": SESSION, "members": {m[0]: [] for m in roster}}
     house = {m[1]: m[0] for m in roster if m[4] is not None}
     senate = {SENATE_IDS[m[1]]: m[0] for m in roster if m[4] is None}
     h = fetch(cache, "house-index.html", HOUSE_INDEX, limit=10_000_000).read_text()
-    rolls = sorted({int(n) for n in re.findall(r'year='+str(CYCLE)+r'&(?:amp;)?rollnumber=(\d+)', h, re.I)}, reverse=True)
-    if len(rolls) < 12 or str(CONGRESS) not in h:
-        raise ValueError("House index incomplete")
+    rolls = house_window(h, CYCLE)
     s = ET.parse(fetch(cache, "senate-index.xml", SENATE_INDEX, limit=10_000_000)).getroot()
     if required(s, "congress") != str(CONGRESS) or required(s, "session") != str(SESSION):
         raise ValueError("Wrong Senate session")
@@ -215,7 +232,7 @@ def recent_rolls(cache, roster, old):
                 if required(meta, "congress") != str(CONGRESS) or int(required(meta,"rollcall-num")) != n or required(meta, "session") != "2nd":
                     raise ValueError("Wrong House roll call")
                 question = required(meta, "vote-question")
-                measure = required(meta, "legis-num")
+                measure = (meta.findtext("legis-num") or "").strip() or f"Roll call {n}"
                 title = (meta.findtext("vote-desc") or question).strip()
                 date = day(required(meta, "action-date"), "%d-%b-%Y")
                 outcome = required(meta, "vote-result")

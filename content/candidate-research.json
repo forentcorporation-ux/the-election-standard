@@ -738,8 +738,8 @@
         "sponsored": 16,
         "enacted": 0,
         "latestPassage": 0,
-        "cosponsored": 264,
-        "crossParty": 5,
+        "cosponsored": 265,
+        "crossParty": 4,
         "crossPartySample": 10
       }
     },
@@ -780,6 +780,11 @@
         }
       },
       "ptrReports": [
+        {
+          "id": "20038037",
+          "filed": "2026-12-18",
+          "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20038037.pdf"
+        },
         {
           "id": "20034998",
           "filed": "2026-07-17",
@@ -1267,7 +1272,7 @@
         "sponsored": 55,
         "enacted": 0,
         "latestPassage": 0,
-        "cosponsored": 592,
+        "cosponsored": 593,
         "crossParty": 0,
         "crossPartySample": 10
       }
@@ -1559,7 +1564,7 @@
         "sponsored": 28,
         "enacted": 1,
         "latestPassage": 0,
-        "cosponsored": 397,
+        "cosponsored": 399,
         "crossParty": 3,
         "crossPartySample": 10
       }
@@ -1810,8 +1815,8 @@
         "sponsored": 24,
         "enacted": 0,
         "latestPassage": 0,
-        "cosponsored": 385,
-        "crossParty": 3,
+        "cosponsored": 386,
+        "crossParty": 2,
         "crossPartySample": 10
       }
     },
@@ -3157,8 +3162,8 @@
         "sponsored": 14,
         "enacted": 1,
         "latestPassage": 0,
-        "cosponsored": 504,
-        "crossParty": 0,
+        "cosponsored": 506,
+        "crossParty": 1,
         "crossPartySample": 10
       },
       "outside": {

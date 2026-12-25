@@ -1,3 +1,4 @@
+import {story,historyItem,overview} from './insight-story.js';
 import {auditedOutcome,twoPartyMargin,analyzeNational,partyName} from './national-analysis-math.js';
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const num=n=>Number(n).toLocaleString('en-US');
@@ -5,7 +6,7 @@ const pp=n=>Math.abs(n).toFixed(2)+' pp';
 const tone=p=>p==='D'?'dem':p==='R'?'rep':'';
 const card=(title,value,detail,party='')=>`<article class="insight-stat ${tone(party)}"><h3>${esc(title)}</h3><strong class="insight-value">${value}</strong><p>${detail}</p></article>`;
 const link=r=>`<a href="${esc(r.url)}">${esc(r.name)}</a>`;
-const panel=(title,body)=>`<details class="insight-detail"><summary><span>${esc(title)}</span><span aria-hidden="true">＋</span></summary>${body}</details>`;
+const panel=(title,body)=>`<details open class="insight-detail"><summary><span>${esc(title)}</span><span aria-hidden="true">＋</span></summary>${body}</details>`;
 const list=rows=>'<ul class="insight-county-list">'+rows.map(([name,value])=>`<li>${name}<strong>${value}</strong></li>`).join('')+'</ul>';
 function wrap(state,year,scope,cards,panels,notes){
  return `<div class="insights-inner"><header class="insights-heading"><div><span class="insights-eyebrow">THE RESULTS, EXPLAINED</span><h2 id="state-insights-heading">Election Insights</h2><p>${esc(state)} · ${year} · ${esc(scope)}</p></div><a href="/methodology#local-election-insights">How we calculate this ↗</a></header><div class="insight-stats">${cards}</div>${panels?'<div class="insight-panels">'+panels+'</div>':''}<details class="insight-coverage"><summary>Coverage &amp; calculation notes</summary><p>${esc(notes)}</p></details></div>`;
@@ -27,27 +28,26 @@ export function prepareHouseInsights(current,archive,state,boundaries){
  if(d.pairs.length)panels+=panel('Districts changing winning party',d.flips.length?list(d.flips.map(p=>[link(p.current),esc(p.before.winner.party)+' → '+esc(p.now.winner.party)])):'<p>No party changes among the matched district contests.</p>');
  if(d.shifts.length)panels+=panel('Largest partisan shifts',list(d.shifts.slice(0,10).map(p=>[link(p.current),pp(p.shift)+' '+(p.shift>0?'D':'R')])));
  if(d.specialOutcomes.length)panels+=panel('Special-election results',list(d.specialOutcomes.map(r=>[link(r),esc(r.outcome.winner.name)])));
- const payload={default:wrap(state.name,current.year,'All regular U.S. House districts',cards,panels,notes),defaultRaceId:'',races:{}};
+ const payload={default:wrap(state.name,current.year,'All regular U.S. House districts',cards,panels,notes).replace('</header>',()=>'</header>'+overview(d,state.name)),defaultRaceId:'',races:{}};
  for(const r of local.records){
   if(!r.validVotes||!r.final)continue;
   const outcome=auditedOutcome(r),margin=twoPartyMargin(r),pair=d.pairs.find(p=>p.current.raceId===r.raceId);
   let detail=card('Recorded votes',num(r.total),r.roundLabel?esc(r.roundLabel):'Final candidate votes');
   if(outcome){
-   detail+=card('Leading candidate',esc(outcome.winner.name),esc(partyName(outcome.winner.party))+' · '+num(outcome.winner.votes)+' votes',outcome.winner.party);
    if(outcome.points!==null){
-    detail+=card('Winning margin',pp(outcome.points),esc(outcome.runner.name)+' · '+num(outcome.gap)+' vote difference',outcome.winner.party);
     const peers=d.closest.filter(x=>x.raceId!==r.raceId);
     if(!r.special&&peers.length&&d.closest.some(x=>x.raceId===r.raceId))detail+=card('Competitiveness in state','#'+(1+peers.filter(x=>x.outcome.points<outcome.points-1e-9).length)+' <small>/ '+d.closest.length+'</small>','Smallest margin first · tied ranks shared');
    }else if(r.rows.filter(x=>x.votes>0).length===1)detail+=card('Recorded candidate coverage','One','Only one candidate has positive recorded votes; no margin is inferred.');
   }
   if(margin!==null)detail+=card('D–R two-party margin',pp(margin),margin===0?'Tied':(margin>0?'Democratic':'Republican')+' lead',margin>0?'D':margin<0?'R':'');
   if(pair){
-   if(pair.shift!==null)detail+=card('Political shift · '+pair.previous.year+' → '+r.year,pp(pair.shift),Math.abs(pair.shift)<.005?'Essentially unchanged':'Toward '+(pair.shift>0?'Democrats':'Republicans'),pair.shift>0?'D':pair.shift<0?'R':'');
-   const v=(r.total/pair.previous.total-1)*100;
-   detail+=card('Recorded vote change',(v>=0?'+':'−')+Math.abs(v).toFixed(1)+'%','Since '+pair.previous.year+' · verified comparable district');
    if(pair.now&&pair.before)detail+=card('Previous winning party',esc(partyName(pair.before.winner.party)),pair.before.winner.party===pair.now.winner.party?'Party retained in '+r.year:'Winning party changed in '+r.year,pair.before.winner.party);
   }
-  payload.races[r.raceId]=wrap(state.name,current.year,r.name+(r.special?' · Special election':''),detail,'',notes+(!pair?' No verified previous contest is available for this district.':''));
+  const history=pair?.before?.runner&&outcome?.runner?[historyItem(pair.previous,pair.before,twoPartyMargin(pair.previous),pair.previous.url),historyItem(r,outcome,margin,r.url)]:[];
+  const feature=story({office:'house',year:r.year,place:r.name,total:r.total,rows:r.rows,party:outcome?.winner.party,winner:outcome?.winner.name,runner:outcome?.runner?.name,
+    margin:outcome?.points,gap:outcome?.gap,dr:margin,previousYear:pair?.previous.year,swing:pair?.shift,history,
+    change:pair&&pair.previous.total>0?{votes:r.total-pair.previous.total,percent:100*(r.total/pair.previous.total-1)}:null});
+  payload.races[r.raceId]=wrap(state.name,current.year,r.name+(r.special?' · Special election':''),detail,'',notes+(!pair?' No verified previous contest is available for this district.':'')).replace('</header>',()=>'</header>'+feature);
  }
  return payload;
 }

@@ -1,7 +1,9 @@
+import {watchInsights} from './insight-ui.js';
 // The initial national analysis is server-rendered; filters reuse static build output.
 export function mountNationalAnalysis(root,{signal,onSelect}={}){
  const section=root.querySelector('#national-election-analysis');
  if(!section)return {update(){}};
+ watchInsights(section,signal);
  let revision=0,active=section.dataset.analysisKey||'';
  const cache=new Map();
  section.addEventListener('click',event=>{

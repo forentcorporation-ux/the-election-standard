@@ -1,3 +1,4 @@
+import {limitedStory} from '../public/insight-story.js';
 // Precompute compact state-specific HTML once per build, shared by SSR and map controls.
 import {readFile,writeFile,mkdir} from 'node:fs/promises';
 import {presidentialRows} from '../public/presidential-history.js';
@@ -75,11 +76,13 @@ for(const [key,records] of groups){
  for(const current of records){
   const peers=all.filter(r=>r.office===current.office&&r.code===current.code);
   const result=calculateStateInsights(current,peers);
-  const markup=renderStateInsights(result);
+  const markup=result?renderStateInsights(result):limitedStory(current);
   if(markup){html.races[current.raceId]=markup;count++;}
  }
  const regular=records.find(r=>r.final&&html.races[r.raceId]&&!r.label.includes('Special election'));
  html.default=regular?html.races[regular.raceId]:'';html.defaultRaceId=regular?.raceId||'';
+ // The default race used to be serialized twice, including every historical chart.
+ if(regular)delete html.races[regular.raceId];
  await writeFile(`dist/data/state-insights/${key}.json`,JSON.stringify(html));
 }
 console.log(`Prepared Election Insights for ${count.toLocaleString('en-US')} state contests; calculations run only at build time.`);

@@ -1,3 +1,4 @@
+import {story} from './insight-story.js';
 // Compact metrics are calculated at build time; this module also renders them
 // identically in the Worker and the interactive explorer.
 export const historyShard=id=>[...String(id)].reduce((hash,c)=>(hash*31+c.charCodeAt(0))>>>0,0)%8;
@@ -55,24 +56,33 @@ export function setCountyLeanRanks(records){
 export function countyInsight(records,year,raceId=''){
  const record=records?.find(r=>r.year===Number(year));
  if(!record)return null;
- return !raceId||record.raceId===raceId?record.insight||null:Object.hasOwn(record.alternateInsights||{},raceId)?record.alternateInsights[raceId]:null;
+ if(raceId&&record.raceId!==raceId)return Object.hasOwn(record.alternateInsights||{},raceId)?record.alternateInsights[raceId]:null;
+ const d=record.insight;
+ if(!d)return null;
+ const history=d.office==='house'?[]:records.filter(r=>r.year<=record.year&&comparable(record,r)&&r.insight?.winner).sort((a,b)=>a.year-b.year).map(r=>({
+  year:r.year,total:r.total,margin:r.margin,party:r.insight.winnerParty,winner:r.winner,dr:r.drMargin,dem:100*r.demVotes/r.total,rep:100*r.repVotes/r.total,
+  url:'/'+d.office+'/'+r.year+'/'+r.stateSlug+'/'+r.slug+(d.office==='senate'?'?race='+encodeURIComponent(r.raceId):'')
+ }));
+ const rows=record.simpleRows||(d.winner?[{name:d.winner,votes:record.winnerVotes,party:d.winnerParty},{name:d.runner,votes:record.runnerVotes,party:normalizedParty(record.runnerParty)},
+  {name:'All remaining votes',party:'O',votes:d.total-record.winnerVotes-record.runnerVotes}]:[]);
+ return {...d,history:d.winner?history:[],rows,code:record.areaId?.slice(0,2),focus:record.areaId,net:record.net,nationalMargin:record.nationalMargin,localRank:record.localRank};
+
 }
 const card=(title,value,detail,kind='')=>`<article class="insight-stat ${kind}"><h3>${esc(title)}</h3><strong class="insight-value">${value}</strong><p>${detail}</p></article>`;
 export function renderCountyInsights(d){
  if(!d)return '';
- let cards=card('Recorded votes',num(d.total),esc(d.basis)+' · not a turnout rate');
- if(d.winner)cards+=card('Winning margin',pp(d.margin),esc(d.winner)+' over '+esc(d.runner)+' · '+num(d.gap)+' votes',tone(d.winnerParty));
+ const feature=story({...d,place:d.name,local:true,party:d.winnerParty,difference:d.stateDifference,dr:d.drMargin,
+  change:d.previousYear?{votes:d.voteChange,percent:d.votePercent}:null});
+ let cards=d.rows?.length?'':card('Recorded votes',num(d.total),esc(d.basis)+' · not a turnout rate');
+ if(d.localRank?.[1]>1)cards+=card('Competitiveness in state','#'+d.localRank[0]+' <small>/ '+d.localRank[1]+'</small>','Usable reporting areas ranked by winning margin');
+ if(Number.isFinite(d.net))cards+=card('Net statewide contribution',sign(d.net)+num(Math.abs(d.net)), 'Votes toward the statewide D–R leader’s margin');
+ if(Number.isFinite(d.nationalMargin)&&Number.isFinite(d.drMargin))cards+=card('Compared with the U.S.',pp(d.drMargin-d.nationalMargin),'D–R margin · '+direction(d.drMargin-d.nationalMargin));
  if(Number.isFinite(d.drMargin))cards+=card('Democratic–Republican margin',pp(d.drMargin),d.drMargin===0?'Tied D–R totals':(d.drMargin>0?'Democratic':'Republican')+' lead · share of recorded votes',d.drMargin>0?'dem':d.drMargin<0?'rep':'');
- if(Number.isFinite(d.stateDifference))cards+=card('Compared with the broader contest',pp(d.stateDifference),Math.abs(d.stateDifference)<.05?'Essentially the same D–R margin':(d.stateDifference>0?'More Democratic':'More Republican')+' than the overall contest',d.stateDifference>0?'dem':d.stateDifference<0?'rep':'');
  if(d.leanRank?.count>1)cards+=card('Democratic lean rank','#'+d.leanRank.position+' <small>/ '+d.leanRank.count+'</small>','Most Democratic D–R margin first · matching reporting basis');
- if(d.previousYear){
-  cards+=card('Political shift · '+d.previousYear+' → '+d.year,pp(d.swing),direction(d.swing)+' · D–R margin',d.swing>0?'dem':d.swing<0?'rep':'');
-  cards+=card('Recorded vote change',sign(d.votePercent)+Math.abs(d.votePercent).toFixed(1)+'%',sign(d.voteChange)+num(Math.abs(d.voteChange))+' votes since '+d.previousYear);
- }
  if(d.streak)cards+=card('Winning streak',String(d.streak),esc(party(d.winnerParty))+' · consecutive comparable archived contests',tone(d.winnerParty));
  if(d.opposing)cards+=card('Last opposing major-party win',String(d.opposing.year),esc(d.opposing.winner)+' · available comparable history');
  if(d.closest)cards+=card('Closest comparable election',pp(d.closest.margin),String(d.closest.year)+' · through '+d.year);
- if(d.rank)cards+=card('Historical competitiveness','#'+d.rank.position+' <small>/ '+d.rank.count+'</small>','Smallest named-candidate margin first · tied ranks shared');
+ if(d.rank&&!d.history?.length)cards+=card('Historical competitiveness','#'+d.rank.position+' <small>/ '+d.rank.count+'</small>','Smallest named-candidate margin first · tied ranks shared');
  const notes=d.office==='house'?'House county totals may combine districts or represent a district portion. Historical county swings are withheld because district and county portions are not verified across cycles.':'Historical comparisons use matching reporting identifiers, contest types and vote bases; missing elections and boundary changes can limit coverage.';
- return `<div class="insights-inner"><header class="insights-heading"><div><span class="insights-eyebrow">THE RESULTS, EXPLAINED</span><h2 id="state-insights-heading">Election Insights</h2><p>${esc(d.name)} · ${esc(d.state)} · ${d.year}</p></div><a href="/methodology#local-election-insights">How we calculate this ↗</a></header><div class="insight-stats">${cards}</div><details class="insight-coverage"><summary>Coverage &amp; calculation notes</summary><p>${esc(notes)} D–R margins use all recorded votes in this reporting basis, not a two-party-only denominator unless that is the source basis. County rankings cover usable archived reporting areas, not necessarily all counties. Vote growth is not voter turnout.</p></details></div>`;
+ return `<div class="insights-inner"><header class="insights-heading"><div><span class="insights-eyebrow">THE RESULTS, EXPLAINED</span><h2 id="state-insights-heading">Election Insights</h2><p>${esc(d.name)} · ${esc(d.state)} · ${d.year}</p></div><a href="/methodology#local-election-insights">How we calculate this ↗</a></header>${feature}<div class="insight-stats">${cards}</div><details class="insight-coverage"><summary>Coverage &amp; calculation notes</summary><p>${esc(notes)} D–R margins use all recorded votes in this reporting basis, not a two-party-only denominator unless that is the source basis. County rankings cover usable archived reporting areas, not necessarily all counties. Vote growth is not voter turnout.</p></details></div>`;
 }

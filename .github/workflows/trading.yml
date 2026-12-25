@@ -1,0 +1,71 @@
+name: Weekly congressional trade disclosures
+on:
+  schedule:
+    - cron: '17 13 * * 1'
+  workflow_dispatch:
+  push:
+    branches: [main, 'review/congress-watch']
+    paths: ['.github/workflows/trading.yml', 'scripts/refresh-trades.py', 'scripts/trading.mjs', 'public/trading.*', 'public/ticker.js', 'tests/trading*.py']
+permissions:
+  contents: write
+concurrency:
+  group: weekly-disclosures
+  cancel-in-progress: false
+jobs:
+  preview:
+    if: github.ref != 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install -r requirements.txt playwright
+          python tests/trading.py
+          python scripts/build.py
+          python -m playwright install chromium
+          python tests/trading_browser.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: trading-preview
+          path: /tmp/trading-*.png
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y poppler-utils
+          python -m pip install -r requirements.txt
+          python tests/trading.py
+      - name: Validate both sources and publish only checked data
+        run: |
+          rc=0
+          python scripts/refresh-trades.py || rc=$?
+          if [[ "$rc" != 0 && "$rc" != 2 ]]; then exit "$rc"; fi
+          python scripts/build.py
+          git add -- content/trading
+          if ! git diff --cached --quiet; then
+            git config user.name 'the-election-standard-data[bot]'
+            git config user.email 'the-election-standard-data[bot]@users.noreply.github.com'
+            git commit -m "Refresh checked congressional trade disclosures"
+            git push origin HEAD:main
+          fi
+          exit "$rc"

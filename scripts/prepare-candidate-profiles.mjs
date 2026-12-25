@@ -1,3 +1,4 @@
+import {trading} from './trading.mjs';
 import {nationalPages} from './national-profiles.mjs';
 import {readFileSync,writeFileSync,mkdirSync,existsSync} from 'node:fs';
 import {financePanel,votingPanel,legislationPanel} from './candidate-finance-render.mjs';
@@ -164,6 +165,7 @@ for(const r of records){
  +section('Sources and coverage','<p>Profiles are built from the site’s election archive, official congressional records and FEC reporting. This profile combines dated official data snapshots with editorial research, not a live legislative feed. An omitted election, vote or bill does not imply it did not occur.</p><p>'+statusLink+'</p><a href="/methodology">Election archive methodology</a> · <a href="/corrections">Report a correction</a>');
  page(path,r.name+' — '+seat(r)+' candidate profile','Explore '+r.name+'’s Washington election results, career, committee assignments, campaign finances and voting record.',body);
 }
+trading({records,page,escape});
 const sitemap='dist/sitemaps/pages.xml';
 let xml=readFileSync(sitemap,'utf8');
 if(!xml.includes('</urlset>'))throw Error('Missing page sitemap root');

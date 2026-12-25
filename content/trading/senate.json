@@ -1,0 +1,302 @@
+{
+ "checked": "2026-12-25",
+ "records": {
+  "senate:28e465df-caf1-4a98-8ebc-605e1e1ba99b:0": {
+   "action": "Sale",
+   "asset": "Cboe Global Markets, Inc. Common Stock (CBOE)",
+   "date": "2026-07-31",
+   "filed": "2026-08-17",
+   "high": 15000,
+   "low": 1001,
+   "owner": "Joint",
+   "slug": "john-boozman",
+   "source": "https://efdsearch.senate.gov/search/view/ptr/28e465df-caf1-4a98-8ebc-605e1e1ba99b/"
+  },
+  "senate:28e465df-caf1-4a98-8ebc-605e1e1ba99b:1": {
+   "action": "Sale",
+   "asset": "JP Morgan Chase & Co. Common Stock (JPM)",
+   "date": "2026-07-23",
+   "filed": "2026-08-17",
+   "high": 15000,
+   "low": 1001,
+   "owner": "Joint",
+   "slug": "john-boozman",
+   "source": "https://efdsearch.senate.gov/search/view/ptr/28e465df-caf1-4a98-8ebc-605e1e1ba99b/"
+  },
+  "senate:28e465df-caf1-4a98-8ebc-605e1e1ba99b:2": {
+   "action": "Sale",
+   "asset": "Home Depot, Inc. (The) Common Stock (HD)",
+   "date": "2026-07-09",
+   "filed": "2026-08-17",
+   "high": 15000,
+   "low": 1001,
+   "owner": "Joint",
+   "slug": "john-boozman",
+   "source": "https://efdsearch.senate.gov/search/view/ptr/28e465df-caf1-4a98-8ebc-605e1e1ba99b/"
+  },
+  "senate:28e465df-caf1-4a98-8ebc-605e1e1ba99b:3": {
+   "action": "Sale",
+   "asset": "The Travelers Companies, Inc. Common Stock (TRV)",
+   "date": "2026-07-02",
+   "filed": "2026-08-17",
+   "high": 15000,
+   "low": 1001,
+   "owner": "Joint",
+   "slug": "john-boozman",
+   "source": "https://efdsearch.senate.gov/search/view/ptr/28e465df-caf1-4a98-8ebc-605e1e1ba99b/"
+  },
+  "senate:4184cc9a-78e0-45f3-84f7-642011e6ff98:0": {
+   "action": "Purchase",
+   "asset": "Aptiv PLC Ordinary Shares (APTV)",
+   "date": "2026-07-09",
+   "filed": "2026-08-17",
+   "high": 15000,
+   "low": 1001,
+   "owner": "Joint",
+   "slug": "john-boozman",
+   "source": "https://efdsearch.senate.gov/search/view/ptr/4184cc9a-78e0-45f3-84f7-642011e6ff98/"
+  },
+  "senate:4184cc9a-78e0-45f3-84f7-642011e6ff98:1": {
+   "action": "Purchase",
+   "asset": "PayPal Holdings, Inc. - Common Stock (PYPL)",
+   "date": "2026-07-30",
+   "filed": "2026-08-17",
+   "high": 15000,
+   "low": 1001,
+   "owner": "Joint",
+   "slug": "john-boozman",
+   "source": "https://efdsearch.senate.gov/search/view/ptr/4184cc9a-78e0-45f3-84f7-642011e6ff98/"
+  },
+  "senate:4184cc9a-78e0-45f3-84f7-642011e6ff98:3": {
+   "action": "Purchase",
+   "asset": "Estee Lauder Companies, Inc. (The) Common Stock (EL)",
+   "date": "2026-07-02",
+   "filed": "2026-08-17",
+   "high": 15000,
+   "low": 1001,
+   "owner": "Joint",
+   "slug": "john-boozman",
+   "source": "https://efdsearch.senate.gov/search/view/ptr/4184cc9a-78e0-45f3-84f7-642011e6ff98/"
+  },
+  "senate:4184cc9a-78e0-45f3-84f7-642011e6ff98:4": {
+   "action": "Purchase",
+   "asset": "Chevron Corporation Common Stock (CVX)",
+   "date": "2026-07-02",
+   "filed": "2026-08-17",
+   "high": 15000,
+   "low": 1001,
+   "owner": "Joint",
+   "slug": "john-boozman",
+   "source": "https://efdsearch.senate.gov/search/view/ptr/4184cc9a-78e0-45f3-84f7-642011e6ff98/"
+  },
+  "senate:4a558db2-e492-4e8f-8a28-7b703a5c8e08:0": {
+   "action": "Purchase",
+   "asset": "Aptiv PLC Ordinary Shares (APTV)",
+   "date": "2026-07-09",
+   "filed": "2026-08-17",
+   "high": 15000,
+   "low": 1001,
+   "owner": "Joint",
+   "slug": "john-boozman",
+   "source": "https://efdsearch.senate.gov/search/view/ptr/4a558db2-e492-4e8f-8a28-7b703a5c8e08/"
+  },
+  "senate:4a558db2-e492-4e8f-8a28-7b703a5c8e08:1": {
+   "action": "Purchase",
+   "asset": "PayPal Holdings, Inc. - Common Stock (PYPL)",
+   "date": "2026-07-30",
+   "filed": "2026-08-17",
+   "high": 15000,
+   "low": 1001,
+   "owner": "Joint",
+   "slug": "john-boozman",
+   "source": "https://efdsearch.senate.gov/search/view/ptr/4a558db2-e492-4e8f-8a28-7b703a5c8e08/"
+  },
+  "senate:4a558db2-e492-4e8f-8a28-7b703a5c8e08:3": {
+   "action": "Purchase",
+   "asset": "Estee Lauder Companies, Inc. (The) Common Stock (EL)",
+   "date": "2026-07-02",
+   "filed": "2026-08-17",
+   "high": 15000,
+   "low": 1001,
+   "owner": "Joint",
+   "slug": "john-boozman",
+   "source": "https://efdsearch.senate.gov/search/view/ptr/4a558db2-e492-4e8f-8a28-7b703a5c8e08/"
+  },
+  "senate:4a558db2-e492-4e8f-8a28-7b703a5c8e08:4": {
+   "action": "Purchase",
+   "asset": "Chevron Corporation Common Stock (CVX)",
+   "date": "2026-07-02",
+   "filed": "2026-08-17",
+   "high": 15000,
+   "low": 1001,
+   "owner": "Joint",
+   "slug": "john-boozman",
+   "source": "https://efdsearch.senate.gov/search/view/ptr/4a558db2-e492-4e8f-8a28-7b703a5c8e08/"
+  },
+  "senate:51455bcd-4966-4e77-b481-09897ada81ae:11": {
+   "action": "Sale",
+   "asset": "Fiserv Inc (FISV)",
+   "date": "2025-11-21",
+   "filed": "2026-08-24",
+   "high": 15000,
+   "low": 1001,
+   "owner": "Joint",
+   "slug": "john-boozman",
+   "source": "https://efdsearch.senate.gov/search/view/ptr/51455bcd-4966-4e77-b481-09897ada81ae/"
+  },
+  "senate:51455bcd-4966-4e77-b481-09897ada81ae:3": {
+   "action": "Sale",
+   "asset": "Salesforce Inc (CRM)",
+   "date": "2025-11-13",
+   "filed": "2026-08-24",
+   "high": 15000,
+   "low": 1001,
+   "owner": "Joint",
+   "slug": "john-boozman",
+   "source": "https://efdsearch.senate.gov/search/view/ptr/51455bcd-4966-4e77-b481-09897ada81ae/"
+  },
+  "senate:51455bcd-4966-4e77-b481-09897ada81ae:5": {
+   "action": "Sale",
+   "asset": "Eli Lilly and Company (LLY)",
+   "date": "2025-11-21",
+   "filed": "2026-08-24",
+   "high": 15000,
+   "low": 1001,
+   "owner": "Joint",
+   "slug": "john-boozman",
+   "source": "https://efdsearch.senate.gov/search/view/ptr/51455bcd-4966-4e77-b481-09897ada81ae/"
+  },
+  "senate:f727289a-4d72-4c90-a3ea-63d5bcd23398:0": {
+   "action": "Purchase",
+   "asset": "Unitedhealth Group Inc (UNH)",
+   "date": "2025-04-16",
+   "filed": "2026-08-20",
+   "high": 15000,
+   "low": 1001,
+   "owner": "Joint",
+   "slug": "john-boozman",
+   "source": "https://efdsearch.senate.gov/search/view/ptr/f727289a-4d72-4c90-a3ea-63d5bcd23398/"
+  },
+  "senate:f727289a-4d72-4c90-a3ea-63d5bcd23398:1": {
+   "action": "Purchase",
+   "asset": "Oracle Corp (ORCL)",
+   "date": "2025-04-16",
+   "filed": "2026-08-20",
+   "high": 15000,
+   "low": 1001,
+   "owner": "Joint",
+   "slug": "john-boozman",
+   "source": "https://efdsearch.senate.gov/search/view/ptr/f727289a-4d72-4c90-a3ea-63d5bcd23398/"
+  },
+  "senate:f727289a-4d72-4c90-a3ea-63d5bcd23398:2": {
+   "action": "Purchase",
+   "asset": "Microsoft Corp (MSFT)",
+   "date": "2025-04-22",
+   "filed": "2026-08-20",
+   "high": 15000,
+   "low": 1001,
+   "owner": "Joint",
+   "slug": "john-boozman",
+   "source": "https://efdsearch.senate.gov/search/view/ptr/f727289a-4d72-4c90-a3ea-63d5bcd23398/"
+  },
+  "senate:f727289a-4d72-4c90-a3ea-63d5bcd23398:3": {
+   "action": "Purchase",
+   "asset": "Microsoft Corp (MSFT)",
+   "date": "2025-04-16",
+   "filed": "2026-08-20",
+   "high": 15000,
+   "low": 1001,
+   "owner": "Joint",
+   "slug": "john-boozman",
+   "source": "https://efdsearch.senate.gov/search/view/ptr/f727289a-4d72-4c90-a3ea-63d5bcd23398/"
+  },
+  "senate:f727289a-4d72-4c90-a3ea-63d5bcd23398:4": {
+   "action": "Purchase",
+   "asset": "Meta Platforms Inc (META)",
+   "date": "2025-04-15",
+   "filed": "2026-08-20",
+   "high": 15000,
+   "low": 1001,
+   "owner": "Joint",
+   "slug": "john-boozman",
+   "source": "https://efdsearch.senate.gov/search/view/ptr/f727289a-4d72-4c90-a3ea-63d5bcd23398/"
+  },
+  "senate:f727289a-4d72-4c90-a3ea-63d5bcd23398:6": {
+   "action": "Purchase",
+   "asset": "COLGATE PALMOLIVE LTD. (COLPAL)",
+   "date": "2025-04-08",
+   "filed": "2026-08-20",
+   "high": 15000,
+   "low": 1001,
+   "owner": "Joint",
+   "slug": "john-boozman",
+   "source": "https://efdsearch.senate.gov/search/view/ptr/f727289a-4d72-4c90-a3ea-63d5bcd23398/"
+  },
+  "senate:f727289a-4d72-4c90-a3ea-63d5bcd23398:7": {
+   "action": "Purchase",
+   "asset": "Cboe Global Markets, Inc. Common Stock (CBOE)",
+   "date": "2025-04-08",
+   "filed": "2026-08-20",
+   "high": 15000,
+   "low": 1001,
+   "owner": "Joint",
+   "slug": "john-boozman",
+   "source": "https://efdsearch.senate.gov/search/view/ptr/f727289a-4d72-4c90-a3ea-63d5bcd23398/"
+  },
+  "senate:f727289a-4d72-4c90-a3ea-63d5bcd23398:8": {
+   "action": "Purchase",
+   "asset": "Broadcom Inc. - Common Stock (AVGO)",
+   "date": "2025-04-08",
+   "filed": "2026-08-20",
+   "high": 15000,
+   "low": 1001,
+   "owner": "Joint",
+   "slug": "john-boozman",
+   "source": "https://efdsearch.senate.gov/search/view/ptr/f727289a-4d72-4c90-a3ea-63d5bcd23398/"
+  },
+  "senate:f8d003c0-ca1e-4c39-9d66-632d220180e1:1": {
+   "action": "Sale",
+   "asset": "NVIDIA Corporation - Common Stock (NVDA)",
+   "date": "2026-08-13",
+   "filed": "2026-09-02",
+   "high": 50000,
+   "low": 15001,
+   "owner": "Member",
+   "slug": "sheldon-whitehouse",
+   "source": "https://efdsearch.senate.gov/search/view/ptr/f8d003c0-ca1e-4c39-9d66-632d220180e1/"
+  },
+  "senate:f8d003c0-ca1e-4c39-9d66-632d220180e1:2": {
+   "action": "Sale",
+   "asset": "NVIDIA Corporation - Common Stock (NVDA)",
+   "date": "2026-08-13",
+   "filed": "2026-09-02",
+   "high": 15000,
+   "low": 1001,
+   "owner": "Spouse",
+   "slug": "sheldon-whitehouse",
+   "source": "https://efdsearch.senate.gov/search/view/ptr/f8d003c0-ca1e-4c39-9d66-632d220180e1/"
+  },
+  "senate:f8d003c0-ca1e-4c39-9d66-632d220180e1:3": {
+   "action": "Sale",
+   "asset": "Lam Research Corporation - Common Stock (LRCX)",
+   "date": "2026-08-13",
+   "filed": "2026-09-02",
+   "high": 15000,
+   "low": 1001,
+   "owner": "Spouse",
+   "slug": "sheldon-whitehouse",
+   "source": "https://efdsearch.senate.gov/search/view/ptr/f8d003c0-ca1e-4c39-9d66-632d220180e1/"
+  },
+  "senate:f8d003c0-ca1e-4c39-9d66-632d220180e1:4": {
+   "action": "Sale",
+   "asset": "Amgen Inc. - Common Stock (AMGN)",
+   "date": "2026-08-12",
+   "filed": "2026-09-02",
+   "high": 15000,
+   "low": 1001,
+   "owner": "Spouse",
+   "slug": "sheldon-whitehouse",
+   "source": "https://efdsearch.senate.gov/search/view/ptr/f8d003c0-ca1e-4c39-9d66-632d220180e1/"
+  }
+ }
+}

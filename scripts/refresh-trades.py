@@ -1,0 +1,127 @@
+"""Weekly supplemental filings. Retain prior data on source errors."""
+import csv, datetime as dt, gzip, io, json, re, subprocess, sys, unicodedata, zipfile
+from pathlib import Path
+from urllib.request import urlopen
+
+out = Path('content/trading')
+today = dt.datetime.now(dt.timezone.utc).date()
+clerk = 'https://disclosures-clerk.house.gov/public_disc/'
+senate_url = 'https://raw.githubusercontent.com/LuxAlgo/market-trackers-data/main/congress/trades/snapshot.json.gz'
+states = json.loads(Path('public/data/states.json').read_text())
+people = json.loads(Path('content/national-profiles.json').read_text())['people']
+aliases = {slug:names for _,_,slug,names in json.loads(Path('public/national-identities.js').read_text().split('export default ')[1].strip().rstrip(';'))}
+for slug, bio, _, party, district, *_ in json.loads(Path('content/candidate-profiles.json').read_text())['members']:
+    names = re.search(r"\['"+re.escape(slug)+r"',(.*?)\]", Path('public/candidate-profile-links.js').read_text())[1]
+    office, *aliases[slug] = re.findall(r"'([^']+)'", names)
+    people.append(dict(slug=slug,id=bio,office=office,code='53',district=district))
+roster = {m['id']:m for m in people}
+
+def download(url):
+    with urlopen(url, timeout=45) as f:
+        data = f.read(30_000_001)
+    if len(data)>30_000_000:
+        raise ValueError('oversize source')
+    return data
+
+def senate(rows):
+    result = {}
+    for row in rows:
+        if row['chamber']!='senate' or row['assetType']!='stock' or not row['ticker']:
+            continue
+        p, member = row['provenance'], row['member']
+        m = roster.get(member.get('bioguideId'))
+        if not m or m['office']!='senate' or states[m['code']][0]!=member['state']:
+            continue
+        if p['needsReview'] or p['source']!='senate-efd' or p['sourceUrl']!='https://efdsearch.senate.gov/search/view/ptr/'+row['docId']+'/':
+            continue
+        if not re.fullmatch('[a-f0-9-]{36}',row['docId']) or not re.fullmatch('[A-Z.-]{1,8}',row['ticker']):
+            continue
+        if re.search(r'ETF|fund|iShares|Vanguard|First Trust|ActiveBeta|option|note |bond ',row['assetDescription'],re.I):
+            continue
+        low,high=row['amountRange']['min'],row['amountRange']['max']
+        action={'buy':'Purchase','sell':'Sale','exchange':'Exchange'}.get(row['side'])
+        if not action or not low or not high or not 0<low<high:
+            continue
+        if not '2025-01-03'<=row['transactedAt']<=row['filedAt']<=today.isoformat():
+            continue
+        result[row['id']]=dict(slug=m['slug'],asset=row['assetDescription']+' ('+row['ticker']+')',action=action,
+            owner={'self':'Member','joint':'Joint','spouse':'Spouse','child':'Dependent child'}.get(row['owner'],'Unknown'),
+            date=row['transactedAt'],filed=row['filedAt'],low=low,high=high,source=p['sourceUrl'])
+    if not result:
+        raise ValueError('no matched Senate disclosures')
+    return result
+
+def iso(s):
+    return dt.datetime.strptime(s,'%m/%d/%Y').date().isoformat()
+
+def parse(text,doc,seat,member,filed,url):
+    if not all(s in text for s in ['Filing ID #'+doc,'State/District: '+seat,'Status: Member']):
+        return []
+    pattern=r'([^\n]{1,160}?)\s*\[ST\]\s+([PSE])(?:\s+\(partial\))?\s+(\d\d/\d\d/\d{4})\s+\d\d/\d\d/\d{4}\s+\$([\d,]+)\s*-\s*\$([\d,]+)'
+    rows=[]
+    for asset,side,date,lo,hi in re.findall(pattern,text):
+        owner=re.match(r'^(SP|JT|DC)\s+',asset.strip())
+        asset=re.sub(r'^(SP|JT|DC)\s+','',asset.strip())
+        low,high=int(lo.replace(',','')),int(hi.replace(',',''))
+        if not re.search(r'\([A-Z.-]{1,8}\)$',asset) or not 0<low<high or iso(date)>filed:
+            continue
+        rows.append(dict(slug=member['slug'],asset=asset,action={'P':'Purchase','S':'Sale','E':'Exchange'}[side],
+            owner={'SP':'Spouse','JT':'Joint','DC':'Dependent child'}[owner[1]] if owner else 'Unknown',
+            date=iso(date),filed=filed,low=low,high=high,source=url))
+    return rows
+
+def key(s):
+    return re.sub('[^a-z]','',unicodedata.normalize('NFKD',s.lower()).encode('ascii','ignore').decode())
+
+def house(old):
+    seats={states[m['code']][0]+str(m['district']).zfill(2):m for m in people if m['office']=='house'}
+    result=old.copy()
+    for year in range(2026,today.year+1):
+        with zipfile.ZipFile(io.BytesIO(download(clerk+'financial-pdfs/'+str(year)+'FD.zip'))) as z:
+            data=z.read(str(year)+'FD.txt').decode('utf-8-sig')
+        rows=csv.DictReader(io.StringIO(data),delimiter='\t')
+        if not {'StateDst','DocID','FilingType','FilingDate','First','Last','Prefix'}<=set(rows.fieldnames or []):
+            raise ValueError('unknown House filing format')
+        for row in rows:
+            doc,seat=row['DocID'],row['StateDst']
+            if row['FilingType']!='P' or row['Prefix']!='Hon.' or not doc.isdigit() or doc in result or seat not in seats:
+                continue
+            m=seats[seat]
+            if not row['FilingDate'] or not row['First'] or not row['Last']:
+                continue
+            filed=iso(row['FilingDate'])
+            if not '2026-11-01'<=filed<=today.isoformat():
+                continue
+            if not any(key(n.split()[0])==key(row['First'].split()[0]) and re.sub('(jr|sr|iii|ii|iv)$','',key(n)).endswith(key(row['Last'])) for n in aliases[m['slug']]):
+                continue
+            url=clerk+f'ptr-pdfs/{year}/{doc}.pdf'
+            text=subprocess.run(['pdftotext','-raw','-','-'],input=download(url),capture_output=True,timeout=25,check=True).stdout.decode('utf8','replace')
+            trades=parse(text,doc,seat,m,filed,url)
+            if trades:
+                result[doc]=trades
+    if not result:
+        raise ValueError('no matched House trades')
+    return result
+
+def main():
+    out.mkdir(exist_ok=True)
+    failed=[]
+    for chamber in ['house','senate']:
+        path=out/(chamber+'.json')
+        old=json.loads(path.read_text())['records'] if path.exists() else {}
+        try:
+            if chamber=='house':
+                data=house(old)
+            else:
+                data=senate(json.loads(gzip.decompress(download(senate_url))))
+                if set(old)-set(data):
+                    raise ValueError('Senate coverage regressed')
+            path.write_text(json.dumps(dict(checked=today.isoformat(),records=data),sort_keys=True,indent=1)+'\n')
+        except Exception as exc:
+            print(chamber,exc)
+            failed.append(chamber)
+    if failed:
+        sys.exit(2)
+
+if __name__=='__main__':
+    main()

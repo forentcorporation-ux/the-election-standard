@@ -21,7 +21,8 @@ for(const [office,meta] of Object.entries(index.offices)){
   for(const [code,state] of Object.entries(catalog.states)){
    histories[code]??={};
    const local=office==='presidential'?await read(`${year}-${code}`):null;
-   const races=office==='governor'?[archive[code]]:archive?.[code];
+   // In governor data column five identifies incumbency, not a grouped entry.
+   const races=office==='governor'?[{...archive[code],candidates:archive[code].candidates.map(c=>c.slice(0,4))}]:archive?.[code];
    const race=office==='presidential'?null:office==='governor'?races[0]:office==='senate'?primary(races):races.filter(r=>!r.special).length===1?races.find(r=>!r.special):null;
    const records=[];
    for(const [id,area] of Object.entries(state.areas)){
@@ -42,6 +43,12 @@ for(const [office,meta] of Object.entries(index.offices)){
      record.insightBasis=local?.voteBasis==='two-party-only'?'recorded two-party votes':(local?.comparisonBlocked||office==='presidential'&&!record.comparisonKey)?'limited reported votes':countyRace?.countyRound||countyRace?.outcome==='disputed'||countyRace?.round==='First round'||countyRace?.rankedChoice||countyRace?.ballotAccounting?.ambiguous?'reported local round votes':grouped||office==='house'&&!countyRace?'reported party totals':'candidate votes';
      if(local?.comparisonBlocked||record.insightBasis==='reported local round votes'||record.insightBasis==='limited reported votes')record.comparisonKey=null;
      record.insightContext={office,code,name:area.name,state:state.name};
+     record.runnerParty=second?.party;
+     if(record.insightBasis==='candidate votes'&&(!second||first.votes===second.votes)){
+      record.simpleRows=rows.map(({name,party,votes})=>({name,party:party==='dem'?'D':party==='rep'?'R':party,votes}));
+     }
+     record.areaId=id;
+     record.stateSlug=state.slug;
      if(office!=='presidential'){
       record.alternateInsights={};
       for(const alt of races||[]){
@@ -51,7 +58,11 @@ for(const [office,meta] of Object.entries(index.offices)){
        const ag=Boolean(a.grouped||b?.grouped||a.name==='Other candidates');
        const partial=alt.countyRound||alt.rankedChoice||alt.round==='First round'||alt.outcome==='disputed'||alt.ballotAccounting?.ambiguous;
        const data=calculateCountyInsights({year,total:at,winner:a.name,party:a.party,winnerVotes:a.votes,runner:b?.name,runnerVotes:b?.votes||0,grouped:ag,tied:a.votes===b?.votes,margin:(a.votes-(b?.votes||0))/at*100,drMargin:(av[1]-av[0])/at*100,demVotes:av[1],repVotes:av[0],insightBasis:partial?'reported local round votes':ag?'reported party totals':'candidate votes'},[],record.insightContext);
-       if(data)record.alternateInsights[alt.id]=data;
+       if(data){
+        data.rows=ar.map(({name,party,votes})=>({name,party,votes}));
+        data.code=code;data.focus=id;data.raceId=alt.id;
+        record.alternateInsights[alt.id]=data;
+       }
       }
       if(!Object.keys(record.alternateInsights).length)delete record.alternateInsights;
      }
@@ -69,6 +80,35 @@ for(const [office,meta] of Object.entries(index.offices)){
     (histories[code]??={})[id]??=[];histories[code][id].push(record);count++;
    }
    setCountyLeanRanks(records.map(([,r])=>r));
+   const audited=records.filter(([,r])=>r.insightBasis==='candidate votes'&&r.runnerVotes>0&&!r.tied);
+   audited.sort((a,b)=>a[1].margin-b[1].margin);
+   let place=0;
+   audited.forEach(([,r],i)=>{
+    if(!i||r.margin-audited[i-1][1].margin>1e-9)place=i+1;
+    r.localRank=[place,audited.length];
+   });
+   if(office==='presidential'&&local.voteBasis!=='two-party-only'&&!local.comparisonBlocked){
+    const [rep,dem,total]=statewide[code],national=Object.values(statewide);
+    const matched=records.every(([,r])=>r.comparisonKey)&&sum(records.map(([,r])=>r.repVotes))===rep&&sum(records.map(([,r])=>r.demVotes))===dem;
+    for(const [,r] of records){
+     if(matched&&Math.min(rep,dem)>total-rep-dem&&r.insightBasis==='candidate votes'&&['dem','rep'].includes(r.party)&&rep!==dem)r.net=(r.demVotes-r.repVotes)*Math.sign(dem-rep);
+     if(r.comparisonKey&&national.length===51&&year>=2004)r.nationalMargin=100*sum(national.map(v=>v[1]-v[0]))/sum(national.map(v=>v[2]));
+    }
+   }
+   if(['senate','governor'].includes(office)&&race&&!race.countyRound&&!race.rankedChoice&&!race.ballotAccounting?.ambiguous&&race.round!=='First round'&&race.outcome!=='disputed'){
+    const [a,b]=[...race.candidates].sort((x,y)=>y[3]-x[3]);
+    // Name and tally reconciliation prevents attributing grouped or incomplete returns.
+    if(a&&b&&a[3]>b[3]&&b[3]>0&&new Set([a[1],b[1]]).size===2&&[a,b].every(c=>['D','R'].includes(c[1]))){
+     const contributions=records.map(([,r])=>{
+      if(r.insightBasis!=='candidate votes')return null;
+      const counts=new Map([[r.winner,r.winnerVotes],[r.runner,r.runnerVotes]]);
+      return counts.has(a[0])&&counts.has(b[0])?[counts.get(a[0]),counts.get(b[0])]:null;
+     });
+     if(contributions.every(Boolean)&&[a,b].every((c,i)=>sum(contributions.map(pair=>pair[i]))===c[3])){
+      records.forEach(([,r],i)=>{r.net=contributions[i][0]-contributions[i][1]});
+     }
+    }
+   }
    const comparable=records.filter(([,r])=>r.runner);
    comparable.sort((a,b)=>b[1].margin-a[1].margin);
    const allCounties=Object.values(state.areas).every(a=>/ County$/.test(a.name));
@@ -80,6 +120,16 @@ for(const [office,meta] of Object.entries(index.offices)){
   }
  }
  for(const [code,areas] of Object.entries(histories)){
+  // A small lookup for optional comparisons. No cross-state history downloads.
+  if(office!=='house'){
+   const lookup={};
+   for(const [id,list] of Object.entries(areas)){
+    const series=list.filter(r=>r.comparisonKey&&r.insightBasis==='candidate votes'&&r.demVotes>0&&r.repVotes>0&&r.insightContext);
+    if(!series.length)continue;
+    lookup[id]=series.map(r=>[r.year,+r.drMargin.toFixed(4),r.insightContext.name,r.slug,r.raceId,r.comparisonKey.replace(r.insightContext.name,'')]);
+   }
+   await writeFile(`dist/data/routes/history/peers-${office}-${code}.json`,JSON.stringify(lookup));
+  }
   const shards=Array.from({length:8},()=>({}));
   for(const [id,records] of Object.entries(areas)){
    for(const record of records){

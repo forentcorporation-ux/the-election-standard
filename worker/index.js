@@ -74,7 +74,7 @@ async function results(env,office,year,code,area,raceId){
  const regular=races.filter(r=>!r.special);
  const race=office==='governor'?races[0]:races.find(r=>r.id===raceId)||(office==='senate'?primary(races):regular.length===1?regular[0]:null);
  if(area){
-  if(race?.counties?.[area]?.some(v=>v>0)){const rows=countyCandidates(race,area);return {rows,total:race.counties[area].reduce((a,b)=>a+b,0),source:race.countySource,contest:contestLabel(office,race),provisional:race.round==='First round'||Boolean(race.countyRound)||race.outcome==='disputed',note:[race.countyRound||'',race.special?'Special election':race.round||'',race.countyNote].filter(Boolean).join(' ')};}
+  if(race?.counties?.[area]?.some(v=>v>0)){const rows=countyCandidates(office==='governor'?{...race,candidates:race.candidates.map(c=>c.slice(0,4))}:race,area);return {rows,total:race.counties[area].reduce((a,b)=>a+b,0),source:race.countySource,contest:contestLabel(office,race),provisional:race.round==='First round'||Boolean(race.countyRound)||race.outcome==='disputed',note:[race.countyRound||'',race.special?'Special election':race.round||'',race.countyNote].filter(Boolean).join(' ')};}
   if(office!=='house'||raceId!==null)return null;
   const counties=await json(env,`congress/house-counties-${year}`),votes=counties[code]?.[area];if(!votes)return null;
   return {rows:countyCandidates({counties:{[area]:votes},candidates:[]},area),total:votes.reduce((a,b)=>a+b,0),source:'/methodology#house',note:'These archived county returns are available by party only. Statewide or district candidate totals are available through the election explorer.'};
@@ -154,7 +154,7 @@ export default {async fetch(request,env){
   const response=await asset(env,`/data/state-insights/${office}-${year}-${code}.json`);
   if(response.ok){
    const stored=await response.json(),selectedRace=url.searchParams.get('race');
-   const markup=selectedRace?(Object.hasOwn(stored.races,selectedRace)?stored.races[selectedRace]:''):stored.default;
+   const markup=selectedRace&&selectedRace!==stored.defaultRaceId?(Object.hasOwn(stored.races,selectedRace)?stored.races[selectedRace]:''):stored.default;
    const raceKey=selectedRace||stored.defaultRaceId||'';
    if(markup)template=template.replace(/<section id="state-election-insights"[^>]*><\/section>/,`<section id="state-election-insights" class="state-election-insights" aria-labelledby="state-insights-heading" data-insight-key="${office}-${year}-${code}:${esc(raceKey)}">${markup}</section>`);
   }

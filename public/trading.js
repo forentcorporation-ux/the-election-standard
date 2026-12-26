@@ -25,39 +25,97 @@ function start({rows,members,sources}){
  });
  const options=(name,label,items)=>`<label>${label}<select name="${name}"><option value="">All</option>${items.map(i=>`<option>${esc(i)}</option>`).join('')}</select></label>`;
  const unique=k=>[...new Set(data.map(r=>r[k]))].sort();
- app.innerHTML=`<form class="ct-form"><label>Member, ticker or company<input type="search" name="q" placeholder="Search by name or symbol"></label>
+ app.innerHTML=`<form class="ct-form">
+ <div class="ct-tools">
+ <label class="ct-query"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input name="q" type="search" aria-label="Member, ticker or company" placeholder="Search members, tickers or companies"></label>
+ <button type="button" class="ct-toggle" aria-expanded="false" aria-controls="ct-options"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7h4m4 0h12M2 17h12m4 0h4"/><circle cx="8" cy="7" r="2"/><circle cx="16" cy="17" r="2"/></svg>Filters<span></span></button>
+ </div>
+ <div id="ct-options" hidden>
  ${options('chamber','Chamber',unique('chamber'))}${options('party','Party',unique('party'))}${options('state','State',unique('state'))}${options('action','Transaction',unique('action'))}
- <details class="ct-more"><summary>More filters</summary><div>${options('sector','Industry',unique('sector'))}${options('owner','Owner',unique('owner'))}
- ${options('amount','Reported range',[...new Set(data.map(r=>r.low))].sort((a,b)=>a-b).map(low=>money(low)+'–'+money(data.find(r=>r.low===low).high)))}
- <label>Traded from<input type="date" name="from"></label><label>Through<input type="date" name="to"></label></div></details>
- <button type="reset">Clear filters</button></form>
+ ${options('sector','Industry',unique('sector'))}${options('owner','Owner',unique('owner'))}
+ ${options('amount','Reported range',[...new Set([...data].sort((a,b)=>a.low-b.low).map(r=>money(r.low)+'–'+money(r.high)))])}
+ <label>Traded from<input type="date" name="from"></label><label>Through<input type="date" name="to"></label>
+ <button type="button" class="ct-done">Show results</button></div>
+ <div class="ct-active"><div></div><button type="reset" hidden>Clear all</button></div></form>
  <div id="ct-summary"></div><section class="ct-ledger"><div class="ct-heading"><h2 aria-live="polite" id="ct-count"></h2><select aria-label="Sort disclosures"><option>Newest filing</option><option>Newest trade</option><option>Largest range</option></select></div>
  <div id="ct-results"></div><div class="ct-pages"><button type="button">← Previous</button><span></span><button type="button">Next →</button></div></section>`;
  const find=s=>app.querySelector(s),form=find('form'),sort=find('.ct-heading select');
+ const panel=find('#ct-options'),toggle=find('.ct-toggle');
+ function expand(open){
+   panel.hidden=!open;
+   toggle.setAttribute('aria-expanded',String(open));
+   if(!open)toggle.focus({preventScroll:true});
+ }
+ toggle.onclick=()=>expand(panel.hidden);
+ find('.ct-done').onclick=()=>{expand(false);form.scrollIntoView({block:'nearest'})};
+ form.onkeydown=e=>{if(e.key==='Escape'&&!panel.hidden){e.preventDefault();expand(false)}};
  const selected=new URLSearchParams(location.search).get('member');
  if(Object.hasOwn(members,selected))form.elements.q.value=members[selected].name;
- let filtered=[],page=0;
- function ranking(title,list,key,limit=3){
+ let filtered=[],page=0,board='Most bought',exact=null;
+ function chips(f){
+   const active=Object.entries(f).filter(([key,value])=>key!=='q'&&value);
+   find('.ct-toggle span').textContent=active.length?' ('+active.length+')':'';
+   find('button[type=reset]').hidden=!active.length&&!f.q;
+   const holder=find('.ct-active div');
+   holder.replaceChildren();
+   for(const [key,value] of active){
+     const label=form.elements[key].labels[0].firstChild.textContent;
+     const b=document.createElement('button');
+     b.type='button'; b.textContent=label+' · '+value+' ×';
+     b.setAttribute('aria-label','Remove '+label+' '+value);
+     b.onclick=()=>{form.elements[key].value='';refresh();toggle.focus()};
+     holder.append(b);
+   }
+ }
+ function leaders(){
+   const [list,key]={
+     'Most bought':[filtered.filter(t=>t.action==='Purchase'),'symbol'],
+     'Most sold':[filtered.filter(t=>t.action==='Sale'),'symbol'],
+     'Members':[filtered,'name'],'Parties':[filtered,'party'],
+     'Industries':[filtered.filter(t=>t.sector!=='Unclassified'),'sector']
+   }[board];
    const counts=new Map();
-   for(const item of list)counts.set(item[key],(counts.get(item[key])||0)+1);
-   const best=Array.from(counts).sort((a,b)=>b[1]-a[1]).slice(0,limit);
-   return `<article><h3>${title}</h3>${best.map(([k,n])=>`<div class="ct-rank"><span>${esc(k)}</span><b>${number(n)}</b></div><div class="ct-meter"><i style="width:${100*n/best[0][1]}%"></i></div>`).join('')||'No matches'}</article>`;
+   for(const row of list)counts.set(row[key],(counts.get(row[key])||0)+1);
+   const top=[...counts].sort((a,b)=>b[1]-a[1]).slice(0,5);
+   find('.ct-leaders').innerHTML=top.map(([label,n],i)=>`<button type="button" data-index="${i}"><span>0${i+1}</span><strong>${esc(label)}</strong><b>${number(n)}</b><i style="width:${100*n/top[0][1]}%"></i></button>`).join('')||'<p>No matching disclosures</p>';
+   find('.ct-caption').textContent=board==='Industries'?number(list.length)+' of '+number(filtered.length)+' disclosures classified':'Select a row to narrow the results.';
+   for(const b of app.querySelectorAll('.ct-leaders button'))b.onclick=()=>{
+     const value=top[b.dataset.index][0];
+     if(key==='symbol'||key==='name'){
+       form.elements.q.value=value;exact={key,value};
+       if(key==='symbol')form.elements.action.value=board==='Most bought'?'Purchase':'Sale';
+     }else form.elements[key].value=value;
+     refresh();find('.ct-ledger').scrollIntoView();
+   };
  }
  function summary(){
-   const buy=filtered.filter(t=>t.action==='Purchase'),sell=filtered.filter(t=>t.action==='Sale');
-   const months=new Map();
+   if(!filtered.length){find('#ct-summary').replaceChildren();return}
+   const months=new Map(),totals=[0,0,0];
    for(const t of filtered){
-     const key=t.date.slice(0,7);
-     if(!months.has(key))months.set(key,[0,0]);
-     if(t.action!=='Exchange')months.get(key)[t.action==='Purchase'?0:1]++;
+     const k=t.date.slice(0,7),i=['Purchase','Sale','Exchange'].indexOf(t.action);
+     if(!months.has(k))months.set(k,[0,0,0]);
+     months.get(k)[i]++;totals[i]++;
    }
    const series=[...months].sort(([a],[b])=>a.localeCompare(b)).slice(-12);
-   const max=Math.max(1,...series.map(([,v])=>v[0]+v[1]));
-   find('#ct-summary').innerHTML=filtered.length?`<div class="ct-chart"><div class="ct-heading"><h2>Trading activity</h2><span><b class="cw-Purchase">${number(buy.length)} buys</b> · <b class="cw-Sale">${number(sell.length)} sales</b> · ${filtered.length-buy.length-sell.length} exchanges</span></div>
-   <p>Latest active trade months · Select a bar for monthly counts</p><div class="ct-bars">${series.map(([k,[b,s]])=>`<button aria-label="${k} · ${b} buys · ${s} sales"><span><i style="height:${s*100/max}%"></i><i style="height:${b*100/max}%"></i></span><small>${k.slice(5)}/${k.slice(2,4)}</small></button>`).join('')}</div>
-   <output>Bar heights count purchases and sales only.</output></div>
-   <div class="ct-grid">${ranking('Most purchased',buy,'symbol')}${ranking('Most sold',sell,'symbol')}${ranking('Most active filers',filtered,'name')}${ranking('By filer party',filtered,'party')}${ranking('Classified industries',filtered.filter(t=>t.sector!=='Unclassified'),'sector')}<article><h3>Industry coverage</h3><strong>${number(filtered.filter(t=>t.sector!=='Unclassified').length)} of ${number(filtered.length)}</strong><p>disclosures matched our industry list. Other symbols are unclassified.</p></article></div>`:'';
-   for(const b of app.querySelectorAll('.ct-bars button'))b.onclick=b.onfocus=b.onmouseenter=()=>find('output').textContent=b.getAttribute('aria-label');
+   const sum=xs=>xs.reduce((a,b)=>a+b,0);
+   const max=Math.max(1,...series.map(([,v])=>sum(v)));
+   const month=k=>new Date(k+'-01').toLocaleDateString('en-US',{month:'short',year:'numeric',timeZone:'UTC'});
+   const describe=([k,[b,s,e]])=>month(k)+' · '+number(b)+' buys · '+number(s)+' sales · '+number(e)+' exchanges';
+   find('#ct-summary').innerHTML=`<div class="ct-chart">
+     <div class="ct-heading"><h2>Trading activity</h2><span>${number(new Set(filtered.map(t=>t.slug)).size)} filers</span></div>
+     <div class="ct-totals">${['Purchases','Sales','Exchanges'].map((label,i)=>`<div><strong>${number(totals[i])}</strong>${label}</div>`).join('')}</div>
+     <p>Latest active months by trade date</p>
+     <div class="ct-bars">${series.map((entry,i)=>`<button type="button" aria-label="${describe(entry)}" aria-pressed="${i===series.length-1}"><span>${entry[1].map(n=>`<i style="height:${100*n/max}%"></i>`).reverse().join('')}</span><small>${month(entry[0]).split(' ')[0]}</small></button>`).join('')}</div>
+     <output>${describe(series.at(-1))}</output></div>
+     <section class="ct-board"><div class="ct-heading"><h2>Rankings</h2><select aria-label="Rank disclosures by">${['Most bought','Most sold','Members','Parties','Industries'].map(k=>`<option ${k===board?'selected':''}>${k}</option>`).join('')}</select></div>
+     <div class="ct-leaders"></div><p class="ct-caption"></p></section>`;
+   find('.ct-board select').onchange=e=>{board=e.target.value;leaders()};
+   leaders();
+   const bars=app.querySelectorAll('.ct-bars button');
+   for(const b of bars)b.onclick=b.onfocus=b.onmouseenter=()=>{
+     bars.forEach(t=>t.setAttribute('aria-pressed',String(t===b)));
+     find('output').textContent=b.getAttribute('aria-label');
+   };
  }
  function render(){
    const pages=Math.max(1,Math.ceil(filtered.length/20));
@@ -67,21 +125,23 @@ function start({rows,members,sources}){
    <div><strong>${esc(r.symbol)}</strong><small>${esc(r.label)}</small></div>
    <div><b class="cw-${r.action}">${r.action}</b><small>${money(r.low)}–${money(r.high)}</small></div>
    <div>Traded ${day(r.date)}<small>Owner · ${esc(r.owner)}</small></div>
-   <a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">Filing ↗<small>${day(r.filed)}</small></a></article>`).join('')||'<p>No disclosures match. Try clearing your filters.</p>';
+   <a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">Filing ↗<small>${day(r.filed)}</small></a></article>`).join('')||'<p>No disclosures match. Try another search or clear your filters.</p>';
    find('.ct-pages span').textContent=`Page ${page+1} of ${pages}`;
    find('.ct-pages button').disabled=page===0;
    find('.ct-pages button:last-child').disabled=page+1>=pages;
  }
  function refresh(){
    const f=Object.fromEntries(new FormData(form));
-   filtered=data.filter(r=>r.search.includes(f.q.trim().toLowerCase())&&['chamber','state','party','action','owner','sector'].every(k=>!f[k]||r[k]===f[k])&&(!f.from||r.date>=f.from)&&(!f.to||r.date<=f.to)&&(!f.amount||money(r.low)+'–'+money(r.high)===f.amount));
+   chips(f);
+   filtered=data.filter(r=>(exact?r[exact.key]===exact.value:r.search.includes(f.q.trim().toLowerCase()))&&['chamber','state','party','action','owner','sector'].every(k=>!f[k]||r[k]===f[k])&&(!f.from||r.date>=f.from)&&(!f.to||r.date<=f.to)&&(!f.amount||money(r.low)+'–'+money(r.high)===f.amount));
    if(sort.selectedIndex===1)filtered.sort((a,b)=>b.date.localeCompare(a.date));
    if(sort.selectedIndex===2)filtered.sort((a,b)=>b.high-a.high);
    page=0;summary();render();
  }
- form.oninput=sort.onchange=refresh;
- form.onsubmit=e=>e.preventDefault();
- form.onreset=()=>{sort.selectedIndex=0;history.replaceState(null,'',location.pathname);setTimeout(refresh)};
+ form.oninput=e=>{if(e.target.name==='q')exact=null;refresh()};
+ sort.onchange=refresh;
+ form.onsubmit=e=>{e.preventDefault();if(!panel.hidden)expand(false)};
+ form.onreset=()=>{exact=null;board="Most bought";expand(false);sort.selectedIndex=0;history.replaceState(null,'',location.pathname);setTimeout(refresh)};
  app.querySelectorAll('.ct-pages button').forEach((b,i)=>b.onclick=()=>{page+=i?1:-1;render();find('.ct-ledger').scrollIntoView()});
  refresh();
 }

@@ -1,0 +1,25 @@
+name: Prepare historical replay on review branch
+on:
+  push:
+    branches: ['review/trading-explorer']
+    paths: ['scripts/trading-returns.py','.github/workflows/replay-seed.yml']
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install pyarrow
+          curl -fLsS --retry 2 https://github.com/Johnbrick123/sp500-data/releases/download/data/prices.parquet -o "$RUNNER_TEMP/prices.parquet"
+          python scripts/trading-returns.py "$RUNNER_TEMP/prices.parquet"
+          git add public/trade-indexed.json
+          git config user.name 'the-election-standard-data[bot]'
+          git config user.email 'the-election-standard-data[bot]@users.noreply.github.com'
+          git commit -m "Generate indexed historical performance series for review"
+          git push origin HEAD:review/trading-explorer

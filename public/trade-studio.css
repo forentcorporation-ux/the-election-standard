@@ -130,3 +130,10 @@
  .ct header{padding:17px}
  .ct header h1{font-size:clamp(27px,7vw,42px)}
 }
+.ts-mark{display:inline-grid;width:39px;height:39px;vertical-align:middle;place-items:center;margin-right:8px;border:1px solid #435975;background:#101a2e;border-radius:11px;font-weight:750}
+.ts-mark svg{width:23px;height:23px}
+.ts-emblem{float:right;padding-top:14px}
+.ts-emblem .ts-mark{width:58px;height:58px}
+.ts-emblem svg{width:33px;height:33px}
+.ts-emblem+.ts-intro{clear:both;padding-top:8px}
+#ct-options label[hidden]{display:none}

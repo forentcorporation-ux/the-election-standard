@@ -32,7 +32,7 @@ function start({rows,members,sources,directory}){
    return {...m,filed,date,slug,symbol,action,low,high,owner,url:sources[ref],label,sector:company?.sector||'Unclassified',search:[m.name,asset,label,symbol].join(' ').toLowerCase()};
  });
  const options=(name,label,items)=>`<label>${label}<select name="${name}"><option value="">All</option>${items.map(i=>`<option>${esc(i)}</option>`).join('')}</select></label>`;
- const unique=k=>[...new Set(data.map(r=>r[k]))].sort();
+ const unique=k=>[...new Set([...data,...(["party","chamber","state"].includes(k)?Object.values(directory):[])].map(r=>r[k]).filter(Boolean))].sort();
  app.innerHTML=`<form class="ct-form">
  <div class="ct-tools">
  <label class="ct-query"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input name="q" type="search" aria-label="Member, ticker or company" placeholder="Search members, tickers or companies"></label>
@@ -139,6 +139,15 @@ function start({rows,members,sources,directory}){
    find('.ct-pages button:last-child').disabled=page+1>=pages;
  }
  function refresh(){
+   const funding=studio.isFunding();
+   for(const key of ['action','sector','owner','amount','from','to']){
+     const input=form.elements[key];
+     input.disabled=funding;
+     input.closest('label').hidden=funding;
+   }
+   const q=form.elements.q;
+   q.placeholder=funding?'Search members':'Search members, tickers or companies';
+   q.setAttribute('aria-label',q.placeholder);
    const f=Object.fromEntries(new FormData(form));
    chips(f);
    filtered=data.filter(r=>(exact?r[exact.key]===exact.value:r.search.includes(f.q.trim().toLowerCase()))&&['chamber','state','party','action','owner','sector'].every(k=>!f[k]||r[k]===f[k])&&(!f.from||r.date>=f.from)&&(!f.to||r.date<=f.to)&&(!f.amount||money(r.low)+'–'+money(r.high)===f.amount));

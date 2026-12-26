@@ -1,3 +1,4 @@
+import marks from '/trade-marks.js';
 // Views use the same disclosure archive as the ledger. No tracking or remote user storage.
 const iso=d=>new Date(d).toISOString().slice(0,10);
 const shift=(d,n)=>iso(Date.parse(d)+n*86400000);
@@ -75,6 +76,11 @@ export function createStudio({app,data,directory,esc:e,number:num,day,money,comp
  let saved={},memory=false;
  try{saved=JSON.parse(localStorage.getItem('tes.follow.v1')||'{}')||{}}catch{memory=true}
  const star=id=>`<button type="button" class="ts-star" data-star="${e(id)}" aria-pressed="${!!saved[id]}" aria-label="${saved[id]?'Unfollow':'Follow'} ${e(id)}">${saved[id]?'★':'☆'}</button>`;
+ const mark=s=>{
+   const path=marks[s==='GOOGL'?'GOOG':s];
+   const color=colors[s.charCodeAt(0)%colors.length];
+   return `<span aria-hidden="true" class="ts-mark" style="color:${color}">${path?`<svg viewBox="0 0 24 24"><path fill="currentColor" d="${path}"/></svg>`:e(s.slice(0,2))}</span>`;
+ };
  const link=s=>`<a class="ts-link" data-company="${e(s)}" href="?stock=${encodeURIComponent(s)}">${e(s)} ↗</a>`;
  let tab='Overview',ticker='',rows=[],market=null,pending=null,err=false,art=[],groups=[],limit=24;
  const body=document.createElement('section'),nav=document.createElement('nav');
@@ -133,12 +139,12 @@ export function createStudio({app,data,directory,esc:e,number:num,day,money,comp
      const lo=total(a,'low'),hi=total(a,'high');
      const overlap=overlaps(a);
      showLedger(a,ticker);
-     return back+hero(a[0].sector,ticker+'  ·  '+stock(ticker),unique(a,'slug')+' filers · '+buys(a).length+' purchases · '+sales(a).length+' sales · '+(a.length-buys(a).length-sales(a).length)+' exchanges',star(ticker))+
+     return back+'<div class="ts-emblem">'+mark(ticker)+'</div>'+hero(a[0].sector,ticker+'  ·  '+stock(ticker),unique(a,'slug')+' filers · '+buys(a).length+' purchases · '+sales(a).length+' sales · '+(a.length-buys(a).length-sales(a).length)+' exchanges',star(ticker))+
      `<div class="ts-pair"><article><h3>Reported transaction range</h3><strong class="ts-value">${money(lo)} – ${money(hi)}</strong><p>Sum of all reported bands, including sales. This is transaction volume, not profit.</p></article><article><h3>By filing member’s party</h3>${by(a,'party').map(([p,v])=>`<b class="cw-${p}">${e(p)} · ${v.length}</b>${meter(v.length/a.length*100,p==='R'?colors[3]:colors[1])}`).join('')}</article></div>`+
      priceChart(a)+`<h3>Members reporting ${e(ticker)}</h3>${by(a,'slug').map(([k,v])=>`<div class="ts-line">${nameplate({...directory[k],slug:k})}${rowButton(v,v.length+' trades',directory[k].name)}${star(k)}</div>`).join('')}<h3>Related committee assignments</h3><p>${e([...new Set(overlap.map(z=>z.committee))].join(' · ')||'No matches in our selected industry map.')}</p>`;
    }
    const a=by(rows,'symbol');
-   return hero('Company directory',num(a.length)+' symbols','Choose a symbol for its activity, historical performance and original filings.')+`<div class="ts-cards">${paged(a,([s,l])=>`<article><div class="ts-flex">${link(s)}${star(s)}</div><h3>${e(stock(s))}</h3><small>${l.length} trades · ${unique(l,'slug')} filers</small>${meter(100*l.length/a[0][1].length)}<div class="ts-flex"><span class="cw-Purchase">${buys(l).length} buys</span><span class="cw-Sale">${sales(l).length} sales</span></div></article>`)||blank()}</div>`;
+   return hero('Company directory',num(a.length)+' symbols','Choose a symbol for its activity, historical performance and original filings.')+`<div class="ts-cards">${paged(a,([s,l])=>`<article><div class="ts-flex"><div>${mark(s)}${link(s)}</div>${star(s)}</div><h3>${e(stock(s))}</h3><small>${l.length} trades · ${unique(l,'slug')} filers</small>${meter(100*l.length/a[0][1].length)}<div class="ts-flex"><span class="cw-Purchase">${buys(l).length} buys</span><span class="cw-Sale">${sales(l).length} sales</span></div></article>`)||blank()}</div>`;
  }
  const rankTypes=['Most active','Purchase volume','Sale volume','Most companies','Shortest filing delay','Longest filing delay','Household trades','Fewest recorded trades'];
  function ranking(){
@@ -153,16 +159,17 @@ export function createStudio({app,data,directory,esc:e,number:num,day,money,comp
    (paged(list,({slug,l,n,label},i)=>`<div class="ts-line"><span class="ts-no">${list.findIndex(x=>x.n===n)+1}</span>${nameplate({...directory[slug],slug})}<div class="ts-score">${rowButton(l,label,directory[slug].name)}${meter(100*n/max,colors[0])}</div>${star(slug)}</div>`)||blank());
  }
  function funding(){
-   const k=settings.fund,shares=k==='Lowest reported stock holdings',combined=k==='Both records available';
+   const k=settings.fund,corp=k==='Lowest corporate PAC receipts',shares=k==='Lowest reported stock holdings',combined=k==='Both records available';
    const search=form.elements.q.value.trim().toLowerCase(),f=form.elements;
    const pool=directoryList.filter(m=>m.name.toLowerCase().includes(search)&&['state','party','chamber'].every(key=>!f[key].value||m[key]===f[key].value));
-   const metric=m=>shares?m.stock?.high:m.pac?.net;
+   const metric=m=>shares?m.stock?.high:corp?m.pac?.corporate:m.pac?.net;
+   const metricPAC=m=>corp?m.pac.corporate:m.pac.net;
    const list=pool.filter(m=>metric(m)!=null&&(!combined||m.stock)).sort((a,b)=>metric(a)-metric(b)||(combined?a.stock.high-b.stock.high:0)||a.name.localeCompare(b.name));
    const zero=list.filter(m=>metric(m)===0).length;
-   return hero('Financial transparency','PACs & stock holdings','Compare disclosed amounts. Neither a low balance nor a small contribution total establishes a member’s integrity.',select('fund','Compare',['Lowest net PAC receipts','Lowest reported stock holdings','Both records available'],k))+
-   `<div class="ts-pair"><article><strong class="ts-value">${num(list.length)} <small>of ${pool.length}</small></strong><p>Profiles with comparable data. Search by member name, party, state or chamber. Trade filters do not apply.</p></article><article><strong class="ts-value">${zero}</strong><p>${shares?'Reports with no matched individual stock holdings':'Campaigns with $0 net receipts from the selected PAC types'} in this group.</p></article></div>
-   <details><summary>How to read these numbers</summary><p>2026 election cycle · FEC multicandidate and nonqualified PACs (Q and N). Direct receipts less matched refunds capped per donor. Outside spending is excluded. A zero net amount can follow refunds. Each link shows the source and coverage date.</p><p>Stocks use 2025 annual House reports with reviewed or automatically matched individual holdings, including household positions. Ranges are sorted by upper bound. Other investments are excluded. “Both” sorts by net PAC receipts, then upper bound. Missing data never counts as zero.</p></details>`+
-   (paged(list,m=>`<div class="ts-line ts-funds">${nameplate(m)}<div><small>Net PAC receipts</small>${m.pac?`<a href="${e(m.pac.url)}">${money(m.pac.net)} ↗</a><small>${money(m.pac.gross)} gross · ${day(m.pac.asOf)}</small>`:'Unavailable'}</div><div><small>2025 stocks</small>${m.stock?`<a href="${e(m.stock.url)}">${m.stock.count?money(m.stock.low)+' – '+money(m.stock.high):'None identified'} ↗</a>`:'Unavailable'}</div>${star(m.slug)}</div>`)||blank('No comparable financial records match.'));
+   return hero('Financial transparency','PACs & stock holdings','Which campaigns reported the least PAC money? Which households reported the smallest stock positions?',select('fund','Compare',['Lowest net PAC receipts','Lowest corporate PAC receipts','Lowest reported stock holdings','Both records available'],k))+
+   `<div class="ts-pair"><article><strong class="ts-value">${num(list.length)} <small>of ${pool.length}</small></strong><p>Profiles with comparable data. Search by member name or filter by party, state or chamber.</p></article><article><strong class="ts-value">${zero}</strong><p>${shares?'Reports with no matched individual stock holdings':corp?'Campaigns with $0 net from classified corporate PACs':'Campaigns with $0 net receipts from the selected PAC types'} in this group.</p></article></div>
+   <p class="ts-note">These figures cannot measure corruption. PAC receipts go to campaigns. Household holdings are assets. Neither establishes misconduct or integrity.</p><details><summary>Sources and calculation methods</summary><p>2026 election cycle · FEC PACs and hybrid PACs (Q, N, V and W). Corporate totals include only committees explicitly classified as corporate by the FEC (C). Unclassified sources are excluded from corporate totals. Direct receipts less matched refunds capped per donor. Outside spending is excluded. A zero net amount can follow refunds. Each link shows the source and coverage date.</p><p>Stocks use 2025 annual House reports with reviewed or automatically matched individual holdings, including household positions. Ranges are sorted by upper bound. Other investments are excluded. “Both” sorts by net PAC receipts, then upper bound. Missing data never counts as zero.</p></details>`+
+   (paged(list,m=>`<div class="ts-line ts-funds">${nameplate(m)}<div><small>${corp?'Corporate PACs':'Net PAC receipts'}</small>${m.pac?`<a href="${e(m.pac.url)}">${money(metricPAC(m))} ↗</a><small>${money(m.pac.gross)} gross, all PACs · ${day(m.pac.asOf)}</small>`:'Unavailable'}</div><div><small>2025 stocks</small>${m.stock?`<a href="${e(m.stock.url)}">${m.stock.count?money(m.stock.low)+' – '+money(m.stock.high):'None identified'} ↗</a>`:'Unavailable'}</div>${star(m.slug)}</div>`)||blank('No comparable financial records match.'));
  }
  const topics={Defense:/Armed Services/,Finance:/Financial Services|Banking, Housing/,Healthcare:/Health, Education|Energy and Commerce/,Communications:/Energy and Commerce|Commerce, Science/,Energy:/Energy and (Commerce|Natural Resources)/};
  function overlaps(a){
@@ -204,7 +211,7 @@ export function createStudio({app,data,directory,esc:e,number:num,day,money,comp
    for(const [kind,subset] of [['buy',buys(rows)],['sell',sales(rows)]]){
      const hits=[];
      for(const [s,l] of by(subset,'symbol')){
-       const a=l.toSorted((a,b)=>a.date.localeCompare(b.date));let i=0,best=0,window=[];
+       const a=[...l].sort((a,b)=>a.date.localeCompare(b.date));let i=0,best=0,window=[];
        for(let j=0;j<a.length;j++){
          while(delta(a[j].date,a[i].date)>6)i++;
          const slice=a.slice(i,j+1),n=unique(slice,'slug');
@@ -220,7 +227,7 @@ export function createStudio({app,data,directory,esc:e,number:num,day,money,comp
    if(joint){const l=joint[1];cards.push(['Shared assignment',unique(l,'slug')+' filers · '+l[0].symbol,l[0].committee,l])}
    const spikes=[];
    for(const [,l] of by(buys(rows),'slug')){
-     const a=l.toSorted((a,b)=>a.date.localeCompare(b.date));
+     const a=[...l].sort((a,b)=>a.date.localeCompare(b.date));
      for(let j=0;j<a.length;j++){
        const prev=a.slice(0,j).filter(t=>t.date<a[j].date).map(t=>t.high).sort((a,b)=>a-b);
        if(prev.length>=5&&a[j].low>prev[Math.floor(prev.length/2)]*3)spikes.push(a[j]);
@@ -337,5 +344,5 @@ export function createStudio({app,data,directory,esc:e,number:num,day,money,comp
    settings[k]=k==='budget'?Number(ev.target.value):ev.target.value;limit=24;draw();
    body.querySelector('[data-setting="'+k+'"]')?.focus({preventScroll:true});
  });
- return {update(a){rows=a;draw()}};
+ return {isFunding:()=>tab==="PACs & stocks",update(a){rows=a;draw()}};
 }

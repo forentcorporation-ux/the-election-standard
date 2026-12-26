@@ -32,9 +32,9 @@ export function trading({records,page,escape}){
    const donors=finance?.donors;
    const bio={name:m.name,party:m.party,state:states[m.code][0],chamber:m.office==='house'?'House':'Senate',committees:(m.committees||[]).map(c=>c.split(' · ')[0]),photo:existsSync('dist/images/candidates/'+m.id+'.webp')?m.id:null};
    if(donors?.cycle===2026 && donors.coverage==='full-processed-pas2' && Array.isArray(donors.entries) && donors.fileDate && finance.source?.startsWith('https://www.fec.gov/')){
-     const direct=donors.entries.filter(d=>['Q','N'].includes(d.committeeType));
+     const direct=donors.entries.filter(d=>['Q','N','V','W'].includes(d.committeeType));
      if(direct.every(d=>Number.isFinite(d.amount)&&Number.isFinite(d.refund))){
-       bio.pac={net:direct.reduce((n,d)=>n+Math.max(0,Math.round(100*d.amount)-Math.round(100*d.refund)),0)/100,gross:direct.reduce((n,d)=>n+Math.round(d.amount*100),0)/100,asOf:donors.fileDate,url:finance.source};
+       bio.pac={corporate:direct.filter(d=>d.organizationType==='C').reduce((n,d)=>n+Math.max(0,Math.round(100*d.amount)-Math.round(100*d.refund)),0)/100,net:direct.reduce((n,d)=>n+Math.max(0,Math.round(100*d.amount)-Math.round(100*d.refund)),0)/100,gross:direct.reduce((n,d)=>n+Math.round(d.amount*100),0)/100,asOf:donors.fileDate,url:finance.source};
      }
    }
    if(stock?.review==='primary' && stock.year===2025 && stock.source?.startsWith('https://disclosures-clerk.house.gov/') && Array.isArray(stock.holdings)&&stock.holdings.every(h=>Number.isFinite(h.low)&&Number.isFinite(h.high))){
@@ -71,7 +71,7 @@ export function trading({records,page,escape}){
  <div class="ct-status">Latest filings in this archive &nbsp; <b>House · ${latest('House')}</b> &nbsp; <b>Senate · ${latest('Senate')} (limited sample)</b></div></header>
  <details><summary>Coverage & sources</summary>
  <p>Daily checks cover members matched to our 119th Congress profiles. Party and state reflect that roster. This is a partial archive. New members, changed seats, amendments, scans and unmatched entries may be absent. Missing records do not imply no activity.</p>
- <p>House records come from <a href="https://disclosures-clerk.house.gov/FinancialDisclosure/ViewSearch">Clerk filings</a> and the site’s earlier profile archive. House snapshot · ${fmt(check)}. <a href="https://github.com/unitedstates/images">Public-domain congressional portraits</a>. Senate filings via <a href="https://github.com/TomasGSarubbi/congress-trades-data">Congress Trades Data</a> (snapshot ${fmt(extra.checked)}) and <a href="https://github.com/LuxAlgo/market-trackers-data">LuxAlgo’s public dataset</a> · snapshot ${fmt(senate.checked)}. Senate coverage is sparse. Avoid comparing chambers as if coverage were equal.</p>
+ <p>House records come from <a href="https://disclosures-clerk.house.gov/FinancialDisclosure/ViewSearch">Clerk filings</a> and the site’s earlier profile archive. House snapshot · ${fmt(check)}. <a href="https://github.com/unitedstates/images">Public-domain congressional portraits</a>. Selected brand marks via <a href="https://github.com/simple-icons/simple-icons">Simple Icons (CC0)</a>. Senate filings via <a href="https://github.com/TomasGSarubbi/congress-trades-data">Congress Trades Data</a> (snapshot ${fmt(extra.checked)}) and <a href="https://github.com/LuxAlgo/market-trackers-data">LuxAlgo’s public dataset</a> · snapshot ${fmt(senate.checked)}. Senate coverage is sparse. Avoid comparing chambers as if coverage were equal.</p>
  <p>Figures count distinct disclosures, not dollars, shares or profits. Identical ticker, date, action and amount bands within a filing are counted once and can include multiple lots. Owner unknown means the archive could not verify ownership. Follow each filing for details. Industry labels cover selected symbols only.</p></details>
  <div id="ct-app"><p>Loading disclosures…</p></div><noscript>Enable JavaScript to filter the archive.</noscript>
  </div><script type="module" src="/trading.js?v=3"></script>`);

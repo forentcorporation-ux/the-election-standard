@@ -86,6 +86,9 @@ with sync_playwright() as p:
     page.locator('.ts-cal button:enabled').first.click()
     assert page.locator('.ct-ledger').is_visible()
     tab('PACs & stocks')
+    assert page.locator('select[name=action]').is_disabled()
+    page.select_option('[data-setting=fund]','Lowest corporate PAC receipts')
+    assert page.locator('.ts-funds').count()>0
     page.select_option('[data-setting=fund]','Both records available')
     assert page.locator('.ts-funds').count()>0
     tab('Insights')

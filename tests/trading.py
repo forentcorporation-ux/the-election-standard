@@ -10,6 +10,17 @@ class TestTrades(unittest.TestCase):
         self.assertEqual(parse(text.replace('SP ',''))[0]['owner'],'Unknown')
         for src in ['42','WA01','Member','[ST]','11/01/2026']:
             self.assertFalse(parse(text.replace(src,'12/01/2026')))
+    def test_publish_only_changed_records(self):
+        from tempfile import TemporaryDirectory
+        from pathlib import Path
+        with TemporaryDirectory() as folder:
+            path=Path(folder)/'house.json'
+            path.write_text('prior snapshot')
+            self.assertFalse(api['publish'](path,{'a':1},{'a':1}))
+            self.assertEqual(path.read_text(),'prior snapshot')
+            self.assertTrue(api['publish'](path,{'a':1},{'a':2}))
+            self.assertIn('"a": 2',path.read_text())
+
     def test_senate(self):
         with self.assertRaises(ValueError):
             api['senate']([])

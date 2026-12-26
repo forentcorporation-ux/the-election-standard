@@ -1,4 +1,4 @@
-"""Weekly supplemental filings. Retain prior data on source errors."""
+"""Daily supplemental filings. Retain prior data on source errors."""
 import csv, datetime as dt, gzip, io, json, re, subprocess, sys, unicodedata, zipfile
 from pathlib import Path
 from urllib.request import urlopen
@@ -74,6 +74,10 @@ def key(s):
     return re.sub('[^a-z]','',unicodedata.normalize('NFKD',s.lower()).encode('ascii','ignore').decode())
 
 def house(old):
+    # Retain only index signatures and dates outside the published archive.
+    cache=Path('.trade-index/seen.json')
+    seen=json.loads(cache.read_text()) if cache.exists() else {}
+    cutoff=(today-dt.timedelta(days=14)).isoformat()
     seats={states[m['code']][0]+str(m['district']).zfill(2):m for m in people if m['office']=='house'}
     result=old.copy()
     for year in range(2026,today.year+1):
@@ -84,7 +88,7 @@ def house(old):
             raise ValueError('unknown House filing format')
         for row in rows:
             doc,seat=row['DocID'],row['StateDst']
-            if row['FilingType']!='P' or row['Prefix']!='Hon.' or not doc.isdigit() or doc in result or seat not in seats:
+            if row['FilingType']!='P' or row['Prefix']!='Hon.' or not doc.isdigit() or seat not in seats:
                 continue
             m=seats[seat]
             if not row['FilingDate'] or not row['First'] or not row['Last']:
@@ -94,14 +98,34 @@ def house(old):
                 continue
             if not any(key(n.split()[0])==key(row['First'].split()[0]) and re.sub('(jr|sr|iii|ii|iv)$','',key(n)).endswith(key(row['Last'])) for n in aliases[m['slug']]):
                 continue
+            signature=[m['slug'],row['First'],row['Last'],seat,filed]
+            prev=seen.get(doc)
+            if prev and prev[0]==signature and prev[1]>cutoff and prev[2]==(doc in old):
+                continue
+            if not prev and doc in old and old[doc][0]['filed']==filed:
+                seen[doc]=[signature,today.isoformat(),True]
+                continue
             url=clerk+f'ptr-pdfs/{year}/{doc}.pdf'
             text=subprocess.run(['pdftotext','-raw','-','-'],input=download(url),capture_output=True,timeout=25,check=True).stdout.decode('utf8','replace')
             trades=parse(text,doc,seat,m,filed,url)
             if trades:
                 result[doc]=trades
+            elif doc in old:
+                raise ValueError('Could not verify a previously parsed filing '+doc)
+            if 'Filing ID #'+doc in text and 'State/District: '+seat in text:
+                seen[doc]=[signature,today.isoformat(),bool(trades)]
     if not result:
         raise ValueError('no matched House trades')
+    cache.parent.mkdir(exist_ok=True)
+    cache.write_text(json.dumps(seen))
     return result
+
+def publish(path,old,data):
+    if data==old:
+        print(path,'unchanged')
+        return False
+    path.write_text(json.dumps(dict(checked=today.isoformat(),records=data),sort_keys=True,indent=1)+'\n')
+    return True
 
 def main():
     out.mkdir(exist_ok=True)
@@ -116,7 +140,7 @@ def main():
                 data=senate(json.loads(gzip.decompress(download(senate_url))))
                 if set(old)-set(data):
                     raise ValueError('Senate coverage regressed')
-            path.write_text(json.dumps(dict(checked=today.isoformat(),records=data),sort_keys=True,indent=1)+'\n')
+            publish(path,old,data)
         except Exception as exc:
             print(chamber,exc)
             failed.append(chamber)

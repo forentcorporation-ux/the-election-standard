@@ -1,15 +1,16 @@
-name: Weekly congressional trade disclosures
+name: Daily congressional trade disclosures
 on:
   schedule:
-    - cron: '17 13 * * 1'
+    - cron: '0 5 * * *'
+      timezone: 'America/Los_Angeles'
   workflow_dispatch:
   push:
-    branches: [main, 'review/congress-watch']
+    branches: [main, 'review/trading-daily']
     paths: ['.github/workflows/trading.yml', 'scripts/refresh-trades.py', 'scripts/trading.mjs', 'public/trading.*', 'public/ticker.js', 'tests/trading*.py']
 permissions:
   contents: write
 concurrency:
-  group: weekly-disclosures
+  group: daily-disclosures
   cancel-in-progress: false
 jobs:
   preview:
@@ -55,14 +56,21 @@ jobs:
           sudo apt-get install -y poppler-utils
           python -m pip install -r requirements.txt
           python tests/trading.py
+      - uses: actions/cache@v4
+        with:
+          path: .trade-index
+          key: house-index-v1-${{ github.run_id }}
+          restore-keys: house-index-v1-
       - name: Validate both sources and publish only checked data
         run: |
           rc=0
           python scripts/refresh-trades.py || rc=$?
           if [[ "$rc" != 0 && "$rc" != 2 ]]; then exit "$rc"; fi
-          python scripts/build.py
           git add -- content/trading
-          if ! git diff --cached --quiet; then
+          if git diff --cached --quiet; then
+            echo "No disclosure changes. Skipping site build."
+          else
+            python scripts/build.py
             git config user.name 'the-election-standard-data[bot]'
             git config user.email 'the-election-standard-data[bot]@users.noreply.github.com'
             git commit -m "Refresh checked congressional trade disclosures"

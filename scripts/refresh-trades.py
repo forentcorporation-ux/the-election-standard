@@ -1,7 +1,9 @@
 """Daily supplemental filings. Retain prior data on source errors."""
 import csv, datetime as dt, gzip, io, json, re, subprocess, sys, unicodedata, zipfile
 from pathlib import Path
-from urllib.request import urlopen
+from urllib.request import urlopen, Request
+from urllib.error import HTTPError, URLError
+from time import sleep
 
 out = Path('content/trading')
 today = dt.datetime.now(dt.timezone.utc).date()
@@ -17,8 +19,20 @@ for slug, bio, _, party, district, *_ in json.loads(Path('content/candidate-prof
 roster = {m['id']:m for m in people}
 
 def download(url):
-    with urlopen(url, timeout=45) as f:
-        data = f.read(30_000_001)
+    for attempt in range(4):
+        try:
+            target=url
+            if url==senate_url and attempt>=2:
+                target=Request('https://api.github.com/repos/LuxAlgo/market-trackers-data/contents/congress/trades/snapshot.json.gz?ref=main',
+                               headers={'Accept':'application/vnd.github.raw+json'})
+            with urlopen(target,timeout=45) as f:
+                data=f.read(30_000_001)
+            break
+        except (URLError,ConnectionError,TimeoutError) as exc:
+            if attempt==3 or (isinstance(exc,HTTPError) and exc.code not in (408,429,500,502,503,504)):
+                raise
+            print('Temporary download failure, retrying:',exc)
+            sleep(5*2**attempt)
     if len(data)>30_000_000:
         raise ValueError('oversize source')
     return data

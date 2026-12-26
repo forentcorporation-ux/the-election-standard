@@ -21,6 +21,20 @@ class TestTrades(unittest.TestCase):
             self.assertTrue(api['publish'](path,{'a':1},{'a':2}))
             self.assertIn('"a": 2',path.read_text())
 
+    def test_senate_retry(self):
+        from unittest.mock import patch
+        from urllib.error import HTTPError
+        from io import BytesIO
+        calls=[]
+        def request(url,timeout):
+            calls.append(url)
+            if len(calls)<3:
+                raise HTTPError('test',503,'unavailable',{},None)
+            return BytesIO(b'archive')
+        with patch.dict(api['download'].__globals__,urlopen=request,sleep=lambda _:None):
+            self.assertEqual(api['download'](api['senate_url']),b'archive')
+            self.assertIn('api.github.com/repos/LuxAlgo/',calls[-1].full_url)
+
     def test_senate(self):
         with self.assertRaises(ValueError):
             api['senate']([])

@@ -1,3 +1,4 @@
+import {createStudio} from '/trade-studio.js?v=1';
 const app=document.querySelector('#ct-app');
 const esc=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=v=>'$'+v.toLocaleString('en-US');
@@ -13,11 +14,18 @@ const catalog={
  Energy:'CVX:Chevron|XOM:Exxon Mobil',
  Transportation:'UPS:UPS|UBER:Uber'
 };
+catalog.Technology+='|CSCO:Cisco|MU:Micron|ADI:Analog Devices|QCOM:Qualcomm|INTC:Intel|ADBE:Adobe|TXN:Texas Instruments|PANW:Palo Alto Networks|AMAT:Applied Materials|DELL:Dell';
+catalog.Finance+='|BAC:Bank of America|MA:Mastercard|MS:Morgan Stanley|WFC:Wells Fargo|BLK:BlackRock|C:Citigroup|COF:Capital One|SCHW:Charles Schwab|AXP:American Express';
+catalog.Healthcare+='|CVS:CVS Health|PFE:Pfizer|ABBV:AbbVie|ZTS:Zoetis|ALNY:Alnylam|BMY:Bristol Myers Squibb|GILD:Gilead';
+catalog.Energy+='|DVN:Devon Energy|CEG:Constellation Energy|FSLR:First Solar|COP:ConocoPhillips|OXY:Occidental';
+catalog.Defense='LMT:Lockheed Martin|RTX:RTX|NOC:Northrop Grumman|GD:General Dynamics|LHX:L3Harris|HII:Huntington Ingalls';
+catalog.Consumer+='|COST:Costco|MCD:McDonald’s|NKE:Nike|KO:Coca-Cola|SBUX:Starbucks|TGT:Target|LOW:Lowe’s';
+catalog.Communications+='|VZ:Verizon|T:AT&T|TMUS:T-Mobile|CMCSA:Comcast|DIS:Disney';
 const companies=new Map();
 for(const [sector,list] of Object.entries(catalog))for(const pair of list.split('|')){
  const [symbol,name]=pair.split(':');companies.set(symbol,{name,sector});
 }
-function start({rows,members,sources}){
+function start({rows,members,sources,directory}){
  const data=rows.map(([filed,date,slug,symbol,action,low,high,owner,ref,asset])=>{
    const m=members[slug],company=companies.get(symbol);
    const label=company?.name||asset||'See filing';
@@ -122,7 +130,7 @@ function start({rows,members,sources}){
    find('#ct-count').textContent=number(filtered.length)+' disclosures';
    find('#ct-results').innerHTML=filtered.slice(page*20,page*20+20).map(r=>`<article class="ct-row">
    <div><a href="/candidates/${esc(r.slug)}">${esc(r.name)}</a><small>${r.chamber} · <b class="cw-${r.party}">${r.party}–${r.state}</b></small></div>
-   <div><strong>${esc(r.symbol)}</strong><small>${esc(r.label)}</small></div>
+   <div><a href="?stock=${encodeURIComponent(r.symbol)}" class="ts-symbol">${esc(r.symbol)} ↗</a><small>${esc(r.label)}</small></div>
    <div><b class="cw-${r.action}">${r.action}</b><small>${money(r.low)}–${money(r.high)}</small></div>
    <div>Traded ${day(r.date)}<small>Owner · ${esc(r.owner)}</small></div>
    <a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">Filing ↗<small>${day(r.filed)}</small></a></article>`).join('')||'<p>No disclosures match. Try another search or clear your filters.</p>';
@@ -136,13 +144,17 @@ function start({rows,members,sources}){
    filtered=data.filter(r=>(exact?r[exact.key]===exact.value:r.search.includes(f.q.trim().toLowerCase()))&&['chamber','state','party','action','owner','sector'].every(k=>!f[k]||r[k]===f[k])&&(!f.from||r.date>=f.from)&&(!f.to||r.date<=f.to)&&(!f.amount||money(r.low)+'–'+money(r.high)===f.amount));
    if(sort.selectedIndex===1)filtered.sort((a,b)=>b.date.localeCompare(a.date));
    if(sort.selectedIndex===2)filtered.sort((a,b)=>b.high-a.high);
-   page=0;summary();render();
+   page=0;summary();render();studio.update(filtered);
  }
  form.oninput=e=>{if(e.target.name==='q')exact=null;refresh()};
  sort.onchange=refresh;
  form.onsubmit=e=>{e.preventDefault();if(!panel.hidden)expand(false)};
- form.onreset=()=>{exact=null;board="Most bought";expand(false);sort.selectedIndex=0;history.replaceState(null,'',location.pathname);setTimeout(refresh)};
+ form.onreset=()=>{exact=null;board="Most bought";expand(false);sort.selectedIndex=0;if(location.search.includes('member='))history.replaceState(null,'',location.pathname+location.hash);setTimeout(refresh)};
  app.querySelectorAll('.ct-pages button').forEach((b,i)=>b.onclick=()=>{page+=i?1:-1;render();find('.ct-ledger').scrollIntoView()});
+ const studio=createStudio({app,data,directory,esc,number,day,money,companies,find,form,refresh,
+   refine(rows,title){
+    filtered=rows;page=0;render();find('#ct-count').textContent=title+' · '+number(rows.length);
+   }});
  refresh();
 }
-fetch('/trades.json').then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(start).catch(()=>{app.innerHTML='<p>The archive could not load. <a href="/congressional-trading">Try again</a> or <a href="/candidates">browse profiles</a>.</p>'});
+fetch('/trades.json?v=studio1').then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(start).catch(()=>{app.innerHTML='<p>The archive could not load. <a href="/congressional-trading">Try again</a> or <a href="/candidates">browse profiles</a>.</p>'});

@@ -141,15 +141,46 @@ def publish(path,old,data):
     path.write_text(json.dumps(dict(checked=today.isoformat(),records=data),sort_keys=True,indent=1)+'\n')
     return True
 
+def additional_senate(rows,old):
+    # Exact, curated aliases only. Do not match on a surname.
+    names={key(m['name']):m['slug'] for m in people if m['office']=='senate' and 'name' in m}
+    names.update({'amitchellmcconnelljr':'mitch-mcconnell','thomashtuberville':'tommy-tuberville',
+        'davidhmccormick':'david-mccormick','rafaelecruz':'ted-cruz','shellymcapito':'shelley-moore-capito',
+        'shelleymcapito':'shelley-moore-capito','christopheracoons':'christopher-a-coons'})
+    result=old.copy()
+    matched=0
+    for row in rows:
+        if row.get('chamber')!='Senate' or row.get('asset_type')!='Stock':continue
+        slug=names.get(key(row['member']))
+        symbol=row.get('ticker') or ''
+        if slug not in aliases or not re.fullmatch('[A-Z][A-Z.-]{0,7}',symbol):continue
+        if not re.fullmatch(r'https://efdsearch\.senate\.gov/search/view/ptr/[a-f0-9-]{36}/',row['source']):continue
+        if re.search(r'ETF|Fund|iShares|Vanguard|First Trust|ActiveBeta|option|note |bond|Avantis|trust series',row['asset'],re.I):continue
+        if symbol in ('GEM','SPYM','TPYP','DALCX','WWSYX','RNWGX','AVUV','JMBS','GIGB','HYBB'):continue
+        band=re.fullmatch(r'\$([0-9,]+) - \$([0-9,]+)',row['amount'])
+        action={'Sale (Full)':'Sale','Sale (Partial)':'Sale','Purchase':'Purchase','Exchange':'Exchange'}.get(row['tx_type'])
+        if not band or not action:continue
+        low,high=[int(x.replace(',','')) for x in band.groups()]
+        date,filed=iso(row['tx_date']),iso(row['filed_date'])
+        if not 0<low<high or not '2025-01-03'<=date<=filed<=today.isoformat():continue
+        result[row['id']]=dict(slug=slug,asset=row['asset'][:150]+' ('+symbol+')',action=action,
+            owner={'Self':'Member','Joint':'Joint','Spouse':'Spouse','Dependent Child':'Dependent child'}.get(row['owner'],'Unknown'),
+            date=date,filed=filed,low=low,high=high,source=row['source'])
+        matched+=1
+    if not matched:raise ValueError('No matched supplemental Senate filings')
+    return result
+
 def main():
     out.mkdir(exist_ok=True)
     failed=[]
-    for chamber in ['house','senate']:
+    for chamber in ['house','senate','senate-extra']:
         path=out/(chamber+'.json')
         old=json.loads(path.read_text())['records'] if path.exists() else {}
         try:
             if chamber=='house':
                 data=house(old)
+            elif chamber=='senate-extra':
+                data=additional_senate(json.loads(download('https://raw.githubusercontent.com/TomasGSarubbi/congress-trades-data/main/data/transactions.json')),old)
             else:
                 data=senate(json.loads(gzip.decompress(download(senate_url))))
                 if set(old)-set(data):

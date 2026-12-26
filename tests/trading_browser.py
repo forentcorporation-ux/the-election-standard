@@ -50,5 +50,52 @@ with sync_playwright() as p:
             assert 'Spouse' in page.locator('.ct-row').first.inner_text()
             page.goto(origin+path+'?member=dwight-evans')
             assert 'Dwight Evans' in page.locator('.ct-row').first.inner_text()
+    page.set_default_timeout(6000)
+    errors=[]
+    page.on('pageerror',lambda error:errors.append(str(error)))
+    page.goto(origin+'/congressional-trading.html')
+    page.wait_for_selector('.ct-row')
+    links=page.locator('.ts-nav a')
+    assert links.count()==12
+    issues=[]
+    for j in range(12):
+        name=links.nth(j).inner_text()
+        links.nth(j).click()
+        if name=='Replay':page.wait_for_selector('.ts-plot')
+        for w in [320,390,768,1024,1100,1440]:
+            page.set_viewport_size(dict(width=w,height=900))
+            if not page.locator('.ct').evaluate('el=>el.scrollWidth<=el.clientWidth+2 && el.getBoundingClientRect().right<=innerWidth+1'):
+                issues.append((name,w))
+            if w in [390,1440]:
+                page.evaluate('window.scrollTo(0,0)')
+                page.wait_for_timeout(440)
+                page.screenshot(path=f'/tmp/trading-{w}-view{j}.png')
+        print(name,'ok',flush=True)
+    def tab(name):
+        page.locator('.ts-nav').get_by_text(name,exact=True).click()
+    tab('Heatmap')
+    page.select_option('[data-setting=period]','90 days')
+    page.locator('.ts-map button').first.click()
+    assert '?stock=' in page.url and page.locator('.ct-ledger').is_visible()
+    page.locator('.ts-star').first.click()
+    tab('Watchlist')
+    page.reload()
+    page.wait_for_selector('.ts-star[aria-pressed=true]')
+    tab('Calendar')
+    page.select_option('[data-setting=clock]','Filing date')
+    page.locator('.ts-cal button:enabled').first.click()
+    assert page.locator('.ct-ledger').is_visible()
+    tab('PACs & stocks')
+    page.select_option('[data-setting=fund]','Both records available')
+    assert page.locator('.ts-funds').count()>0
+    tab('Insights')
+    with page.expect_download() as download:
+        page.locator('[data-export]').first.click()
+    assert download.value.suggested_filename.endswith('.png')
+    tab('Replay')
+    page.select_option('[data-setting=budget]','25000')
+    page.wait_for_selector('.ts-hist')
+    assert not errors,errors
+    assert not issues,issues
     browser.close()
 server.shutdown()

@@ -5,8 +5,8 @@ on:
       timezone: 'America/Los_Angeles'
   workflow_dispatch:
   push:
-    branches: [main, 'review/trading-daily']
-    paths: ['.github/workflows/trading.yml', 'scripts/refresh-trades.py', 'scripts/trading.mjs', 'public/trading.*', 'public/ticker.js', 'tests/trading*.py']
+    branches: [main, 'review/trading-explorer']
+    paths: ['.github/workflows/trading.yml', 'scripts/refresh-trades.py', 'scripts/trading.mjs', 'public/trading.*', 'public/trade-studio.*', 'public/ticker.js', 'tests/trading*.py']
 permissions:
   contents: write
 concurrency:

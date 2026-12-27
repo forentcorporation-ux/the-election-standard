@@ -1,0 +1,36 @@
+name: Homepage review
+on:
+  push:
+    branches: [review/home-edition]
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install -r requirements.txt playwright
+          python scripts/build.py || rc=$?
+          find dist -type f | grep -Ev 'images/|/candidates/|/national-research/' > /tmp/assets.txt
+          cp dist/index.html /tmp/home.html
+          if test -f tests/home_browser.py; then
+            python -m playwright install chromium
+            python tests/home_browser.py
+          fi
+          exit ${rc:-0}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: homepage
+          path: |
+            /tmp/home*.png
+            /tmp/home.html
+            /tmp/home-preview.html
+            /tmp/assets.txt

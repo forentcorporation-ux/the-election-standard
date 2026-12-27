@@ -1,4 +1,4 @@
-import routes from './election-route-index.js?v=cleanup1';
+import routes from './election-route-index.js?v=archive26';
 const families={president:'presidential',house:'house',senate:'senate',governor:'governor'};
 const paths={judiciary:'/judiciary',legislature:'/legislature',overview:'/states',compare:'/compare'};
 export function explorerUrl(target,state,year){

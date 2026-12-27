@@ -15,6 +15,18 @@ with sync_playwright() as p:
     search=json.loads(Path('dist/data/site-search.json').read_text())
     assert any(r[0]=='MN-01' and r[2]=='/house/2026/minnesota?race=1' for r in search)
     assert not any('/midterms' in r[2] for r in search)
+    for width,office in [(1280,'house'),(390,'senate')]:
+        page.set_viewport_size(dict(width=width,height=900))
+        page.goto(origin+'/')
+        page.get_by_role('link',name='Federal',exact=True).first.click()
+        page.wait_for_selector('#election-year option[value="house-2026"]',state='attached')
+        picker=page.locator('#election-year')
+        assert picker.locator('option').all_text_contents()[:3]==['2026 · House','2026 · Senate','2024']
+        picker.select_option(office+'-2026')
+        page.wait_for_url(origin+'/'+office+'/2026')
+        page.wait_for_function("document.querySelector('#election-year')?.value==='2026'")
+        assert picker.locator('option').first.inner_text()=='2026'
+        print('Federal year menu passed',office,width,flush=True)
     for path,expected in [('/results-2026','.y-cards'),('/elections','a[href="/house/2026"]'),('/midterms?office=U.S.+House&district=MN-01','#result'),('/house/2026/florida?race=10','#result'),('/governor/2026/michigan','#result'),('/senate/2026/alabama','#result'),('/house/2026','#result'),('/house/2024','#result')]:
         print('Checking',path,flush=True)
         assert page.goto(origin+path).ok

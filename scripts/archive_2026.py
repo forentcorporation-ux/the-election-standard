@@ -93,11 +93,11 @@ def publish_archive():
     paths = ''.join(f'<a href="{districts[d["id"]][0]}" tabindex="-1"><title>{d["id"]} · {escape(districts[d["id"]][2])}</title><path class="p-{districts[d["id"]][1]}" d="{d["d"]}"/></a>' for d in read('house-map-2026')['districts'])
     chambers = ''.join(f'<li><a href="{escape(r["source"])}">{r["state"]} · {r["office"]}</a> · {escape(r["result"])}</li>' for r in snapshot['races'] if r.get('chamber'))
     old = root/'midterms.html'
-    html = old.read_text()
+    html = old.read_text().replace('class="midterms-page"', 'class="archive-year-page"')
     main = f"""<main class="wrap y26" id="main-content" tabindex="-1">
     <section class="y-hero"><div><a href="/elections">← Election archive</a>
     <h1>2026 election results</h1><p>Explore all 435 House districts on the map, or choose an office below.</p>
-    <small>Reported through {snapshot['retrievedAt'][:10]} · <a href="#sources">Coverage</a></small></div>
+    <small>Reported through {snapshot['retrievedAt'][:10]} · <a href="/results-2026#sources">Coverage</a></small></div>
     <svg viewBox="0 0 992 623" aria-hidden="true">{paths}</svg></section>
     <section class="y-cards" aria-label="Reported winners by office">{''.join(cards)}</section>
     <p>Reported wins in these races only. D · Democratic &nbsp; R · Republican &nbsp; O · Other</p>
@@ -121,3 +121,6 @@ def publish_archive():
         rewritten = re.sub(r'/midterms(?:\.html)?(?=[\x22\x27?#<\x60])','/results-2026',text)
         if text!=rewritten:
             file.write_text(rewritten)
+    # Mirror election routes only. Static pages and assets bypass Pages Functions.
+    routes = ['/elections','/elections/','/presidential/*','/house/*','/senate/*','/governor/*']
+    (root/'_routes.json').write_text(json.dumps(dict(version=1,include=routes,exclude=[])))

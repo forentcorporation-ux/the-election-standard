@@ -8,6 +8,13 @@ with sync_playwright() as p:
     errors=[]
     page.on('pageerror',lambda e: errors.append(str(e)))
     page.set_default_timeout(7000)
+    assert page.goto(origin+'/').ok
+    assert page.locator('a[href*="/midterms"]').count()==0
+    assert page.locator('.ed-score').get_attribute('href')=='/house/2026/minnesota?race=1'
+    assert page.locator('a[href="/results-2026"]').count()>=5
+    search=json.loads(Path('dist/data/site-search.json').read_text())
+    assert any(r[0]=='MN-01' and r[2]=='/house/2026/minnesota?race=1' for r in search)
+    assert not any('/midterms' in r[2] for r in search)
     for path,expected in [('/results-2026','.y-cards'),('/elections','a[href="/house/2026"]'),('/midterms?office=U.S.+House&district=MN-01','#result'),('/house/2026/florida?race=10','#result'),('/governor/2026/michigan','#result'),('/senate/2026/alabama','#result'),('/house/2026','#result'),('/house/2024','#result')]:
         print('Checking',path,flush=True)
         assert page.goto(origin+path).ok

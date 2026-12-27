@@ -6,7 +6,30 @@ const states=[...places,dc].filter(Boolean);
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const motion=$('#ed-motion'),hero=$('.ed-hero'),slides=all('.ed-slide'),buttons=all('[data-slide]');
 let index=0,timer,paused=reduced.matches,over=false,inView=true;
-let kyTimer;
+const interval=5000;
+hero.style.setProperty('--duration',interval+'ms');
+let kyTimer,frame;
+const tally=$('[data-tally]');
+const finalVotes=Number(tally.dataset.tally);
+function countVotes(){
+ cancelAnimationFrame(frame);
+ tally.textContent=finalVotes.toLocaleString('en-US');
+ if(reduced.matches||!slides[index].contains(tally))return;
+ const start=performance.now();
+ function step(t){
+  const elapsed=Math.min(1,Math.max(0,(t-start)/940));
+  tally.textContent=Math.round(finalVotes*(1-(1-elapsed)**3)).toLocaleString('en-US');
+  if(elapsed<1)frame=requestAnimationFrame(step);
+ }
+ step(start);
+}
+// Sweep the national map west to east and fan in each county and stock tile.
+for(const el of all('.ed-art>svg>g>use,.ed-ky path,.ed-heat a')){
+ const i=el.parentElement.children;
+ const position=Array.prototype.indexOf.call(i,el);
+ const delay=el.matches('use')?Math.max(0,el.getBBox().x*.52):el.matches('path')?(position%17)*23:position*48;
+ el.style.setProperty('--delay',Math.round(delay)+'ms');
+}
 function showKY(value){
  all('.ed-ky path').forEach(path=>path.setAttribute('fill',path.dataset[value]));
  all('[data-ky]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.ky===value)));
@@ -24,24 +47,35 @@ function play(){
  motion.textContent=paused?'▶':'Ⅱ';
  motion.setAttribute('aria-label',(paused?'Play':'Pause')+' featured coverage');
  hero.classList.toggle('ed-playing',!stop);
- clearInterval(kyTimer);
- if(!stop&&index===2&&!reduced.matches){
-  kyTimer=setInterval(()=>showKY($('[data-ky="early"]').getAttribute('aria-pressed')==='true'?'late':'early'),3000);
+ if(!stop){
+  // Keep the visible progress meter aligned with a restarted interval.
+  for(const effect of buttons[index].getAnimations({subtree:true})){
+   if(effect.animationName==='ed-clock')effect.currentTime=0;
+  }
  }
- if(!stop)timer=setTimeout(()=>show((index+1)%slides.length),11000);
+ clearInterval(kyTimer);
+ if(!stop&&slides[index].querySelector(".ed-ky")&&!reduced.matches){
+  kyTimer=setInterval(()=>showKY($('[data-ky="early"]').getAttribute('aria-pressed')==='true'?'late':'early'),2350);
+ }
+ if(!stop)timer=setTimeout(()=>show((index+1)%slides.length),interval);
 }
 function show(i){
  index=i;
- if(i===2&&!paused)showKY('early');
+ countVotes();
+ if(slides[i].querySelector(".ed-ky")&&!paused&&!reduced.matches)showKY('early');
  slides.forEach((slide,j)=>{slide.hidden=j!==i;buttons[j].setAttribute('aria-pressed',String(i===j))});
  play();
 }
 buttons.forEach((btn,i)=>btn.onclick=()=>{paused=true;show(i)});
 motion.onclick=()=>{paused=!paused;over=false;play()};
-hero.onmouseenter=()=>{over=true;play()};hero.onmouseleave=()=>{over=false;play()};
+// A stationary pointer over blank hero space should not stop autoplay.
+for(const link of all('.ed-slide a,.ed-slide button')){
+ link.onpointerenter=e=>{if(e.pointerType==='mouse'){over=true;play()}};
+ link.onpointerleave=()=>{over=false;play()};
+}
 hero.onfocusin=play;hero.onfocusout=()=>queueMicrotask(play);
 document.addEventListener('visibilitychange',play);
-reduced.onchange=()=>{paused=reduced.matches;play()};
+reduced.onchange=()=>{paused=reduced.matches;countVotes();play()};
 new IntersectionObserver(([entry])=>{inView=entry.isIntersecting;play()}).observe(hero);
 play();
 const dateFmt=new Intl.DateTimeFormat('en-US',{month:'short',day:'numeric',timeZone:'UTC'});

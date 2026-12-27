@@ -38,14 +38,25 @@ with sync_playwright() as p:
     page.on('pageerror',lambda err:errors.append(str(err)))
     page.goto(origin)
     page.wait_for_selector('.ed-person',timeout=5000)
+    assert page.locator('[data-slide]').count()==5
+    page.mouse.move(1,1)
+    page.locator('.ed-score').wait_for(state='visible',timeout=6200)
+    page.wait_for_function("document.querySelector('[data-tally]').textContent==='317'",timeout=1800)
+    assert 'district=MN-01' in page.locator('.ed-score').get_attribute('href')
+    page.locator('.ed-heat').wait_for(state='visible',timeout=5400)
+    for n in (3,4,0):
+        page.locator(f'[data-slide="{n}"][aria-pressed="true"]').wait_for(timeout=5800)
+    page.locator('#ed-motion').click()
+    page.wait_for_timeout(5150)
+    assert page.locator('[data-slide="0"]').get_attribute('aria-pressed')=='true'
     page.emulate_media(reduced_motion='reduce')
     for w in (1440,1024,768,390,320):
         page.set_viewport_size(dict(width=w,height=960))
         heights=[]
-        for i in range(4):
+        for i in range(5):
             page.locator('[data-slide]').nth(i).click()
             heights.append(page.locator('.ed-hero').bounding_box()['height'])
-            if i==2:
+            if i==3:
                 page.locator('[data-ky=early]').click()
                 assert page.locator('[data-ky=early]').get_attribute('aria-pressed')=='true'
                 page.locator('[data-ky=late]').click()
@@ -78,7 +89,7 @@ with sync_playwright() as p:
     page.route('https://**/*',lambda r:r.abort())
     page.goto('file:///tmp/home-preview.html')
     page.wait_for_selector('.ed-person',timeout=5000)
-    page.locator('[data-slide]').nth(1).click()
+    page.locator('[data-slide]').nth(2).click()
     assert page.locator('.ed-heat').is_visible()
     assert not errors,errors
     print('home test passed')

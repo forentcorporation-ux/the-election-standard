@@ -45,9 +45,9 @@ const use=(k,fill)=>`<use href="#ed-state-${k}" fill="${fill}"/>`;
 const outlines=Object.keys(states).map(k=>use(k,ids.includes(k)?'url(#ed-gold)':'url(#ed-sea)')).join('');
 const pins=[['MN',531,141,419,97,'Minnesota','Senate + House'],['KY',686,326,783,274,'Kentucky','Governor'],['MS',611,433,749,458,'Mississippi','Governor'],['LA',568,484,422,551,'Louisiana','Governor']];
 const national=art(mapBox,`<defs><linearGradient id="ed-gold" x2="0.6" y2="1"><stop stop-color="#ffe6a2"/><stop offset="1" stop-color="#ec994d"/></linearGradient><linearGradient id="ed-sea" x2="0.25" y2="1"><stop stop-color="#385684"/><stop offset="1" stop-color="#1e3358"/></linearGradient></defs>
-<g stroke="#7a98c2" stroke-width="1.45">${outlines}</g>`+pins.map(([key,x,y,X,Y,name,office])=>{
+<g stroke="#7a98c2" stroke-width="1.45">${outlines}</g>`+pins.map(([key,x,y,X,Y,name,office],i)=>{
  const left=X<x;
- return `<a href="#race-${key}" aria-label="${name} elections"><path d="M${x} ${y} L${X} ${Y}h${left?-24:24}" fill="none" stroke="#f6d898" stroke-width="2"/><circle cx="${x}" cy="${y}" r="15" fill="#f9dd80" opacity=".45"/><circle cx="${x}" cy="${y}" r="7" stroke="white" stroke-width="3" fill="#172749"/><g transform="translate(${left?X-187:X},${Y-39})"><rect width="187" height="78" rx="10" fill="#0d182d" stroke="#8e96a6"/><text x="93" y="33" text-anchor="middle" font-size="26" fill="white" font-weight="650">${name}</text><text x="93" y="61" fill="#ffdc95" text-anchor="middle" font-size="21">${office}</text></g></a>`
+ return `<a href="#race-${key}" style="--delay:${240+i*135}ms" aria-label="${name} elections"><path pathLength="1" d="M${x} ${y} L${X} ${Y}h${left?-24:24}" fill="none" stroke="#f6d898" stroke-width="2"/><circle cx="${x}" cy="${y}" r="15" fill="#f9dd80" opacity=".45"/><circle cx="${x}" cy="${y}" r="7" stroke="white" stroke-width="3" fill="#172749"/><g transform="translate(${left?X-187:X},${Y-39})"><rect width="187" height="78" rx="10" fill="#0d182d" stroke="#8e96a6"/><text x="93" y="33" text-anchor="middle" font-size="26" fill="white" font-weight="650">${name}</text><text x="93" y="61" fill="#ffdc95" text-anchor="middle" font-size="21">${office}</text></g></a>`
 }).join('')).replace('aria-hidden="true"','aria-label="States with featured elections"');
 const counts={};
 for(const [,,,symbol,action] of rows){
@@ -61,16 +61,37 @@ const prev=data('2004-21').rows, now=data('2024-21');
 const original=new Map(prev.map(([id,,...v])=>[id,margin(v)]));
 const shade=v=>v>0?'#62acff':'#ff7882';
 const county=art('0 10 760 414',now.rows.map(([id,,...v])=>`<path d="${now.paths[id]}" stroke="#0e1a2c" stroke-width=".9" fill="${shade(margin(v))}" data-early="${shade(original.get(id))}" data-late="${shade(margin(v))}"/>`).join(''));
+const returns=house.filter(r=>r.returns?.total&&r.returns.candidates.length>1).map(({returns:t,district})=>{
+ const v=t.candidates.map(c=>c[1]).sort((a,b)=>b-a);return [district,100*(v[0]-v[1])/t.total];
+}).sort((a,b)=>a[1]-b[1]);
+const [close,gap]=returns[0];
+// Feature a close finish from the same snapshot as the results dashboard.
+const finish=house.find(r=>r.district===close);
+const leaders=[...finish.returns.candidates].sort((a,b)=>b[1]-a[1]).slice(0,2);
+const marginVotes=leaders[0][1]-leaders[1][1];
+const resultURL='/midterms?office=U.S.+House&amp;state='+finish.state+'&amp;district='+close;
+const score=`<a class="ed-score" href="${resultURL}">
+ <span class="ed-score-head"><span>U.S. House · ${esc(close)}</span><span>2026 ↗</span></span>
+ ${leaders.map(([name,n])=>{
+  const party=finish.returns.parties?.[name];
+  const color=({dem:'#74b9ff',rep:'#ff8494'})[party]||'#d7e2ee';
+  return `<span class="ed-runner" style="--c:${color}"><span>${esc(name)}${party==='dem'?' (D)':party==='rep'?' (R)':''}</span><b>${n.toLocaleString('en-US')}</b></span>`
+ }).join('')}
+ <span class="ed-split" aria-hidden="true">${leaders.map(([name,n])=>`<i style="width:${100*n/finish.returns.total}%;background:${({dem:'#74b9ff',rep:'#ff8494'})[finish.returns.parties?.[name]]||'#d7e2ee'}"></i>`).join('')}</span>
+ <span class="ed-gap">${gap.toFixed(2)} percentage points apart</span>
+ <small>Reported totals · ${esc(finish.returns.date||retrievedAt.slice(0,10))}</small>
+</a>`;
 const slides=[
  ['2027 election outlook','Four states.<br><em>Five races.</em>','Three governor’s offices and two seats in Congress. Track the 2027 elections in Kentucky, Mississippi, Louisiana and Minnesota.','#races','See the races',national],
+ ['2026 election results',`Just <em><span data-tally="${marginVotes}">${marginVotes.toLocaleString('en-US')}</span><br>votes.</em>`,`That’s all that separated the top two candidates in ${esc(close)}. How close was the race in your district?`,'/midterms?office=U.S.+House','Explore results',score],
  ['Congressional trading','Inside the<br><em>trade ledger.</em>',`Explore ${rows.length.toLocaleString('en-US')} disclosures. See which stocks members of Congress and their households reported buying and selling.`,'/congressional-trading','Explore trades',heat],
  ['County shifts · Kentucky','From blue<br><em>to red.</em>','Elliott County went from a 40-point Democratic lead in 2004 to a 62-point Republican lead in 2024. See how other counties moved.','/insights/political-shifts/','Explore the shifts',`<div class="ed-ky">${county}<small>Presidential winners · Blue Democratic / Red Republican</small><button type="button" data-ky="early" aria-pressed="false">2004</button><button type="button" data-ky="late" aria-pressed="true">2024</button></div>`],
  ['From the newsroom',headline[2],lead.match(/<p[^>]*>(.*?)<\/p>/)?.[1]||'',headline[1],'Read the story',lead.match(/<img [^>]+>/)[0].replace('loading="lazy"','loading="lazy" class="ed-cover"')]
 ];
 const hero=`<section class="ed-hero" aria-label="Featured coverage" aria-roledescription="carousel">
 <h1 class="ed-sr">U.S. election results, upcoming races and political analysis</h1>
-${slides.map(([k,t,d,url,button,visual],i)=>`<div class="ed-slide" ${i?'hidden':''}><div class="ed-copy">${label(k)}<h2>${t}</h2><p>${d}</p><div><a class="ed-primary" href="${url}">${button} <span>→</span></a> <a class="ed-results" href="/midterms">2026 results ↗</a></div></div><div class="ed-art">${visual}</div></div>`).join('')}
-<div class="ed-rail"><button type="button" id="ed-motion" aria-label="Pause featured coverage">Ⅱ</button>${['Election watch','Stock trades','County shifts','Newsroom'].map((s,i)=>`<button type="button" data-slide="${i}" aria-pressed="${!i}"><small>0${i+1}</small>${s}</button>`).join('')}</div></section>`;
+${slides.map(([k,t,d,url,button,visual],i)=>`<div class="ed-slide" ${i?'hidden':''}><div class="ed-copy">${label(k)}<h2>${t}</h2><p>${d}</p><div><a class="ed-primary" href="${url}">${button} <span>→</span></a> ${visual===score?'<a class="ed-results" href="/presidential/2024">Presidential maps ↗</a>':'<a class="ed-results" href="/midterms">2026 results ↗</a>'}</div></div><div class="ed-art">${visual}</div></div>`).join('')}
+<div class="ed-rail"><button type="button" id="ed-motion" aria-label="Pause featured coverage">Ⅱ</button>${['Election watch','Results','Stock trades','County shifts','Newsroom'].map((s,i)=>`<button type="button" data-slide="${i}" aria-label="${s}" aria-pressed="${!i}"><small>0${i+1}</small><span class="ed-wide">${s}</span><span class="ed-short">${['Races','Results','Trades','Shifts','News'][i]}</span></button>`).join('')}</div></section>`;
 const blue='#69acff',red='#ff808c',other='#bdc7dc';
 function seats(chamber,size){
  const people=members.map(([,m])=>m).filter(m=>m.chamber===chamber);
@@ -119,10 +140,6 @@ function raceCard([code,office,key,race,winner,party,dates]){
 const racesBlock=`<section id="races" class="ed-block">${heading('2027 calendar · Federal and governor','Upcoming elections','/presidential/2024','Election archive')}
 <div class="ed-races">${calendar.map(raceCard).join('')}</div><p class="ed-note">* Runoff only if required. Photos show previous winners. Select race details for dates and sources. Calendar checked Dec 26, 2026.</p></section>`;
 const report=`<section class="ed-block ed-news">${heading('The newsroom','Original reporting &amp; analysis','/news','All stories')}<div class="ed-stories">${stories.join('')}</div></section>`;
-const returns=house.filter(r=>r.returns?.total&&r.returns.candidates.length>1).map(({returns:t,district})=>{
- const v=t.candidates.map(c=>c[1]).sort((a,b)=>b-a);return [district,100*(v[0]-v[1])/t.total];
-}).sort((a,b)=>a[1]-b[1]);
-const [close,gap]=returns[0];
 const finance=data('candidate-research/compare').filter(m=>(/^(2026|2025-.* to 2026-)/.test(m.period))&&/^\$[\d,.]+$/.test(m.receipts));
 const amount=m=>Number(m.receipts.replace(/[$,]/g,''));
 const leader=finance.sort((a,b)=>amount(b)-amount(a))[0];

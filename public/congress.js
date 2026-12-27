@@ -7,7 +7,7 @@ import {syncElectionUrl,getYearPicker} from './election-routing.js?v=cleanup1';
 import {createEqualSeats} from './equal-seats.js?v=compact220261129';
 import {candidateKey,candidateColor,shadeCandidate,countyCandidates} from './candidate-colors.js?v=countyhistory-20261209';
 import {resultHeading,attachMapResults,voteRows,voteShare} from './election-results.js?v=candidate-profiles1';
-import {createElectionMap,loadCities,marginFill} from './map-view.js?v=20261122';
+import {createElectionMap,loadCities,marginFill} from './map-view.js?v=district26';
 import {syncExplorerLink} from './explorer-nav.js?v=cleanup1';
 
 export async function mountCongress(root,office,{url,signal}) {
@@ -171,7 +171,7 @@ export async function mountCongress(root,office,{url,signal}) {
     if (!state || (house && !race)) {
       const all = countedRaces(state ? items : Object.values(races).flat());
       const label = state ? stateName(state) : 'United States';
-      result.innerHTML = `<div class="eyebrow">${esc(label)} · ${year}</div><h2 class="result-headline">${all.length} ${house ? 'district seats' : 'decided Senate contests'}</h2>${counts(partyTotals(all))}${!house&&Object.values(races).flat().some(r=>r.outcome==='disputed')?'<p>Disputed elections are excluded from decided-win totals. Select their state for the stored tally and historical context.</p>':''}<p>${state ? (countyView() ? 'Select a county to see votes across regular House districts, or choose a district above to narrow the results.' : 'Select a district to see its candidates and votes.') : house ? (seatView==='equal' ? 'Each tile represents one district seat. Select a tile for candidates and votes, or choose a state to zoom in.' : 'Select a state to explore its districts. State colors show the party that won the most seats.') : 'Select a state to see its Senate candidates. Gray states have no decided contest in this view.'}</p>`;
+      result.innerHTML = `<div class="eyebrow">${esc(label)} · ${year}</div><h2 class="result-headline">${all.length} ${house ? 'district seats' : 'decided Senate contests'}</h2>${counts(partyTotals(all))}${!house&&Object.values(races).flat().some(r=>r.outcome==='disputed')?'<p>Disputed elections are excluded from decided-win totals. Select their state for the stored tally and historical context.</p>':''}<p>${state ? (countyView() ? 'Select a county to see votes across regular House districts, or choose a district above to narrow the results.' : 'Select a district to see its candidates and votes.') : house ? (seatView==='equal' ? 'Each tile represents one district seat. Select a tile for candidates and votes, or choose a state to zoom in.' : year===2026 ? 'Select a state, then a district to see its candidates and votes.' : 'Select a state to explore its districts. State colors show the party that won the most seats.') : 'Select a state to see its Senate candidates. Gray states have no decided contest in this view.'}</p>`;
       return;
     }
     if (!race) {
@@ -192,7 +192,16 @@ export async function mountCongress(root,office,{url,signal}) {
     const attrs = interactive ? `role="button" tabindex="${state ? -1 : 0}" data-id="${id}" data-name="${esc(name)}" aria-label="${esc(name+' · '+hint)}"` : '';
     return `<path class="geo" ${attrs} ${total == null ? '' : `data-votes="${total}"`} fill-rule="evenodd" fill="${fill || marginFill(partyColor(party),gap)}" d="${d}"/>`;
   }
-  let cities;
+  let cities, districtAtlas;
+  // This vintage supplies all seats in one projected SVG. At-large districts
+  // have provider suffix 01 and archive id 0.
+  function nationalDistricts() {
+    return Object.entries(races).map(([code,seats])=>{
+      const paths = seats.map(seat=>svgPath(seat.id,raceName(seat),districtAtlas[code][seat.id],
+        winner(seat)[1],margin(seat)||0,'',false)).join('');
+      return `<g data-id="${code}" data-name="${esc(stateName(code))}" role="button" tabindex="0" aria-label="${esc(stateName(code))} · ${seats.length} House ${seats.length===1?'district':'districts'}">${paths}</g>`;
+    }).join('');
+  }
   function renderMap() {
     const items = currentRaces();
     if(house){
@@ -212,7 +221,12 @@ export async function mountCongress(root,office,{url,signal}) {
     if (tileMode) {
       tiles.innerHTML = items.filter(r => !r.special).map(r => `<button type="button" data-tile="${r.id}" aria-label="${esc(raceName(r)+' · '+winner(r)[0])}" aria-pressed="${r.id===raceId}" style="background:${marginFill(partyColor(winner(r)[1]),margin(r) || 0)}">${r.district==='0' ? 'AL' : r.district}</button>`).join('');
     }
-    const national = () => Object.entries(states).map(([id,[,name,path]]) => {
+    if (districtAtlas) {
+      el('map-tag').textContent = 'DISTRICT MAP';
+      el('map-scale').textContent = 'Lighter = closer · Darker = wider margin';
+      if (!state) el('map-title').textContent = 'U.S. House results by district';
+    }
+    const national = () => districtAtlas ? nationalDistricts() : Object.entries(states).map(([id,[,name,path]]) => {
       const items = races[id] || [];
       if (house) {
         const {totals,party,margin} = delegation(items);
@@ -239,7 +253,7 @@ export async function mountCongress(root,office,{url,signal}) {
     if (legendRace) legend.innerHTML=legendRace.candidates.map(([name,party])=>`<span><i style="background:${candidateColor(legendRace,name,party)}"></i>${esc(name)}</span>`).join('');
     el('party-legend').hidden=Boolean(legendRace);
     electionMap.render({cycle:year,states,labels,next:state,cities,format:countyView() ? 'county' : 'house',
-      local:shapes.join(''),national,selected:countyView() ? county : raceId});
+      atlasView:districtAtlas ? [-24,-6,1040,635] : null,local:shapes.join(''),national,selected:countyView() ? county : raceId});
   }
   function focusLocal() {
     const selected = statewideOnly() ? raceId : countyView() ? county : raceId;
@@ -340,12 +354,27 @@ export async function mountCongress(root,office,{url,signal}) {
     yearPicker.value = year;
     statePicker.value = state;
     try {
-      const geography = state && (!countyView() ? index.mapYears.includes(year) ? 'congress/house-map-'+year+'-'+state : null : 'governor/geo-'+state);
+      const useAtlas = house && year===2026 && !countyView();
+      const geography = useAtlas ? 'house-map-2026' : state && (!countyView() ? index.mapYears.includes(year) ? 'congress/house-map-'+year+'-'+state : null : 'governor/geo-'+state);
       const [loaded,shapes,countyTotals] = await Promise.all([data('congress/'+office+'-'+year),geography ? data(geography) : null,house && state ? data('congress/house-counties-'+year) : null]);
       if (token!==version) return;
       races = loaded;
 
-      geo = house && !countyView() && state==='02' ? {'0':states['02'][2]} : shapes;
+      districtAtlas = null;
+      if (useAtlas) {
+        const paths = new Map(shapes.districts.map(d=>[d.id,d.d]));
+        districtAtlas = {};
+        for (const [code,seats] of Object.entries(races)) {
+          districtAtlas[code] = {};
+          for (const seat of seats) {
+            const key = states[code][0]+'-'+(seat.district==='0'?'01':seat.district.padStart(2,'0'));
+            districtAtlas[code][seat.id] = paths.get(key);
+          }
+        }
+        geo = districtAtlas[state];
+      } else {
+        geo = house && !countyView() && state==='02' ? {'0':states['02'][2]} : shapes;
+      }
       stateCounties = countyTotals;
       if (!selectedRace()) raceId = house ? '' : primaryRace(currentRaces())?.id || '';
       if (!countyView() || !localVotes()[county]) county = '';

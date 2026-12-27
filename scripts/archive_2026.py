@@ -120,7 +120,7 @@ def publish_archive():
         text = file.read_text()
         rewritten = re.sub(r'/midterms(?:\.html)?(?=[\x22\x27?#<\x60])','/results-2026',text)
         if file.suffix=='.html':
-            rewritten = re.sub(r'federal-explorer\.js(?:\?v=[\w-]+)?','federal-explorer.js?v=archive26',rewritten)
+            rewritten = re.sub(r'federal-explorer\.js(?:\?v=[\w-]+)?','federal-explorer.js?v=district26',rewritten)
         if text!=rewritten:
             file.write_text(rewritten)
     # Mirror election routes only. Static pages and assets bypass Pages Functions.

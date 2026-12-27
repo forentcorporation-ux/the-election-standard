@@ -15,6 +15,8 @@ shutil.rmtree('dist');shutil.copytree('public','dist')
 # Keep superseded photographs out of public builds until reuse rights are documented.
 for filename in ('texas-2026-election-cover.webp','images.jpg','van-hollen-schumer-senate-leadership.jpg'):
     (Path('dist/uploads')/filename).unlink(missing_ok=True)
+from archive_2026 import build_archive, publish_archive
+build_archive()
 subprocess.run(['node',str(root/'scripts'/'normalize-election-data.mjs')],check=True)
 # This is a generated cache; Markdown is the source of truth.
 from article_content import load_articles
@@ -31,6 +33,7 @@ subprocess.run(['node',str(root/'scripts'/'prepare-research.mjs')],env=env,check
 add_research_pages(Path('dist'), origin)
 subprocess.run(['node',str(root/'scripts'/'prepare-candidate-profiles.mjs')],env=env,check=True)
 subprocess.run(['node',str(root/'scripts'/'prepare-home.mjs')],env=env,check=True)
+publish_archive()
 # Install the same consent-aware analytics loader on generated and static pages.
 for page in Path('dist').rglob('*.html'):
     html=page.read_text(encoding='utf-8')

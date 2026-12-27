@@ -35,7 +35,7 @@ for(const office of ['presidential','senate','house','governor']){
     const race=group.find(r=>r.round==='Runoff')||group.find(r=>r.round!=='First round')||group[0];
     const finalRace=race.rankedChoice||race;
     const rows=finalRace.candidates.map(([name,p,label,votes])=>({name,party:party(p),label,votes}));
-    const final=race.round!=='First round'&&race.outcome!=='disputed';
+    const final=!race.reportedAt&&race.round!=='First round'&&race.outcome!=='disputed';
     const total=finalRace.total;
     const validVotes=final&&!race.ballotAccounting?.ambiguous&&total>0&&rows.every(r=>Number.isSafeInteger(r.votes)&&r.votes>=0)&&sum(rows.map(r=>r.votes))===total;
     const district=String(race.district??'0');

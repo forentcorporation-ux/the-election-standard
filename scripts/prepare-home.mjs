@@ -69,7 +69,7 @@ const [close,gap]=returns[0];
 const finish=house.find(r=>r.district===close);
 const leaders=[...finish.returns.candidates].sort((a,b)=>b[1]-a[1]).slice(0,2);
 const marginVotes=leaders[0][1]-leaders[1][1];
-const resultURL='/midterms?office=U.S.+House&amp;state='+finish.state+'&amp;district='+close;
+const resultURL='/house/2026/'+slug(Object.values(states).find(s=>s[0]===finish.state)[1])+'?race='+Number(close.slice(-2));
 const score=`<a class="ed-score" href="${resultURL}">
  <span class="ed-score-head"><span>U.S. House · ${esc(close)}</span><span>2026 ↗</span></span>
  ${leaders.map(([name,n])=>{
@@ -83,14 +83,14 @@ const score=`<a class="ed-score" href="${resultURL}">
 </a>`;
 const slides=[
  ['2027 election outlook','Four states.<br><em>Five races.</em>','Three governor’s offices and two seats in Congress. Track the 2027 elections in Kentucky, Mississippi, Louisiana and Minnesota.','#races','See the races',national],
- ['2026 election results',`Just <em><span data-tally="${marginVotes}">${marginVotes.toLocaleString('en-US')}</span><br>votes.</em>`,`That’s all that separated the top two candidates in ${esc(close)}. How close was the race in your district?`,'/midterms?office=U.S.+House','Explore results',score],
+ ['2026 election results',`Just <em><span data-tally="${marginVotes}">${marginVotes.toLocaleString('en-US')}</span><br>votes.</em>`,`That was the reported gap in ${esc(close)} on ${retrievedAt.slice(0,10)}. How close was the race in your district?`,'/results-2026','Explore results',score],
  ['Congressional trading','Inside the<br><em>trade ledger.</em>',`Explore ${rows.length.toLocaleString('en-US')} disclosures. See which stocks members of Congress and their households reported buying and selling.`,'/congressional-trading','Explore trades',heat],
  ['County shifts · Kentucky','From blue<br><em>to red.</em>','Elliott County went from a 40-point Democratic lead in 2004 to a 62-point Republican lead in 2024. See how other counties moved.','/insights/political-shifts/','Explore the shifts',`<div class="ed-ky">${county}<small>Presidential winners · Blue Democratic / Red Republican</small><button type="button" data-ky="early" aria-pressed="false">2004</button><button type="button" data-ky="late" aria-pressed="true">2024</button></div>`],
  ['From the newsroom',headline[2],lead.match(/<p[^>]*>(.*?)<\/p>/)?.[1]||'',headline[1],'Read the story',lead.match(/<img [^>]+>/)[0].replace('loading="lazy"','loading="lazy" class="ed-cover"')]
 ];
 const hero=`<section class="ed-hero" aria-label="Featured coverage" aria-roledescription="carousel">
 <h1 class="ed-sr">U.S. election results, upcoming races and political analysis</h1>
-${slides.map(([k,t,d,url,button,visual],i)=>`<div class="ed-slide" ${i?'hidden':''}><div class="ed-copy">${label(k)}<h2>${t}</h2><p>${d}</p><div><a class="ed-primary" href="${url}">${button} <span>→</span></a> ${visual===score?'<a class="ed-results" href="/presidential/2024">Presidential maps ↗</a>':'<a class="ed-results" href="/midterms">2026 results ↗</a>'}</div></div><div class="ed-art">${visual}</div></div>`).join('')}
+${slides.map(([k,t,d,url,button,visual],i)=>`<div class="ed-slide" ${i?'hidden':''}><div class="ed-copy">${label(k)}<h2>${t}</h2><p>${d}</p><div><a class="ed-primary" href="${url}">${button} <span>→</span></a> ${visual===score?'<a class="ed-results" href="/presidential/2024">Presidential maps ↗</a>':'<a class="ed-results" href="/results-2026">2026 results ↗</a>'}</div></div><div class="ed-art">${visual}</div></div>`).join('')}
 <div class="ed-rail"><button type="button" id="ed-motion" aria-label="Pause featured coverage">Ⅱ</button>${['Election watch','Results','Stock trades','County shifts','Newsroom'].map((s,i)=>`<button type="button" data-slide="${i}" aria-label="${s}" aria-pressed="${!i}"><small>0${i+1}</small><span class="ed-wide">${s}</span><span class="ed-short">${['Races','Results','Trades','Shifts','News'][i]}</span></button>`).join('')}</div></section>`;
 const blue='#69acff',red='#ff808c',other='#bdc7dc';
 function seats(chamber,size){
@@ -114,7 +114,7 @@ const bars=art('0 0 200 105',[[ld,blue],[lr,red],[chamberParties.length-ld-lr,ot
 const court=art('0 0 200 105','<path d="M6 34L100 4 194 34Z M10 40H190 M14 90H186 M4 99H196" fill="#354665" stroke="#bfcfe7" stroke-width="4"/>'+Array.from({length:9},(_,i)=>`<path d="M${20+20*i} 47v37" stroke="#d6e1f5" stroke-width="10"/>`).join('')+'<circle cx="100" cy="22" r="6" fill="#ffdb98"/>');
 const nDate=JSON.parse(read('content/national-profiles.json','utf8')).asOf;
 const gDate=Object.values(governors).map(g=>g.verifiedDate).sort().at(-1);
-const power=`<section class="ed-block">${heading('Government at a glance','Balance of power','/midterms','2026 results')}
+const power=`<section class="ed-block">${heading('Government at a glance','Balance of power','/results-2026','2026 results')}
 <div class="ed-power">${[
  ['U.S. Senate','/candidates',nDate,...seats('Senate',100)],
  ['U.S. House','/candidates',nDate,...seats('House',435)],
@@ -130,14 +130,14 @@ function raceCard([code,office,key,race,winner,party,dates]){
  const gap=(100*(votes[0]-votes[1])/race.total).toFixed(1);
  const profile=members.find(([,m])=>m.name===winner)?.[1];
  const photo=office==='Governor'?governors[abbr].image.replace('./','/'):profile?.photo?'/images/candidates/'+profile.photo+'.webp':'';
- const path=key==='MN03'?'/midterms?office=U.S.+House&amp;state=MN':key==='MN'?'/senate/2024/minnesota':'/governor/2023/'+slug(name);
+ const path=key==='MN03'?'/house/2026/minnesota?race=3':key==='MN'?'/senate/2024/minnesota':'/governor/2023/'+slug(name);
  return `<article class="ed-race" id="race-${key}" data-state="${abbr}" style="--party:${party==='D'?blue:red}">
  <div class="ed-flag">${art('0 0 120 74',`<path d="${d}" fill="currentColor"/>`)}<small><img width="24" src="data:image/png;base64,${flags[abbr]}" alt="">${office}</small><h3>${name}</h3></div>
  <div class="ed-date" data-pending="${dates.length===0}">${dates.length?'2027 calendar':'Date pending'}</div>
  <div class="ed-winner">${photo?`<img src="${esc(photo)}" width="36" height="36" loading="lazy" alt="">`:''}<div><small>${prior} winner · ${party} +${gap} pts</small>${winner}</div></div>
  <details><summary>Race details</summary><div>${dates.map(s=>`<p><time datetime="${year}-${s.slice(0,5)}">${s.slice(0,5).replace('-','/')}</time> ${s.slice(6)}</p>`).join('')||'<p>Special election expected in 2027. The date has yet to be confirmed.</p>'}${office==='Governor'?'<a href="https://www.cookpolitical.com/analysis/governors/three-2027-governors-races-start-lean-republican">Cook Political Report · Lean Republican (Dec 2026) ↗</a>':''}<a href="${path}">Prior results ↗</a><a href="${urls[key]}">${dates.length?'Election calendar':'Vacancy coverage'} ↗</a></div></details></article>`
 }
-const racesBlock=`<section id="races" class="ed-block">${heading('2027 calendar · Federal and governor','Upcoming elections','/presidential/2024','Election archive')}
+const racesBlock=`<section id="races" class="ed-block">${heading('2027 calendar · Federal and governor','Upcoming elections','/elections','Election archive')}
 <div class="ed-races">${calendar.map(raceCard).join('')}</div><p class="ed-note">* Runoff only if required. Photos show previous winners. Select race details for dates and sources. Calendar checked Dec 26, 2026.</p></section>`;
 const report=`<section class="ed-block ed-news">${heading('The newsroom','Original reporting &amp; analysis','/news','All stories')}<div class="ed-stories">${stories.join('')}</div></section>`;
 const finance=data('candidate-research/compare').filter(m=>(/^(2026|2025-.* to 2026-)/.test(m.period))&&/^\$[\d,.]+$/.test(m.receipts));
@@ -175,7 +175,7 @@ function spark(i){
 }
 const pulse=`<section class="ed-block">${heading('Six findings from the archive','America’s political pulse','/insights/','Election Insights')}<div class="ed-pulse">${[
  ['Biggest state shift',shiftList[0][0],shiftList[0][1].toFixed(1)+' points · presidential margin, 2004–24','/insights/state-realignments/'],
- ['Closest House margin',close,gap.toFixed(2)+' points · '+returns.length+' races with returns, '+retrievedAt.slice(0,10),'/midterms?office=U.S.+House'],
+ ['Closest House margin',close,gap.toFixed(2)+' points · '+returns.length+' races with returns, '+retrievedAt.slice(0,10),resultURL],
  ['Most disclosed ticker',top[0].symbol,top[0].n+' entries through '+rows.map(r=>r[0]).sort().at(-1),'/congressional-trading?stock='+encodeURIComponent(top[0].symbol)],
  leader?['Top reported receipts',leader.name,'$'+(amount(leader)/1e6).toFixed(1)+'M · '+leader.period,'/candidates/'+leader.slug]:['Campaign finance','Compare receipts','View reporting periods and totals','/candidates/compare'],
  ['Counties & areas changing sides',flips.toLocaleString('en-US'),matched.toLocaleString('en-US')+' matched areas · President, 2020–24','/compare'],

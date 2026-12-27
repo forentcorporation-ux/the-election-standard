@@ -31,7 +31,7 @@ for title, href, aliases in [
     ('Governor elections','./governor.html','governor state'),
     ('State Legislature','./legislature.html','state house assembly senate'),
     ('State Explorer','./states.html','state overview profiles'),
-    ('2026 Results','./midterms.html','2026 midterm live results'),
+    ('2026 Results','./midterms.html','2026 midterm election archive'),
     ('Compare presidential elections','./compare.html','compare swing map 2020 2024'),
 ]:
     add(title,'Page',href,aliases)
@@ -68,14 +68,16 @@ for code,(abbr,name,_) in states.items():
     add(name+' presidential swing','2020 → 2024 comparison',url('./compare.html',state=code),abbr+' compare')
 
 by_abbr = {value[0]:value[1] for value in states.values()}
-for race in read('ap-midterms-2026')['races']:
+races = read('ap-midterms-2026')['races']
+for race in races:
     if race.get('chamber'):
         continue
     abbr, office = race['state'], race['office']
-    target = url('./midterms.html',state=abbr,office=office)
     district = race.get('district')
+    target = '/'+office.split()[-1].lower()+'/2026/'+by_abbr[abbr].lower().replace(' ','-')
     if district:
-        target += '#race-'+district
+        contests = sum(r['state']==abbr and r['office']==office for r in races)
+        target += '?race='+str(int(district[-2:]) if contests>1 else 0)
     title = district or '2026 '+by_abbr[abbr]+' '+office
     detail = by_abbr[abbr]+' · '+office+' · 2026'
     add(title,detail,target,abbr+' '+race['result'])

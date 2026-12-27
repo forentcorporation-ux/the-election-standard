@@ -93,7 +93,7 @@ export default {async fetch(request,env){
  if(url.pathname==='/elections/')return Response.redirect(new URL('/elections'+url.search,url),301);
  if(!office){
   const template=await (await asset(env,'/president')).text();
-  const content='<section id="election-route-content" class="route-results"><p>Browse archived election returns by office, year, state, and available county or local reporting area. County coverage varies by election.</p>'+Object.entries(index.offices).map(([o,m])=>`<h2>${titles[o]} election results</h2>${links([...m.years].reverse().map(y=>[`/${o}/${y}`,`${y} ${titles[o]} results`]))}`).join('')+'</section>';
+  const content='<section id="election-route-content" class="route-results"><p><a href="/results-2026">Explore the 2026 election results →</a></p><p>Browse archived election returns by office, year, state, and available county or local reporting area. County coverage varies by election.</p>'+Object.entries(index.offices).map(([o,m])=>`<h2>${titles[o]} election results</h2>${links([...m.years].reverse().map(y=>[`/${o}/${y}`,`${y} ${titles[o]} results`]))}`).join('')+'</section>';
   return page(template.replace(/<main\b[^>]*>[\s\S]*?<\/main>/,'<main class="wrap" id="main-content" tabindex="-1"><div class="explorer-title"><h1>Election results archive</h1><p>Browse results by office, year, and place.</p></div></main>').replace(/<script[^>]*src="[^"]*federal-explorer[^"]*"[^>]*><\/script>/,''),'Election Results Archive by Year and State | The Election Standard','Browse presidential, Senate, House, and governor election results by year, state, and county.','/elections','Election results archive',content);
  }
  const meta=index.offices[office],legacy=parts.length===1;

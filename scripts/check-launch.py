@@ -49,8 +49,12 @@ for f in pages:
 for f in ['contact.js','site-info.js']:
  s=(root/f).read_text();assert 'fetch(' not in s,'Reports must not be posted to an undisclosed backend'
 assert 'mailto:forentcorporation@gmail.com' in (root/'contact.js').read_text()
-assert 'Not a live feed' in (root/'midterms.html').read_text()
-assert 'setInterval' not in (root/'midterms.js').read_text()
+assert 'not a certification record' in (root/'results-2026.html').read_text()
+assert not (root/'midterms.html').exists() and '/midterms /results-2026 301' in (root/'_redirects').read_text()
+assert '/midterms' not in (root/'index.html').read_text()
+assert '/results-2026' in dynamic_routes and '/midterms' not in dynamic_routes
+for office in ['house','senate','governor']:
+ assert '/'+office+'/2026' in dynamic_routes
 assert 'Austin Arthur' in (root/'about.html').read_text()
 assert (root/'images/austin-arthur.webp').exists()
 # Required policy pages must survive generation, navigation, and source-register assembly.

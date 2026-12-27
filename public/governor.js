@@ -82,6 +82,14 @@ function renderResult() {
   nationalAnalysis.update('governor',year,state);
   stateInsights.update('governor',year,state,'',area);
   const result = el('result');
+    let notice=el('archive-status');
+    if(!notice){
+      notice=document.createElement('p');
+      notice.id='archive-status';
+      notice.innerHTML='<a href="/results-2026">2026 results</a> · Reported returns may be incomplete. <a href="/methodology#2026">Coverage</a>';
+      result.before(notice);
+    }
+    notice.hidden=year!==2026;
   const location = area ? place(area) : state ? stateName(state) : 'United States';
   const race = currentRace();
   if (!state) {
@@ -112,8 +120,8 @@ function renderResult() {
   const remainder = race.total-sum(entries.map(x => x.votes));
   if (remainder > 0) entries.push({name:'Other reported votes',party:'O',label:'',votes:remainder});
   result.innerHTML = `<div class="returns-enter">${resultHeading(location,year+' Governor'+(race.special ? ' special election' : ''),
-    winner[0]+' won'+(margin == null ? '' : ' · '+points(margin)+' margin')+' · '+fmt(race.total)+' votes')}
-    ${resultRows(entries,percentageTotal(race))}<p class="gov-note">${esc(ballotNote(race))}</p><a class="gov-source" href="${esc(race.source)}">Statewide results source ↗</a>${years}</div>`;
+    winner[0]+(race.reportedAt?' · Reported winner':' won')+(margin == null ? '' : ' · '+points(margin)+' margin')+' · '+fmt(race.total)+' votes')}
+    ${resultRows(entries,percentageTotal(race))}<p class="gov-note">${esc((race.notes||[]).join(' '))} ${esc(ballotNote(race))}</p><a class="gov-source" href="${esc(race.source)}">Statewide results source ↗</a>${years}</div>`;
 }
 
 function mapPath(id,name,path,party,margin,hint,interactive,total) {

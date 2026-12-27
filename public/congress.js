@@ -150,6 +150,14 @@ export async function mountCongress(root,office,{url,signal}) {
     const items = currentRaces();
     const race = selectedRace() || (house && items.length===1 ? items[0] : null);
     const result = el('result');
+    let notice=el('archive-status');
+    if(!notice){
+      notice=document.createElement('p');
+      notice.id='archive-status';
+      notice.innerHTML='<a href="/results-2026">2026 results</a> · Reported returns may be incomplete. <a href="/methodology#2026">Coverage</a>';
+      result.before(notice);
+    }
+    notice.hidden=year!==2026;
     const location = county ? countyName(county) : state ? stateName(state) : 'United States';
     const selector = items.length > 1 && !house ? `<div class="race-picker"><label class="eyebrow" for="senate-contest">CONTEST</label><select id="senate-contest">${items.map(r => `<option value="${r.id}"${race===r ? ' selected' : ''}>${esc(raceName(r))}</option>`).join('')}</select></div>` : '';
     if (county) {
@@ -173,11 +181,11 @@ export async function mountCongress(root,office,{url,signal}) {
     }
     const [name,party] = winner(race);
     const gap = margin(race);
-    const headline = race.outcome==='disputed' ? 'Disputed election; no final winner recorded' : race.countyRound ? name+' led the first-choice count' : firstRound(race) ? name+' led' : race.total || race.candidates.length===1 ? name+' won' : 'Winner unavailable';
+    const headline = race.reportedAt ? name+' · Reported winner' : race.outcome==='disputed' ? 'Disputed election; no final winner recorded' : race.countyRound ? name+' led the first-choice count' : firstRound(race) ? name+' led' : race.total || race.candidates.length===1 ? name+' won' : 'Winner unavailable';
     const candidates = race.candidates.map(([name,party,label,votes,isWriteIn]) => ({name:isWriteIn && /^writein/i.test(name) ? 'Write-ins' : name,party,label:label || (isWriteIn ? 'Write-in' : parties[party][0]),votes}));
     result.innerHTML = `<div class="returns-enter">${resultHeading(location,year+' · '+raceName(race),
       headline+' · '+(gap == null ? '' : points(gap)+' margin · ')+(race.total ? fmt(race.total)+' reported votes' : 'Vote totals unavailable'))}
-      ${selector}${resultRows(candidates,percentageTotal(race))}<p class="archive-note">${esc(ballotNote(race))}</p>${race.rankedChoice ? `<details class="ranked-final" open><summary>Final ranked-choice result</summary>${resultRows(race.rankedChoice.candidates.map(([name,party,label,votes])=>({name,party,label,votes})),race.rankedChoice.total)}<p>Final continuing ballots: ${fmt(race.rankedChoice.total)}. Eliminated candidates and inactive ballots are excluded. Local maps above show first-choice votes.</p><a href="${esc(race.rankedChoice.source)}">Official ranked-choice tabulation</a></details>` : ''}<p>${race.counties ? (house && !countyView() ? 'Switch to Counties to explore this district’s local vote.' : 'Select a reporting area to see candidate totals.') : 'County returns are unavailable for this contest.'}</p>${raceContext(race)}</div>`;
+      ${selector}${race.reportedAt&&!race.total?'':resultRows(candidates,percentageTotal(race))}<p class="archive-note">${esc(ballotNote(race))}</p>${race.rankedChoice ? `<details class="ranked-final" open><summary>Final ranked-choice result</summary>${resultRows(race.rankedChoice.candidates.map(([name,party,label,votes])=>({name,party,label,votes})),race.rankedChoice.total)}<p>Final continuing ballots: ${fmt(race.rankedChoice.total)}. Eliminated candidates and inactive ballots are excluded. Local maps above show first-choice votes.</p><a href="${esc(race.rankedChoice.source)}">Official ranked-choice tabulation</a></details>` : ''}<p>${Object.keys(race.counties||{}).length ? (house && !countyView() ? 'Switch to Counties to explore this district’s local vote.' : 'Select a reporting area to see candidate totals.') : 'County returns are unavailable for this contest.'}</p>${raceContext(race)}</div>`;
   }
 
   function svgPath(id,name,d,party,gap,hint,interactive,total,fill) {

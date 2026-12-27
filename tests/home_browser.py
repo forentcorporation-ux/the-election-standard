@@ -42,7 +42,7 @@ with sync_playwright() as p:
     page.mouse.move(1,1)
     page.locator('.ed-score').wait_for(state='visible',timeout=6200)
     page.wait_for_function("document.querySelector('[data-tally]').textContent==='317'",timeout=1800)
-    assert 'district=MN-01' in page.locator('.ed-score').get_attribute('href')
+    assert '/house/2026/minnesota?race=1' in page.locator('.ed-score').get_attribute('href')
     page.locator('.ed-heat').wait_for(state='visible',timeout=5400)
     for n in (3,4,0):
         page.locator(f'[data-slide="{n}"][aria-pressed="true"]').wait_for(timeout=5800)

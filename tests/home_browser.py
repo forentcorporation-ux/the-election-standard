@@ -29,6 +29,10 @@ with sync_playwright() as p:
             page.screenshot(path=f'/tmp/home{w}-full.png',full_page=True)
     assert page.locator('.ed-race').count()==5
     assert 'NaN' not in page.locator('.ed-page').inner_text()
+    assert 'D +5.1 pts' in page.locator('#race-KY').inner_text()
+    assert 'R +3.2 pts' in page.locator('#race-MS').inner_text()
+    assert page.locator('#ed-map use').count()>=50
+    assert page.locator('.ed-power svg').count()==5
     page.locator('.ed-race summary').first.click()
     assert page.locator('.ed-race time').first.is_visible()
     page.select_option('#ed-state','53')

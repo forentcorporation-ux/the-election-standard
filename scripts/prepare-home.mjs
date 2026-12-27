@@ -1,5 +1,5 @@
 // Assemble the front page only after articles, research and financial disclosures are ready.
-import {readFileSync as read,writeFileSync as write,existsSync} from 'node:fs';
+import {readFileSync as read,writeFileSync as write} from 'node:fs';
 const json=name=>JSON.parse(read('dist/'+name+'.json','utf8'));
 const data=k=>json('data/'+k);
 const states=data('states'), profiles=data('overview/profiles'), governors=data('current-governors');
@@ -61,7 +61,7 @@ const original=new Map(prev.map(([id,,...v])=>[id,margin(v)]));
 const shade=v=>v>0?'#62acff':'#ff7882';
 const county=art('0 10 760 414',now.rows.map(([id,,...v])=>`<path d="${now.paths[id]}" stroke="#0e1a2c" stroke-width=".9" fill="${shade(margin(v))}"><animate attributeName="fill" values="${shade(original.get(id))};${shade(original.get(id))};${shade(margin(v))};${shade(margin(v))}" keyTimes="0;.36;.58;1" dur="6s" repeatCount="indefinite"/></path>`).join(''));
 const slides=[
- ['2027 election outlook','Four states.<br><em>Five races.</em>','Three governor’s offices and two seats in Congress. Follow the open contests in Kentucky and Mississippi, Louisiana’s governor race and Minnesota’s two special elections.','#races','See the races',national],
+ ['2027 election outlook','Four states.<br><em>Five races.</em>','Three governor’s offices and two seats in Congress. Track the 2027 elections in Kentucky, Mississippi, Louisiana and Minnesota.','#races','See the races',national],
  ['Congressional trading','Inside the<br><em>trade ledger.</em>',`Explore ${rows.length.toLocaleString('en-US')} disclosures. See which stocks members of Congress and their households reported buying and selling.`,'/congressional-trading','Explore trades',heat],
  ['County shifts · Kentucky','From blue<br><em>to red.</em>','Elliott County went from a 40-point Democratic lead in 2004 to a 62-point Republican lead in 2024. See how other counties moved.','/insights/political-shifts/','Explore the shifts',`<div class="ed-ky">${county}<small>Presidential winners · <b>2004</b><b>2024</b> · Blue Democratic / Red Republican</small></div>`],
  ['From the newsroom',headline[2],lead.match(/<p[^>]*>(.*?)<\/p>/)?.[1]||'',headline[1],'Read the story',lead.match(/<img [^>]+>/)[0].replace('loading="lazy"','loading="lazy" class="ed-cover"')]
@@ -103,7 +103,8 @@ const power=`<section class="ed-block">${heading('Government at a glance','Balan
 <p class="ed-note">Dated snapshots of officeholders and legislative majorities. Gray marks independents, unlisted seats or chambers without a party majority. <a href="/candidates/data-status">Roster coverage ↗</a></p></section>`;
 function raceCard([code,office,key,race,winner,party,dates]){
  const [abbr,name,d]=states[code],prior=key==='MN03'?2026:key==='MN'?2024:2023;
- const votes=race.candidates.map(c=>c.at(-1)).sort((a,b)=>b-a);
+ const votes=race.candidates.map(c=>c.length===2?c[1]:c[3]).sort((a,b)=>b-a);
+ if(!votes.every(Number.isFinite)||!(race.total>0))throw Error('Invalid prior returns for '+key);
  const gap=(100*(votes[0]-votes[1])/race.total).toFixed(1);
  const profile=members.find(([,m])=>m.name===winner)?.[1];
  const photo=office==='Governor'?governors[abbr].image.replace('./','/'):profile?.photo?'/images/candidates/'+profile.photo+'.webp':'';
@@ -121,10 +122,11 @@ const returns=house.filter(r=>r.returns?.total&&r.returns.candidates.length>1).m
  const v=t.candidates.map(c=>c[1]).sort((a,b)=>b-a);return [district,100*(v[0]-v[1])/t.total];
 }).sort((a,b)=>a[1]-b[1]);
 const [close,gap]=returns[0];
-const finance=data('candidate-research/compare').filter(m=>m.period.includes('2026')&&/^\$[\d,.]+$/.test(m.receipts));
+const finance=data('candidate-research/compare').filter(m=>(/^(2026|2025-.* to 2026-)/.test(m.period))&&/^\$[\d,.]+$/.test(m.receipts));
 const amount=m=>Number(m.receipts.replace(/[$,]/g,''));
 const leader=finance.sort((a,b)=>amount(b)-amount(a))[0];
-const low=members.filter(([,m])=>m.pac?.net!=null).sort((a,b)=>a[1].pac.net-b[1].pac.net)[0][1];
+const orderedPAC=members.filter(([,m])=>m.pac?.net!=null).sort((a,b)=>a[1].pac.net-b[1].pac.net);
+const low=orderedPAC[0][1];
 const years=[2004,2008,2012,2016,2020,2024];
 const votes=years.map(y=>data(y+'-state'));
 const metrics=Object.entries(states).filter(([id])=>votes.every(v=>v[id]?.[2])).map(([id,[abbr,name]])=>{
@@ -132,22 +134,35 @@ const metrics=Object.entries(states).filter(([id])=>votes.every(v=>v[id]?.[2])).
  return {id,name,abbr,margins,slug:slug(name)};
 }).sort((a,b)=>a.name.localeCompare(b.name));
 const shiftList=metrics.map(m=>[m.name,Math.abs(m.margins[5]-m.margins[0])]).sort((a,b)=>b[1]-a[1]);
-let flips=0,matched=0;
+let flips=0,matched=0,toD=0,toR=0;
 for(const {id} of metrics){
  const old=new Map(data('2020-'+id).rows.filter(r=>r[4]).map(([k,,r,d])=>[k,Math.sign(d-r)]));
- for(const [k,,r,d,t] of data('2024-'+id).rows)if(t&&old.get(k)&&r!==d){matched++;if(old.get(k)!==Math.sign(d-r))flips++}
+ for(const [k,,r,d,t] of data('2024-'+id).rows)if(t&&old.get(k)&&r!==d){matched++;if(old.get(k)!==Math.sign(d-r)){flips++;if(d>r)toD++;else toR++}}
 }
-const spark=(i)=>art('0 0 86 48',[
- [4,10,9,20,32,40],[19,16,22,21,18,20],[6,24,14,34,39,25],[4,13,20,27,31,43],[14,22,35,20,29,41],[40,30,22,18,12,7]
-][i].map((h,j)=>`<rect x="${j*15}" y="${46-h}" width="10" height="${h}" rx="2" fill="currentColor" opacity="${.35+j*.12}"/>`).join(''));
+const charts=[
+ ['Largest shifts',shiftList.slice(0,4).map(r=>r[1])],
+ ['Closest reported margins',returns.slice(0,4).map(r=>r[1])],
+ ['Disclosure counts',top.slice(0,4).map(c=>c.n)],
+ ['Campaign receipts',finance.slice(0,4).map(amount)],
+ ['Areas flipping by direction',[toD,toR]],
+ ['Net PAC receipts',orderedPAC.slice(0,4).map(([,m])=>m.pac.net)]
+];
+function spark(i){
+ const [title,values]=charts[i],max=Math.max(...values,1e-3);
+ const w=76/values.length;
+ return art('0 0 76 48',values.map((v,j)=>{
+   const h=(42*v/max).toFixed(2);
+   return `<rect x="${w*j}" y="${46-h}" width="${w-4}" height="${h}" rx="2" fill="${i===4?(j===0?blue:red):'currentColor'}" opacity="${i===4?1:1-j*.16}"/>`;
+ }).join('')).replace('focusable="false">','focusable="false"><title>'+title+'</title>');
+}
 const pulse=`<section class="ed-block">${heading('Six findings from the archive','America’s political pulse','/insights/','Election Insights')}<div class="ed-pulse">${[
  ['Biggest state shift',shiftList[0][0],shiftList[0][1].toFixed(1)+' points · presidential margin, 2004–24','/insights/state-realignments/'],
- ['Closest House margin',close,gap.toFixed(2)+' points · '+returns.length+' races with returns, Dec 2026','/midterms?office=U.S.+House'],
+ ['Closest House margin',close,gap.toFixed(2)+' points · '+returns.length+' races with returns, '+retrievedAt.slice(0,10),'/midterms?office=U.S.+House'],
  ['Most disclosed ticker',top[0].symbol,top[0].n+' entries through '+rows.map(r=>r[0]).sort().at(-1),'/congressional-trading?stock='+encodeURIComponent(top[0].symbol)],
  leader?['Top reported receipts',leader.name,'$'+(amount(leader)/1e6).toFixed(1)+'M · '+leader.period,'/candidates/'+leader.slug]:['Campaign finance','Compare receipts','View reporting periods and totals','/candidates/compare'],
- ['Counties changing sides',flips.toLocaleString('en-US'),matched.toLocaleString('en-US')+' matched areas · President, 2020–24','/compare'],
+ ['Counties & areas changing sides',flips.toLocaleString('en-US'),matched.toLocaleString('en-US')+' matched areas · President, 2020–24','/compare'],
  ['Lowest net PAC receipts',low.name,'$'+low.pac.net.toLocaleString('en-US')+' · 2026 cycle to '+low.pac.asOf,'/congressional-trading#pacs-stocks']
-].map(([k,v,d,url],i)=>`<a href="${url}"><small>${k} ↗</small>${spark(i)}<strong>${esc(v)}</strong><span>${esc(d)}</span></a>`).join('')}</div><p class="ed-note">Rankings cover available records. Reporting windows vary. County comparisons use matching geographic IDs and exclude ties. <a href="/methodology">Methods ↗</a></p></section>`;
+].map(([k,v,d,url],i)=>`<a href="${url}"><small>${k} ↗</small>${spark(i)}<strong>${esc(v)}</strong><span>${esc(d)}</span></a>`).join('')}</div><p class="ed-note">Bars compare the first four ranked records. The county chart counts shifts to Democrats (blue) and Republicans (red) among matched areas, excluding ties. Reporting windows vary. <a href="/methodology">Methods ↗</a></p></section>`;
 const places=metrics.filter(m=>m.id!=='11').map(m=>{
  const list=members.filter(([,v])=>v.state===m.abbr);
  return {...m,gov:governors[m.abbr].name,delegation:list.map(([slug,v])=>[slug,v.name,v.chamber,v.party,v.photo,rows.filter(r=>r[2]===slug).length])};
@@ -159,7 +174,7 @@ const week=`<section class="ed-block ed-week">${heading('Map of the week','Where
 <div><div id="ed-map">${art(mapBox,metrics.map(m=>`<a href="/presidential/2024/${m.slug}" aria-label="${m.name}" data-code="${m.id}">${use(m.id,'#526995')}</a>`).join('')).replace('aria-hidden="true"','aria-label="Presidential margin changes"')}</div>
 <div class="ed-key">More Republican <i></i> More Democratic</div></div></div></section>`;
 const explore=`<section class="ed-block ed-places">${heading('Your delegation','Explore your state','/states','All states')}
-<label for="ed-state">Choose a state</label><select id="ed-state">${places.map(p=>`<option value="${p.id}">${p.name}</option>`).join('')}</select><div id="ed-local"></div></section>`;
+<label for="ed-state">Choose a state</label><select id="ed-state">${places.map(p=>`<option value="${p.id}">${p.name}</option>`).join('')}</select><div id="ed-local"></div><p class="ed-note">Governor snapshot ${gDate} · Congressional roster ${nDate}. Open a profile for campaign receipts and disclosures.</p></section>`;
 const archives=section(tools,latest);
 const insight=section('<section class="home-section research-home"',tools);
 const payload=JSON.stringify({places,dc:metrics.find(m=>m.id==='11'),years}).replaceAll('<','\\u003c');

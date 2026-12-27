@@ -166,10 +166,10 @@
  .ed-places,.ed-atlas{padding:16px}
 }
 @media(prefers-reduced-motion:no-preference){
- .ed-slide{animation:ed-show .45s ease both}
- .ed-playing button[aria-pressed=true]:after{animation:ed-clock 11s linear both}
+
+ .ed-playing button[aria-pressed=true]:after{animation:ed-clock var(--duration,5s) linear both}
  @keyframes ed-clock{from{transform:scaleX(0)}to{transform:scaleX(1)}}
- @keyframes ed-show{from{opacity:.25;transform:translateY(8px)}to{opacity:1;transform:none}}
+
 }
 @media(prefers-reduced-motion:reduce){.ed-power>a,.ed-pulse>a{transition:none}}
 .ed-flag small{display:flex;align-items:center;gap:7px}
@@ -211,3 +211,58 @@
  @keyframes ed-seat{from{transform:scale(.15);opacity:.25}to{transform:scale(1);opacity:1}}
 }
 @media(prefers-reduced-motion:reduce){.ed-ky path,.ed-atlas svg use{transition:none}}
+
+/* Close finish feature */
+.ed-page a.ed-score{display:grid;gap:19px;width:94%;margin:auto;padding:clamp(19px,2.6vw,40px);border-radius:17px;text-align:left;color:#f9fbff;background:linear-gradient(122deg,#1b2e4aee,#101b31f5);border:1px solid #627899;box-shadow:0 20px 36px #07102355}
+.ed-page a.ed-score:hover{border-color:var(--gold)}
+.ed-score-head,.ed-runner{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ed-score-head{color:var(--gold);font:700 12px/1.4 system-ui;letter-spacing:.13em;text-transform:uppercase;border-bottom:1px solid #485974;padding-bottom:14px}
+.ed-runner{font-size:clamp(15px,1.5vw,22px);font-weight:600;line-height:1.25}
+.ed-runner b{color:var(--c);font-variant-numeric:tabular-nums}
+.ed-split{display:flex;height:19px;border-radius:6px;background:#c3d3e8;overflow:hidden;position:relative}
+.ed-split:after{content:'';position:absolute;left:50%;height:100%;width:2px;background:white}
+.ed-gap{font:clamp(19px,1.9vw,29px)/1.2 var(--serif)}
+.ed-score small{font-size:12px;color:#b4c6df;margin-top:-12px}
+.ed-copy [data-tally]{font-variant-numeric:tabular-nums}
+@media(max-width:960px){.ed-rail button small{display:none}.ed-rail{gap:1.5%}}
+@media(max-width:650px){
+ .ed-rail button{white-space:normal;text-align:center;font-size:11px;height:55px;padding:0}
+ .ed-rail{gap:5px;padding:0 9px}
+ .ed-page a.ed-score{padding:16px;gap:13px;width:100%}
+ .ed-score small{margin-top:-7px;font-size:11px}
+ .ed-score-head{font-size:11px;padding-bottom:10px}
+ .ed-runner{font-size:14px}
+ .ed-split{height:13px}
+}
+@media(max-width:370px){
+ .ed-rail{gap:3px;padding:0 5px}
+ .ed-rail button{font-size:10px}
+ .ed-rail button:last-child{flex:1.28}
+ #ed-motion{width:28px;height:28px}
+ .ed-copy:has([data-tally]) .ed-results{font-size:11px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .ed-slide:not([hidden]) .ed-copy>*{animation:ed-arrive .53s cubic-bezier(.18,.76,.24,1) backwards}
+ .ed-slide:not([hidden]) .ed-copy h2{animation-delay:65ms}
+ .ed-slide:not([hidden]) .ed-copy p{animation-delay:130ms}
+ .ed-slide:not([hidden]) .ed-copy>div{animation-delay:185ms}
+ .ed-slide:not([hidden]) .ed-art>svg>g>use,
+ .ed-slide:not([hidden]) .ed-ky path,
+ .ed-slide:not([hidden]) .ed-art>svg a g{transform-box:fill-box;transform-origin:center;animation:ed-land .46s cubic-bezier(.22,.88,.32,1.22) var(--delay) backwards}
+ .ed-slide:not([hidden]) .ed-art>svg a path{stroke-dasharray:1;animation:ed-trace .42s ease-out var(--delay) backwards}
+ .ed-slide:not([hidden]) .ed-art>svg circle:first-of-type{transform-box:fill-box;transform-origin:center;animation:ed-ping 1.7s ease-out var(--delay) 2 both}
+ .ed-slide:not([hidden]) .ed-art>svg a g{animation-delay:calc(var(--delay) + 180ms)}
+ .ed-slide:not([hidden]) .ed-heat a{animation:ed-tile .58s cubic-bezier(.21,.87,.3,1.12) var(--delay) backwards}
+ .ed-slide:not([hidden]) .ed-cover{animation:ed-print .85s cubic-bezier(.2,.74,.2,1) backwards}
+ .ed-slide:not([hidden]) .ed-score{animation:ed-arrive .55s ease-out backwards}
+ .ed-slide:not([hidden]) .ed-split i{animation:ed-fill .87s cubic-bezier(.24,.84,.2,1) .15s backwards;transform-origin:left}
+ .ed-slide:not([hidden]) .ed-split i+i{transform-origin:right}
+ .ed-slide:not([hidden]) .ed-gap{animation:ed-arrive .4s ease-out .65s backwards}
+ @keyframes ed-arrive{from{opacity:0;transform:translateY(16px)}}
+ @keyframes ed-land{from{opacity:0;transform:translateY(-9px) scale(.84)}}
+ @keyframes ed-trace{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+ @keyframes ed-ping{from{transform:scale(.45);opacity:.85}to{transform:scale(2);opacity:0}}
+ @keyframes ed-tile{from{opacity:0;transform:perspective(520px) rotateX(-58deg) translateY(13px) scale(.91)}}
+ @keyframes ed-print{from{opacity:.2;transform:rotate(-2deg) scale(.94);clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+ @keyframes ed-fill{from{transform:scaleX(0)}}
+}

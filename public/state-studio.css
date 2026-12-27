@@ -86,3 +86,8 @@ main .st-banner .explorer-controls select{display:block;color-scheme:dark;color:
  #state-courts .court-list a{padding:12px;font-size:15px}
  #state-courts .court-list small{font-size:12px}
 }
+
+/* Reserve the full state name and native menu arrow in the single-state picker. */
+main .st-legislature .explorer-controls{justify-content:flex-start;max-width:none;margin-left:0}
+main .st-legislature .control:has(#leg-state){width:fit-content;flex:none}
+main .st-legislature select#leg-state{width:160px!important;min-width:160px;max-width:none!important;flex:none}

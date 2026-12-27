@@ -24,6 +24,11 @@ with sync_playwright() as p:
         assert 'state=WA' in page.locator('.state-tabs [data-explorer=legislature]').get_attribute('href')
         page.locator('.state-tabs [data-explorer=legislature]').click()
         page.wait_for_selector('.chamber-card')
+        assert page.locator('#leg-state').evaluate('''el=>{
+            const ctx=document.createElement("canvas").getContext("2d");
+            ctx.font=getComputedStyle(el).font;
+            return el.clientWidth >= Math.max(...Array.from(el.options,opt=>ctx.measureText(opt.text).width))+26;
+        }''')
         capture('legislature')
         page.locator('.st-lab summary').click()
         slider=page.locator('.st-slider input')

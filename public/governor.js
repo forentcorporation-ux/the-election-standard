@@ -199,6 +199,7 @@ async function render() {
     renderTrail();
     renderResult();
     renderMap();
+    marginPicks();
     renderTable();
     map.inert = false;
     el('tbody').inert = false;
@@ -266,3 +267,31 @@ async function init() {
   }
 }
 init();
+
+// Keep map drill-down and quick picks on the same selection path.
+let widest = false;
+function marginPicks(){
+  const band=el('st-margins');
+  const rows=Object.entries(races).map(([id,race])=>({id,race,gap:statewideMargin(race)}))
+    .filter(r=>Number.isFinite(r.gap)&&r.race.candidates.filter(c=>c[3]>0).length>=2)
+    .sort((a,b)=>widest?b.gap-a.gap:a.gap-b.gap).slice(0,3);
+  band.hidden=!rows.length;
+  if(!rows.length)return;
+  band.innerHTML=`<div class="st-caption"><strong>${year} · Statewide margins</strong>
+    <div class="st-switch"><button aria-pressed="${!widest}">Closest</button><button aria-pressed="${widest}">Widest</button></div></div>
+    ${rows.map(({id,race,gap})=>{
+      const [name,party]=winningCandidate(race);
+      return `<button class="st-pick" aria-pressed="${state===id}" data-pick="${id}">
+        <span>${esc(stateName(id))}</span><b>${points(gap)}</b>
+        <small>${esc(name)} · ${esc(party)}</small></button>`;
+    }).join('')}`;
+  band.querySelectorAll('.st-switch button').forEach((b,i)=>b.onclick=()=>{
+    widest=Boolean(i);marginPicks();band.querySelectorAll('.st-switch button')[i].focus({preventScroll:true});
+  });
+  for(const b of band.querySelectorAll('[data-pick]')) b.onclick=()=>{
+    if(map.inert)return;
+    selectState(b.dataset.pick);
+    el('map-title').focus({preventScroll:true});
+    el('map-frame').scrollIntoView({block:'nearest'});
+  };
+}

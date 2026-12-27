@@ -72,6 +72,19 @@ export async function showCourt(root,code,active){
       root.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.view===v)))
       if(v===0){
         body.innerHTML='<h2>Meet the bench</h2><p>Select a name for dates and background.</p><div class="jd-grid"></div>'+(members.length<c.seats?'<p>'+members.length+' of '+c.seats+' seats have profiles. Vacant or unverified seats are omitted.</p>':'')
+        const sorter=document.createElement('div')
+        sorter.className='st-switch'
+        for(const [name,sort] of [['Chief first',null],['Longest serving',(a,b)=>dateOrder(a.start)-dateOrder(b.start)],['Newest first',(a,b)=>dateOrder(b.start)-dateOrder(a.start)]]){
+          const b=document.createElement('button')
+          b.textContent=name
+          b.setAttribute('aria-pressed',String(!sort))
+          b.onclick=()=>{
+            for(const item of sorter.children)item.setAttribute('aria-pressed',String(item===b))
+            cards(sort?[...members].sort(sort):members)
+          }
+          sorter.append(b)
+        }
+        body.querySelector('.jd-grid').before(sorter)
         cards(members)
       }else if(v===1){
         body.innerHTML=`<h2>When the current bench took office</h2>
@@ -139,4 +152,34 @@ async function portrait(el,p,state){
     }
     img.src=page.thumbnail.source
   }catch{/* Keep initials when a photo is unavailable. */}
+}
+
+// Enhance the existing linked directory, retaining all links when offline.
+export async function filterCourts(root,list,codes){
+  if(!data)data=await fetch('/courts.json').then(r=>r.json())
+  if(!list.isConnected)return
+  const tools=document.createElement('div')
+  tools.className='st-directory'
+  tools.innerHTML='<div><h2>How are justices selected?</h2><output aria-live="polite"></output></div><div class="st-switch"></div>'
+  const groups=[['All states',''],['Nonpartisan','N'],['Partisan','P'],['Retention','RI'],['Governor appointment','A'],['Legislature','L']]
+  const entries=[...list.children].map((link,i)=>{
+    const c=data[codes[i]]
+    if(!c)return {}
+    const detail=document.createElement('small')
+    detail.textContent=modes[c.mode][0]
+    link.append(detail)
+    return {link,c}
+  })
+  const bar=tools.lastChild
+  for(const [name,group] of groups){
+    const button=document.createElement('button')
+    button.textContent=name
+    button.onclick=()=>{
+      for(const item of bar.children)item.setAttribute('aria-pressed',String(item===button))
+      for(const {link,c} of entries)if(link)link.hidden=!!group&&!group.includes(c.mode)
+      tools.querySelector('output').value=list.querySelectorAll('a:not([hidden])').length+' states'
+    }
+    bar.append(button)
+  }
+  root.prepend(tools);bar.firstChild.click()
 }

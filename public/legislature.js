@@ -56,19 +56,25 @@ function chart(key,counts) {
   const distribution = categories.flatMap(([color,,count]) => Array(count).fill(color));
   const radius = total > 210 ? 3 : total > 120 ? 4 : total > 60 ? 5 : 6;
   const dots = seatPoints(total).map(({x,y},index) =>
-    `<circle class="chamber-seat ${distribution[index]}" cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="${radius}"/>`).join('');
+    `<circle class="chamber-seat ${distribution[index]}" data-group="${distribution[index]}" style="--delay:${Math.round(470*index/total)}ms" cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="${radius}"/>`).join('');
   const label = categories.map(([,party,count]) => count+' '+party).join(', ');
   const presentation=chamberPresentation(counts,{historical:data.historical,size:data.sizes?.[key],state});
   const count = data.raceCounts?.[key] ?? data.races.filter(race => race.chamber === key).length;
+  function groupButton(color,party,n,primary=false){
+    const pct=total?(100*n/total).toFixed(1):'0.0';
+    const detail=data.historical?'of reported wins':'of seats';
+    return `<button type="button" class="${primary?'score-party score-'+(color==='other'?'nonpartisan':color):'seat-extra'}" data-group="${color}" data-share="${pct}%" data-label="${party}" aria-pressed="false" aria-label="${party}, ${n}, ${pct}% ${detail}"><span>${party}</span><strong>${n}</strong></button>`;
+  }
   return `<article class="card chamber-card is-${presentation.tone}" data-chamber-key="${key}">
     <div class="chamber-heading"><h2>${name}</h2><span class="chamber-status ${presentation.tone}">${presentation.status}</span></div>
     <p class="seat-context">${presentation.context}</p>
     <div class="chamber-scoreboard" aria-label="${name} seat totals">
-      ${state==='NE' ? `<div class="score-party score-nonpartisan"><span>Nonpartisan</span><strong>${other}</strong></div>` : `<div class="score-party score-dem"><span>Democratic</span><strong>${dem}</strong></div><div class="score-total"><span>${total} ${data.historical ? 'reported wins' : 'total seats'}</span></div><div class="score-party score-rep"><span>Republican</span><strong>${rep}</strong></div>`}
+      ${state==='NE'?groupButton('other','Nonpartisan',other,true):groupButton('dem','Democratic',dem,true)+`<div class="score-total"><span>${total} ${data.historical?'reported wins':'total seats'}</span></div>`+groupButton('rep','Republican',rep,true)}
     </div>
-    <div class="party-counts"${other&&state!=='NE' || vacant ? '' : ' hidden'}>${categories.filter(([color])=>color==='other'&&state!=='NE'||color==='vacant').map(([color,party,n]) => `<span><i class="legend ${color}"></i><b>${n}</b> ${party}</span>`).join('')}</div>
+    <div class="party-counts"${other&&state!=='NE'||vacant?'':' hidden'}>${categories.filter(([color])=>color==='other'&&state!=='NE'||color==='vacant').map(args=>groupButton(...args)).join('')}</div>
+    <div class="seat-readout" aria-live="polite" data-unit="${data.historical?'reported wins':'seats'}">Select a total or a dot to see its share</div>
     <svg viewBox="0 0 300 154" role="img" aria-label="${name}, ${label}. ${presentation.context}.">
-      ${dots}<text x="150" y="123" class="seat-center">${presentation.center}</text><text x="150" y="138" class="seat-caption">${presentation.caption}</text>
+      <path class="seat-arc" d="M9 145A141 141 0 0 1 291 145M106 145A44 44 0 0 1 194 145"/>${dots}<text x="150" y="123" class="seat-center">${presentation.center}</text><text x="150" y="138" class="seat-caption">${presentation.caption}</text>
     </svg>
     <div class="chamber-bottom"><span>${presentation.footer}</span>${count ? `<button type="button" data-show-races="${key}"${data.timelineOnly ? ' disabled' : ''}>View ${count} ${count === 1 ? 'race' : 'races'} <span aria-hidden="true">⌄</span></button>` : '<span>No races listed</span>'}</div>
   </article>`;
@@ -139,12 +145,14 @@ function renderView() {
   el('wa-district-map').hidden = !showMap;
   el('election-context').hidden = true;
   el('chambers').hidden = showMap;
+  el('st-simulator').hidden = showMap;
   el('races').hidden = showMap;
   document.querySelectorAll('[data-leg-view]').forEach(button =>
     button.setAttribute('aria-pressed',button.dataset.legView === view));
   if (showMap && !data.timelineOnly) washingtonMap.show(data.races);
 }
 function renderChambers() {
+  renderSimulator();
   const container=el('chambers');
   const keys=Object.keys(data.chambers).sort();
   if (!keys.length) {
@@ -158,6 +166,8 @@ function renderChambers() {
     const card=current.get(key);
     if (!card) {container.append(next);continue;}
     card.className=next.className;
+    delete card.dataset.pinned;
+    delete card.dataset.highlight;
     const oldSvg=card.querySelector('svg'), newSvg=next.querySelector('svg');
     const existing=[...oldSvg.querySelectorAll('circle')];
     const incoming=[...newSvg.querySelectorAll('circle')];
@@ -169,7 +179,7 @@ function renderChambers() {
     }
     oldSvg.setAttribute('aria-label',newSvg.getAttribute('aria-label'));
     for (const selector of ['.seat-center','.seat-caption']) oldSvg.querySelector(selector).textContent=newSvg.querySelector(selector).textContent;
-    for (const selector of ['.chamber-heading','.seat-context','.chamber-scoreboard','.party-counts','.chamber-bottom']) card.querySelector(selector).replaceWith(next.querySelector(selector));
+    for (const selector of ['.chamber-heading','.seat-context','.chamber-scoreboard','.party-counts','.seat-readout','.chamber-bottom']) card.querySelector(selector).replaceWith(next.querySelector(selector));
     current.delete(key);
   }
   for (const card of current.values()) card.remove();
@@ -293,3 +303,71 @@ fetch('./data/chamber-timeline.json').then(response=>{
 }).then(archive=>{timelineArchive=archive;renderSelection();}).catch(error=>{
   console.error(error);renderSelection();
 });
+
+// Hypothetical transfers never change the historical seat chart or race data.
+function renderSimulator(){
+  const host=el('st-simulator');
+  const keys=Object.keys(data.chambers).filter(k=>data.chambers[k][0]+data.chambers[k][1]>0);
+  if(data.historical||state==='NE'||!keys.length){host.replaceChildren();return}
+  const stamp=state+year+JSON.stringify(data.chambers);
+  if(host.firstElementChild?.dataset.snapshot===stamp)return;
+  const keepOpen=host.querySelector('details')?.open;
+  host.innerHTML=`<details class="st-lab"><summary>What would shift a majority? <span>Try a seat swap</span></summary>
+  <div class="st-lab-body"><div class="st-switch">${keys.map(k=>`<button>${chamberName(k)}</button>`).join('')}</div>
+  <output aria-live="polite"></output>
+  <div class="st-bar"><i></i><i></i><i></i></div>
+  <div class="st-slider"><span>← To Democrats</span><input type="range" aria-label="Seats shifted toward Republicans"><span>To Republicans →</span><button>Reset</button></div>
+  <small>Hypothetical party totals · Other seats and vacancies stay fixed. Coalition leadership can differ.</small></div></details>`;
+  const lab=host.firstElementChild;
+  lab.dataset.snapshot=stamp;
+  lab.open=!!keepOpen;
+  const slider=host.querySelector('input'),buttons=host.querySelectorAll('.st-switch button');
+  function choose(key){
+    const counts=data.chambers[key], [d,r]=counts;
+    const {total,majority}=chamberPresentation(counts,{state});
+    buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(keys[i]===key)));
+    slider.min=-r;slider.max=d;slider.value=0;
+    slider.oninput=()=>{
+      const delta=Number(slider.value),blue=d-delta,red=r+delta;
+      const outcome=blue>=majority?'Democratic majority':red>=majority?'Republican majority':'No party majority';
+      slider.setAttribute('aria-valuetext',delta?Math.abs(delta)+' seats to '+(delta>0?'Republicans':'Democrats'):'Original totals');
+      host.querySelector('output').value=`D ${blue}  ·  R ${red}  —  ${outcome} (${majority} needed)`;
+      host.querySelectorAll('i').forEach((bar,i)=>bar.style.flex=String([blue,total-d-r,red][i]));
+    };
+    slider.oninput();
+    host.querySelector('.st-slider button').onclick=()=>{slider.value=0;slider.oninput()};
+  }
+  buttons.forEach((button,i)=>button.onclick=()=>choose(keys[i]));
+  choose(keys[0]);
+}
+
+function highlightGroup(card,group){
+  const readout=card.querySelector('.seat-readout');
+  const buttons=[...card.querySelectorAll('button[data-group]')];
+  const active=buttons.find(b=>b.dataset.group===group);
+  for(const button of buttons)button.setAttribute('aria-pressed',String(button.dataset.group===card.dataset.pinned));
+  if(active)card.dataset.highlight=group;
+  else delete card.dataset.highlight;
+  const text=active?active.dataset.label+' · '+active.querySelector('strong').textContent+' of '+card.querySelectorAll('.chamber-seat').length+' '+readout.dataset.unit+' · '+active.dataset.share:'Select a total or a dot to see its share';
+  if(readout.textContent!==text)readout.textContent=text;
+}
+const chamberGrid=el('chambers');
+for(const type of ['pointerover','pointerout','click','keydown']){
+  chamberGrid.addEventListener(type,event=>{
+    const target=event.target.closest('[data-group]');
+    const card=target?.closest('.chamber-card');
+    if(!card)return;
+    const group=target.dataset.group;
+    if(type==='keydown'){
+      if(event.key!=='Escape')return;
+      delete card.dataset.pinned;
+    }else if(type==='click'){
+      if(card.dataset.pinned===group)delete card.dataset.pinned;
+      else card.dataset.pinned=group;
+    }else{
+      if(event.pointerType!=='mouse'||target.contains(event.relatedTarget))return;
+      if(type==='pointerover')return highlightGroup(card,group);
+    }
+    highlightGroup(card,card.dataset.pinned);
+  });
+}

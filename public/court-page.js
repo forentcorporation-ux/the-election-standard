@@ -1,4 +1,4 @@
-import {showCourt} from './judiciary.js?v=5'
+import {showCourt,filterCourts} from './judiciary.js?v=state1'
 import {syncExplorerLink,explorerUrl} from './explorer-nav.js?v=court5'
 
 const root=document.getElementById('state-courts')
@@ -26,7 +26,6 @@ async function init(){
     document.title='State Judiciary · The Election Standard'
     picker.value=code
     document.getElementById('court-title').textContent=code?states[code][1]+' Judiciary':'State Judiciary'
-    picker.parentElement.firstChild.nodeValue=code?'Change state':'Find a court'
     const abbr=states[code]?.[0]||''
     syncExplorerLink('overview',code)
     syncExplorerLink('legislature',abbr)
@@ -42,6 +41,7 @@ async function init(){
         list.append(link)
       }
       root.replaceChildren(list)
+      filterCourts(root,list,codes.map(k=>states[k][0])).catch(()=>{})
       return
     }
     root.textContent='Loading court records…'

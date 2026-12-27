@@ -30,6 +30,7 @@ subprocess.run([sys.executable,str(root/'scripts'/'audit-election-data.py')],env
 subprocess.run(['node',str(root/'scripts'/'prepare-research.mjs')],env=env,check=True)
 add_research_pages(Path('dist'), origin)
 subprocess.run(['node',str(root/'scripts'/'prepare-candidate-profiles.mjs')],env=env,check=True)
+subprocess.run(['node',str(root/'scripts'/'prepare-home.mjs')],env=env,check=True)
 # Install the same consent-aware analytics loader on generated and static pages.
 for page in Path('dist').rglob('*.html'):
     html=page.read_text(encoding='utf-8')

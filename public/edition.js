@@ -67,15 +67,22 @@ for(const path of all('.ed-flag path')){
  const {x,y,width,height}=path.getBBox();
  path.ownerSVGElement.setAttribute('viewBox',[x,y,width,height].join(' '));
 }
-function reveal(){
+function reveal(hash=location.hash){
  for(const card of all('.ed-race')){
-  if('#'+card.id===location.hash||location.hash==='#race-MN'&&card.id==='race-MN03')card.querySelector('details').open=true;
+  if('#'+card.id===hash||hash==='#race-MN'&&card.id==='race-MN03')card.querySelector('details').open=true;
  }
 }
-window.addEventListener('hashchange',reveal);reveal();
+window.addEventListener('hashchange',()=>reveal());reveal();
 document.addEventListener('click',ev=>{
  const a=ev.target.closest('a[href^="#race-"]');
- if(a&&a.getAttribute('href')===location.hash)reveal();
+ if(!a||ev.ctrlKey||ev.metaKey||ev.shiftKey||ev.altKey)return;
+ const hash=a.getAttribute('href');
+ const card=document.getElementById(hash.slice(1));
+ if(!card)return;
+ ev.preventDefault();
+ reveal(hash);
+ if(location.hash!==hash)location.hash=hash;
+ card.scrollIntoView({block:'start'});
 });
 const period=$('#ed-period');
 const week=Math.floor((day('America/New_York')-Date.UTC(2026,11,21))/604800000);

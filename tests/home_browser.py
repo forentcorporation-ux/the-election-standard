@@ -71,7 +71,8 @@ with sync_playwright() as p:
     page.select_option('#ed-period','2020')
     assert '2020' in page.locator('#ed-change').inner_text()
     page.locator('.ed-art a[href="#race-MN"]').click()
-    assert page.locator('#race-MN03 details').evaluate('el=>el.open')
+    page.locator('#race-MN03 details[open]').wait_for(state='visible',timeout=3500)
+    assert page.url.endswith('#race-MN'),page.url
     portable()
     page.unroute('**/*')
     page.route('https://**/*',lambda r:r.abort())

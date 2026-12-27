@@ -16,7 +16,6 @@ main .st-banner .explorer-controls label{font:700 10px system-ui;letter-spacing:
 main .st-banner .explorer-controls select{display:block;color-scheme:dark;color:#fff;background:transparent;border:none;min-width:0;width:auto;max-width:100%;font:650 14px system-ui;min-height:40px;padding:0 4px}
 .st-banner option{background:#111e32}
 .st-banner .st-art{position:absolute;right:1%;top:50%;transform:translateY(-50%);width:28%;height:94%;color:var(--st);pointer-events:none}
-.st-banner .st-court{background:url(/courthouse.webp?v=4) center /cover no-repeat;right:0;width:40%;height:100%;mask-image:linear-gradient(90deg,transparent,#000 47%)}
 .st-judiciary .st-copy{width:64%}
 .st-band,.st-lab,.st-directory{border:1px solid #ffffff20;border-radius:16px;background:#141f34;padding:14px 18px;margin:0 0 16px;color:#edf4ff}
 .st-band:not([hidden]){display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:12px;align-items:center}
@@ -68,7 +67,6 @@ main .st-banner .explorer-controls select{display:block;color-scheme:dark;color:
  .st-banner .st-copy{width:100%}
  .st-banner .explorer-title{width:75%}
  .st-banner .st-art{top:5px;transform:none;width:26%;height:90px}
- .st-banner .st-court{width:34%;top:0;height:100%;opacity:.68}
  main .st-banner .explorer-title h1{font-size:26px;overflow-wrap:anywhere}
  main .st-banner .explorer-title p{display:none}
  main .st-banner .explorer-controls{gap:5px}
@@ -91,3 +89,47 @@ main .st-banner .explorer-controls select{display:block;color-scheme:dark;color:
 main .st-legislature .explorer-controls{justify-content:flex-start;max-width:none;margin-left:0}
 main .st-legislature .control:has(#leg-state){width:fit-content;flex:none}
 main .st-legislature select#leg-state{width:190px!important;min-width:190px;max-width:none!important;flex:none}
+
+body:has(.st-overview){--st:#8cdcff;--st-deep:#15436b}
+.st-balance{transform-origin:130px 39px}
+.st-needle{transform-origin:130px 85px;transform:rotate(36deg)}
+#st-random{border:1px solid #90d9ff55;background:#83daff14;color:var(--st);border-radius:10px;font-weight:700;min-height:42px;padding:0 14px;cursor:pointer}
+.st-paths:not([hidden]){display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
+.st-paths a{--accent:#7ee5d6;display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px;padding:14px 18px;color:white;text-decoration:none;background:linear-gradient(110deg,color-mix(in srgb,var(--accent) 11%,#111b30),#111b30);border:1px solid #ffffff22;border-radius:14px;font:700 18px Georgia,serif}
+.st-paths a:nth-child(2){--accent:#f7d495}
+.st-paths a:last-child{--accent:#c3baff}
+.st-paths small{font:700 10px system-ui;text-transform:uppercase;letter-spacing:.11em;color:var(--accent)}
+.st-paths span{grid-column:2;grid-row:1/3;color:var(--accent)}
+.st-paths a:hover,#st-random:hover{border-color:currentColor}
+.legislature .chamber-card{background:radial-gradient(ellipse at 0 55%,#3562a02b,transparent 56%),radial-gradient(ellipse at 100% 55%,#a13c602b,transparent 55%),#111e33}
+.legislature .chamber-scoreboard{padding:6px;align-items:center}
+.legislature button.score-party,.legislature button.seat-extra{background:transparent;border:1px solid transparent;border-radius:12px;padding:8px;cursor:pointer;box-shadow:none;min-width:0}
+.legislature button.score-dem{text-align:left}
+.legislature button.score-rep{text-align:right}
+.legislature button.seat-extra{color:#dfcdf9;display:inline-flex;gap:6px}
+.legislature button[data-group]:is(:hover,[aria-pressed=true]){background:#ffffff0c;border-color:currentColor}
+.legislature .seat-readout{text-align:center;font:600 13px/1.4 system-ui;color:#bbcae1;margin:14px 0 0}
+.legislature [data-highlight] .seat-readout{color:var(--st)}
+.legislature .seat-arc{stroke:#b5c9f44a;stroke-width:.8;fill:none}
+.legislature .chamber-seat{cursor:pointer;stroke:#ffffff42;stroke-width:.65;transition:opacity .16s,fill .25s,cx .25s,cy .25s,r .25s}
+.legislature .chamber-seat.dem{fill:#65abff}
+.legislature .chamber-seat.rep{fill:#ff768b}
+.legislature .chamber-seat.other{fill:#caa6ff}
+.legislature [data-highlight=dem] .chamber-seat:not(.dem),.legislature [data-highlight=rep] .chamber-seat:not(.rep),.legislature [data-highlight=vacant] .chamber-seat:not(.vacant),.legislature [data-highlight=other] .chamber-seat:not(.other){opacity:.14}
+.legislature .chamber-seat:hover{stroke:white;stroke-width:1.5}
+@media(prefers-reduced-motion:no-preference){
+ .st-needle{animation:north 1.35s ease-out}
+ .st-balance{animation:balance 1.6s ease-out}
+ @keyframes north{from{transform:rotate(-100deg)}70%{transform:rotate(49deg)}}
+ @keyframes balance{0%{transform:rotate(-10deg)}45%{transform:rotate(6deg)}75%{transform:rotate(-2deg)}}
+ .legislature .chamber-seat{animation:st-in .34s ease-out var(--delay) backwards}
+}
+@media(max-width:650px){
+ .st-paths:not([hidden]){gap:5px}
+ .st-paths a{padding:10px 6px;font-size:14px;display:block}
+ .st-paths small{display:block;font-size:9px;letter-spacing:.04em;margin-bottom:5px}
+ .st-paths span{display:none}
+ #st-random{font-size:12px;padding:0 7px;min-height:40px}
+ .legislature button.score-party{padding:5px 2px}
+ .legislature button.score-party>span{font-size:12px}
+}

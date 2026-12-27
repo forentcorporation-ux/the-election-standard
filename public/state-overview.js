@@ -225,6 +225,8 @@ function updateSelection() {
   syncExplorerLink('overview',state,year);
   syncExplorerLink('governor',state==='11' ? '' : state,year);
   syncExplorerLink('legislature',state && state!=='11' ? states[state][0] : '',year);
+  el('st-place').value=state;
+  document.querySelector('.st-paths').hidden=state==='11';
   renderMap();
   renderList();
   renderSelection();
@@ -299,7 +301,16 @@ async function init() {
         el('state-heading').scrollIntoView({block:'nearest'});
       }
     });
-    loadYear();
+    const places=Object.keys(states).filter(code=>profiles[code]).sort((a,b)=>name(a).localeCompare(name(b)));
+    const picker=el('st-place');
+    for(const code of places) picker.add(new Option(name(code),code));
+    picker.onchange=()=>selectState(picker.value);
+    el('st-random').onclick=()=>{
+      const choices=places.filter(code=>code!==state&&code!=='11');
+      selectState(choices[Math.floor(Math.random()*choices.length)]);
+    };
+    await loadYear();
+    picker.disabled=el('st-random').disabled=false;
   } catch (error) {
     el('state-highlight').textContent = 'The state index could not load. Try refreshing the page.';
     console.error(error);

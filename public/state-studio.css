@@ -1,0 +1,88 @@
+/* Shared state explorer frame, with a separate palette for each branch. */
+body:has(.st-governor){--st:#7ee5d6;--st-deep:#12434c}
+body:has(.st-legislature){--st:#f7d495;--st-deep:#423146}
+body:has(.st-judiciary){--st:#c3baff;--st-deep:#302e61}
+body:has(.st-banner) .state-tabs [aria-current=page]{color:var(--st);box-shadow:inset 0 -2px var(--st)}
+main .st-banner{isolation:isolate;position:relative;overflow:hidden;display:flex;align-items:center;border:1px solid #ffffff20;border-radius:20px;margin:16px 0;padding:22px clamp(18px,3vw,36px);background:radial-gradient(ellipse at 86% 80%,var(--st-deep),transparent 68%),#101b30}
+.st-copy{width:72%;position:relative;z-index:1}
+.st-banner .st-kicker{color:var(--st);font:750 11px/1.3 system-ui;letter-spacing:.16em;text-transform:uppercase;display:flex;align-items:center;gap:10px}
+.st-kicker:before{content:"";width:30px;height:2px;background:currentColor}
+main .st-banner .explorer-title h1{color:#fff;font:700 clamp(28px,3.2vw,44px)/1.05 Georgia,serif;letter-spacing:-.036em;margin:7px 0;text-wrap:balance}
+main .st-banner .explorer-title p{display:block;color:#c3cfe1;font:14px/1.42 system-ui;margin:0;max-width:69ch}
+.st-banner .explorer-title>.eyebrow{display:none}
+main .st-banner .explorer-controls{display:flex;align-items:center;gap:10px;margin:15px 0 0;flex-wrap:wrap;width:auto}
+main .st-banner .explorer-controls .control{display:flex;align-items:center;gap:9px;min-width:0;padding:0 10px;background:#0a1428b8;border:1px solid #ffffff36;border-radius:10px}
+main .st-banner .explorer-controls label{font:700 10px system-ui;letter-spacing:.09em;text-transform:uppercase;color:var(--st)}
+main .st-banner .explorer-controls select{display:block;color-scheme:dark;color:#fff;background:transparent;border:none;min-width:0;width:auto;max-width:100%;font:650 14px system-ui;min-height:40px;padding:0 4px}
+.st-banner option{background:#111e32}
+.st-banner .st-art{position:absolute;right:1%;top:50%;transform:translateY(-50%);width:28%;height:94%;color:var(--st);pointer-events:none}
+.st-banner .st-court{background:url(/courthouse.webp?v=4) center /cover no-repeat;right:0;width:40%;height:100%;mask-image:linear-gradient(90deg,transparent,#000 47%)}
+.st-judiciary .st-copy{width:64%}
+.st-band,.st-lab,.st-directory{border:1px solid #ffffff20;border-radius:16px;background:#141f34;padding:14px 18px;margin:0 0 16px;color:#edf4ff}
+.st-band:not([hidden]){display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:12px;align-items:center}
+.st-caption{font-size:14px}
+.st-switch{display:flex;gap:5px;flex-wrap:wrap;margin-top:9px}
+.st-switch button,.st-slider button{font:650 13px system-ui;color:#cedaee;background:#1d2c46;border:1px solid #ffffff20;padding:7px 13px;border-radius:18px;cursor:pointer}
+.st-switch button[aria-pressed=true]{background:var(--st);color:#0d1930}
+.st-pick{cursor:pointer;text-align:left;display:grid;grid-template-columns:1fr auto;gap:4px 9px;border-radius:10px;padding:12px;background:#0c172c;border:1px solid #ffffff20;font:650 14px system-ui;color:#fff}
+.st-pick b,.st-lab summary span,.st-directory output{color:var(--st);font-size:13px}
+.st-pick small{grid-column:1/-1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#becce2;font-weight:450;font-size:13px}
+.st-pick[aria-pressed=true],.st-pick:hover,.st-switch button:hover,.st-slider button:hover{border-color:var(--st)}
+.st-lab summary{font-weight:700;cursor:pointer}
+.st-lab summary span{float:right}
+.st-lab[open] summary span{display:none}
+.st-lab-body{padding:6px 0}
+.st-lab output{display:block;margin:18px 0 8px;font-weight:700}
+.st-bar{display:flex;height:15px;border-radius:8px;overflow:hidden;background:#69758a}
+.st-bar i:first-child{background:#72adff}
+.st-bar i:last-child{background:#ff8582}
+.st-slider{display:flex;align-items:center;gap:12px;margin:12px 0;font-size:13px}
+.st-slider input{accent-color:var(--st);flex:1;min-width:0;cursor:ew-resize}
+.st-lab small{color:#bbcae3}
+#state-courts .st-directory>div:first-child{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#state-courts .st-directory h2{margin:0}
+.st-directory output{white-space:nowrap}
+#state-courts .court-list{grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:10px}
+#state-courts .court-list a{padding:16px;text-align:left;border:1px solid #364762;border-radius:12px;background:linear-gradient(120deg,#1c2840,#141c32);color:#fff;font:650 17px system-ui}
+#state-courts .court-list a[hidden]{display:none}
+#state-courts .court-list a:before{content:'↗';float:right;color:var(--st)}
+#state-courts .court-list a:hover{border-color:var(--st)}
+#state-courts .court-list small{display:block;font:450 13px system-ui;letter-spacing:0;color:#c7bfef;margin-top:6px}
+.jd-body .st-switch{margin-bottom:16px}
+#state-courts .jd-switch button[aria-pressed=true]{background:var(--st)}
+@media(prefers-reduced-motion:no-preference){
+ .st-art circle,.st-banner .st-copy,.jd-body .jd-grid{animation:st-in .48s ease-out backwards;animation-delay:calc(var(--i,0)*26ms)}
+ .st-pick,.court-list a,.st-bar i{transition:transform .2s,border-color .2s,flex .22s}
+ .st-pick:hover,.court-list a:hover{transform:translateY(-2px)}
+ @keyframes st-in{from{opacity:0;transform:translateY(6px)}}
+}
+@media(max-width:910px){
+ .st-band:not([hidden]){grid-template-columns:repeat(3,minmax(0,1fr));padding:10px;gap:8px}
+ .st-caption{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}
+ .st-caption .st-switch{margin:0}
+ .st-pick{grid-template-columns:1fr;padding:9px;min-width:0}
+ .st-pick small{white-space:normal;font-size:12px}
+}
+@media(max-width:650px){
+ main .st-banner{padding:17px 14px;margin:10px 0;border-radius:14px}
+ .st-banner .st-copy{width:100%}
+ .st-banner .explorer-title{width:75%}
+ .st-banner .st-art{top:5px;transform:none;width:26%;height:90px}
+ .st-banner .st-court{width:34%;top:0;height:100%;opacity:.68}
+ main .st-banner .explorer-title h1{font-size:26px;overflow-wrap:anywhere}
+ main .st-banner .explorer-title p{display:none}
+ main .st-banner .explorer-controls{gap:5px}
+ main .st-banner .explorer-controls .control{padding:0 5px;gap:3px;max-width:100%}
+ main .st-banner .explorer-controls select{font-size:13px;min-height:38px}
+ .st-band:not([hidden]){gap:5px}
+ .st-pick{font-size:12px;padding:8px 5px;overflow-wrap:anywhere;align-self:stretch}
+ .st-pick small{display:none}
+ .st-pick b{font-size:11px}
+ .st-switch button{padding:9px 11px}
+ .st-lab summary span{display:none}
+ .st-slider{flex-wrap:wrap;justify-content:space-between;font-size:12px;gap:6px}
+ .st-slider input{order:-1;flex:0 0 100%}
+ #state-courts .court-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #state-courts .court-list a{padding:12px;font-size:15px}
+ #state-courts .court-list small{font-size:12px}
+}

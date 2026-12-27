@@ -139,12 +139,14 @@ function renderView() {
   el('wa-district-map').hidden = !showMap;
   el('election-context').hidden = true;
   el('chambers').hidden = showMap;
+  el('st-simulator').hidden = showMap;
   el('races').hidden = showMap;
   document.querySelectorAll('[data-leg-view]').forEach(button =>
     button.setAttribute('aria-pressed',button.dataset.legView === view));
   if (showMap && !data.timelineOnly) washingtonMap.show(data.races);
 }
 function renderChambers() {
+  renderSimulator();
   const container=el('chambers');
   const keys=Object.keys(data.chambers).sort();
   if (!keys.length) {
@@ -293,3 +295,40 @@ fetch('./data/chamber-timeline.json').then(response=>{
 }).then(archive=>{timelineArchive=archive;renderSelection();}).catch(error=>{
   console.error(error);renderSelection();
 });
+
+// Hypothetical transfers never change the historical seat chart or race data.
+function renderSimulator(){
+  const host=el('st-simulator');
+  const keys=Object.keys(data.chambers).filter(k=>data.chambers[k][0]+data.chambers[k][1]>0);
+  if(data.historical||state==='NE'||!keys.length){host.replaceChildren();return}
+  const stamp=state+year+JSON.stringify(data.chambers);
+  if(host.firstElementChild?.dataset.snapshot===stamp)return;
+  const keepOpen=host.querySelector('details')?.open;
+  host.innerHTML=`<details class="st-lab"><summary>What would shift a majority? <span>Try a seat swap</span></summary>
+  <div class="st-lab-body"><div class="st-switch">${keys.map(k=>`<button>${chamberName(k)}</button>`).join('')}</div>
+  <output aria-live="polite"></output>
+  <div class="st-bar"><i></i><i></i><i></i></div>
+  <div class="st-slider"><span>← To Democrats</span><input type="range" aria-label="Seats shifted toward Republicans"><span>To Republicans →</span><button>Reset</button></div>
+  <small>Hypothetical party totals · Other seats and vacancies stay fixed. Coalition leadership can differ.</small></div></details>`;
+  const lab=host.firstElementChild;
+  lab.dataset.snapshot=stamp;
+  lab.open=!!keepOpen;
+  const slider=host.querySelector('input'),buttons=host.querySelectorAll('.st-switch button');
+  function choose(key){
+    const counts=data.chambers[key], [d,r]=counts;
+    const {total,majority}=chamberPresentation(counts,{state});
+    buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(keys[i]===key)));
+    slider.min=-r;slider.max=d;slider.value=0;
+    slider.oninput=()=>{
+      const delta=Number(slider.value),blue=d-delta,red=r+delta;
+      const outcome=blue>=majority?'Democratic majority':red>=majority?'Republican majority':'No party majority';
+      slider.setAttribute('aria-valuetext',delta?Math.abs(delta)+' seats to '+(delta>0?'Republicans':'Democrats'):'Original totals');
+      host.querySelector('output').value=`D ${blue}  ·  R ${red}  —  ${outcome} (${majority} needed)`;
+      host.querySelectorAll('i').forEach((bar,i)=>bar.style.flex=String([blue,total-d-r,red][i]));
+    };
+    slider.oninput();
+    host.querySelector('.st-slider button').onclick=()=>{slider.value=0;slider.oninput()};
+  }
+  buttons.forEach((button,i)=>button.onclick=()=>choose(keys[i]));
+  choose(keys[0]);
+}

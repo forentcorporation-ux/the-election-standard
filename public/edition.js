@@ -6,19 +6,33 @@ const states=[...places,dc].filter(Boolean);
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const motion=$('#ed-motion'),hero=$('.ed-hero'),slides=all('.ed-slide'),buttons=all('[data-slide]');
 let index=0,timer,paused=reduced.matches,over=false,inView=true;
+let kyTimer;
+function showKY(value){
+ all('.ed-ky path').forEach(path=>path.setAttribute('fill',path.dataset[value]));
+ all('[data-ky]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.ky===value)));
+}
+for(const btn of all('[data-ky]'))btn.onclick=()=>{paused=true;play();showKY(btn.dataset.ky)};
+const seats=$('.ed-power');
+all('.ed-power circle').forEach((dot,i)=>dot.style.setProperty('--delay',(i%40)*12+'ms'));
+const enter=new IntersectionObserver(([entry])=>{
+ if(entry.isIntersecting){seats.classList.add('ed-enter');enter.disconnect()}
+});
+enter.observe(seats);
 function play(){
  clearTimeout(timer);
  const stop=paused||over||document.hidden||!inView||hero.contains(document.activeElement)&&document.activeElement!==motion;
  motion.textContent=paused?'▶':'Ⅱ';
  motion.setAttribute('aria-label',(paused?'Play':'Pause')+' featured coverage');
  hero.classList.toggle('ed-playing',!stop);
- const map=$('.ed-ky svg');
- if(stop||index!==2||reduced.matches){map.pauseAnimations();if(reduced.matches)map.setCurrentTime(5)}
- else map.unpauseAnimations();
+ clearInterval(kyTimer);
+ if(!stop&&index===2&&!reduced.matches){
+  kyTimer=setInterval(()=>showKY($('[data-ky="early"]').getAttribute('aria-pressed')==='true'?'late':'early'),3000);
+ }
  if(!stop)timer=setTimeout(()=>show((index+1)%slides.length),11000);
 }
 function show(i){
  index=i;
+ if(i===2&&!paused)showKY('early');
  slides.forEach((slide,j)=>{slide.hidden=j!==i;buttons[j].setAttribute('aria-pressed',String(i===j))});
  play();
 }
@@ -54,10 +68,15 @@ for(const path of all('.ed-flag path')){
  path.ownerSVGElement.setAttribute('viewBox',[x,y,width,height].join(' '));
 }
 function reveal(){
- const item=all('.ed-race').find(a=>'#'+a.id===location.hash);
- if(item)item.querySelector('details').open=true;
+ for(const card of all('.ed-race')){
+  if('#'+card.id===location.hash||location.hash==='#race-MN'&&card.id==='race-MN03')card.querySelector('details').open=true;
+ }
 }
 window.addEventListener('hashchange',reveal);reveal();
+document.addEventListener('click',ev=>{
+ const a=ev.target.closest('a[href^="#race-"]');
+ if(a&&a.getAttribute('href')===location.hash)reveal();
+});
 const period=$('#ed-period');
 const week=Math.floor((day('America/New_York')-Date.UTC(2026,11,21))/604800000);
 period.selectedIndex=((week%5)+5)%5;

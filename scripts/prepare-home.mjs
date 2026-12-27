@@ -17,6 +17,7 @@ const card=/<article class="editorial-card news-card [\s\S]*?<\/article>/g;
 const stories=[...news.matchAll(card)].map(([s])=>s.replace(/<span>([^<]+)<\/span><span>\1<\/span>/,'<span>$1</span>'));
 const lead=stories[0],headline=lead.match(/<h3><a href="([^"]+)">([^<]+)</);
 const year=2027;
+const {flags}=JSON.parse(read('content/home-flags.json','utf8'));
 const urls={
  KY:'https://mercercountyclerk.ky.gov/elections/',
  MS:'https://www.sos.ms.gov/content/documents/elections/2027%20Elections%20Calendar%20revised%20and%20final.pdf',
@@ -59,11 +60,11 @@ const margin=([r,d,t])=>100*(d-r)/t;
 const prev=data('2004-21').rows, now=data('2024-21');
 const original=new Map(prev.map(([id,,...v])=>[id,margin(v)]));
 const shade=v=>v>0?'#62acff':'#ff7882';
-const county=art('0 10 760 414',now.rows.map(([id,,...v])=>`<path d="${now.paths[id]}" stroke="#0e1a2c" stroke-width=".9" fill="${shade(margin(v))}"><animate attributeName="fill" values="${shade(original.get(id))};${shade(original.get(id))};${shade(margin(v))};${shade(margin(v))}" keyTimes="0;.36;.58;1" dur="6s" repeatCount="indefinite"/></path>`).join(''));
+const county=art('0 10 760 414',now.rows.map(([id,,...v])=>`<path d="${now.paths[id]}" stroke="#0e1a2c" stroke-width=".9" fill="${shade(margin(v))}" data-early="${shade(original.get(id))}" data-late="${shade(margin(v))}"/>`).join(''));
 const slides=[
  ['2027 election outlook','Four states.<br><em>Five races.</em>','Three governor’s offices and two seats in Congress. Track the 2027 elections in Kentucky, Mississippi, Louisiana and Minnesota.','#races','See the races',national],
  ['Congressional trading','Inside the<br><em>trade ledger.</em>',`Explore ${rows.length.toLocaleString('en-US')} disclosures. See which stocks members of Congress and their households reported buying and selling.`,'/congressional-trading','Explore trades',heat],
- ['County shifts · Kentucky','From blue<br><em>to red.</em>','Elliott County went from a 40-point Democratic lead in 2004 to a 62-point Republican lead in 2024. See how other counties moved.','/insights/political-shifts/','Explore the shifts',`<div class="ed-ky">${county}<small>Presidential winners · <b>2004</b><b>2024</b> · Blue Democratic / Red Republican</small></div>`],
+ ['County shifts · Kentucky','From blue<br><em>to red.</em>','Elliott County went from a 40-point Democratic lead in 2004 to a 62-point Republican lead in 2024. See how other counties moved.','/insights/political-shifts/','Explore the shifts',`<div class="ed-ky">${county}<small>Presidential winners · Blue Democratic / Red Republican</small><button type="button" data-ky="early" aria-pressed="false">2004</button><button type="button" data-ky="late" aria-pressed="true">2024</button></div>`],
  ['From the newsroom',headline[2],lead.match(/<p[^>]*>(.*?)<\/p>/)?.[1]||'',headline[1],'Read the story',lead.match(/<img [^>]+>/)[0].replace('loading="lazy"','loading="lazy" class="ed-cover"')]
 ];
 const hero=`<section class="ed-hero" aria-label="Featured coverage" aria-roledescription="carousel">
@@ -100,7 +101,7 @@ const power=`<section class="ed-block">${heading('Government at a glance','Balan
  ['State chambers','/legislature','2025 archive',bars,ld,lr],
  ['Supreme Court','https://www.supremecourt.gov/about/biographies.aspx','Official biographies',court]
 ].map(([title,url,date,graphic,d,r,note])=>`<a href="${url}"><strong>${title} ↗</strong>${graphic}<div>${d==null?'9 justices':`<b>${d} D</b> · <b>${r} R</b>`}</div><small>${note?note+' · ':''}${date}</small></a>`).join('')}</div>
-<p class="ed-note">Dated snapshots of officeholders and legislative majorities. Gray marks independents, unlisted seats or chambers without a party majority. <a href="/candidates/data-status">Roster coverage ↗</a></p></section>`;
+<p class="ed-note">Party counts from the dates shown. Gray marks independents, unlisted seats or chambers without a party majority. <a href="/candidates/data-status">Roster coverage ↗</a></p></section>`;
 function raceCard([code,office,key,race,winner,party,dates]){
  const [abbr,name,d]=states[code],prior=key==='MN03'?2026:key==='MN'?2024:2023;
  const votes=race.candidates.map(c=>c.length===2?c[1]:c[3]).sort((a,b)=>b-a);
@@ -110,10 +111,10 @@ function raceCard([code,office,key,race,winner,party,dates]){
  const photo=office==='Governor'?governors[abbr].image.replace('./','/'):profile?.photo?'/images/candidates/'+profile.photo+'.webp':'';
  const path=key==='MN03'?'/midterms?office=U.S.+House&amp;state=MN':key==='MN'?'/senate/2024/minnesota':'/governor/2023/'+slug(name);
  return `<article class="ed-race" id="race-${key}" data-state="${abbr}" style="--party:${party==='D'?blue:red}">
- <div class="ed-flag">${art('0 0 120 74',`<path d="${d}" fill="currentColor"/>`)}<small>${office}</small><h3>${name}</h3></div>
+ <div class="ed-flag">${art('0 0 120 74',`<path d="${d}" fill="currentColor"/>`)}<small><img width="24" src="data:image/png;base64,${flags[abbr]}" alt="">${office}</small><h3>${name}</h3></div>
  <div class="ed-date" data-pending="${dates.length===0}">${dates.length?'2027 calendar':'Date pending'}</div>
  <div class="ed-winner">${photo?`<img src="${esc(photo)}" width="36" height="36" loading="lazy" alt="">`:''}<div><small>${prior} winner · ${party} +${gap} pts</small>${winner}</div></div>
- <details><summary>Race details</summary><div>${dates.map(s=>`<p><time datetime="${year}-${s.slice(0,5)}">${s.slice(0,5).replace('-','/')}</time> ${s.slice(6)}</p>`).join('')||'<p>Special election expected in 2027. The date has yet to be confirmed.</p>'}<a href="${path}">Prior results ↗</a><a href="${urls[key]}">${dates.length?'Election calendar':'Vacancy coverage'} ↗</a></div></details></article>`
+ <details><summary>Race details</summary><div>${dates.map(s=>`<p><time datetime="${year}-${s.slice(0,5)}">${s.slice(0,5).replace('-','/')}</time> ${s.slice(6)}</p>`).join('')||'<p>Special election expected in 2027. The date has yet to be confirmed.</p>'}${office==='Governor'?'<a href="https://www.cookpolitical.com/analysis/governors/three-2027-governors-races-start-lean-republican">Cook Political Report · Lean Republican (Dec 2026) ↗</a>':''}<a href="${path}">Prior results ↗</a><a href="${urls[key]}">${dates.length?'Election calendar':'Vacancy coverage'} ↗</a></div></details></article>`
 }
 const racesBlock=`<section id="races" class="ed-block">${heading('2027 calendar · Federal and governor','Upcoming elections','/presidential/2024','Election archive')}
 <div class="ed-races">${calendar.map(raceCard).join('')}</div><p class="ed-note">* Runoff only if required. Photos show previous winners. Select race details for dates and sources. Calendar checked Dec 26, 2026.</p></section>`;

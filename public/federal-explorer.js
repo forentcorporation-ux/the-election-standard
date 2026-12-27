@@ -1,6 +1,6 @@
 import {electionOffice,decodeElectionUrl} from './election-routing.js?v=cleanup1';
-import {mountPresidential} from './app.js?v=archive26';
-import {mountCongress} from './congress.js?v=archive26';
+import {mountPresidential} from './app.js?v=district26';
+import {mountCongress} from './congress.js?v=district26';
 
 const offices = new Set(['president','house','senate']);
 const getOffice = electionOffice;

@@ -173,6 +173,10 @@ export function createElectionMap(map,{signal,zoomLocal = true, voteVolume = fal
   map.append(clip,context,detail,outline);
   const volume = voteVolume ? addVoteVolume(map,districts,outline,signal,swing) : null;
   const setView = createMapMotion(map,positionLabels,signal);
+  // A preprojected district atlas uses the same coordinates nationally
+  // and locally. Its state groups provide bounds without a second projection.
+  const identity = [1,0,0,1,0,0];
+  let view = nationView;
   let year, state = '', matrix, localMarkup = '', camera, selected;
 
   function showContext(next) {
@@ -180,6 +184,7 @@ export function createElectionMap(map,{signal,zoomLocal = true, voteVolume = fal
     for (const path of context.querySelectorAll('[data-id]')) {
       const active = path===selected;
       path.classList.toggle('map-state-selected',active);
+      if (path.tagName==='g') path.style.visibility = active ? 'hidden' : '';
       path.setAttribute('aria-pressed',active);
     }
     for (const label of context.querySelectorAll('[data-label-state]')) {
@@ -208,8 +213,8 @@ export function createElectionMap(map,{signal,zoomLocal = true, voteVolume = fal
   function focus(id='',animate=true,zoom=zoomLocal) {
     volume?.select(id);
     const ratio = map.clientWidth/map.clientHeight || nationView[2]/nationView[3];
-    const homeHeight = Math.max(nationView[3],nationView[2]/ratio);
-    const home = [nationView[0],(nationView[3]-homeHeight)/2,nationView[2],homeHeight];
+    const homeHeight = Math.max(view[3],view[2]/ratio);
+    const home = [view[0],view[1]+(view[3]-homeHeight)/2,view[2],homeHeight];
     if (!selected) {
       cameraTo(home,animate);
       return;
@@ -258,19 +263,22 @@ export function createElectionMap(map,{signal,zoomLocal = true, voteVolume = fal
     focus();
   }
 
-  function render({cycle,states,labels,national,local='',next='',cities,format,selected}) {
+  function render({cycle,states,labels,national,local='',next='',cities,format,selected,atlasView=null}) {
     const initialized = year!==undefined;
-    if (year!==cycle) {
+    if (year!==cycle || Boolean(atlasView)!==(view!==nationView)) {
+      view = atlasView || nationView;
+      if (atlasView) detail.removeAttribute('clip-path');
+      else detail.setAttribute('clip-path',`url(#${clip.id})`);
       year = cycle;
       context.innerHTML = national();
       for (const path of context.querySelectorAll('[data-id]')) path.dataset.level = 'state';
-      drawStateLabels(context,states,labels);
+      if (!atlasView) drawStateLabels(context,states,labels);
     }
     const changed = next!==state;
     if (changed) move(next);
     else showContext(state);
     if (!initialized) camera = undefined;
-    const transform = cities?.transforms[state]?.[format];
+    const transform = atlasView ? identity : cities?.transforms[state]?.[format];
     if (local!==localMarkup || changed || matrix!==transform) {
       localMarkup = local;
       matrix = transform;
@@ -278,7 +286,7 @@ export function createElectionMap(map,{signal,zoomLocal = true, voteVolume = fal
       districts.innerHTML = matrix ? local : '';
       volume?.update();
       cityLayers.get(map)?.group.remove();
-      if (matrix) drawCities(map,cities.states[state]?.[format],matrix);
+      if (matrix && !atlasView) drawCities(map,cities.states[state]?.[format],matrix);
       if (local && !reducedMotion.matches) districts.animate([{opacity:0},{opacity:1}],{duration:220,easing:'ease-out'});
     }
     focus(selected,initialized);

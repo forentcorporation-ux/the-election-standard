@@ -4,7 +4,7 @@ import {syncElectionUrl,getYearPicker} from './election-routing.js?v=cleanup1';
 import {presidentialCandidates,presidentialOutcome,presidentialRows} from './presidential-history.js';
 import {resultHeading,attachMapResults,voteRows,voteShare} from './election-results.js';
 import {createElectionMap,loadCities,marginFill} from './map-view.js?v=20261122';
-import {syncExplorerLink,explorerUrl} from './explorer-nav.js?v=archive26';
+import {syncExplorerLink} from './explorer-nav.js?v=archive26';
 import {democraticMargin,matchReportingAreas,swingLabel} from './election-swing.js?v=accuracy-20261213';
 
 export async function mountPresidential(root,{url,signal}) {
@@ -16,9 +16,6 @@ export async function mountPresidential(root,{url,signal}) {
   const candidates = presidentialCandidates;
   const years = Object.keys(candidates).map(Number);
   const yearPicker = getYearPicker(root,years);
-  // Federal opens on the presidential map. Offer the newer midterm cycle
-  // here without mixing it into presidential data or swing calculations.
-  yearPicker.prepend(new Option('2026 · House','house-2026'),new Option('2026 · Senate','senate-2026'));
   const surname = index => candidates[year][index].split(' ').at(-1);
   const num = new Intl.NumberFormat('en-US');
   const fmt = n => num.format(n);
@@ -276,15 +273,6 @@ export async function mountPresidential(root,{url,signal}) {
     }
   }
   yearPicker.addEventListener('change',() => {
-    if (['house-2026','senate-2026'].includes(yearPicker.value)) {
-      const office = yearPicker.value.split('-')[0];
-      const target = explorerUrl(office,state==='11' ? '' : state,2026);
-      yearPicker.value = year;
-      // A state may have no Senate contest this cycle. Show the national
-      // results in that case rather than silently opening another year.
-      location.assign(target.pathname.startsWith('/'+office+'/2026') ? target : '/'+office+'/2026');
-      return;
-    }
     const targetYear = Number(yearPicker.value);
     if (targetYear === year) return;
     year = targetYear;

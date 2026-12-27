@@ -237,7 +237,7 @@
 @media(max-width:370px){
  .ed-rail{gap:3px;padding:0 5px}
  .ed-rail button{font-size:10px}
- .ed-rail button:last-child{flex:1.28}
+ 
  #ed-motion{width:28px;height:28px}
  .ed-copy:has([data-tally]) .ed-results{font-size:11px}
 }
@@ -265,4 +265,11 @@
  @keyframes ed-tile{from{opacity:0;transform:perspective(520px) rotateX(-58deg) translateY(13px) scale(.91)}}
  @keyframes ed-print{from{opacity:.2;transform:rotate(-2deg) scale(.94);clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
  @keyframes ed-fill{from{transform:scaleX(0)}}
+}
+
+.ed-rail .ed-short{display:none}
+@media(max-width:600px){
+ .ed-rail .ed-wide{display:none}
+ .ed-rail .ed-short{display:inline}
+ .ed-rail button{height:48px;font-size:clamp(10px,2.9vw,13px)}
 }

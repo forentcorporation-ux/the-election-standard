@@ -44,9 +44,11 @@ with sync_playwright() as p:
     page.wait_for_function("document.querySelector('[data-tally]').textContent==='317'",timeout=1800)
     assert 'district=MN-01' in page.locator('.ed-score').get_attribute('href')
     page.locator('.ed-heat').wait_for(state='visible',timeout=5400)
+    for n in (3,4,0):
+        page.locator(f'[data-slide="{n}"][aria-pressed="true"]').wait_for(timeout=5800)
     page.locator('#ed-motion').click()
     page.wait_for_timeout(5150)
-    assert page.locator('.ed-heat').is_visible()
+    assert page.locator('[data-slide="0"]').get_attribute('aria-pressed')=='true'
     page.emulate_media(reduced_motion='reduce')
     for w in (1440,1024,768,390,320):
         page.set_viewport_size(dict(width=w,height=960))

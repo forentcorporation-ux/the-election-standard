@@ -69,7 +69,7 @@ const [close,gap]=returns[0];
 const finish=house.find(r=>r.district===close);
 const leaders=[...finish.returns.candidates].sort((a,b)=>b[1]-a[1]).slice(0,2);
 const marginVotes=leaders[0][1]-leaders[1][1];
-const resultURL='/midterms?office=U.S.+House&amp;state='+finish.state+'&amp;district='+close+'#race-'+close;
+const resultURL='/midterms?office=U.S.+House&amp;state='+finish.state+'&amp;district='+close;
 const score=`<a class="ed-score" href="${resultURL}">
  <span class="ed-score-head"><span>U.S. House · ${esc(close)}</span><span>2026 ↗</span></span>
  ${leaders.map(([name,n])=>{
@@ -91,7 +91,7 @@ const slides=[
 const hero=`<section class="ed-hero" aria-label="Featured coverage" aria-roledescription="carousel">
 <h1 class="ed-sr">U.S. election results, upcoming races and political analysis</h1>
 ${slides.map(([k,t,d,url,button,visual],i)=>`<div class="ed-slide" ${i?'hidden':''}><div class="ed-copy">${label(k)}<h2>${t}</h2><p>${d}</p><div><a class="ed-primary" href="${url}">${button} <span>→</span></a> ${visual===score?'<a class="ed-results" href="/presidential/2024">Presidential maps ↗</a>':'<a class="ed-results" href="/midterms">2026 results ↗</a>'}</div></div><div class="ed-art">${visual}</div></div>`).join('')}
-<div class="ed-rail"><button type="button" id="ed-motion" aria-label="Pause featured coverage">Ⅱ</button>${['Election watch','Results','Stock trades','County shifts','Newsroom'].map((s,i)=>`<button type="button" data-slide="${i}" aria-pressed="${!i}"><small>0${i+1}</small>${s}</button>`).join('')}</div></section>`;
+<div class="ed-rail"><button type="button" id="ed-motion" aria-label="Pause featured coverage">Ⅱ</button>${['Election watch','Results','Stock trades','County shifts','Newsroom'].map((s,i)=>`<button type="button" data-slide="${i}" aria-label="${s}" aria-pressed="${!i}"><small>0${i+1}</small><span class="ed-wide">${s}</span><span class="ed-short">${['Races','Results','Trades','Shifts','News'][i]}</span></button>`).join('')}</div></section>`;
 const blue='#69acff',red='#ff808c',other='#bdc7dc';
 function seats(chamber,size){
  const people=members.map(([,m])=>m).filter(m=>m.chamber===chamber);
